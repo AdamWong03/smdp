@@ -486,3 +486,16 @@ Headline results:
 The full report is `r3_opt_mass_20261127/docs/RESULTS.md`. Large checkpoints
 and trajectories are referenced by path and hash in
 `r3_opt_mass_20261127/results/final/large_artifacts.json`, not committed.
+
+## 11. Addendum 2026-11-29: R3 momentum-transport mechanism gate
+
+`r3_momentum_transport_20261129/` records the frozen-model mechanism gate for
+the proposed relation-conditioned antisymmetric momentum exchange. Decision:
+**NO-GO**. The R3 5 fs momentum response matches the reference response without
+systematic attenuation or transfer error; in 5 ps mixed rollouts, replacing
+positions with reference successors restores the kinetic partition while
+replacing velocities does not. Position/geometry accumulation, not the local
+velocity readout, dominates the water failure. No architecture change, pilot,
+or production run was executed. See
+`r3_momentum_transport_20261129/GO_NO_GO.md` and
+`r3_momentum_transport_20261129/MOMENTUM_TRANSPORT_DIAGNOSIS.md`.

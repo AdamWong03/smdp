@@ -1,0 +1,14 @@
+{
+  "r3_original": {
+    "seconds_per_5fs_step_batch1": 0.028674875600263477,
+    "steps_per_second": 34.87373455216704
+  },
+  "trajcast": {
+    "seconds_per_5fs_step_batch1": 0.2998690854199231,
+    "steps_per_second": 3.334788574819726
+  },
+  "reference_lammps": {
+    "seconds_per_5fs_step": 0.015003027059137822
+  },
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition, GPU 0, shared co-tenant load"
+}

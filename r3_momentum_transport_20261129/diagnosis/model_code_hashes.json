@@ -1,0 +1,42 @@
+{
+  "relational_transition.py": {
+    "sha256": "973722873de1fee30ba5e88831b055bc1bcc2e8fdad2d172fad4aff873014551",
+    "snapshot_sha256": "973722873de1fee30ba5e88831b055bc1bcc2e8fdad2d172fad4aff873014551",
+    "identical_to_snapshot": true
+  },
+  "train_relational.py": {
+    "sha256": "d305534209dfd1db342a5577f7b86ff95c116c1bab1ca9c9e21b705ed7ee1f74",
+    "snapshot_sha256": "d305534209dfd1db342a5577f7b86ff95c116c1bab1ca9c9e21b705ed7ee1f74",
+    "identical_to_snapshot": true
+  },
+  "rollout_relational.py": {
+    "sha256": "9c6daac8cc112ea6d6c59155975bb6c267781be792789982298f724da8e60767",
+    "snapshot_sha256": "9c6daac8cc112ea6d6c59155975bb6c267781be792789982298f724da8e60767",
+    "identical_to_snapshot": true
+  },
+  "relational_inference.py": {
+    "sha256": "bfa6f4d2b037d6e1b1b57eb73e862af3ed28866f9e3c9dfafd6b5c28467fb555",
+    "snapshot_sha256": "bfa6f4d2b037d6e1b1b57eb73e862af3ed28866f9e3c9dfafd6b5c28467fb555",
+    "identical_to_snapshot": true
+  },
+  "periodic.py": {
+    "sha256": "0d204ab0c8fb3cf5250f35c1a59019dbfee5f5e14aa96dd55e72302d46474fb8",
+    "snapshot_sha256": "0d204ab0c8fb3cf5250f35c1a59019dbfee5f5e14aa96dd55e72302d46474fb8",
+    "identical_to_snapshot": true
+  },
+  "validation_energy.py": {
+    "sha256": "caa4a3494c12f78e108597eb087f0b430ab87b9dbe12984fbb8ccca8dda6e499",
+    "snapshot_sha256": "caa4a3494c12f78e108597eb087f0b430ab87b9dbe12984fbb8ccca8dda6e499",
+    "identical_to_snapshot": true
+  },
+  "analysis_tasks.py": {
+    "sha256": "468c05ab548c8c8d10422523e14334257e367db29abe477371a38853dbbd73f5",
+    "snapshot_sha256": "468c05ab548c8c8d10422523e14334257e367db29abe477371a38853dbbd73f5",
+    "identical_to_snapshot": true
+  },
+  "analyze_water.py": {
+    "sha256": "14213ee6286a14c958c90932c4ba6bf5fe3e1167e87a03d37b3cbf92d3cead11",
+    "snapshot_sha256": "14213ee6286a14c958c90932c4ba6bf5fe3e1167e87a03d37b3cbf92d3cead11",
+    "identical_to_snapshot": true
+  }
+}
