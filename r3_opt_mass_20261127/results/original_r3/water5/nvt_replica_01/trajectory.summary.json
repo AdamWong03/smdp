@@ -1,0 +1,16 @@
+{
+  "completed_steps": 550000,
+  "production_steps": 500000,
+  "simulated_ps": 2750.0,
+  "stable": true,
+  "failure_reason": null,
+  "elapsed_seconds": 6330.327156955027,
+  "model_and_graph_seconds": 5391.123541442619,
+  "ns_day_end_to_end": 37.53360515324279,
+  "peak_cuda_bytes": 78180864,
+  "hardware": "NVIDIA L40S",
+  "parameters": 2357616,
+  "selected_epoch": 400,
+  "checkpoint_sha256": "4a885a5f1b8a5acf316fe4bfae2c5db9b3b63402f8ae00738fa7e1de4488521b",
+  "execution_note": "Shared L40S; other GPU workloads present at launch; efficiency is not an exclusive-GPU benchmark"
+}

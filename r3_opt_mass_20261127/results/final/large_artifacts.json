@@ -1,0 +1,103 @@
+{
+  "experiment": "experiments/r3_opt_mass_20261127",
+  "checkpoints": {
+    "water5": {
+      "best.pt": {
+        "path": "experiments/r3_opt_mass_20261127/water5/best.pt",
+        "size_bytes": 37936245,
+        "sha256": "c79e711648f2552b60bd34b6d7c1fa641312b67578085774b71bbb39b8e1a7c5"
+      },
+      "best_energy.pt": {
+        "path": "experiments/r3_opt_mass_20261127/water5/best_energy.pt",
+        "size_bytes": 37953346,
+        "sha256": "48093cec58f484086b8f1a248b1937cca32fee001e06bb68921fcb7cb0951774"
+      }
+    },
+    "quartz30": {
+      "best.pt": {
+        "path": "experiments/r3_opt_mass_20261127/quartz30/best.pt",
+        "size_bytes": 37936309,
+        "sha256": "58b7e7b544b4149e9fdd43a7793442bbb8b6bb9946d468b2ca618d1166615166"
+      },
+      "best_energy.pt": {
+        "path": "experiments/r3_opt_mass_20261127/quartz30/best_energy.pt",
+        "size_bytes": 37953410,
+        "sha256": "fbf234465fc59acb9d801885554064c963917a739878d9ba13d4e7b91e3b61c0"
+      }
+    }
+  },
+  "trajectories": {
+    "final/quartz/best_energy_nve100ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nve100ps/trajectory.h5",
+      "size_bytes": 13619809,
+      "sha256": "b075e83e189a6599a5dc7a659acd44a2e0996272f506a6e024ebde6844011883",
+      "summary": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nve100ps/trajectory.summary.json"
+    },
+    "final/quartz/best_energy_nve20ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nve20ps/trajectory.h5",
+      "size_bytes": 2673172,
+      "sha256": "913b653fd9e7cc31d97f828a997188b5d9ee8e81c62335c9e5353d7881c2730d",
+      "summary": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nve20ps/trajectory.summary.json"
+    },
+    "final/quartz/best_energy_nvt100ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nvt100ps/trajectory.h5",
+      "size_bytes": 20209474,
+      "sha256": "8389634c5cd7da41818c89f8a1a108a88c09ff253d21cb10f22ad6fe6d8b03b0",
+      "summary": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nvt100ps/trajectory.summary.json"
+    },
+    "final/quartz/best_energy_nvt15ns/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nvt15ns/trajectory.h5",
+      "size_bytes": 2180397214,
+      "sha256": "bd408ce52ac8a4a5a2721f3c412907d6487b89d1e02b2de2fbac505c20115fb4",
+      "summary": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nvt15ns/trajectory.summary.json"
+    },
+    "final/quartz/best_nve100ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/quartz/best_nve100ps/trajectory.h5",
+      "size_bytes": 13619904,
+      "sha256": "e99ce61e683e3fda8d57a6d297cb0bdc621513b58c46332b2aea3cd5727ca920",
+      "summary": "experiments/r3_opt_mass_20261127/final/quartz/best_nve100ps/trajectory.summary.json"
+    },
+    "final/quartz/best_nve20ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/quartz/best_nve20ps/trajectory.h5",
+      "size_bytes": 2673130,
+      "sha256": "3150edfa0046b905eb5813c29d502b609fd04dc72f8985822b9f4023df7093c6",
+      "summary": "experiments/r3_opt_mass_20261127/final/quartz/best_nve20ps/trajectory.summary.json"
+    },
+    "final/quartz/best_nvt100ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/quartz/best_nvt100ps/trajectory.h5",
+      "size_bytes": 20209553,
+      "sha256": "78d397176bc3988812b5a5dcc0613c9d583397cca6f7feeff8f7556bdb6311cc",
+      "summary": "experiments/r3_opt_mass_20261127/final/quartz/best_nvt100ps/trajectory.summary.json"
+    },
+    "final/quartz/best_nvt15ns/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/quartz/best_nvt15ns/trajectory.h5",
+      "size_bytes": 2180881288,
+      "sha256": "f32cb4c214ac7ecbc3fb4377418584c8850c6140c39133dcddb3b08deadefd0a",
+      "summary": "experiments/r3_opt_mass_20261127/final/quartz/best_nvt15ns/trajectory.summary.json"
+    },
+    "final/water/best_energy_nve20ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/water/best_energy_nve20ps/trajectory.h5",
+      "size_bytes": 19091597,
+      "sha256": "8f9a9560eac4c88191f9f3874dd2ffdd18b138d09def59bf3bf72231931e388e",
+      "summary": "experiments/r3_opt_mass_20261127/final/water/best_energy_nve20ps/trajectory.summary.json"
+    },
+    "final/water/best_energy_nvt100ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/water/best_energy_nvt100ps/trajectory.h5",
+      "size_bytes": 142117778,
+      "sha256": "2851e01a9d63d2b2a8bc60cdbac65ea4a017edf61141050dd98014eb63c48cd7",
+      "summary": "experiments/r3_opt_mass_20261127/final/water/best_energy_nvt100ps/trajectory.summary.json"
+    },
+    "final/water/best_nve20ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/water/best_nve20ps/trajectory.h5",
+      "size_bytes": 19091466,
+      "sha256": "88ee78cae63acf9b1e399d11b4a22e9ff08f86e2e76ff130959082f2952b7ede",
+      "summary": "experiments/r3_opt_mass_20261127/final/water/best_nve20ps/trajectory.summary.json"
+    },
+    "final/water/best_nvt100ps/trajectory.h5": {
+      "path": "experiments/r3_opt_mass_20261127/final/water/best_nvt100ps/trajectory.h5",
+      "size_bytes": 141830025,
+      "sha256": "0f57c28a2faa0bce59d80241b2a59759eac9f4ed97cf28710bedc03e9858ba56",
+      "summary": "experiments/r3_opt_mass_20261127/final/water/best_nvt100ps/trajectory.summary.json"
+    }
+  }
+}

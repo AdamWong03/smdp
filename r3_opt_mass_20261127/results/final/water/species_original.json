@@ -1,0 +1,28 @@
+{
+  "checkpoint": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/water5_20261103_r3_opt/best.pt",
+  "run": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/water5_20261103_r3_opt",
+  "split": "val",
+  "epoch": 400,
+  "overall": {
+    "position_RMSE_A": 0.0006570628943730155,
+    "velocity_RMSE_A_fs": 0.00023846281707219465,
+    "position_MAE_A": 0.0004558646731906467,
+    "velocity_MAE_A_fs": 0.00016576149658196503
+  },
+  "elements": {
+    "1": {
+      "position_RMSE_A": 0.0007949380739958977,
+      "velocity_RMSE_A_fs": 0.0002884586563432389,
+      "position_MAE_A": 0.0006145628085980813,
+      "velocity_MAE_A_fs": 0.00022333140897875031,
+      "values": 480000
+    },
+    "8": {
+      "position_RMSE_A": 0.00017703630542486502,
+      "velocity_RMSE_A_fs": 6.462779927325358e-05,
+      "position_MAE_A": 0.00013846839296941955,
+      "velocity_MAE_A_fs": 5.062167099677026e-05,
+      "values": 240000
+    }
+  }
+}

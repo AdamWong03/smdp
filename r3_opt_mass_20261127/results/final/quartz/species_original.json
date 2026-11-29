@@ -1,0 +1,28 @@
+{
+  "checkpoint": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/quartz30_20261103_r3_opt/best.pt",
+  "run": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/quartz30_20261103_r3_opt",
+  "split": "val",
+  "epoch": 364,
+  "overall": {
+    "position_RMSE_A": 0.0017775786144649975,
+    "velocity_RMSE_A_fs": 0.00012007497538372373,
+    "position_MAE_A": 0.001411784946378857,
+    "velocity_MAE_A_fs": 9.538586154396151e-05
+  },
+  "elements": {
+    "8": {
+      "position_RMSE_A": 0.001837172188104612,
+      "velocity_RMSE_A_fs": 0.00012536065953258955,
+      "position_MAE_A": 0.0014623841842015585,
+      "velocity_MAE_A_fs": 9.978682623233324e-05,
+      "values": 405000
+    },
+    "14": {
+      "position_RMSE_A": 0.0016519545510826847,
+      "velocity_RMSE_A_fs": 0.00010873550126128193,
+      "position_MAE_A": 0.0013105864707334543,
+      "velocity_MAE_A_fs": 8.658393253514796e-05,
+      "values": 202500
+    }
+  }
+}

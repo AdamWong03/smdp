@@ -1,0 +1,28 @@
+{
+  "checkpoint": "experiments/r3_opt_mass_20261127/quartz30/best_energy.pt",
+  "run": "experiments/r3_opt_mass_20261127/quartz30",
+  "split": "val",
+  "epoch": 380,
+  "overall": {
+    "position_RMSE_A": 0.0017586397767451751,
+    "velocity_RMSE_A_fs": 0.000119339634770873,
+    "position_MAE_A": 0.001393805842144499,
+    "velocity_MAE_A_fs": 9.453111007625674e-05
+  },
+  "elements": {
+    "8": {
+      "position_RMSE_A": 0.001847496890068587,
+      "velocity_RMSE_A_fs": 0.0001268709517038852,
+      "position_MAE_A": 0.001470053396107238,
+      "velocity_MAE_A_fs": 0.00010094892724796578,
+      "values": 405000
+    },
+    "14": {
+      "position_RMSE_A": 0.001565871019633984,
+      "velocity_RMSE_A_fs": 0.00010263219984055987,
+      "position_MAE_A": 0.0012413107262717353,
+      "velocity_MAE_A_fs": 8.169547462904895e-05,
+      "values": 202500
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "completed_steps": 4000,
+  "production_steps": 4000,
+  "simulated_ps": 20.0,
+  "stable": true,
+  "failure_reason": null,
+  "elapsed_seconds": 53.518162401393056,
+  "model_and_graph_seconds": 44.20232712943107,
+  "ns_day_end_to_end": 32.28810412135938,
+  "peak_cuda_bytes": 76794880,
+  "hardware": "NVIDIA L40S",
+  "parameters": 2357616,
+  "selected_epoch": 399,
+  "checkpoint_sha256": "c79e711648f2552b60bd34b6d7c1fa641312b67578085774b71bbb39b8e1a7c5",
+  "execution_note": "final mass-weighted endpoint-selected; val_04; 20 ps NVE"
+}

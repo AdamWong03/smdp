@@ -1,0 +1,28 @@
+{
+  "checkpoint": "experiments/r3_opt_mass_20261127/water5/best_energy.pt",
+  "run": "experiments/r3_opt_mass_20261127/water5",
+  "split": "val",
+  "epoch": 300,
+  "overall": {
+    "position_RMSE_A": 0.0006851925026754301,
+    "velocity_RMSE_A_fs": 0.00024976752439659626,
+    "position_MAE_A": 0.0004611456541965405,
+    "velocity_MAE_A_fs": 0.0001684301258996129
+  },
+  "elements": {
+    "1": {
+      "position_RMSE_A": 0.0008351966313453436,
+      "velocity_RMSE_A_fs": 0.0003044012424970743,
+      "position_MAE_A": 0.0006463545754551887,
+      "velocity_MAE_A_fs": 0.00023586131886889537,
+      "values": 480000
+    },
+    "8": {
+      "position_RMSE_A": 0.00011558321337726388,
+      "velocity_RMSE_A_fs": 4.279270091376206e-05,
+      "position_MAE_A": 9.07278105461349e-05,
+      "velocity_MAE_A_fs": 3.3567742626958834e-05,
+      "values": 240000
+    }
+  }
+}

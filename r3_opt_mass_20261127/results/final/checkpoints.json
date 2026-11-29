@@ -1,0 +1,49 @@
+{
+  "experiment": "experiments/r3_opt_mass_20261127",
+  "checkpoints": {
+    "water5": {
+      "best.pt": {
+        "path": "experiments/r3_opt_mass_20261127/water5/best.pt",
+        "size_bytes": 37936245,
+        "sha256": "c79e711648f2552b60bd34b6d7c1fa641312b67578085774b71bbb39b8e1a7c5",
+        "epoch": 399,
+        "optimizer_steps": 249375,
+        "best_energy": null
+      },
+      "best_energy.pt": {
+        "path": "experiments/r3_opt_mass_20261127/water5/best_energy.pt",
+        "size_bytes": 37953346,
+        "sha256": "48093cec58f484086b8f1a248b1937cca32fee001e06bb68921fcb7cb0951774",
+        "epoch": 300,
+        "optimizer_steps": 187500,
+        "best_energy": 5.233658247118476e-05
+      },
+      "original": {
+        "path": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/water5_20261103_r3_opt/best.pt",
+        "sha256": "4a885a5f1b8a5acf316fe4bfae2c5db9b3b63402f8ae00738fa7e1de4488521b"
+      }
+    },
+    "quartz30": {
+      "best.pt": {
+        "path": "experiments/r3_opt_mass_20261127/quartz30/best.pt",
+        "size_bytes": 37936309,
+        "sha256": "58b7e7b544b4149e9fdd43a7793442bbb8b6bb9946d468b2ca618d1166615166",
+        "epoch": 399,
+        "optimizer_steps": 249375,
+        "best_energy": null
+      },
+      "best_energy.pt": {
+        "path": "experiments/r3_opt_mass_20261127/quartz30/best_energy.pt",
+        "size_bytes": 37953410,
+        "sha256": "fbf234465fc59acb9d801885554064c963917a739878d9ba13d4e7b91e3b61c0",
+        "epoch": 380,
+        "optimizer_steps": 237500,
+        "best_energy": 0.00012038284544353049
+      },
+      "original": {
+        "path": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/quartz30_20261103_r3_opt/best.pt",
+        "sha256": "d59c8110762e328c8c59debf60820090b6ab912fc896e675db619af02e395508"
+      }
+    }
+  }
+}

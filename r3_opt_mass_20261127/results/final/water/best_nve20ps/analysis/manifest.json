@@ -1,0 +1,19 @@
+{
+  "candidate": {
+    "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/final/water/best_nve20ps/trajectory.h5",
+    "size": 19091466,
+    "mtime_ns": 1795909154227886154
+  },
+  "reference": {
+    "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/raw_nve/val_04/trajectory.h5",
+    "size": 1446010105,
+    "mtime_ns": 1792487965188180781
+  },
+  "topology": {
+    "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/equilibration/snapshots/water_5.data",
+    "size": 30310,
+    "mtime_ns": 1792486602535457426
+  },
+  "frames": 1000,
+  "model_label": "final endpoint-selected"
+}

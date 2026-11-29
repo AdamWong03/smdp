@@ -1,0 +1,90 @@
+{
+  "completed": true,
+  "metrics": {
+    "target_K": 300.0,
+    "tau_fs": 50.0,
+    "dt_fs": 5.0,
+    "production_steps": 500000,
+    "pre_temperature_K": {
+      "mean": 312.6341376215344,
+      "std": 25.16782295162609,
+      "variance": 633.419312124397,
+      "block_mean_std": 0.3901000172554231,
+      "blocks": 8
+    },
+    "post_temperature_K": {
+      "mean": 311.4266270639459,
+      "std": 24.039127957598996,
+      "variance": 577.8796729618176,
+      "block_mean_std": 0.36842492583436043,
+      "blocks": 8
+    },
+    "alpha": {
+      "mean": 0.9982828451698222,
+      "std": 0.012943784419902644,
+      "variance": 0.00016754155510891443,
+      "block_mean_std": 5.8170117941263825e-05,
+      "blocks": 8
+    },
+    "network_delta_KE_eV": {
+      "mean": 0.02980991956859152,
+      "std": 0.3076089578101732,
+      "variance": 0.09462327092506094,
+      "block_mean_std": 0.0008374417653524606,
+      "blocks": 8
+    },
+    "csvr_delta_KE_eV": {
+      "mean": -0.029811817356440937,
+      "std": 0.19929712396680296,
+      "variance": 0.039719343621439224,
+      "block_mean_std": 0.0008390997691359212,
+      "blocks": 8
+    },
+    "scaling_max_error_K": 4.086786248080898e-06,
+    "conditional_mean_innovation_K": {
+      "mean": -0.005213400634449997,
+      "std": 7.708023572058659,
+      "variance": 59.41362738741193,
+      "block_mean_std": 0.029304304495477582,
+      "blocks": 8
+    },
+    "species": {
+      "1": {
+        "network_delta_KE_eV": {
+          "mean": 0.027087753954852724,
+          "std": 0.2920662176648451,
+          "variance": 0.08530267550104868,
+          "block_mean_std": 0.0007838057557930135,
+          "blocks": 8
+        },
+        "csvr_delta_KE_eV": {
+          "mean": -0.027089274466886675,
+          "std": 0.1807554913247448,
+          "variance": 0.03267254764404989,
+          "block_mean_std": 0.0007847601426071592,
+          "blocks": 8
+        },
+        "mean_kinetic_eV": 6.973069464319547
+      },
+      "8": {
+        "network_delta_KE_eV": {
+          "mean": 0.0027221656137388054,
+          "std": 0.07607175283918499,
+          "variance": 0.00578691158002605,
+          "block_mean_std": 5.675511571700139e-05,
+          "blocks": 8
+        },
+        "csvr_delta_KE_eV": {
+          "mean": -0.002722542889554259,
+          "std": 0.018597401420836657,
+          "variance": 0.0003458633396077373,
+          "block_mean_std": 5.7572705873809894e-05,
+          "blocks": 8
+        },
+        "mean_kinetic_eV": 0.7156365826922793
+      }
+    }
+  },
+  "failure_reason": null,
+  "elapsed_s": 4.087606674002018
+}

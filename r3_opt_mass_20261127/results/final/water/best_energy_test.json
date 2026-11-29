@@ -1,0 +1,88 @@
+{
+  "samples": 1000,
+  "position_RMSE_A": 0.0006813523737509,
+  "velocity_RMSE_A_fs": 0.0002481065791976413,
+  "position_MAE_A": 0.0004585353883448988,
+  "velocity_MAE_A_fs": 0.00016743855958338826,
+  "selection_loss": 0.0002595700827660039,
+  "endpoint_selection_loss": 0.0002595700827660039,
+  "motion_selection_loss": null,
+  "mode_translation_loss": null,
+  "mode_rotation_loss": null,
+  "mode_internal_loss": null,
+  "proposal_loss": 0.0017485063932836055,
+  "normalized_position_MSE": 0.00014760417834622786,
+  "normalized_velocity_MSE": 0.0003715359861962497,
+  "proposal_normalized_position_MSE": 0.0009773253691382705,
+  "proposal_normalized_velocity_MSE": 0.002519687417894602,
+  "mass_weighted_position_MSE": 0.00010787982254987583,
+  "mass_weighted_velocity_MSE": 0.00029538250667974353,
+  "mass_weighted_selection_loss": 0.00020163116461480968,
+  "partition_selection_loss": null,
+  "partition_mode": null,
+  "checkpoint": "experiments/r3_opt_mass_20261127/water5/best_energy.pt",
+  "run": "experiments/r3_opt_mass_20261127/water5",
+  "split": "test",
+  "epoch": 300,
+  "optimizer_steps": 187500,
+  "config": {
+    "seed": 20261103,
+    "cache": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/derived_graphs/dsrt_5fs",
+    "dataset_name": "water5",
+    "atom_type_mapper": {
+      "1": 0,
+      "8": 1
+    },
+    "split_counts": {
+      "train": 5000,
+      "val": 1250,
+      "test": 1000
+    },
+    "model": {
+      "scalar_channels": 192,
+      "vector_channels": 48,
+      "edge_channels": 96,
+      "radial_channels": 16,
+      "cutoff_angstrom": 4.5,
+      "horizon_fs": 5.0,
+      "proposal_layers": 2,
+      "refinement_layers": 2,
+      "velocity_scale": 0.01,
+      "block_type": "geometry_gated"
+    },
+    "batch_size": 8,
+    "precision": "fp32",
+    "learning_rate": 0.0003,
+    "max_epochs": 400,
+    "total_optimizer_steps": 250000,
+    "proposal_weight": 0.02,
+    "gradient_clip": 10.0,
+    "diagnostics_interval_epochs": 10,
+    "scheduler": {
+      "type": "warmup_cosine",
+      "initial_lr": 1e-05,
+      "warmup_steps": 5000,
+      "minimum_lr": 1e-05
+    },
+    "validation_selection": "endpoint selection; offline validation energy logged; no test selection",
+    "energy_every_epochs": 10,
+    "energy_selection": true,
+    "energy_samples": 32,
+    "checkpoint_every_epochs": 10,
+    "loss": {
+      "mode": "mass_weighted"
+    },
+    "selection": {
+      "mode": "endpoint"
+    },
+    "status": "R3-Opt mass-weighted state supervision; architecture unchanged"
+  },
+  "rms_targets": [
+    0.0560818649828434,
+    0.01287175714969635
+  ],
+  "mass_weighted_scales": [
+    0.07033179700374603,
+    0.015516234561800957
+  ]
+}

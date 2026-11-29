@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "metrics": {
+    "nyquist_THz": 100.0,
+    "cadence_fs": 5.0,
+    "elements": {
+      "1": {
+        "overlap": 0.3909000453241352,
+        "block_overlap": {
+          "mean": 0.3827105183429493,
+          "std": 0.14607964344688712,
+          "variance": 0.02133926222956967,
+          "block_mean_std": 0.14607964344688712,
+          "blocks": 3
+        }
+      },
+      "8": {
+        "overlap": 0.6138452728178734,
+        "block_overlap": {
+          "mean": 0.6134286367603589,
+          "std": 0.16648441026387484,
+          "variance": 0.027717058860910193,
+          "block_mean_std": 0.16648441026387484,
+          "blocks": 3
+        }
+      }
+    },
+    "interpretation": "Matched sampled spectra; NVE heating is nonstationary"
+  },
+  "failure_reason": null,
+  "elapsed_s": 3.6535220370278694
+}

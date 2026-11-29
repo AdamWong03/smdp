@@ -1,0 +1,19 @@
+{
+  "candidate": {
+    "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/final/water/best_energy_nvt100ps/trajectory.h5",
+    "size": 142117778,
+    "mtime_ns": 1795909619897244267
+  },
+  "reference": {
+    "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/physical_reference/nvt_2p5ns/production.h5",
+    "size": 23205934562,
+    "mtime_ns": 1792547590113312795
+  },
+  "topology": {
+    "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/equilibration/snapshots/water_5.data",
+    "size": 30310,
+    "mtime_ns": 1792486602535457426
+  },
+  "frames": 4000,
+  "model_label": "final energy-selected NVT"
+}

@@ -1,0 +1,560 @@
+{
+  "water": {
+    "best": {
+      "test_endpoint": {
+        "position_RMSE_A": 0.0006666798783216066,
+        "velocity_RMSE_A_fs": 0.00024220472053921953,
+        "position_MAE_A": 0.00044877706025727094,
+        "velocity_MAE_A_fs": 0.00016349671862553805
+      },
+      "val_endpoint": {
+        "position_RMSE_A": 0.0006712052195112251,
+        "velocity_RMSE_A_fs": 0.0002440459410409834,
+        "position_MAE_A": 0.0004519655867945403,
+        "velocity_MAE_A_fs": 0.00016461721959058195
+      },
+      "val_energy_per_atom_eV": 5.5914047758610225e-05,
+      "nve20": {
+        "partition_eV": {
+          "translation_eV": {
+            "model": 1.5028934224397883,
+            "reference": 2.2162851733306876
+          },
+          "rotation_eV": {
+            "model": 1.2304143168269568,
+            "reference": 2.234499360583126
+          },
+          "internal_eV": {
+            "model": 7.834120475212718,
+            "reference": 2.3388178560794866
+          },
+          "total_KE_eV": {
+            "model": 10.567428214479463,
+            "reference": 6.7896023899933
+          }
+        },
+        "rdf_rmse": {
+          "8-8": 0.24100983627869343,
+          "8-1": 1.3341743450988628,
+          "1-1": 0.09637732159824493
+        },
+        "vdos_overlap": {
+          "1": 0.49729019873739233,
+          "8": 0.7980564522263222
+        },
+        "vacf_rmse": {
+          "1": 0.2975654000698006,
+          "8": 0.11138417095948826
+        },
+        "energy_change_eV": {
+          "total": 11.014117743514685,
+          "pe": 3.844408924010935
+        },
+        "throughput": {
+          "simulated_ps": 20.0,
+          "elapsed_s": 53.518162401393056,
+          "ns_day": 32.28810412135938
+        }
+      },
+      "nvt100": {
+        "partition_eV": {
+          "translation_eV": {
+            "model": 0.017138840311617016,
+            "reference": 2.3729785582216762
+          },
+          "rotation_eV": {
+            "model": 0.20822244221534378,
+            "reference": 2.4291630097223433
+          },
+          "internal_eV": {
+            "model": 7.82522422146132,
+            "reference": 2.604070526196828
+          },
+          "total_KE_eV": {
+            "model": 8.05058550398828,
+            "reference": 7.406212094140848
+          }
+        },
+        "rdf_rmse": {
+          "8-8": 0.787169527416776,
+          "8-1": 1.217988754219815,
+          "1-1": 0.3243504687029131
+        },
+        "vdos_overlap": {
+          "1": 0.18270861320117257,
+          "8": 0.057913186340646974
+        },
+        "vacf_rmse": {
+          "1": 0.6110204424393483,
+          "8": 0.6570174127589903
+        },
+        "throughput": {
+          "simulated_ps": 150.0,
+          "elapsed_s": 402.2710934160277,
+          "ns_day": 32.217080004296506
+        }
+      }
+    },
+    "best_energy": {
+      "test_endpoint": {
+        "position_RMSE_A": 0.0006813523737509,
+        "velocity_RMSE_A_fs": 0.0002481065791976413,
+        "position_MAE_A": 0.0004585353883448988,
+        "velocity_MAE_A_fs": 0.00016743855958338826
+      },
+      "val_endpoint": {
+        "position_RMSE_A": 0.0006851924531502836,
+        "velocity_RMSE_A_fs": 0.00024976753209909446,
+        "position_MAE_A": 0.00046114562558941544,
+        "velocity_MAE_A_fs": 0.00016843013174366205
+      },
+      "val_energy_per_atom_eV": 5.233974229438993e-05,
+      "nve20": {
+        "partition_eV": {
+          "translation_eV": {
+            "model": 3.6469946335804693,
+            "reference": 2.2162851733306876
+          },
+          "rotation_eV": {
+            "model": 3.5424676298711986,
+            "reference": 2.234499360583126
+          },
+          "internal_eV": {
+            "model": 2.3218725990574227,
+            "reference": 2.3388178560794866
+          },
+          "total_KE_eV": {
+            "model": 9.511334862509091,
+            "reference": 6.7896023899933
+          }
+        },
+        "rdf_rmse": {
+          "8-8": 0.23054222048066955,
+          "8-1": 0.6076554796295036,
+          "1-1": 0.11251305059383532
+        },
+        "vdos_overlap": {
+          "1": 0.8218235458841634,
+          "8": 0.8753911030186798
+        },
+        "vacf_rmse": {
+          "1": 0.04062015456623129,
+          "8": 0.05830419787059693
+        },
+        "energy_change_eV": {
+          "total": 9.852548194703957,
+          "pe": 6.595535609140683
+        },
+        "throughput": {
+          "simulated_ps": 20.0,
+          "elapsed_s": 53.52650269493461,
+          "ns_day": 32.2830731133033
+        }
+      },
+      "nvt100": {
+        "partition_eV": {
+          "translation_eV": {
+            "model": 0.044283279385726675,
+            "reference": 2.3729785582216762
+          },
+          "rotation_eV": {
+            "model": 0.30284826540449533,
+            "reference": 2.4291630097223433
+          },
+          "internal_eV": {
+            "model": 7.557557295396688,
+            "reference": 2.604070526196828
+          },
+          "total_KE_eV": {
+            "model": 7.9046888401869095,
+            "reference": 7.406212094140848
+          }
+        },
+        "rdf_rmse": {
+          "8-8": 0.878818587487266,
+          "8-1": 1.3474481863446972,
+          "1-1": 0.30583296333577686
+        },
+        "vdos_overlap": {
+          "1": 0.2041666167873752,
+          "8": 0.1010332056155397
+        },
+        "vacf_rmse": {
+          "1": 0.5631487234653526,
+          "8": 0.5941659739796773
+        },
+        "throughput": {
+          "simulated_ps": 150.0,
+          "elapsed_s": 402.111422970891,
+          "ns_day": 32.22987276573384
+        }
+      }
+    }
+  },
+  "quartz": {
+    "best": {
+      "test_endpoint": {
+        "position_RMSE_A": 0.0017763947561914534,
+        "velocity_RMSE_A_fs": 0.00012087629675158741,
+        "position_MAE_A": 0.0014082896998152137,
+        "velocity_MAE_A_fs": 9.57353925332427e-05
+      },
+      "val_endpoint": {
+        "position_RMSE_A": 0.0017557923292933753,
+        "velocity_RMSE_A_fs": 0.00011909080142155085,
+        "position_MAE_A": 0.001391635901108384,
+        "velocity_MAE_A_fs": 9.432683372870088e-05
+      },
+      "val_energy_per_atom_eV": 0.0001210952181872821,
+      "nve20": {
+        "temperature_K": {
+          "model": {
+            "mean": 297.66629234594075,
+            "std": 18.79908375850168,
+            "variance": 353.40555015916163,
+            "block_mean_std": 11.966419770865155,
+            "blocks": 8
+          },
+          "reference": 290.70779634933353
+        },
+        "total_KE_eV": {
+          "model": 6.194691485555835,
+          "reference": 6.049879200756182
+        },
+        "rdf_rmse": {
+          "14-8": 0.06704012372134811,
+          "8-8": 0.021505103577859508
+        },
+        "vdos_overlap": {
+          "8": 0.9586978535505377,
+          "14": 0.95654916844691
+        },
+        "energy_change_eV": {
+          "SMDP": 1.101238831851333,
+          "reference": -0.002854243004549062
+        },
+        "energy_drift_meV_atom_ps": {
+          "SMDP": 0.43708522741041744,
+          "reference": 3.124414692144235e-05
+        },
+        "throughput": {
+          "simulated_ps": 20.01,
+          "elapsed_s": 8.684791436884552,
+          "ns_day": 199.067992888979
+        }
+      },
+      "nve100": {
+        "temperature_K": {
+          "model": {
+            "mean": 311.84056028955246,
+            "std": 20.817989806670603,
+            "variance": 433.3886995906411,
+            "block_mean_std": 12.650126735365856,
+            "blocks": 8
+          },
+          "reference": 291.2590945118631
+        },
+        "total_KE_eV": {
+          "model": 6.489670188895994,
+          "reference": 6.061352189540065
+        },
+        "rdf_rmse": {
+          "14-8": 0.21095010351701018,
+          "8-8": 0.022017700986975194
+        },
+        "vdos_overlap": {
+          "8": 0.9632759234728546,
+          "14": 0.9632399273619744
+        },
+        "energy_change_eV": {
+          "SMDP": 1.7938008764849656,
+          "reference": 0.004762979370752873
+        },
+        "energy_drift_meV_atom_ps": {
+          "SMDP": 0.08723973210507194,
+          "reference": 0.00050384260124871
+        },
+        "throughput": {
+          "simulated_ps": 99.99,
+          "elapsed_s": 41.54204528592527,
+          "ns_day": 207.96125805888036
+        }
+      },
+      "nvt100": {
+        "temperature_K": {
+          "model": {
+            "mean": 301.36821371406626,
+            "std": 19.9352758680643,
+            "variance": 397.41522393582676,
+            "block_mean_std": 2.3002827173181455,
+            "blocks": 8
+          },
+          "reference": 301.81318382551206
+        },
+        "total_KE_eV": {
+          "model": 6.2717316522424715,
+          "reference": 6.280991862859455
+        },
+        "rdf_rmse": {
+          "14-8": 0.13985999854476008,
+          "8-8": 0.029399446763605598
+        },
+        "vdos_overlap": {
+          "8": 0.963322768778298,
+          "14": 0.957057688278357
+        },
+        "vacf_rmse": {
+          "8": 0.01153291033545302,
+          "14": 0.01511898034358146
+        },
+        "vacf_windows": 8,
+        "vacf_max_lag_fs": 9990.0,
+        "throughput": {
+          "simulated_ps": 150.0,
+          "elapsed_s": 63.48541181301698,
+          "ns_day": 204.1413866570004
+        }
+      },
+      "nvt15ns": {
+        "temperature_K": {
+          "model": {
+            "mean": 300.30256765597886,
+            "std": 19.727080425672,
+            "variance": 389.15770212093133,
+            "block_mean_std": 1.0590074107800582,
+            "blocks": 8
+          },
+          "reference": 299.44793851697665
+        },
+        "total_KE_eV": {
+          "model": 6.249554641501267,
+          "reference": 6.231769074284501
+        },
+        "rdf_rmse": {
+          "14-8": 0.14823866027559818,
+          "8-8": 0.024172484626980968
+        },
+        "vdos_overlap": {
+          "8": 0.9626826789328705,
+          "14": 0.9600518644202192
+        },
+        "vacf_rmse": {
+          "8": 0.004743805129425198,
+          "14": 0.00662935081571187
+        },
+        "vacf_windows": 8,
+        "vacf_max_lag_fs": 99960.0,
+        "throughput": {
+          "simulated_ps": 16500.0,
+          "elapsed_s": 5339.324664874002,
+          "ns_day": 267.00005889858005
+        }
+      }
+    },
+    "best_energy": {
+      "test_endpoint": {
+        "position_RMSE_A": 0.001779103037407457,
+        "velocity_RMSE_A_fs": 0.00012114063843772313,
+        "position_MAE_A": 0.0014103674506768585,
+        "velocity_MAE_A_fs": 9.593558631604538e-05
+      },
+      "val_endpoint": {
+        "position_RMSE_A": 0.0017586397630922027,
+        "velocity_RMSE_A_fs": 0.00011933963353433714,
+        "position_MAE_A": 0.0013938058130443095,
+        "velocity_MAE_A_fs": 9.453110413160175e-05
+      },
+      "val_energy_per_atom_eV": 0.00012038288201832307,
+      "nve20": {
+        "temperature_K": {
+          "model": {
+            "mean": 321.66063814438235,
+            "std": 24.954432600270145,
+            "variance": 622.7237064014254,
+            "block_mean_std": 20.509360637053486,
+            "blocks": 8
+          },
+          "reference": 290.70779634933353
+        },
+        "total_KE_eV": {
+          "model": 6.694034452633698,
+          "reference": 6.049879200756182
+        },
+        "rdf_rmse": {
+          "14-8": 0.19489629116478038,
+          "8-8": 0.03380865038166225
+        },
+        "vdos_overlap": {
+          "8": 0.9564631437024367,
+          "14": 0.9545308522166136
+        },
+        "energy_change_eV": {
+          "SMDP": 2.3993149745897426,
+          "reference": -0.0028542430068227986
+        },
+        "energy_drift_meV_atom_ps": {
+          "SMDP": 0.8680474184294931,
+          "reference": 3.1244146576678625e-05
+        },
+        "throughput": {
+          "simulated_ps": 20.01,
+          "elapsed_s": 8.657515059690922,
+          "ns_day": 199.69517674298118
+        }
+      },
+      "nve100": {
+        "temperature_K": {
+          "model": {
+            "mean": 340.58479399105136,
+            "std": 24.395817816899815,
+            "variance": 595.1559269553665,
+            "block_mean_std": 16.144651167687513,
+            "blocks": 8
+          },
+          "reference": 291.2590945118631
+        },
+        "total_KE_eV": {
+          "model": 7.08786240732348,
+          "reference": 6.061352189540065
+        },
+        "rdf_rmse": {
+          "14-8": 0.4366393185958999,
+          "8-8": 0.044377931493674604
+        },
+        "vdos_overlap": {
+          "8": 0.9411841595299766,
+          "14": 0.950483818367865
+        },
+        "energy_change_eV": {
+          "SMDP": 2.2693270147724434,
+          "reference": 0.004762979370298126
+        },
+        "energy_drift_meV_atom_ps": {
+          "SMDP": 0.08371826164300451,
+          "reference": 0.0005038426011791164
+        },
+        "throughput": {
+          "simulated_ps": 99.99,
+          "elapsed_s": 41.46902142697945,
+          "ns_day": 208.32746234950793
+        }
+      },
+      "nvt100": {
+        "temperature_K": {
+          "model": {
+            "mean": 301.72736393496535,
+            "std": 19.698835173257727,
+            "variance": 388.0441071831758,
+            "block_mean_std": 2.2852156826755428,
+            "blocks": 8
+          },
+          "reference": 301.81318382551206
+        },
+        "total_KE_eV": {
+          "model": 6.279205877146827,
+          "reference": 6.280991862859455
+        },
+        "rdf_rmse": {
+          "14-8": 0.12893675400580032,
+          "8-8": 0.03388680455703206
+        },
+        "vdos_overlap": {
+          "8": 0.9513525463571005,
+          "14": 0.9520187026724114
+        },
+        "vacf_rmse": {
+          "8": 0.013223955830810884,
+          "14": 0.016227756976306067
+        },
+        "vacf_windows": 8,
+        "vacf_max_lag_fs": 9990.0,
+        "throughput": {
+          "simulated_ps": 150.0,
+          "elapsed_s": 63.451211341656744,
+          "ns_day": 204.2514197280825
+        }
+      },
+      "nvt15ns": {
+        "temperature_K": {
+          "model": {
+            "mean": 300.7596038912285,
+            "std": 19.731235962009,
+            "variance": 389.32167258847716,
+            "block_mean_std": 1.2289985510268289,
+            "blocks": 8
+          },
+          "reference": 299.44793851697665
+        },
+        "total_KE_eV": {
+          "model": 6.259065958529403,
+          "reference": 6.231769074284501
+        },
+        "rdf_rmse": {
+          "14-8": 0.18629048402072937,
+          "8-8": 0.021895876906221103
+        },
+        "vdos_overlap": {
+          "8": 0.9443472253960811,
+          "14": 0.9490410097779427
+        },
+        "vacf_rmse": {
+          "8": 0.005748985641039121,
+          "14": 0.00788825500424493
+        },
+        "vacf_windows": 8,
+        "vacf_max_lag_fs": 99960.0,
+        "throughput": {
+          "simulated_ps": 16500.0,
+          "elapsed_s": 5576.268572536763,
+          "ns_day": 255.65483108563123
+        }
+      }
+    }
+  },
+  "checkpoints": {
+    "water5": {
+      "best.pt": {
+        "path": "experiments/r3_opt_mass_20261127/water5/best.pt",
+        "size_bytes": 37936245,
+        "sha256": "c79e711648f2552b60bd34b6d7c1fa641312b67578085774b71bbb39b8e1a7c5",
+        "epoch": 399,
+        "optimizer_steps": 249375,
+        "best_energy": null
+      },
+      "best_energy.pt": {
+        "path": "experiments/r3_opt_mass_20261127/water5/best_energy.pt",
+        "size_bytes": 37953346,
+        "sha256": "48093cec58f484086b8f1a248b1937cca32fee001e06bb68921fcb7cb0951774",
+        "epoch": 300,
+        "optimizer_steps": 187500,
+        "best_energy": 5.233658247118476e-05
+      },
+      "original": {
+        "path": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/water5_20261103_r3_opt/best.pt",
+        "sha256": "4a885a5f1b8a5acf316fe4bfae2c5db9b3b63402f8ae00738fa7e1de4488521b"
+      }
+    },
+    "quartz30": {
+      "best.pt": {
+        "path": "experiments/r3_opt_mass_20261127/quartz30/best.pt",
+        "size_bytes": 37936309,
+        "sha256": "58b7e7b544b4149e9fdd43a7793442bbb8b6bb9946d468b2ca618d1166615166",
+        "epoch": 399,
+        "optimizer_steps": 249375,
+        "best_energy": null
+      },
+      "best_energy.pt": {
+        "path": "experiments/r3_opt_mass_20261127/quartz30/best_energy.pt",
+        "size_bytes": 37953410,
+        "sha256": "fbf234465fc59acb9d801885554064c963917a739878d9ba13d4e7b91e3b61c0",
+        "epoch": 380,
+        "optimizer_steps": 237500,
+        "best_energy": 0.00012038284544353049
+      },
+      "original": {
+        "path": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/quartz30_20261103_r3_opt/best.pt",
+        "sha256": "d59c8110762e328c8c59debf60820090b6ab912fc896e675db619af02e395508"
+      }
+    }
+  }
+}

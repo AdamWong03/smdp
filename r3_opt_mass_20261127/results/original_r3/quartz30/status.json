@@ -1,0 +1,19 @@
+{
+  "state": "stopped_and_test_completed",
+  "samples": 1000,
+  "position_RMSE_A": 0.0018004317399284674,
+  "velocity_RMSE_A_fs": 0.00012207800568053638,
+  "position_MAE_A": 0.00142981918156147,
+  "velocity_MAE_A_fs": 9.697610919829459e-05,
+  "selection_loss": 0.0008911378025077283,
+  "proposal_loss": 0.019685622557997703,
+  "normalized_position_MSE": 0.0006414120863191783,
+  "normalized_velocity_MSE": 0.0011408635145053268,
+  "proposal_normalized_position_MSE": 0.007399816893041134,
+  "proposal_normalized_velocity_MSE": 0.03197142815589905,
+  "checkpoint": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/quartz30_20261103_r3_opt/best.pt",
+  "selected_epoch": 364,
+  "selected_optimizer_steps": 227500,
+  "stopped_epoch": 370,
+  "actual_training_seconds": 34141.32082557678
+}

@@ -1,0 +1,28 @@
+{
+  "checkpoint": "experiments/r3_opt_mass_20261127/water5/best.pt",
+  "run": "experiments/r3_opt_mass_20261127/water5",
+  "split": "val",
+  "epoch": 399,
+  "overall": {
+    "position_RMSE_A": 0.0006712051995134274,
+    "velocity_RMSE_A_fs": 0.00024404593870271557,
+    "position_MAE_A": 0.00045196559358802105,
+    "velocity_MAE_A_fs": 0.00016461722780432967
+  },
+  "elements": {
+    "1": {
+      "position_RMSE_A": 0.0008181485592013126,
+      "velocity_RMSE_A_fs": 0.0002974260006424552,
+      "position_MAE_A": 0.0006335073120892048,
+      "velocity_MAE_A_fs": 0.00023051618579775094,
+      "values": 480000
+    },
+    "8": {
+      "position_RMSE_A": 0.00011320389451956143,
+      "velocity_RMSE_A_fs": 4.184265874795844e-05,
+      "position_MAE_A": 8.888216125778854e-05,
+      "velocity_MAE_A_fs": 3.2819308216373124e-05,
+      "values": 240000
+    }
+  }
+}

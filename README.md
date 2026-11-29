@@ -446,7 +446,8 @@ external action-map/FlashMD comparisons; a clean held-out reference test; and th
   1.06, within the reference block variability. Do report its larger kinematic residual (3.8%).
 - Do **not** claim the AR(10) offline ACF predicts autonomous D: it uses 0–50 fs, overpredicts the
   integral by 2.3–2.5×, while the coupled rollout underpredicts D.
-- The official TrajCast 2.5 ns result is pending; the 100 ps control is context only.
+- The official TrajCast 2.5 ns result is now measured (1.80 ns/day); its analysis is under
+  `r3_opt_mass_20261127/results/published_trajcast_2p5ns_20261126/`.
 
 ## 8. Deliberately not run
 
@@ -462,3 +463,26 @@ external action-map/FlashMD comparisons; a clean held-out reference test; and th
 `CHECKSUMS.sha256` is a `sha256sum -c`-compatible list. The snapshot is a local git repository
 on branch `research/glr-gle-20261127`, tag `research-snapshot-20261127`. Large trajectories are
 referenced, not copied.
+
+## 10. Addendum 2026-11-29: R3-Opt mass-weighted training
+
+`r3_opt_mass_20261127/` is a self-contained snapshot of the subsequent
+training-only R3-Opt round. It preserves the architecture and changes only the
+state loss (mass-weighted) and offline validation checkpoint selection.
+Headline results:
+
+- Water fails both endpoint- and energy-selected checkpoints: translation and
+  rotation collapse under CSVR, internal KE remains ~7.6–7.8 eV, and RDF/VDOS
+  are far from reference. No water long run was launched.
+- Quartz passes 15 ns NVT for both checkpoints at 300 K. The endpoint-selected
+  checkpoint is better on Si–O RDF, VDOS, and VACF and is competitive with the
+  original R3. The 100 ps NVE runs still heat (312 K / 341 K), so NVE is not
+  long-time stable.
+- Energy-aware selection is not a general improvement: it helps the water NVE
+  partition relative to endpoint selection but is worse for Quartz.
+- Mass weighting improves water O endpoint accuracy by ~35% while worsening H
+  by ~3%; aggregate endpoint error is nearly unchanged.
+
+The full report is `r3_opt_mass_20261127/docs/RESULTS.md`. Large checkpoints
+and trajectories are referenced by path and hash in
+`r3_opt_mass_20261127/results/final/large_artifacts.json`, not committed.

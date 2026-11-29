@@ -1,0 +1,16 @@
+{
+  "completed_steps": 30000,
+  "production_steps": 20000,
+  "simulated_ps": 150.0,
+  "stable": true,
+  "failure_reason": null,
+  "elapsed_seconds": 1917.376736114733,
+  "model_and_graph_seconds": 1817.6311645079404,
+  "ns_day_end_to_end": 6.759235029763338,
+  "peak_cuda_bytes": 102338560,
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "parameters": 2357616,
+  "selected_epoch": 400,
+  "checkpoint_sha256": "4a885a5f1b8a5acf316fe4bfae2c5db9b3b63402f8ae00738fa7e1de4488521b",
+  "execution_note": "R3-Opt endpoint best; val_04; 50 ps thermalization + 100 ps NVT"
+}

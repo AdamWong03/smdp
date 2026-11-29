@@ -1,0 +1,66 @@
+{
+  "accepted": true,
+  "frames": [
+    {
+      "frame": 0,
+      "requested_frame": 0,
+      "thermo_index": 0,
+      "energy_error_eV": -0.00041826368182995566,
+      "force_available": false
+    },
+    {
+      "frame": 714290,
+      "requested_frame": 714285,
+      "thermo_index": 71429,
+      "energy_error_eV": -0.0003073992230575584,
+      "force_available": false
+    },
+    {
+      "frame": 1428570,
+      "requested_frame": 1428571,
+      "thermo_index": 142857,
+      "energy_error_eV": -0.00036571852767153246,
+      "force_available": false
+    },
+    {
+      "frame": 2142860,
+      "requested_frame": 2142857,
+      "thermo_index": 214286,
+      "energy_error_eV": -0.0005790187749035169,
+      "force_available": false
+    },
+    {
+      "frame": 2857140,
+      "requested_frame": 2857142,
+      "thermo_index": 285714,
+      "energy_error_eV": 0.00028805186209979183,
+      "force_available": false
+    },
+    {
+      "frame": 3571430,
+      "requested_frame": 3571428,
+      "thermo_index": 357143,
+      "energy_error_eV": -0.0003178355903621366,
+      "force_available": false
+    },
+    {
+      "frame": 4285710,
+      "requested_frame": 4285714,
+      "thermo_index": 428571,
+      "energy_error_eV": 0.0004714783582215887,
+      "force_available": false
+    },
+    {
+      "frame": 5000000,
+      "requested_frame": 5000000,
+      "thermo_index": 500000,
+      "energy_error_eV": -0.00030333217737776863,
+      "force_available": false
+    }
+  ],
+  "tolerances": {
+    "energy_eV": 0.001,
+    "max_force_eV_A": 0.02
+  },
+  "rationale": "Allows rounded raw dump coordinates/forces; no energy recentering"
+}

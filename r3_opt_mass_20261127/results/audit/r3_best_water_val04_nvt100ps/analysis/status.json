@@ -1,0 +1,32 @@
+{
+  "trajectory_completed": true,
+  "physical_analysis_completed": false,
+  "analysis_failure_reason": {
+    "diffusion": "ValueError: MSD block shorter than frozen 100 ps fit limit"
+  },
+  "common_duration_ps": 100.0,
+  "requested_tasks": [
+    "motion",
+    "rdf",
+    "vdos",
+    "diffusion"
+  ],
+  "task_status": {
+    "motion": {
+      "completed": true,
+      "failure_reason": null
+    },
+    "rdf": {
+      "completed": true,
+      "failure_reason": null
+    },
+    "vdos": {
+      "completed": true,
+      "failure_reason": null
+    },
+    "diffusion": {
+      "completed": false,
+      "failure_reason": "ValueError: MSD block shorter than frozen 100 ps fit limit"
+    }
+  }
+}

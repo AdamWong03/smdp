@@ -1,0 +1,14 @@
+{
+  "completed_steps": 510000,
+  "requested_steps": 500000,
+  "production_steps": 500000,
+  "simulated_ps": 2550.0,
+  "stable": true,
+  "failure_reason": null,
+  "selected_epoch": 0,
+  "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
+  "execution_note": "Official IBM published TrajCast water 5 fs; same protocol as GLR; 50 ps thermalization + 2.5 ns production; GPU 3",
+  "native_protocol_completed": false,
+  "elapsed_seconds": 122428.02327811811,
+  "peak_cuda_bytes": 2326991872
+}

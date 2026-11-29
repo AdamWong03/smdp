@@ -1,0 +1,58 @@
+{
+  "accepted": true,
+  "frames": [
+    {
+      "frame": 0,
+      "energy_error_eV": 0.00022229068205348312,
+      "force_RMSE_eV_A": 0.0006976052029577785,
+      "force_max_error_eV_A": 0.005580868946697293
+    },
+    {
+      "frame": 14285,
+      "energy_error_eV": -0.0001930363081754649,
+      "force_RMSE_eV_A": 0.0005553235039311319,
+      "force_max_error_eV_A": 0.004115896017950288
+    },
+    {
+      "frame": 28571,
+      "energy_error_eV": 0.0003169100644804246,
+      "force_RMSE_eV_A": 0.0006413839629845607,
+      "force_max_error_eV_A": 0.003386739513055126
+    },
+    {
+      "frame": 42857,
+      "energy_error_eV": 0.00018166592503732204,
+      "force_RMSE_eV_A": 0.000662047450311241,
+      "force_max_error_eV_A": 0.004905484448011976
+    },
+    {
+      "frame": 57142,
+      "energy_error_eV": -0.00024076102967640622,
+      "force_RMSE_eV_A": 0.0006173592544491069,
+      "force_max_error_eV_A": 0.00359519443460532
+    },
+    {
+      "frame": 71428,
+      "energy_error_eV": 0.00028609416851210767,
+      "force_RMSE_eV_A": 0.0006685968443878827,
+      "force_max_error_eV_A": 0.0037418861191680364
+    },
+    {
+      "frame": 85714,
+      "energy_error_eV": -0.000147187036311891,
+      "force_RMSE_eV_A": 0.0006311951974486643,
+      "force_max_error_eV_A": 0.0031484055785490073
+    },
+    {
+      "frame": 100000,
+      "energy_error_eV": 0.0001470472409508261,
+      "force_RMSE_eV_A": 0.0007886550815682755,
+      "force_max_error_eV_A": 0.004336928540721541
+    }
+  ],
+  "tolerances": {
+    "energy_eV": 0.001,
+    "max_force_eV_A": 0.02
+  },
+  "rationale": "Allows rounded raw dump coordinates/forces; no energy recentering"
+}

@@ -1,0 +1,17 @@
+{
+  "samples": 1000,
+  "position_RMSE_A": 0.0006541270870085142,
+  "velocity_RMSE_A_fs": 0.00023764270835357424,
+  "position_MAE_A": 0.00045378405950032176,
+  "velocity_MAE_A_fs": 0.00016531051916535944,
+  "selection_loss": 0.00023845092731062322,
+  "proposal_loss": 0.001637737138196826,
+  "normalized_position_MSE": 0.000136043994105421,
+  "normalized_velocity_MSE": 0.0003408578601665795,
+  "proposal_normalized_position_MSE": 0.0008629958690144122,
+  "proposal_normalized_velocity_MSE": 0.0024124784134328366,
+  "checkpoint": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/water5_20261103_r3_opt/best.pt",
+  "selected_epoch": 400,
+  "selected_optimizer_steps": 250000,
+  "actual_training_seconds": 22601.42354106903
+}

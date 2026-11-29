@@ -1,0 +1,22 @@
+{
+  "candidate": "experiments/r3_opt_mass_20261127/final/quartz/best_energy_nvt100ps/trajectory.h5",
+  "reference": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/quartz/physical_reference/nvt_15ns/production.h5",
+  "dt_fs": 30.0,
+  "windows": 8,
+  "block_ps": 12.48,
+  "max_lag_fs": 9990.0,
+  "elements": {
+    "8": {
+      "normalized_curve_RMSE": 0.013223955830810884,
+      "first_lag_fs": 30.0,
+      "max_lag_fs": 9990.0,
+      "windows": 8
+    },
+    "14": {
+      "normalized_curve_RMSE": 0.016227756976306067,
+      "first_lag_fs": 30.0,
+      "max_lag_fs": 9990.0,
+      "windows": 8
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "checkpoint": "experiments/r3_opt_mass_20261127/quartz30/best.pt",
+  "run": "experiments/r3_opt_mass_20261127/quartz30",
+  "split": "val",
+  "epoch": 399,
+  "overall": {
+    "position_RMSE_A": 0.0017557924105041775,
+    "velocity_RMSE_A_fs": 0.00011909081530478596,
+    "position_MAE_A": 0.00139163599622593,
+    "velocity_MAE_A_fs": 9.432684251800976e-05
+  },
+  "elements": {
+    "8": {
+      "position_RMSE_A": 0.0018443429426968035,
+      "velocity_RMSE_A_fs": 0.00012660820704096193,
+      "position_MAE_A": 0.0014676695541099266,
+      "velocity_MAE_A_fs": 0.00010073520611097783,
+      "values": 405000
+    },
+    "14": {
+      "position_RMSE_A": 0.00156371966710757,
+      "velocity_RMSE_A_fs": 0.00010241382054729859,
+      "position_MAE_A": 0.0012395688772201539,
+      "velocity_MAE_A_fs": 8.151011474338578e-05,
+      "values": 202500
+    }
+  }
+}

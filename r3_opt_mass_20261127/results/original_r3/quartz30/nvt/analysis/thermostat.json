@@ -1,0 +1,64 @@
+{
+  "completed": true,
+  "failure_reason": null,
+  "metrics": {
+    "thermostat": {
+      "target_K": 300,
+      "tau_fs": 100.0,
+      "dt_fs": 30.0,
+      "production_steps": 500000,
+      "post_temperature_K": {
+        "mean": 300.10545265818286,
+        "std": 19.528308299692924,
+        "variance": 381.35482504785557,
+        "block_mean_std": 0.22026721323348242,
+        "blocks": 8
+      },
+      "pre_temperature_K": {
+        "mean": 300.1516100871416,
+        "std": 19.655081182467157,
+        "variance": 386.3222162893745,
+        "block_mean_std": 0.2228985741721706,
+        "blocks": 8
+      },
+      "alpha": {
+        "mean": 1.0002068499331442,
+        "std": 0.02326629036422614,
+        "variance": 0.0005413202673124822,
+        "block_mean_std": 2.2518030993473305e-05,
+        "blocks": 8
+      },
+      "network_delta_KE_eV": {
+        "mean": 0.0009609506967178689,
+        "std": 0.38833632840346466,
+        "variance": 0.15080510395788357,
+        "block_mean_std": 0.0002634308820213075,
+        "blocks": 8
+      },
+      "csvr_delta_KE_eV": {
+        "mean": -0.000960575784082617,
+        "std": 0.289999363476773,
+        "variance": 0.0840996308169335,
+        "block_mean_std": 0.000262644957392463,
+        "blocks": 8
+      },
+      "post_step_delta_KE_eV": {
+        "mean": 3.749126352522538e-07,
+        "std": 0.4425310071968025,
+        "variance": 0.19583369233061645,
+        "block_mean_std": 9.435957594803649e-06,
+        "blocks": 8
+      },
+      "scaling_max_error_K": 3.0733924631931586e-06,
+      "conditional_mean_innovation_K": {
+        "mean": -0.006862856810675354,
+        "std": 12.981488989253162,
+        "variance": 168.51905637810106,
+        "block_mean_std": 0.05615402442795223,
+        "blocks": 8
+      },
+      "predicted_stationary_post_temperature_K": 300.13198308345756
+    }
+  },
+  "elapsed_s": 0.18383975798496976
+}

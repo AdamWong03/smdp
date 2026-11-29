@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "failure_reason": null,
+  "metrics": {
+    "potential_energy_eV": {
+      "SMDP": {
+        "mean": -3135.6579447647714,
+        "std": 0.4352375060176961,
+        "variance": 0.18943168664450405,
+        "block_mean_std": 0.01667050500437603,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": -3135.7763052657488,
+        "std": 0.39660480387766467,
+        "variance": 0.15729537045884087,
+        "block_mean_std": 0.029136878989127032,
+        "blocks": 8
+      },
+      "mean_difference": 0.11836050097736006,
+      "wasserstein": 0.11846736350218748
+    },
+    "energy_evaluation": "Unchanged raw BKS buck/coul-dsf energy; offline only",
+    "total_energy_drift_meV_atom_ps": {
+      "SMDP": -1.7369056470168893e-06,
+      "reference": -5.919511580681797e-06
+    },
+    "energy_change_eV": {
+      "SMDP": 0.5519932520251132,
+      "reference": -1.2183689951689303
+    }
+  },
+  "elapsed_s": 161.81708633800736
+}

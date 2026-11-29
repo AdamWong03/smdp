@@ -1,0 +1,89 @@
+{
+  "samples": 1000,
+  "position_RMSE_A": 0.001779103037407457,
+  "velocity_RMSE_A_fs": 0.00012114063843772313,
+  "position_MAE_A": 0.0014103674506768585,
+  "velocity_MAE_A_fs": 9.593558631604538e-05,
+  "selection_loss": 0.0008748578736558556,
+  "endpoint_selection_loss": 0.0008748578736558556,
+  "motion_selection_loss": null,
+  "mode_translation_loss": null,
+  "mode_rotation_loss": null,
+  "mode_internal_loss": null,
+  "proposal_loss": 0.019109019070863723,
+  "normalized_position_MSE": 0.0006263050623238086,
+  "normalized_velocity_MSE": 0.0011234106835909187,
+  "proposal_normalized_position_MSE": 0.007251955788582563,
+  "proposal_normalized_velocity_MSE": 0.030966082379221917,
+  "mass_weighted_position_MSE": 0.0006543215652927756,
+  "mass_weighted_velocity_MSE": 0.0011419725175946952,
+  "mass_weighted_selection_loss": 0.0008981470414437353,
+  "partition_selection_loss": null,
+  "partition_mode": null,
+  "checkpoint": "experiments/r3_opt_mass_20261127/quartz30/best_energy.pt",
+  "run": "experiments/r3_opt_mass_20261127/quartz30",
+  "split": "test",
+  "epoch": 380,
+  "optimizer_steps": 237500,
+  "config": {
+    "seed": 20261102,
+    "cache": "/data1/wyd/research/foundation_mlip_adaptation/experiments/trajcast_smdp/quartz30_20261028/cache",
+    "dataset_name": "quartz30",
+    "atom_type_mapper": {
+      "8": 0,
+      "14": 1
+    },
+    "split_counts": {
+      "train": 5000,
+      "val": 1250,
+      "test": 1000
+    },
+    "model": {
+      "scalar_channels": 192,
+      "vector_channels": 48,
+      "edge_channels": 96,
+      "radial_channels": 16,
+      "cutoff_angstrom": 4.5,
+      "horizon_fs": 30.0,
+      "proposal_layers": 2,
+      "refinement_layers": 2,
+      "velocity_scale": 0.01,
+      "block_type": "geometry_gated"
+    },
+    "batch_size": 8,
+    "precision": "fp32",
+    "learning_rate": 0.0003,
+    "max_epochs": 400,
+    "total_optimizer_steps": 250000,
+    "proposal_weight": 0.02,
+    "gradient_clip": 10.0,
+    "diagnostics_interval_epochs": 10,
+    "scheduler": {
+      "type": "warmup_cosine",
+      "initial_lr": 1e-05,
+      "warmup_steps": 5000,
+      "minimum_lr": 1e-05
+    },
+    "validation_selection": "endpoint selection; offline validation energy logged; no test selection",
+    "energy_every_epochs": 10,
+    "energy_selection": true,
+    "energy_samples": 32,
+    "checkpoint_every_epochs": 10,
+    "data_root": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1",
+    "loss": {
+      "mode": "mass_weighted"
+    },
+    "selection": {
+      "mode": "endpoint"
+    },
+    "status": "R3-Opt mass-weighted state supervision; architecture unchanged"
+  },
+  "rms_targets": [
+    0.07108993828296661,
+    0.003614269895479083
+  ],
+  "mass_weighted_scales": [
+    0.30479195713996887,
+    0.015614588744938374
+  ]
+}
