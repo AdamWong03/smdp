@@ -27,7 +27,7 @@ optimizer steps. The endpoint-selected checkpoint is from epoch 399
 | best validation endpoint loss | 2.5136×10⁻⁴ | 8.4786×10⁻⁴ |
 | best validation energy error | 5.2337×10⁻⁵ eV/atom | 1.2038×10⁻⁴ eV/atom |
 
-The energy-selected checkpoint is 100 epochs earlier for water and 19 epochs
+The energy-selected checkpoint is 99 epochs earlier for water and 19 epochs
 earlier for quartz. At the end of training the endpoint and energy rankings are
 nearly tied; at mid-training they selected visibly different models.
 
