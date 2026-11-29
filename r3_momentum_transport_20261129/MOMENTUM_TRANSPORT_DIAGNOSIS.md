@@ -212,8 +212,9 @@ Start 0, 1 ps (200 × 5 fs):
 | neural q + reference v | 267.2 | 2.315 | 2.198 | 2.085 | 0.489 |
 | reference q + neural v | 275.5 | 2.228 | 2.539 | 2.036 | 0.760 |
 
-At 1 ps there is no kinetic-partition failure in any arm; the full neural
-partition is still close to reference. Position error is already ~0.8 Å.
+At 1 ps no arm shows the later internal-heating collapse; translation is
+lower than the single 1 ps reference point, but rotation and internal motion
+remain of the same order. Position error is already ~0.8 Å.
 
 Start 0, 5 ps (1000 × 5 fs):
 

@@ -29,8 +29,8 @@ The mechanism gate contradicts the momentum-transport hypothesis:
    neural positions but replacing velocities with reference successors still
    heats (internal 3.03); replacing positions with reference successors while
    keeping neural velocities restores the partition (internal 2.11,
-   translation 2.24, rotation 1.97). At 1 ps there is no partition failure in
-   any arm, while position RMSE is already ~0.8 Å.
+   translation 2.24, rotation 1.97). At 1 ps no arm shows the later internal-heating collapse, while position
+   RMSE is already ~0.8 Å.
 4. **One-step kinetic error is not a sufficient diagnostic.** The published
    TrajCast checkpoint has larger local response errors (rotation 0.039,
    internal 0.173) and a much larger one-step internal KE error (0.264 eV),
