@@ -2,6 +2,8 @@
 
 ## 1. Fixed architecture and data
 
+> Final results are in `RESULTS.md`.
+
 - Architecture: original `RelationalTransition` with `geometry_gated` blocks,
   2 proposal + 2 refinement layers, 192 scalar / 48 vector / 96 edge / 16
   radial channels, cutoff 4.5 Å.

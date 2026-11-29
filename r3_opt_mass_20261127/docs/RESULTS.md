@@ -239,10 +239,11 @@ Final evaluations on an NVIDIA L40S, FP32, including graph construction and I/O:
 | Quartz 15 ns NVT, `best_energy.pt` | 16.5 ns | 5,576 s | 256 ns/day |
 
 Historical R3: Water 37.5 ns/day, Quartz 106 ns/day on a shared L40S. The new
-Quartz runs are about 2× faster on a free L40S; the water runs are slightly
-slower. The published TrajCast reference measured 1.80 ns/day on water. R3 is
-therefore roughly 18–115× faster depending on system and hardware, but the
-water physics is wrong.
+Quartz runs are about 2–2.5× faster on a free L40S; the water runs are slightly
+slower. The published TrajCast reference measured 1.80 ns/day on water. The new
+R3 water runs are therefore about 18× faster than that reference, and the
+quartz runs are much faster still (different system, not a like-for-like
+speed comparison). The water physics remains wrong.
 
 ## 8. Interpretation
 

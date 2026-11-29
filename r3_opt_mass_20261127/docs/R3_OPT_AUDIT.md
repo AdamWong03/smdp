@@ -1,6 +1,8 @@
 # R3-Opt recovery and training-parameterization audit
 
 Date: 2026-11-28  
+
+> Final measured results are in `RESULTS.md`. This audit recovers the original R3 evidence and describes the targeted training change.
 Scope: recover the exact original R3-Opt implementation/evidence and isolate a
 training-only optimization round. The architecture is unchanged.
 
