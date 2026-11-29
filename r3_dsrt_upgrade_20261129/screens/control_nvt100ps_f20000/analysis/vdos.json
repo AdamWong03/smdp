@@ -1,0 +1,44 @@
+{
+  "completed": true,
+  "metrics": {
+    "nyquist_THz": 100.0,
+    "cadence_fs": 5.0,
+    "elements": {
+      "1": {
+        "overlap": 0.2566064619741491,
+        "block_overlap": {
+          "mean": 0.256456172449023,
+          "std": 0.011396597807065867,
+          "variance": 0.0001298824415760185,
+          "block_mean_std": 0.011396597807065867,
+          "blocks": 6
+        }
+      },
+      "8": {
+        "overlap": 0.16865445864752482,
+        "block_overlap": {
+          "mean": 0.1685081809740331,
+          "std": 0.007799489677067813,
+          "variance": 6.0832039222687384e-05,
+          "block_mean_std": 0.007799489677067813,
+          "blocks": 6
+        }
+      }
+    },
+    "interpretation": "Matched sampled NVT production spectra",
+    "VACF": {
+      "1": {
+        "normalized_curve_RMSE": 0.2721036276595354,
+        "windows": 6,
+        "maximum_lag_fs": 1000.0
+      },
+      "8": {
+        "normalized_curve_RMSE": 0.2950702552368557,
+        "windows": 6,
+        "maximum_lag_fs": 1000.0
+      }
+    }
+  },
+  "failure_reason": null,
+  "elapsed_s": 4.117478054948151
+}

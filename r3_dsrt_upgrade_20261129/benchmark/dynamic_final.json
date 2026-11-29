@@ -1,0 +1,80 @@
+{
+  "name": "dynamic_final",
+  "checkpoint": "experiments/r3_dsrt_upgrade_20261129/training/random_dynamic/best.pt.pt",
+  "checkpoint_sha256": "8c47ebf988c12cb9f4afb2105cce33db8a8ede131c8b1a0f639e105010473e3e",
+  "validation_states": 1250,
+  "mode": "dynamic",
+  "displacement": {
+    "mae": 0.0002245331619820855,
+    "rmse": 0.00030595112073931915,
+    "relative_mae": 0.005636399987620835,
+    "denominator_sum_abs": 28682.115708991943
+  },
+  "velocity": {
+    "mae": 8.170966118532288e-05,
+    "rmse": 0.00011239936446853685,
+    "relative_mae": 0.009051150428681919,
+    "denominator_sum_abs": 6499.831874079214
+  },
+  "momentum": {
+    "mae": 0.0002540698765786909,
+    "rmse": 0.00042401887299997826,
+    "relative_mae": 0.010512137651683844,
+    "denominator_sum_abs": 17401.818469087066
+  },
+  "displacement_per_species": {
+    "1": {
+      "mae": 0.00028371191806353765,
+      "rmse": 0.00036181593003277207,
+      "relative_mae": 0.005421154417695597,
+      "denominator_sum_abs": 25120.42826634436
+    },
+    "8": {
+      "mae": 0.00010617564981918097,
+      "rmse": 0.00013782862690303764,
+      "relative_mae": 0.007154517729849211,
+      "denominator_sum_abs": 3561.6874426475842
+    }
+  },
+  "velocity_per_species": {
+    "1": {
+      "mae": 0.00010538398781198856,
+      "rmse": 0.00013404551107163606,
+      "relative_mae": 0.008757544156230318,
+      "denominator_sum_abs": 5776.084396190873
+    },
+    "8": {
+      "mae": 3.4361007931991454e-05,
+      "rmse": 4.432215384974823e-05,
+      "relative_mae": 0.01139436358070497,
+      "denominator_sum_abs": 723.7474778883376
+    }
+  },
+  "ballistic_displacement": {
+    "mae": 0.0002245331619820855,
+    "rmse": 0.00030595112073931915,
+    "relative_mae": 0.007497932992654416,
+    "denominator_sum_abs": 21561.125817672768
+  },
+  "ballistic_velocity": {
+    "mae": 8.170966118532288e-05,
+    "rmse": 0.00011239936446853686,
+    "relative_mae": 0.00798016499047693,
+    "denominator_sum_abs": 7372.147834491889
+  },
+  "bonds": {
+    "bond_length": {
+      "mae": 0.00033483537045598123,
+      "rmse": 0.0004320189210870206,
+      "relative_mae": 0.000269440342240035,
+      "denominator_sum_abs": 298249.6542327174
+    },
+    "bond_angle": {
+      "mae": 0.02709623067443676,
+      "rmse": 0.03457872862604877,
+      "relative_mae": 0.0002515528151940401,
+      "denominator_sum_abs": 8617269.706494221
+    },
+    "molecules": 80000
+  }
+}

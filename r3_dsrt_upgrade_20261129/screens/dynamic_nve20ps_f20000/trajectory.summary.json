@@ -1,0 +1,14 @@
+{
+  "completed_steps": 946,
+  "requested_steps": 4000,
+  "production_steps": 946,
+  "simulated_ps": 4.73,
+  "stable": false,
+  "failure_reason": "RuntimeError: physical safety stop: min=0.9363540286521861, preT=1285919.173155377",
+  "elapsed_seconds": 370.6651008152403,
+  "model_and_graph_seconds": 366.21048995200545,
+  "ns_day_end_to_end": 1102.5370316794524,
+  "checkpoint": "experiments/r3_dsrt_upgrade_20261129/training/random_dynamic/best.pt.pt",
+  "checkpoint_sha256": "8c47ebf988c12cb9f4afb2105cce33db8a8ede131c8b1a0f639e105010473e3e",
+  "execution_note": "dynamic; val_04 f20000; 20 ps NVE"
+}

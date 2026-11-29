@@ -1,0 +1,6 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+{"step": 1000, "total": 4000, "temperature_K": 402.6931538334055, "minimum_A": 0.9218497786755295, "elapsed_s": 329.8346993490122}
+{"step": 2000, "total": 4000, "temperature_K": 352.12059500731687, "minimum_A": 0.9192124781754111, "elapsed_s": 658.1939310859889}
+{"step": 3000, "total": 4000, "temperature_K": 319.7349070944883, "minimum_A": 0.9097869276779061, "elapsed_s": 987.1593250432052}
+{"step": 4000, "total": 4000, "temperature_K": 264.456370105439, "minimum_A": 0.90265987781338, "elapsed_s": 1316.31743617123}
+{"completed_steps": 4000, "requested_steps": 4000, "production_steps": 4000, "simulated_ps": 20.0, "stable": true, "failure_reason": null, "elapsed_seconds": 1316.3184205181897, "model_and_graph_seconds": 1297.386318132747, "ns_day_end_to_end": 1312.7522741190123, "checkpoint": "experiments/r3_dsrt_upgrade_20261129/training/random_control/final.pt.pt", "checkpoint_sha256": "b4bb6d50d83198086d85f1a01a5fcba8c916709449ffdd039ca9d253a3b361c5", "execution_note": "static control; val_04 frame20000; 20 ps NVE"}

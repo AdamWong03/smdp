@@ -1,0 +1,74 @@
+{
+  "experiment": "r3_dsrt_upgrade_20261129",
+  "sources": {
+    "trajcast": {
+      "url": "https://github.com/IBM/trajcast/tree/c52f107a02176671b21a420b2d4c67e0327b04f7",
+      "commit": "c52f107a02176671b21a420b2d4c67e0327b04f7",
+      "license": "Apache-2.0",
+      "files": {
+        "trajcast/nn/_message_passing.py": "44c76c2fa096a9bffbbaaa5a1aa85f0f9eeb67c735d4e26d29566570ac8a1a25",
+        "trajcast/nn/_encoding.py": "cdfef264f55b7a4a660bda6d7c39bae38b53cc4a6dcf9e496e6d5dda3b8ebf03",
+        "trajcast/nn/_radial_basis.py": "c26ce3f24e8c6a821872b92a415c5cd9755a2a463d69920fcad6801f50f28a3e",
+        "trajcast/nn/_wrapper_ops.py": "c10aed4469b6653a8ac075793b2aa1e8f6dcea47c705ca4e3115dc6cbf3eee36",
+        "trajcast/nn/_tensor_cross_interactions.py": "114b6759103652dab194ecb030aecb0b1ad5ae7849a47e919e0968ba1de2534b",
+        "trajcast/nn/_tensor_self_interactions.py": "c37ad847e05bdf1f396e4cffbe0972d69dc6170c25cbd1db1f92b042351d20ef",
+        "trajcast/nn/_non_linearity.py": "f2bc07ec886a36b04a09273d7e178ce7210af244de83bb762f8f307453c12df1",
+        "trajcast/nn/_normalization.py": "c926a513bab4b11a55f2d05c6bae99b419ad01a3bcf3b565be4d1884ef216d71",
+        "trajcast/nn/modules.py": "721672b7e5201bd95c6c5546c556dff14b05366cbcb9cca7c1cb8f5a739587a5",
+        "trajcast/model/models.py": "9271c0b6ceff92ce34096811308425ffdd1a1ff57682cf99b9c762a49b3a1a79",
+        "trajcast/model/training.py": "b9726b3ce7b417f5ffffbdc7ff6a63bd954ad76a2a6aef68bd44738b921a6852",
+        "trajcast/model/forecast.py": "be541e70321be6284153daf8bb4989b7bc203bb2b18fcaf57ec8336ba6641e6d",
+        "trajcast/data/atomic_graph.py": "65e02b6455a503910437026c2fbeccdaf22a291f8c1a35a62bbcafc3e3489a0a",
+        "trajcast/data/dataset.py": "d8eef184286cf45d3a54b9779c32f34255dfb31635d3bd86cfc7321c591f003d"
+      }
+    },
+    "flashmd": {
+      "url": "https://arxiv.org/html/2505.19350v3",
+      "appendix": "I SPC/E water benchmark (TrajCast)",
+      "imported_code": false
+    },
+    "metatrain": {
+      "url": "https://github.com/metatensor/metatrain",
+      "imported_code": false,
+      "note": "PET dependency inspected for architecture context only"
+    },
+    "paper": {
+      "url": "https://arxiv.org/html/2503.23794v1"
+    }
+  },
+  "checkpoint": {
+    "path": "reference/trajcast_published_water/published_checkpoint.pt",
+    "sha256": "a7f189542d655b7675ebc74bfce11b4e36772e68b448fae4ba5a3f1eb15a62ea",
+    "source": "IBM trajcast.models-arxiv2025 revision 621f593 / published e3nn state_dict",
+    "potential": "SPC/E",
+    "rms_targets": [
+      0.05754249,
+      0.01304372
+    ],
+    "compatible_with_project_spcfw": false,
+    "use": "engineering reference only; not primary initialization"
+  },
+  "data": {
+    "transition_train": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/transitions/5fs/train.h5",
+      "sha256": "3cbc770ba3c0dc9696cbc8bd378c16765362bb67541d076d02d2e6ef0beb0e7e"
+    },
+    "transition_val": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/transitions/5fs/val.h5",
+      "sha256": "9b9a5d7f4777d643bd7efd61e2975c484966f11c010da64e5ebe745eae46d2fb"
+    },
+    "transition_test": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/transitions/5fs/test.h5",
+      "sha256": "872ff65068765814579234374e2bb2f601199b03bd38c99dea713999bf203ac3"
+    }
+  },
+  "code": {
+    "rollout_dsrt.py": "ac385c6ad3f1b81cfae222f1fd81bc4438ff1802a307e514b9054560bda309e5",
+    "dsrt_upgrade.py": "28e8691343c2fe1610a0a4c02867f32a891d8b220114869dc45dfbbe134c5189",
+    "train_dsrt.py": "ef793ab0eb10796fdadc83b79590d6d3ec4825ce2c37d4b35022ace172b2ecce",
+    "prepare_data.py": "4ec154258e004190022bd7bd30da40fb6d939c2f94ee2ea37ee7103a2c1debad",
+    "benchmark_initial.py": "7cc989d2ac58636cba6110b4ee54837db313af79f865330fe67f92acbe98e9e1",
+    "benchmark_checkpoint.py": "2f84eb7267e06a0a12125339326da6857cba7bf00027237b0b2def5d49b17c0e",
+    "water_mid_data.py": "f04268ed2fe6a151a3ce80be64148c3a62dd27a2aaeabdae62587c2318725258"
+  }
+}

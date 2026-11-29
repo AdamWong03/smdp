@@ -1,0 +1,14 @@
+{
+  "completed_steps": 30000,
+  "requested_steps": 20000,
+  "production_steps": 20000,
+  "simulated_ps": 150.0,
+  "stable": true,
+  "failure_reason": null,
+  "elapsed_seconds": 9795.09409957705,
+  "model_and_graph_seconds": 9653.447892203927,
+  "ns_day_end_to_end": 1323.111331881907,
+  "checkpoint": "experiments/r3_dsrt_upgrade_20261129/training/random_control/final.pt.pt",
+  "checkpoint_sha256": "b4bb6d50d83198086d85f1a01a5fcba8c916709449ffdd039ca9d253a3b361c5",
+  "execution_note": "static control; val_04 f0; 50 ps thermalization + 100 ps NVT"
+}

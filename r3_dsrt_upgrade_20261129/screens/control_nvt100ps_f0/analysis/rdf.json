@@ -1,0 +1,55 @@
+{
+  "completed": true,
+  "metrics": {
+    "8-8": {
+      "RMSE": 1.0458485615129034,
+      "peak_search_A": [
+        2.4,
+        3.3
+      ],
+      "includes_intramolecular_pairs": true,
+      "peak_position_A": {
+        "model": 2.716666666666667,
+        "reference": 2.716666666666667
+      },
+      "peak_height": {
+        "model": 13.131373940604586,
+        "reference": 3.3143429428812787
+      }
+    },
+    "8-1": {
+      "RMSE": 1.5354097433962004,
+      "peak_search_A": [
+        0.8,
+        1.3
+      ],
+      "includes_intramolecular_pairs": true,
+      "peak_position_A": {
+        "model": 1.0166666666666666,
+        "reference": 1.0166666666666666
+      },
+      "peak_height": {
+        "model": 15.276532870976233,
+        "reference": 28.805188335280825
+      }
+    },
+    "1-1": {
+      "RMSE": 0.22576068842954228,
+      "peak_search_A": [
+        1.2,
+        2.0
+      ],
+      "includes_intramolecular_pairs": true,
+      "peak_position_A": {
+        "model": 1.65,
+        "reference": 1.65
+      },
+      "peak_height": {
+        "model": 2.1074111481582456,
+        "reference": 2.7411674486476403
+      }
+    }
+  },
+  "failure_reason": null,
+  "elapsed_s": 7.559494260232896
+}

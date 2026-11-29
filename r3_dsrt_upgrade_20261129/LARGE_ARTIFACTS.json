@@ -1,0 +1,94 @@
+{
+  "experiment": "experiments/r3_dsrt_upgrade_20261129",
+  "checkpoints": {
+    "random_control": {
+      "best.pt.pt": {
+        "path": "experiments/r3_dsrt_upgrade_20261129/training/random_control/best.pt.pt",
+        "size_bytes": 77415483,
+        "sha256": "5d4c1550bbd00fedeaae6afd10127108b382febe375c2a9154262ff0584e1060"
+      },
+      "last.pt.pt": {
+        "path": "experiments/r3_dsrt_upgrade_20261129/training/random_control/last.pt.pt",
+        "size_bytes": 77415483,
+        "sha256": "e0310abbc5247a7501099e8c9884c36f484fbace327c701e302057e6205b353e"
+      },
+      "final.pt.pt": {
+        "path": "experiments/r3_dsrt_upgrade_20261129/training/random_control/final.pt.pt",
+        "size_bytes": 77415907,
+        "sha256": "b4bb6d50d83198086d85f1a01a5fcba8c916709449ffdd039ca9d253a3b361c5"
+      }
+    },
+    "random_dynamic": {
+      "best.pt.pt": {
+        "path": "experiments/r3_dsrt_upgrade_20261129/training/random_dynamic/best.pt.pt",
+        "size_bytes": 90569115,
+        "sha256": "8c47ebf988c12cb9f4afb2105cce33db8a8ede131c8b1a0f639e105010473e3e"
+      },
+      "last.pt.pt": {
+        "path": "experiments/r3_dsrt_upgrade_20261129/training/random_dynamic/last.pt.pt",
+        "size_bytes": 90569115,
+        "sha256": "131ed9acce13df7c0d2652851c31c1cb7eaa8a91058a1ae7ec19b52d815abcde"
+      },
+      "final.pt.pt": {
+        "path": "experiments/r3_dsrt_upgrade_20261129/training/random_dynamic/final.pt.pt",
+        "size_bytes": 90569619,
+        "sha256": "0e42820dfc57bfef20e30b9303d32dbc6b82fe6a76ad9f9891a08e46c8038444"
+      }
+    }
+  },
+  "trajectories": {
+    "screens/control_nve20ps_f0/trajectory.h5": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/screens/control_nve20ps_f0/trajectory.h5",
+      "size_bytes": 37743713,
+      "sha256": "c4a3c7fc9b24cbe69a78fb5300de82f2fa274870bc4c08aa50deedd5f057056b",
+      "summary": "experiments/r3_dsrt_upgrade_20261129/screens/control_nve20ps_f0/trajectory.summary.json"
+    },
+    "screens/control_nve20ps_f20000/trajectory.h5": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/screens/control_nve20ps_f20000/trajectory.h5",
+      "size_bytes": 37743909,
+      "sha256": "2db0afea5c1f3d02eaa4166555ac34cc7d81dffcf4dc61526a6fea890c0a254b",
+      "summary": "experiments/r3_dsrt_upgrade_20261129/screens/control_nve20ps_f20000/trajectory.summary.json"
+    },
+    "screens/control_nvt100ps_f0/trajectory.h5": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/screens/control_nvt100ps_f0/trajectory.h5",
+      "size_bytes": 281061425,
+      "sha256": "28aa8e232b54614160860e20d5ac5b2bf1ba56854cde1c4ed22c9fd33c625fbc",
+      "summary": "experiments/r3_dsrt_upgrade_20261129/screens/control_nvt100ps_f0/trajectory.summary.json"
+    },
+    "screens/control_nvt100ps_f20000/trajectory.h5": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/screens/control_nvt100ps_f20000/trajectory.h5",
+      "size_bytes": 281061775,
+      "sha256": "61527da4e4c16eb8d332441574afc16305022b454733a13e7d149b5df4236a35",
+      "summary": "experiments/r3_dsrt_upgrade_20261129/screens/control_nvt100ps_f20000/trajectory.summary.json"
+    },
+    "screens/dynamic_nve20ps_f0/trajectory.h5": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/screens/dynamic_nve20ps_f0/trajectory.h5",
+      "size_bytes": 10611923,
+      "sha256": "9aa9fc08528b3d65926b47da925c123b5398bb02bcb6d5586135ba9edc1a8513",
+      "summary": "experiments/r3_dsrt_upgrade_20261129/screens/dynamic_nve20ps_f0/trajectory.summary.json"
+    },
+    "screens/dynamic_nve20ps_f20000/trajectory.h5": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/screens/dynamic_nve20ps_f20000/trajectory.h5",
+      "size_bytes": 8928439,
+      "sha256": "9ad83f7e2d5163071fd01726e867673a4371a7f8210649b670f767adad758856",
+      "summary": "experiments/r3_dsrt_upgrade_20261129/screens/dynamic_nve20ps_f20000/trajectory.summary.json"
+    }
+  },
+  "data": {
+    "train": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/data/train.pt",
+      "size_bytes": 6394733431,
+      "sha256": "6989cd5cee0402f77590a111cbed69d6c522fedcce098ac08c05f2e5561dcbdb"
+    },
+    "val": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/data/val.pt",
+      "size_bytes": 1599154151,
+      "sha256": "6b8f347b2e3d6d1420f377e416de7e2450868825bd7294d1c8df2773b4b296a3"
+    },
+    "test": {
+      "path": "experiments/r3_dsrt_upgrade_20261129/data/test.pt",
+      "size_bytes": 1278834941,
+      "sha256": "31627dfe4df8f696311d2e6e9cec9bfabfdc58d9ea679579687734f8cc050094"
+    }
+  }
+}

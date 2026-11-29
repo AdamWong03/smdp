@@ -499,3 +499,16 @@ velocity readout, dominates the water failure. No architecture change, pilot,
 or production run was executed. See
 `r3_momentum_transport_20261129/GO_NO_GO.md` and
 `r3_momentum_transport_20261129/MOMENTUM_TRANSPORT_DIAGNOSIS.md`.
+
+## 12. Addendum 2026-11-30: DSRT dynamic relation-conditioned upgrade
+
+`r3_dsrt_upgrade_20261129/` records the four-block TrajCast-style DSRT upgrade
+with a 2.5 fs midpoint readout and dynamic residual spatial kernels in blocks
+3–4. Static equivalence to the official checkpoint is exact in FP64
+(1.8×10⁻¹⁵), and the dynamic endpoint metrics are the best in the comparison.
+However, both the static control and the dynamic candidate fail the water
+physical screen. Control is stable but has the historical partition/RDF/VDOS
+failure; Dynamic explodes in raw NVE at 4.7–5.5 ps with +15 eV energy change.
+Decision: **NO-GO**; no 50k, 2.5 ns, or Quartz run. See
+`r3_dsrt_upgrade_20261129/GO_NO_GO.md` and
+`r3_dsrt_upgrade_20261129/RESULTS.md`.

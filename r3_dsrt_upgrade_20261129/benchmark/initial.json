@@ -1,0 +1,495 @@
+{
+  "validation_states": 1250,
+  "label_order_check_max_abs_A": 0.0,
+  "cutoff_r3_45": 4.5,
+  "cutoff_official_6": 6.0,
+  "models": {
+    "r3_original": {
+      "meta": {
+        "checkpoint": "/data1/wyd/research/foundation_mlip_adaptation/experiments/relational_transition/water5_20261103_r3_opt/best.pt",
+        "sha256": null,
+        "kind": "R3-Opt",
+        "cutoff": 4.5
+      },
+      "displacement": {
+        "mae": 0.00045586459589519435,
+        "rmse": 0.0006570628537129735,
+        "relative_mae": 0.011443455300671597,
+        "denominator_sum_abs": 28682.115708991943
+      },
+      "velocity": {
+        "mae": 0.0001657615022975583,
+        "rmse": 0.00023846282336855096,
+        "relative_mae": 0.01836174903695478,
+        "denominator_sum_abs": 6499.831874079214
+      },
+      "momentum": {
+        "mae": 0.0004200508094602608,
+        "rmse": 0.0006424584194711153,
+        "relative_mae": 0.01737959646853242,
+        "denominator_sum_abs": 17401.818469087066
+      },
+      "displacement_per_species": {
+        "1": {
+          "mae": 0.0006145627156804362,
+          "rmse": 0.0007949380302088026,
+          "relative_mae": 0.011743036400451372,
+          "denominator_sum_abs": 25120.42826634436
+        },
+        "8": {
+          "mae": 0.00013846835632471083,
+          "rmse": 0.00017703626025141554,
+          "relative_mae": 0.009330522695508412,
+          "denominator_sum_abs": 3561.6874426475842
+        }
+      },
+      "velocity_per_species": {
+        "1": {
+          "mae": 0.0002233314203876183,
+          "rmse": 0.00028845866454863813,
+          "relative_mae": 0.01855912663893049,
+          "denominator_sum_abs": 5776.084396190873
+        },
+        "8": {
+          "mae": 5.0621666117438405e-05,
+          "rmse": 6.462779649914293e-05,
+          "relative_mae": 0.016786517728023972,
+          "denominator_sum_abs": 723.7474778883376
+        }
+      },
+      "ballistic_displacement": {
+        "mae": 0.00045586459589519435,
+        "rmse": 0.0006570628537129735,
+        "relative_mae": 0.015222883620275036,
+        "denominator_sum_abs": 21561.125817672768
+      },
+      "ballistic_velocity": {
+        "mae": 0.0001657615022975583,
+        "rmse": 0.00023846282336855096,
+        "relative_mae": 0.016189078723550562,
+        "denominator_sum_abs": 7372.147834491889
+      },
+      "bonds": {
+        "bond_length": {
+          "mae": 0.0004650499695790019,
+          "rmse": 0.0006170047438321192,
+          "relative_mae": 0.0003742233766744694,
+          "denominator_sum_abs": 298249.6542327174
+        },
+        "bond_angle": {
+          "mae": 0.0635628058373761,
+          "rmse": 0.08075914323318523,
+          "relative_mae": 0.0005900969379150181,
+          "denominator_sum_abs": 8617269.706494221
+        },
+        "molecules": 80000
+      }
+    },
+    "r3_mw_best": {
+      "meta": {
+        "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/water5/best.pt",
+        "sha256": null,
+        "kind": "R3-Opt",
+        "cutoff": 4.5
+      },
+      "displacement": {
+        "mae": 0.0004519655732296965,
+        "rmse": 0.0006712051965252611,
+        "relative_mae": 0.01134557910675197,
+        "denominator_sum_abs": 28682.115708991943
+      },
+      "velocity": {
+        "mae": 0.00016461722173640413,
+        "rmse": 0.0002440459369778045,
+        "relative_mae": 0.018234994680843417,
+        "denominator_sum_abs": 6499.831874079214
+      },
+      "momentum": {
+        "mae": 0.0003299365844747643,
+        "rmse": 0.000457507610288713,
+        "relative_mae": 0.013651121648224669,
+        "denominator_sum_abs": 17401.818469087066
+      },
+      "displacement_per_species": {
+        "1": {
+          "mae": 0.0006335072845787712,
+          "rmse": 0.0008181485586826228,
+          "relative_mae": 0.01210502836073112,
+          "denominator_sum_abs": 25120.42826634436
+        },
+        "8": {
+          "mae": 8.88821505315472e-05,
+          "rmse": 0.00011320388411462272,
+          "relative_mae": 0.005989216199081852,
+          "denominator_sum_abs": 3561.6874426475842
+        }
+      },
+      "velocity_per_species": {
+        "1": {
+          "mae": 0.00023051618190842683,
+          "rmse": 0.0002974259997734011,
+          "relative_mae": 0.019156189509456134,
+          "denominator_sum_abs": 5776.084396190873
+        },
+        "8": {
+          "mae": 3.281930139235875e-05,
+          "rmse": 4.1842650294995e-05,
+          "relative_mae": 0.01088312232485781,
+          "denominator_sum_abs": 723.7474778883376
+        }
+      },
+      "ballistic_displacement": {
+        "mae": 0.0004519655732296965,
+        "rmse": 0.0006712051965252611,
+        "relative_mae": 0.015092681870009405,
+        "denominator_sum_abs": 21561.125817672768
+      },
+      "ballistic_velocity": {
+        "mae": 0.00016461722173640413,
+        "rmse": 0.0002440459369778045,
+        "relative_mae": 0.016077322689552392,
+        "denominator_sum_abs": 7372.147834491889
+      },
+      "bonds": {
+        "bond_length": {
+          "mae": 0.0004748701176321291,
+          "rmse": 0.0006328874286908251,
+          "relative_mae": 0.0003821256005305666,
+          "denominator_sum_abs": 298249.6542327174
+        },
+        "bond_angle": {
+          "mae": 0.06502671395077875,
+          "rmse": 0.0824409910956498,
+          "relative_mae": 0.0006036873967333087,
+          "denominator_sum_abs": 8617269.706494221
+        },
+        "molecules": 80000
+      }
+    },
+    "r3_mw_best_energy": {
+      "meta": {
+        "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/water5/best_energy.pt",
+        "sha256": null,
+        "kind": "R3-Opt",
+        "cutoff": 4.5
+      },
+      "displacement": {
+        "mae": 0.00046114562199286345,
+        "rmse": 0.0006851924453950748,
+        "relative_mae": 0.011576023582206342,
+        "denominator_sum_abs": 28682.115708991943
+      },
+      "velocity": {
+        "mae": 0.00016843012910805296,
+        "rmse": 0.00024976752717687347,
+        "relative_mae": 0.018657358422055733,
+        "denominator_sum_abs": 6499.831874079214
+      },
+      "momentum": {
+        "mae": 0.00033752008419005093,
+        "rmse": 0.0004679933308253337,
+        "relative_mae": 0.013964888844722311,
+        "denominator_sum_abs": 17401.818469087066
+      },
+      "displacement_per_species": {
+        "1": {
+          "mae": 0.0006463545281620781,
+          "rmse": 0.0008351965576637781,
+          "relative_mae": 0.012350512906400643,
+          "denominator_sum_abs": 25120.42826634436
+        },
+        "8": {
+          "mae": 9.072780965443409e-05,
+          "rmse": 0.00011558322461585106,
+          "relative_mae": 0.006113583706513549,
+          "denominator_sum_abs": 3561.6874426475842
+        }
+      },
+      "velocity_per_species": {
+        "1": {
+          "mae": 0.00023586131950264805,
+          "rmse": 0.00030440124608081825,
+          "relative_mae": 0.019600377279101286,
+          "denominator_sum_abs": 5776.084396190873
+        },
+        "8": {
+          "mae": 3.3567748318862834e-05,
+          "rmse": 4.2792705745735e-05,
+          "relative_mae": 0.011131312844132674,
+          "denominator_sum_abs": 723.7474778883376
+        }
+      },
+      "ballistic_displacement": {
+        "mae": 0.00046114562199286345,
+        "rmse": 0.0006851924453950748,
+        "relative_mae": 0.015399235208892227,
+        "denominator_sum_abs": 21561.125817672768
+      },
+      "ballistic_velocity": {
+        "mae": 0.00016843012910805296,
+        "rmse": 0.00024976752717687347,
+        "relative_mae": 0.016449709864799045,
+        "denominator_sum_abs": 7372.147834491889
+      },
+      "bonds": {
+        "bond_length": {
+          "mae": 0.0004870255941392509,
+          "rmse": 0.0006485704281878818,
+          "relative_mae": 0.0003919070514737852,
+          "denominator_sum_abs": 298249.6542327174
+        },
+        "bond_angle": {
+          "mae": 0.06635210103844418,
+          "rmse": 0.08415016160320456,
+          "relative_mae": 0.0006159918702643305,
+          "denominator_sum_abs": 8617269.706494221
+        },
+        "molecules": 80000
+      }
+    },
+    "published_trajcast": {
+      "meta": {
+        "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
+        "sha256": "a7f189542d655b7675ebc74bfce11b4e36772e68b448fae4ba5a3f1eb15a62ea",
+        "kind": "official TrajCast",
+        "cutoff": 6.0
+      },
+      "displacement": {
+        "mae": 0.004753851781843254,
+        "rmse": 0.007501680347358721,
+        "relative_mae": 0.11933475611264241,
+        "denominator_sum_abs": 28682.115708991943
+      },
+      "velocity": {
+        "mae": 0.0016343277413805087,
+        "rmse": 0.0025445268352913067,
+        "relative_mae": 0.18103790937833503,
+        "denominator_sum_abs": 6499.831874079214
+      },
+      "momentum": {
+        "mae": 0.002758500490379505,
+        "rmse": 0.0037411788423406516,
+        "relative_mae": 0.11413291987854184,
+        "denominator_sum_abs": 17401.818469087066
+      },
+      "displacement_per_species": {
+        "1": {
+          "mae": 0.006883023397495553,
+          "rmse": 0.009175670473479948,
+          "relative_mae": 0.1315204978103129,
+          "denominator_sum_abs": 25120.42826634436
+        },
+        "8": {
+          "mae": 0.0004955085505386566,
+          "rmse": 0.0006631491733091281,
+          "relative_mae": 0.03338924429620269,
+          "denominator_sum_abs": 3561.6874426475842
+        }
+      },
+      "velocity_per_species": {
+        "1": {
+          "mae": 0.0023403180598607024,
+          "rmse": 0.003109386612431926,
+          "relative_mae": 0.1944834236622216,
+          "denominator_sum_abs": 5776.084396190873
+        },
+        "8": {
+          "mae": 0.0002223471044201247,
+          "rmse": 0.00029543228566120827,
+          "relative_mae": 0.07373193923456133,
+          "denominator_sum_abs": 723.7474778883376
+        }
+      },
+      "ballistic_displacement": {
+        "mae": 0.004753851781843253,
+        "rmse": 0.007501680347358721,
+        "relative_mae": 0.15874742867655064,
+        "denominator_sum_abs": 21561.125817672768
+      },
+      "ballistic_velocity": {
+        "mae": 0.0016343277413805083,
+        "rmse": 0.0025445268352913067,
+        "relative_mae": 0.15961643746324425,
+        "denominator_sum_abs": 7372.147834491889
+      },
+      "bonds": {
+        "bond_length": {
+          "mae": 0.011021831737749071,
+          "rmse": 0.016289180278328475,
+          "relative_mae": 0.008869212686482301,
+          "denominator_sum_abs": 298249.6542327174
+        },
+        "bond_angle": {
+          "mae": 1.306202097374271,
+          "rmse": 1.5646454437836066,
+          "relative_mae": 0.012126366163425334,
+          "denominator_sum_abs": 8617269.706494221
+        },
+        "molecules": 80000
+      }
+    },
+    "upgraded_initial": {
+      "meta": {
+        "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
+        "kind": "DSRT upgrade, zero-init dynamic",
+        "cutoff": 6.0,
+        "parameters": 2807054,
+        "new_parameters": 548198
+      },
+      "displacement": {
+        "mae": 0.004753851781843253,
+        "rmse": 0.007501680347358721,
+        "relative_mae": 0.11933475611264237,
+        "denominator_sum_abs": 28682.115708991943
+      },
+      "velocity": {
+        "mae": 0.0016343277413805083,
+        "rmse": 0.0025445268352913067,
+        "relative_mae": 0.181037909378335,
+        "denominator_sum_abs": 6499.831874079214
+      },
+      "momentum": {
+        "mae": 0.0027585004903795053,
+        "rmse": 0.003741178842340651,
+        "relative_mae": 0.11413291987854185,
+        "denominator_sum_abs": 17401.818469087066
+      },
+      "displacement_per_species": {
+        "1": {
+          "mae": 0.006883023397495553,
+          "rmse": 0.009175670473479948,
+          "relative_mae": 0.1315204978103129,
+          "denominator_sum_abs": 25120.42826634436
+        },
+        "8": {
+          "mae": 0.0004955085505386566,
+          "rmse": 0.000663149173309128,
+          "relative_mae": 0.033389244296202686,
+          "denominator_sum_abs": 3561.6874426475842
+        }
+      },
+      "velocity_per_species": {
+        "1": {
+          "mae": 0.0023403180598607024,
+          "rmse": 0.003109386612431926,
+          "relative_mae": 0.1944834236622216,
+          "denominator_sum_abs": 5776.084396190873
+        },
+        "8": {
+          "mae": 0.00022234710442012464,
+          "rmse": 0.0002954322856612083,
+          "relative_mae": 0.07373193923456131,
+          "denominator_sum_abs": 723.7474778883376
+        }
+      },
+      "ballistic_displacement": {
+        "mae": 0.004753851781843254,
+        "rmse": 0.007501680347358721,
+        "relative_mae": 0.15874742867655067,
+        "denominator_sum_abs": 21561.125817672768
+      },
+      "ballistic_velocity": {
+        "mae": 0.0016343277413805083,
+        "rmse": 0.0025445268352913067,
+        "relative_mae": 0.15961643746324425,
+        "denominator_sum_abs": 7372.147834491889
+      },
+      "bonds": {
+        "bond_length": {
+          "mae": 0.01102183173774907,
+          "rmse": 0.01628918027832847,
+          "relative_mae": 0.0088692126864823,
+          "denominator_sum_abs": 298249.6542327174
+        },
+        "bond_angle": {
+          "mae": 1.306202097374271,
+          "rmse": 1.5646454437836066,
+          "relative_mae": 0.012126366163425334,
+          "denominator_sum_abs": 8617269.706494221
+        },
+        "molecules": 80000
+      }
+    },
+    "upgraded_random_initial": {
+      "meta": {
+        "kind": "DSRT upgrade, random initialization",
+        "cutoff": 6.0,
+        "parameters": 2807054,
+        "new_parameters": 548198
+      },
+      "displacement": {
+        "mae": 0.040218090977661436,
+        "rmse": 0.05698097128622817,
+        "relative_mae": 1.0095847111738032,
+        "denominator_sum_abs": 28682.115708991943
+      },
+      "velocity": {
+        "mae": 0.009210690565697767,
+        "rmse": 0.01269012532189947,
+        "relative_mae": 1.0202874990888682,
+        "denominator_sum_abs": 6499.831874079214
+      },
+      "momentum": {
+        "mae": 0.025444071559816685,
+        "rmse": 0.03928046571544201,
+        "relative_mae": 1.0527481111018109,
+        "denominator_sum_abs": 17401.818469087066
+      },
+      "displacement_per_species": {
+        "1": {
+          "mae": 0.05496315055096066,
+          "rmse": 0.06907494639983223,
+          "relative_mae": 1.0502333791740086,
+          "denominator_sum_abs": 25120.42826634436
+        },
+        "8": {
+          "mae": 0.010727971831062971,
+          "rmse": 0.014064025948727774,
+          "relative_mae": 0.7228914049631479,
+          "denominator_sum_abs": 3561.6874426475842
+        }
+      },
+      "velocity_per_species": {
+        "1": {
+          "mae": 0.012199139280888524,
+          "rmse": 0.015278877582657927,
+          "relative_mae": 1.013764074965395,
+          "denominator_sum_abs": 5776.084396190873
+        },
+        "8": {
+          "mae": 0.0032337931353162474,
+          "rmse": 0.004028602944551456,
+          "relative_mae": 1.0723496470624532,
+          "denominator_sum_abs": 723.7474778883376
+        }
+      },
+      "ballistic_displacement": {
+        "mae": 0.040218090977661436,
+        "rmse": 0.05698097128622817,
+        "relative_mae": 1.3430201070568102,
+        "denominator_sum_abs": 21561.125817672768
+      },
+      "ballistic_velocity": {
+        "mae": 0.009210690565697767,
+        "rmse": 0.01269012532189947,
+        "relative_mae": 0.8995610717781365,
+        "denominator_sum_abs": 7372.147834491889
+      },
+      "bonds": {
+        "bond_length": {
+          "mae": 0.04608754606725074,
+          "rmse": 0.06023799115306363,
+          "relative_mae": 0.037086417030711874,
+          "denominator_sum_abs": 298249.6542327174
+        },
+        "bond_angle": {
+          "mae": 4.790009579303713,
+          "rmse": 5.993315413483242,
+          "relative_mae": 0.04446893034524682,
+          "denominator_sum_abs": 8617269.706494221
+        },
+        "molecules": 80000
+      }
+    }
+  }
+}
