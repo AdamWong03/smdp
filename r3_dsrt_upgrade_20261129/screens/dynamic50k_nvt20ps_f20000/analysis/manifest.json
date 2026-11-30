@@ -1,0 +1,19 @@
+{
+  "candidate": {
+    "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_dsrt_upgrade_20261129/screens/dynamic50k_nvt20ps_f20000/trajectory.h5",
+    "size": 37743821,
+    "mtime_ns": 1796013588455157477
+  },
+  "reference": {
+    "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/physical_reference/nvt_2p5ns/production.h5",
+    "size": 23205934562,
+    "mtime_ns": 1792547590113312795
+  },
+  "topology": {
+    "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/equilibration/snapshots/water_5.data",
+    "size": 30310,
+    "mtime_ns": 1792486602535457426
+  },
+  "frames": 4000,
+  "model_label": "dynamic 50k NVT f20000"
+}

@@ -90,9 +90,10 @@ and checkpoint selection on the project VAL split. It logs final and midpoint
 losses and supports resume from `last.pt`.
 
 The primary random-initialization runs are in `training/random_dynamic` and
-`training/random_control`. The published SPC/E checkpoint is not used as the
-primary initialization because the project reference is SPC/Fw; the
-cross-potential mismatch is documented in `DATA_PROVENANCE.md`.
+`training/random_control`. The published checkpoint is not used as the primary
+initialization because exact potential/dataset compatibility cannot be
+established; the provenance and domain-shift evidence are documented in
+`DATA_PROVENANCE.md` and `REFERENCE_POTENTIAL_PROVENANCE.md`.
 
 ## Reproduction
 

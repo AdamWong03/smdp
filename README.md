@@ -505,10 +505,21 @@ or production run was executed. See
 `r3_dsrt_upgrade_20261129/` records the four-block TrajCast-style DSRT upgrade
 with a 2.5 fs midpoint readout and dynamic residual spatial kernels in blocks
 3–4. Static equivalence to the official checkpoint is exact in FP64
-(1.8×10⁻¹⁵), and the dynamic endpoint metrics are the best in the comparison.
-However, both the static control and the dynamic candidate fail the water
-physical screen. Control is stable but has the historical partition/RDF/VDOS
-failure; Dynamic explodes in raw NVE at 4.7–5.5 ps with +15 eV energy change.
-Decision: **NO-GO**; no 50k, 2.5 ns, or Quartz run. See
-`r3_dsrt_upgrade_20261129/GO_NO_GO.md` and
-`r3_dsrt_upgrade_20261129/RESULTS.md`.
+(1.8×10⁻¹⁵).
+
+The supervisor authorized a same-architecture 25k→50k continuation. At 50k,
+dynamic endpoint accuracy improved to 0.000248 Å / 9.40×10⁻⁵ Å/fs
+(displacement/velocity RMSE), but the raw NVE screen is strongly dissipative
+(−9.3/−10.7 eV in 20 ps, translation/rotation collapse), and the 100 ps NVT
+protocol fails on one fixed start at 50.4 ps production (minimum 0.308 Å,
+pre-thermostat T ~2.8×10³⁵ K). The other NVT start completes but drifts. This
+is worse long-NVT stability than the 25k checkpoint, which completed 100 ps on
+both starts. The matched control also loses ~11 eV in 20 ps NVE.
+
+Decision: **NO-GO at 50k**; no 100k, 2.5 ns, or Quartz run. Engineering fixes
+(corrected ns/day, wrapped safety distance, resume/RNG provenance, separate
+final/midpoint metrics) and the corrected reference-potential provenance are
+included. See `r3_dsrt_upgrade_20261129/GO_NO_GO.md`,
+`r3_dsrt_upgrade_20261129/CONTINUATION_RESULTS.md`,
+`r3_dsrt_upgrade_20261129/ENGINEERING_FIXES.md`, and
+`r3_dsrt_upgrade_20261129/DYNAMIC_KERNEL_STABILITY.md`.

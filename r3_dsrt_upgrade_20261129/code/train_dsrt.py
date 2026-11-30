@@ -8,8 +8,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import time
 from pathlib import Path
+
+import numpy as np
 
 import torch
 from torch_geometric.loader import DataLoader
@@ -83,6 +86,8 @@ def loss_step(model, batch, scales):
 def validate(model, loader, scales, device):
     model.eval()
     total = 0.0
+    final_total = 0.0
+    mid_total = 0.0
     count = 0
     mae_d = mae_v = 0.0
     nodes = 0
@@ -110,15 +115,42 @@ def validate(model, loader, scales, device):
         )
         loss = final + 0.1 * mid
         total += float(loss) * batch.num_graphs
+        final_total += float(final) * batch.num_graphs
+        mid_total += float(mid) * batch.num_graphs
         count += batch.num_graphs
         mae_d += float((dq - labels['displacements']).abs().mean()) * batch.num_nodes
         mae_v += float((v - labels['update_velocities']).abs().mean()) * batch.num_nodes
         nodes += batch.num_nodes
     model.train()
     return dict(loss=total / max(count, 1),
+                final_loss=final_total / max(count, 1),
+                midpoint_loss=mid_total / max(count, 1),
                 position_MAE_A=mae_d / max(nodes, 1),
                 velocity_MAE_A_fs=mae_v / max(nodes, 1),
                 samples=count)
+
+
+def capture_rng(loader_generator=None):
+    state = dict(torch=torch.get_rng_state(), numpy=np.random.get_state(),
+                 python=random.getstate())
+    if torch.cuda.is_available():
+        state['cuda'] = torch.cuda.get_rng_state_all()
+    if loader_generator is not None:
+        state['loader'] = loader_generator.get_state()
+    return state
+
+
+def restore_rng(state, loader_generator=None):
+    if not state:
+        return False
+    if 'torch' in state: torch.set_rng_state(state['torch'])
+    if 'numpy' in state: np.random.set_state(state['numpy'])
+    if 'python' in state: random.setstate(state['python'])
+    if 'cuda' in state and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(state['cuda'])
+    if loader_generator is not None and 'loader' in state:
+        loader_generator.set_state(state['loader'])
+    return True
 
 
 def main():
@@ -138,6 +170,7 @@ def main():
     parser.add_argument('--lr-new', type=float, default=1e-3)
     parser.add_argument('--clip', type=float, default=10.0)
     parser.add_argument('--seed', type=int, default=20261129)
+    parser.add_argument('--milestone-every', type=int, default=5000)
     args = parser.parse_args()
     args.run.mkdir(parents=True, exist_ok=True)
     torch.set_default_dtype(torch.float64)
@@ -149,8 +182,10 @@ def main():
     model.mode = args.mode
     train_graphs = torch.load(EXP / 'data/train.pt')
     val_graphs = torch.load(EXP / 'data/val.pt')
+    loader_generator = torch.Generator().manual_seed(args.seed + 1)
     train_loader = DataLoader(train_graphs, batch_size=args.batch_size,
-                              shuffle=True, drop_last=True, num_workers=0)
+                              shuffle=True, drop_last=True, num_workers=0,
+                              generator=loader_generator)
     val_loader = DataLoader(val_graphs, batch_size=args.val_batch_size,
                             shuffle=False, num_workers=0)
     if args.smoke:
@@ -179,7 +214,8 @@ def main():
             mid_scales=[model.mid_disp_scale, model.mid_vel_scale],
             relation_mean=model.relation_mean.detach().cpu(),
             relation_std=model.relation_std.detach().cpu(),
-            val=val, elapsed_seconds=time.time() - start,
+            val=val, best_val=best, elapsed_seconds=time.time() - start,
+            rng=capture_rng(loader_generator),
         )
         filename = tag if tag.endswith('.pt') else f'{tag}.pt'
         torch.save(payload, args.run / filename)
@@ -217,6 +253,8 @@ def main():
                         best = val['loss']
                         save('best', global_update, val, stage)
                     save('last', global_update, val, stage)
+                    if global_update % args.milestone_every == 0:
+                        save(f'milestone_{global_update:05d}', global_update, val, stage)
                     print(json.dumps(dict(event='validation', **record), indent=2),
                           flush=True)
         return global_update
@@ -234,8 +272,14 @@ def main():
         global_update = int(payload['update'])
         if history_path.exists():
             history = [json.loads(line) for line in history_path.read_text().splitlines() if line]
+        if history:
+            best = min(row['loss'] for row in history)
+        elif 'val' in payload:
+            best = float(payload['val']['loss'])
+        restored = restore_rng(payload.get('rng'), loader_generator)
         print(json.dumps(dict(event='resumed', update=global_update,
-                              stage=payload.get('stage'))), flush=True)
+                              stage=payload.get('stage'), best_val=best,
+                              exact_rng_restored=restored)), flush=True)
     if global_update < args.head_updates:
         if resume_payload is not None:
             try:

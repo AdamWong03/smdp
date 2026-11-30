@@ -155,9 +155,10 @@ def main():
                 v = vn
                 model_seconds += time.perf_counter() - tic
                 pre = temperature(v, masses)
-                edges, shifts = builder.one(wrap_positions(q, cell), cell)
+                qw = wrap_positions(q, cell)
+                edges, shifts = builder.one(qw, cell)
                 minimum = float(np.linalg.norm(
-                    q[edges[0]] + shifts - q[edges[1]], axis=1).min())
+                    qw[edges[0]] + shifts - qw[edges[1]], axis=1).min())
                 if not np.isfinite(q).all() or not np.isfinite(v).all():
                     raise FloatingPointError('non-finite predicted state')
                 if minimum < 0.65 or pre > 3000 or pre < 1:
@@ -190,9 +191,15 @@ def main():
         completed_steps=completed, requested_steps=args.steps,
         production_steps=max(0, completed - args.thermalization_steps),
         simulated_ps=completed * dt / 1000,
+        simulated_ns=completed * dt / 1e6,
+        production_ps=max(0, completed - args.thermalization_steps) * dt / 1000,
+        production_ns=max(0, completed - args.thermalization_steps) * dt / 1e6,
         stable=failure is None, failure_reason=failure,
         elapsed_seconds=elapsed, model_and_graph_seconds=model_seconds,
-        ns_day_end_to_end=completed * dt / 1000 / (elapsed / 86400),
+        ns_day_end_to_end=(completed * dt / 1e6) / (elapsed / 86400),
+        production_ns_day=((max(0, completed - args.thermalization_steps) * dt / 1e6)
+                           / (elapsed / 86400)),
+        throughput_units='ns/day; simulated fs converted to ns with 1e6',
         checkpoint=str(args.checkpoint),
         checkpoint_sha256=hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
         execution_note=args.execution_note,

@@ -1,14 +1,16 @@
 {
   "state": "completed",
   "mode": "dynamic",
-  "updates": 25000,
-  "best_val": 0.00013134286350508127,
+  "updates": 50000,
+  "best_val": 8.996644207527616e-05,
   "final_val": {
-    "loss": 0.00013134286350508122,
-    "position_MAE_A": 0.0002245331619820853,
-    "velocity_MAE_A_fs": 8.170966118532276e-05,
+    "loss": 8.996644207527614e-05,
+    "final_loss": 3.642890387024435e-05,
+    "midpoint_loss": 0.000535375382050318,
+    "position_MAE_A": 0.00018698637533363536,
+    "velocity_MAE_A_fs": 7.03001967094318e-05,
     "samples": 1250
   },
-  "elapsed_seconds": 43032.77839756012,
+  "elapsed_seconds": 27602.30551815033,
   "checkpoint_missing_keys": []
 }

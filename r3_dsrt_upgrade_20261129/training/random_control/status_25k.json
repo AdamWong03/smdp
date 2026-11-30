@@ -1,0 +1,14 @@
+{
+  "state": "completed",
+  "mode": "control",
+  "updates": 25000,
+  "best_val": 0.00015656235659008348,
+  "final_val": {
+    "loss": 0.00015656235659008348,
+    "position_MAE_A": 0.00030407105789488403,
+    "velocity_MAE_A_fs": 0.0001058132994187288,
+    "samples": 1250
+  },
+  "elapsed_seconds": 22868.706315517426,
+  "checkpoint_missing_keys": []
+}

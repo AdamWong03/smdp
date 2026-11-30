@@ -14,7 +14,7 @@ Status: implementation complete; random-initialization development runs in progr
   `trajcast/model/training.py`, `trajcast/model/forecast.py`.
 - Published checkpoint: `reference/trajcast_published_water/published_checkpoint.pt`,
   SHA-256 `a7f189542d655b7675ebc74bfce11b4e36772e68b448fae4ba5a3f1eb15a62ea`.
-- FlashMD paper: arXiv:2505.19350v3, especially the SPC/E/TrajCast benchmark
+- FlashMD paper: arXiv:2505.19350v3; Appendix I labels its TrajCast benchmark SPC/E (secondary label, conflicting with the primary paper)
   in Appendix I (TrajCast displacement 0.17% MAE, momentum 0.37%; improved
   FlashMD 0.17%/0.22%). No FlashMD/PET code was imported.
 - Metadata/PET reference: `https://github.com/metatensor/metatrain` inspected
@@ -139,18 +139,20 @@ model.
 
 ## 8. Checkpoint compatibility limitation
 
-The published TrajCast water checkpoint is trained on **SPC/E** (FlashMD
-Appendix I explicitly names the SPC/E TrajCast dataset). The project reference
-is **SPC/Fw**. The checkpoint is essentially exact on its own test set
-(dispersion ~10⁻⁴ Å) but has project validation one-step error
-≈7.5×10⁻³ Å. This is a genuine potential/dataset mismatch, not a scaling bug.
-Therefore the checkpoint is used only as an engineering reference; the primary
-development model is randomly initialized with the verified architecture, as
-required by the directive.
+The primary TrajCast paper describes the flexible SPC potential; FlashMD
+Appendix I labels its TrajCast benchmark SPC/E, so the secondary sources
+conflict. The project LAMMPS input matches Wu–Tepper–Voth SPC/Fw exactly. The
+official LAMMPS input is unavailable, so exact checkpoint-potential identity
+cannot be verified locally. On its own test set the checkpoint is essentially
+exact (~10⁻⁴ Å), but on project validation it has one-step error ≈7.5×10⁻³ Å.
+This is a dataset/protocol/domain shift, not a proven potential mismatch.
+Therefore the checkpoint is used only as an engineering reference; the
+primary development model is randomly initialized with the verified
+architecture because exact compatibility cannot be established.
 
-A cross-potential fine-tune from the published checkpoint is not reported as
-the primary route. The matched static/dynamic development runs use identical
-random initialization, data, loss, and budget.
+A fine-tune from the published checkpoint is not reported as the primary
+route. The matched static/dynamic development runs use identical random
+initialization, data, loss, and budget.
 
 ## 9. Objective and training
 

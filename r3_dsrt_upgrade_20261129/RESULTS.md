@@ -3,7 +3,13 @@
 Date: 2026-11-30  
 Decision: **NO-GO for the dynamic-relation candidate as a physically viable
 water propagator.** The endpoint improvement is real, but the selected dynamic
-checkpoint fails raw NVE with a numerical explosion.
+checkpoint fails raw NVE with a numerical explosion at 25k.
+
+**Update:** the supervisor-authorized 25k→50k continuation is complete. At
+50k the NVE explosion is gone but both dynamic and control are strongly
+dissipative, and Dynamic 50k NVT f0 fails during the 100 ps protocol. The
+final decision and evidence are in `GO_NO_GO.md` and
+`CONTINUATION_RESULTS.md`.
 
 ## 1. What was built
 
@@ -25,12 +31,15 @@ checkpoint fails raw NVE with a numerical explosion.
 
 ## 2. Data and checkpoint compatibility
 
-Project water is **SPC/Fw**; the published TrajCast water checkpoint is
-**SPC/E** (FlashMD Appendix I). The checkpoint is exact on its own test set
-(≈10⁻⁴ Å) but has project-val one-step error 7.50×10⁻³ Å, so it is not a
-compatible primary initialization. The primary runs therefore use random
-initialization with the verified architecture. The published checkpoint is
-reported only as an engineering reference.
+Project water is **SPC/Fw** (Wu–Tepper–Voth); the primary TrajCast paper says
+flexible SPC, while FlashMD Appendix I labels its comparison SPC/E. The
+secondary labels conflict, and the official LAMMPS input is unavailable, so
+exact checkpoint-potential identity cannot be verified. The checkpoint is
+exact on its own test set (≈10⁻⁴ Å) but has project-val one-step error
+7.50×10⁻³ Å (domain/protocol shift), so it is not a matched primary
+initialization. The primary runs use random initialization with the verified
+architecture. The published checkpoint is reported only as an engineering
+reference. See `REFERENCE_POTENTIAL_PROVENANCE.md`.
 
 TRAIN-only scales:
 
@@ -50,7 +59,7 @@ unless marked.
 |---|---:|---:|---:|---:|---:|
 | R3-Opt original | 0.0006571 | 0.0002385 | — | 0.000465 | — |
 | R3-Opt mass-weighted `best` | 0.0006712 | 0.0002440 | — | 0.000475 | — |
-| Published TrajCast (SPC/E ref) | 0.007502 | 0.002545 | — | 0.01102 | — |
+| Published TrajCast (engineering ref) | 0.007502 | 0.002545 | — | 0.01102 | — |
 | Upgraded, published weights | 0.007502 | 0.002545 | — | 0.01102 | — |
 | Upgraded, random init | 0.056981 | 0.012690 | — | 0.04609 | — |
 | **Control final** | 0.0004146 | 0.0001450 | 0.0005965 | 0.0005557 | 0.03684 |
@@ -150,23 +159,29 @@ The dynamic kernel partially repairs the kinetic partition and RDF/VDOS in the
 first few ps, but it injects catastrophic energy and becomes numerically
 unstable. No valid 20 ps NVE statistics exist.
 
-Because the NVE gate failed, no Dynamic 100 ps NVT or long run was launched.
-Control NVT was completed only as the matched engineering control.
+Because the 25k NVE gate failed, the 25k dynamic model was not advanced to a
+long run in the first round. The supervisor later authorized an independent
+bounded NVT evaluation; those 25k/50k NVT results are in
+`CONTINUATION_RESULTS.md`. Control NVT was completed as the matched
+engineering control.
 
 ## 6. Throughput
 
 Same L40S/RTX PRO 6000 hardware, 5 fs, 6 Å graphs:
 
-| run | simulated | wall | end-to-end |
-|---|---:|---:|---:|
-| Control NVE | 20 ps | 1,316 s | 1,313 ns/day |
-| Control NVT | 150 ps | 9,795 s | 1,323 ns/day |
-| Dynamic NVE f0 (failed) | 5.48 ps | 322 s | 1,469 ns/day |
-| Dynamic NVE f20000 (failed) | 4.73 ps | 371 s | 1,103 ns/day |
+| run | simulated | production | wall | total ns/day | production-only ns/day |
+|---|---:|---:|---:|---:|---:|
+| Control NVE | 20 ps | 20 ps | 1,316 s | 1.313 | 1.313 |
+| Control NVT | 150 ps | 100 ps | 9,795 s | 1.323 | 0.882 |
+| Dynamic NVE f0 (failed) | 5.48 ps | 5.48 ps | 322 s | 1.469 | 1.469 |
+| Dynamic NVE f20000 (failed) | 4.73 ps | 4.73 ps | 371 s | 1.103 | 1.103 |
 
-The throughput is much higher than the measured published TrajCast 2.5 ns run
-(1.80 ns/day), but the systems, implementations, and hardware loads differ;
-this is not a formal speedup claim.
+These are corrected values: the earlier archive used `fs/1000` and reported
+1,313/1,323/1,469/1,103 ns/day; the correct `fs/1e6` conversion gives
+1.31/1.32/1.47/1.10 ns/day. The measured published TrajCast 2.5 ns run was 1.80 ns/day. Corrected DSRT
+values span roughly 1.0–2.9 ns/day depending on run length and GPU load, so
+they are in the same order. Systems, implementations, and hardware loads
+differ; no controlled speedup is claimed.
 
 ## 7. Decision
 
@@ -198,3 +213,28 @@ architecture family.
 - `tests/results.json`: static/equivariance/gradient checks.
 - `SOURCE_MANIFEST.json`, `DATA_PROVENANCE.md`: revisions, hashes,
   compatibility limitation.
+
+## 9. Dynamic-kernel stability instrumentation
+
+`DYNAMIC_KERNEL_STABILITY.md` and
+`diagnosis/dynamic_kernel_stability.json` replay the last 80 states before
+each failed Dynamic NVE run and 32 ordinary reference states.
+
+Reference kernel statistics are stable: `W0` absmean ~0.164, cutoff·ΔW
+~0.127, ΔW/W0 ~0.78, |α| ~1.0, block-3 node RMS ~0.233, relation
+standardized absmax ~23 (q95 32). Both failed windows remain in that range
+until the last saved state, then jump: f0 relation absmax 891, ΔW/W0 0.979,
+node RMS 112, midpoint disp/vel max 0.685 Å / 0.226 Å/fs; f20000 408, 0.857,
+0.641, 0.459 / 0.204. At that last state temperature/minimum distance are not
+yet extreme; the next step produces the pre-thermostat failure. This is
+consistent with an unbounded residual kernel amplifying an out-of-distribution
+relation state, but is not asserted as causality. No kernel modification was
+made in this round.
+
+## 10. Continuation
+
+The 25k checkpoint-level physical screen is a NO-GO for the tested candidate,
+but the supervisor authorized continuation of the same architecture. The
+25k→50k continuation, corrected timing/safety/provenance, and updated
+milestones are recorded in `CONTINUATION_RESULTS.md`, `ENGINEERING_FIXES.md`,
+and `REFERENCE_POTENTIAL_PROVENANCE.md`.

@@ -1,0 +1,19 @@
+{
+  "completed_steps": 30000,
+  "requested_steps": 20000,
+  "production_steps": 20000,
+  "simulated_ps": 150.0,
+  "simulated_ns": 0.15,
+  "production_ps": 100.0,
+  "production_ns": 0.1,
+  "stable": true,
+  "failure_reason": null,
+  "elapsed_seconds": 13073.493124098051,
+  "model_and_graph_seconds": 12931.092238175683,
+  "ns_day_end_to_end": 0.9913188370529026,
+  "production_ns_day": 0.6608792247019352,
+  "throughput_units": "ns/day; simulated fs converted to ns with 1e6",
+  "checkpoint": "experiments/r3_dsrt_upgrade_20261129/training/random_control/milestone_50000.pt",
+  "checkpoint_sha256": "a5e0f93d257ca42413c940e420730058ccff6c1602b7ff77d98de9a91bca34e1",
+  "execution_note": "control 50k; val_04 f20000; 50 ps thermalization + 100 ps NVT"
+}

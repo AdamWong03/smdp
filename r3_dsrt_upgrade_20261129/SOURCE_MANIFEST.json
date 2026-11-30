@@ -40,13 +40,15 @@
     "path": "reference/trajcast_published_water/published_checkpoint.pt",
     "sha256": "a7f189542d655b7675ebc74bfce11b4e36772e68b448fae4ba5a3f1eb15a62ea",
     "source": "IBM trajcast.models-arxiv2025 revision 621f593 / published e3nn state_dict",
-    "potential": "SPC/E",
+    "potential": "primary TrajCast paper: flexible SPC/SPC-Fw; FlashMD Appendix I: SPC/E (conflicting secondary label); exact official LAMMPS input unavailable",
     "rms_targets": [
       0.05754249,
       0.01304372
     ],
-    "compatible_with_project_spcfw": false,
-    "use": "engineering reference only; not primary initialization"
+    "compatible_with_project_spcfw": "not established",
+    "use": "engineering reference only; not primary initialization",
+    "project_potential": "SPC/Fw (Wu-Tepper-Voth; exact project in.lammps parameters)",
+    "compatibility_note": "domain/protocol shift measured; exact official LAMMPS input unavailable; not proven potential mismatch"
   },
   "data": {
     "transition_train": {
@@ -63,12 +65,15 @@
     }
   },
   "code": {
-    "rollout_dsrt.py": "ac385c6ad3f1b81cfae222f1fd81bc4438ff1802a307e514b9054560bda309e5",
-    "dsrt_upgrade.py": "28e8691343c2fe1610a0a4c02867f32a891d8b220114869dc45dfbbe134c5189",
-    "train_dsrt.py": "ef793ab0eb10796fdadc83b79590d6d3ec4825ce2c37d4b35022ace172b2ecce",
+    "rollout_dsrt.py": "3e0b825d467d03200dbd62f115d6ec498773b4847ae5e32540b7516fd693f1a2",
+    "dsrt_upgrade.py": "7ae258c8c5bbc86d9346411315b56813e277ee2a53c6f0151e21000155e02dd6",
+    "train_dsrt.py": "e8de8ba1378a658e2854cffbe0a12c4c13e8772247f7cffd31e479407ae3d76c",
     "prepare_data.py": "4ec154258e004190022bd7bd30da40fb6d939c2f94ee2ea37ee7103a2c1debad",
     "benchmark_initial.py": "7cc989d2ac58636cba6110b4ee54837db313af79f865330fe67f92acbe98e9e1",
     "benchmark_checkpoint.py": "2f84eb7267e06a0a12125339326da6857cba7bf00027237b0b2def5d49b17c0e",
-    "water_mid_data.py": "f04268ed2fe6a151a3ce80be64148c3a62dd27a2aaeabdae62587c2318725258"
+    "water_mid_data.py": "f04268ed2fe6a151a3ce80be64148c3a62dd27a2aaeabdae62587c2318725258",
+    "diagnose_dynamic_kernel.py": "e828ca410bc149f457dea4bead20b4637b997151a9bc5f5ff6b67761b07eb89c",
+    "evaluate_short_horizon.py": "96838262e99ba7dad242cb99494112601254786d841f726831997670de8b59d4",
+    "build_snapshot.py": "7d7c56ef67e5b430e0c7fe5d899438a815a26b9be82e0ffd7173cbc1a89dafb0"
   }
 }

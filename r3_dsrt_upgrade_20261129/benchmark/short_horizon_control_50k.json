@@ -1,0 +1,85 @@
+{
+  "name": "control_50k",
+  "checkpoint": "experiments/r3_dsrt_upgrade_20261129/training/random_control/milestone_50000.pt",
+  "checkpoint_sha256": "a5e0f93d257ca42413c940e420730058ccff6c1602b7ff77d98de9a91bca34e1",
+  "steps": 400,
+  "dt_fs": 5.0,
+  "starts": {
+    "0": {
+      "initial_temperature_K": 275.2428135264649,
+      "metrics": {
+        "100_fs": {
+          "displacement_rmse_A": 0.016988697933725365,
+          "displacement_mae_A": 0.012036364567760367,
+          "velocity_rmse_A_fs": 0.0009429822054054876,
+          "velocity_mae_A_fs": 0.000642627555075815,
+          "temperature_K": 277.9465694888177,
+          "max_displacement_A": 0.11301063797116574
+        },
+        "500_fs": {
+          "displacement_rmse_A": 0.3430242816819076,
+          "displacement_mae_A": 0.23207609903567633,
+          "velocity_rmse_A_fs": 0.015119180038529302,
+          "velocity_mae_A_fs": 0.010723169674245962,
+          "temperature_K": 279.02323569005875,
+          "max_displacement_A": 2.19111810449623
+        },
+        "1000_fs": {
+          "displacement_rmse_A": 0.7257486416305486,
+          "displacement_mae_A": 0.5808107221965803,
+          "velocity_rmse_A_fs": 0.016075740936807546,
+          "velocity_mae_A_fs": 0.011706244335714221,
+          "temperature_K": 252.9760281325823,
+          "max_displacement_A": 2.7769463290070235
+        },
+        "2000_fs": {
+          "displacement_rmse_A": 0.9690976371998546,
+          "displacement_mae_A": 0.7613600325590928,
+          "velocity_rmse_A_fs": 0.016364329420252958,
+          "velocity_mae_A_fs": 0.01170681427570169,
+          "temperature_K": 256.786503910143,
+          "max_displacement_A": 3.7863700412833357
+        }
+      },
+      "elapsed_seconds": 121.50397435994819
+    },
+    "20000": {
+      "initial_temperature_K": 244.32541285617066,
+      "metrics": {
+        "100_fs": {
+          "displacement_rmse_A": 0.015832890981473002,
+          "displacement_mae_A": 0.01210253386803567,
+          "velocity_rmse_A_fs": 0.0009058853946628122,
+          "velocity_mae_A_fs": 0.0006210690381641664,
+          "temperature_K": 267.23525443534845,
+          "max_displacement_A": 0.08734420716731696
+        },
+        "500_fs": {
+          "displacement_rmse_A": 0.23316261486721765,
+          "displacement_mae_A": 0.179669255868203,
+          "velocity_rmse_A_fs": 0.013012100844918252,
+          "velocity_mae_A_fs": 0.009106839295170258,
+          "temperature_K": 270.9049547981217,
+          "max_displacement_A": 0.8441356657601444
+        },
+        "1000_fs": {
+          "displacement_rmse_A": 0.5345617237389513,
+          "displacement_mae_A": 0.4036025837811818,
+          "velocity_rmse_A_fs": 0.01582462930488494,
+          "velocity_mae_A_fs": 0.011413084205835734,
+          "temperature_K": 231.86361731833117,
+          "max_displacement_A": 2.214290618178263
+        },
+        "2000_fs": {
+          "displacement_rmse_A": 0.9632938962632621,
+          "displacement_mae_A": 0.7428139089824504,
+          "velocity_rmse_A_fs": 0.015823724368949015,
+          "velocity_mae_A_fs": 0.011473878585484662,
+          "temperature_K": 227.30009902438383,
+          "max_displacement_A": 3.8305903694316688
+        }
+      },
+      "elapsed_seconds": 118.58474578801543
+    }
+  }
+}
