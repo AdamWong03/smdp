@@ -1,0 +1,6 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+{"step": 1000, "total": 4000, "temperature_K": 322.2055121874102, "minimum_A": 0.9378277124159549, "elapsed_s": 237.09990712767467}
+{"step": 2000, "total": 4000, "temperature_K": 306.59360807172123, "minimum_A": 0.9333368777349106, "elapsed_s": 459.5814958298579}
+{"step": 3000, "total": 4000, "temperature_K": 334.20655172242766, "minimum_A": 0.9445978876544059, "elapsed_s": 673.4563066270202}
+{"step": 4000, "total": 4000, "temperature_K": 308.9739066908379, "minimum_A": 0.9300783080579469, "elapsed_s": 887.2965912329964}
+{"completed_steps": 4000, "requested_steps": 4000, "production_steps": 4000, "simulated_ps": 20.0, "simulated_ns": 0.02, "production_ps": 20.0, "production_ns": 0.02, "stable": true, "failure_reason": null, "elapsed_seconds": 887.2978081116453, "model_and_graph_seconds": 867.6661369651556, "ns_day_end_to_end": 1.9474859333615895, "production_ns_day": 1.9474859333615895, "throughput_units": "ns/day; simulated fs converted to ns with 1e6", "checkpoint": "experiments/r3_dsrt_genuine_20261201/training/control_genuine/milestone_05000.pt", "checkpoint_sha256": "2243fa473eabe3c56db839a8ac9757247047cf1572535ddf0e2c9b95927e35e6", "execution_note": "genuine control 5k; val_04 f0; 20 ps NVT"}

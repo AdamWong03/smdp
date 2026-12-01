@@ -1,0 +1,19 @@
+{
+  "candidate": {
+    "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_dsrt_genuine_20261201/screens/dyn10k_nve_f20000/trajectory.h5",
+    "size": 24676292,
+    "mtime_ns": 1796145462329692340
+  },
+  "reference": {
+    "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/raw_nve/val_04/trajectory.h5",
+    "size": 1446010105,
+    "mtime_ns": 1792487965188180781
+  },
+  "topology": {
+    "path": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/equilibration/snapshots/water_5.data",
+    "size": 30310,
+    "mtime_ns": 1792486602535457426
+  },
+  "frames": 1000,
+  "model_label": "genuine dyn 10k NVE f20000 partial"
+}

@@ -1,0 +1,19 @@
+{
+  "completed_steps": 476,
+  "requested_steps": 4000,
+  "production_steps": 476,
+  "simulated_ps": 2.38,
+  "simulated_ns": 0.00238,
+  "production_ps": 2.38,
+  "production_ns": 0.00238,
+  "stable": false,
+  "failure_reason": "RuntimeError: physical safety stop: min=0.93523528861023, preT=45953.19271319745",
+  "elapsed_seconds": 104.82925874600187,
+  "model_and_graph_seconds": 102.42154366476461,
+  "ns_day_end_to_end": 1.9615897551869572,
+  "production_ns_day": 1.9615897551869572,
+  "throughput_units": "ns/day; simulated fs converted to ns with 1e6",
+  "checkpoint": "experiments/r3_dsrt_genuine_20261201/training/control_genuine/milestone_05000.pt",
+  "checkpoint_sha256": "2243fa473eabe3c56db839a8ac9757247047cf1572535ddf0e2c9b95927e35e6",
+  "execution_note": "genuine control 5k; val_04 f0; 20 ps NVE"
+}

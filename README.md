@@ -565,3 +565,27 @@ from `0.413` to `0.00060–0.00067`; endpoint position MAE returns to
 with corrected labels; no architecture change or full training campaign was run.
 See `r3_dsrt_recovery_20261201/docs/TRAINING_FAILURE_ANALYSIS.md` and
 `r3_dsrt_recovery_20261201/docs/DATA_CONSISTENCY_AUDIT.md`.
+
+## 15. Addendum 2026-12-02: genuine-midpoint 10k DSRT training
+
+`r3_dsrt_genuine_20261201/` contains the authorized 10,000-update genuine-midpoint
+training from the preserved 896194d dynamic/static 50k checkpoints, using the original
+unbounded DSRT, corrected 5,000/1,250 genuine midpoint data, lr 0.001, batch 2, clip
+0.5, fresh Adam AMSGrad, forward-only supervision.
+
+Both models learn the genuine midpoint target: midpoint loss falls from ~0.41 to
+`1.65–1.88e-4`; 10k endpoint position MAE is `0.000158 Å` (dynamic) and
+`0.000176 Å` (control). Benchmarks: dynamic 10k `0.0002141 Å / 8.30e-5 Å/fs`;
+control 10k `0.0002390 Å / 1.10e-4 Å/fs`.
+
+Physical behavior is still not viable. Dynamic 5k NVE completes 20 ps with small
+total-energy change but collapsed translation/rotation and excessive internal motion;
+dynamic 10k NVE fails at 8.0/12.7 ps. Control 5k NVE fails early; control 10k NVE
+completes only by losing 13.8–14.4 eV. All 20 ps NVT screens are kinetically wrong.
+Control 10k 100 ps NVT completes stably on both starts but remains wrong
+(translation/rotation ~1.45/1.55 eV, internal ~4.0 eV, O–H RDF RMSE 0.67–0.72).
+
+Conclusion: genuine midpoint labels fix the learning/target defect but not autonomous
+physical viability. No architecture change, bounded V2, extra loss, dataset expansion,
+100k, or 2.5 ns run. See `r3_dsrt_genuine_20261201/docs/GENUINE_RESULTS.md` and
+`GO_NO_GO.md`.

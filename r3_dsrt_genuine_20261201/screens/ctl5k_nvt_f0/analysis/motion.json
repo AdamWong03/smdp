@@ -1,0 +1,408 @@
+{
+  "completed": true,
+  "metrics": {
+    "kinetic_partition": {
+      "translation_eV": {
+        "SMDP": {
+          "mean": 1.1922131582747852,
+          "std": 0.33958578471902173,
+          "variance": 0.11531850518323378,
+          "block_mean_std": 0.2866756246993563,
+          "blocks": 8
+        },
+        "reference": {
+          "mean": 2.3594279415938084,
+          "std": 0.2236651745556676,
+          "variance": 0.050026110309017255,
+          "block_mean_std": 0.07096410696581955,
+          "blocks": 8
+        },
+        "mean_difference": -1.1672147833190232,
+        "wasserstein": 1.167214783319024
+      },
+      "rotation_eV": {
+        "SMDP": {
+          "mean": 1.3422175506796368,
+          "std": 0.2876843744428515,
+          "variance": 0.0827622992985748,
+          "block_mean_std": 0.22446808682584476,
+          "blocks": 8
+        },
+        "reference": {
+          "mean": 2.3997262616377357,
+          "std": 0.23176404723150304,
+          "variance": 0.05371457358912637,
+          "block_mean_std": 0.07097583410488585,
+          "blocks": 8
+        },
+        "mean_difference": -1.057508710958099,
+        "wasserstein": 1.0575087109580987
+      },
+      "internal_eV": {
+        "SMDP": {
+          "mean": 5.328425991012878,
+          "std": 0.6601417498270854,
+          "variance": 0.43578712986476625,
+          "block_mean_std": 0.41918951762648626,
+          "blocks": 8
+        },
+        "reference": {
+          "mean": 2.7161067832898,
+          "std": 0.24262988779407793,
+          "variance": 0.058869262450966846,
+          "block_mean_std": 0.028217371513573924,
+          "blocks": 8
+        },
+        "mean_difference": 2.612319207723078,
+        "wasserstein": 2.6123192077230786
+      },
+      "total_KE_eV": {
+        "SMDP": {
+          "mean": 7.8628566999673,
+          "std": 0.5229732044344645,
+          "variance": 0.2735009725564522,
+          "block_mean_std": 0.08962612654114152,
+          "blocks": 8
+        },
+        "reference": {
+          "mean": 7.475260986521345,
+          "std": 0.43177917991111536,
+          "variance": 0.18643326020471535,
+          "block_mean_std": 0.0593356691769831,
+          "blocks": 8
+        },
+        "mean_difference": 0.3875957134459549,
+        "wasserstein": 0.3875957134459554
+      }
+    },
+    "species_kinetic_energy_eV": {
+      "1": {
+        "SMDP": {
+          "mean": 6.394474135353021,
+          "std": 0.5016222261459095,
+          "variance": 0.2516248577635779,
+          "block_mean_std": 0.15371898680960216,
+          "blocks": 8
+        },
+        "reference": {
+          "mean": 5.090506826795823,
+          "std": 0.34669083915120597,
+          "variance": 0.12019453795136738,
+          "block_mean_std": 0.05787839396241821,
+          "blocks": 8
+        },
+        "mean_difference": 1.3039673085571977,
+        "wasserstein": 1.3039673085571966
+      },
+      "8": {
+        "SMDP": {
+          "mean": 1.4683825646142796,
+          "std": 0.3036564355433949,
+          "variance": 0.09220723084691992,
+          "block_mean_std": 0.23890904264122567,
+          "blocks": 8
+        },
+        "reference": {
+          "mean": 2.384754159725521,
+          "std": 0.22873761382632835,
+          "variance": 0.052320895978962514,
+          "block_mean_std": 0.060992656260134046,
+          "blocks": 8
+        },
+        "mean_difference": -0.9163715951112412,
+        "wasserstein": 0.9163715951112417
+      }
+    },
+    "temperature_K": {
+      "SMDP": {
+        "mean": 318.48049934353236,
+        "std": 21.182729591430576,
+        "variance": 448.70803294366857,
+        "block_mean_std": 3.630254832848236,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": 302.78115735219296,
+        "std": 17.488967950389426,
+        "variance": 305.86399996974853,
+        "block_mean_std": 2.4033572363650975,
+        "blocks": 8
+      },
+      "mean_difference": 15.699341991339395,
+      "wasserstein": 15.699341991339352
+    },
+    "bond_lengths_A": {
+      "SMDP": {
+        "mean": 1.0339283353503872,
+        "std": 0.0422981109856017,
+        "variance": 0.001789130192950279,
+        "block_mean_std": 0.0007382582689046194,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": 1.0313007979802218,
+        "std": 0.026785074936048297,
+        "variance": 0.0007174402393297227,
+        "block_mean_std": 0.00026367179838540606,
+        "blocks": 8
+      },
+      "mean_difference": 0.0026275373701654114,
+      "wasserstein": 0.013090554643838482
+    },
+    "angles_deg": {
+      "SMDP": {
+        "mean": 107.41147851421388,
+        "std": 4.167018564111115,
+        "variance": 17.364043713646655,
+        "block_mean_std": 0.14908927298509028,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": 107.5776833809283,
+        "std": 5.197127731120084,
+        "variance": 27.01013665357739,
+        "block_mean_std": 0.08014877399001524,
+        "blocks": 8
+      },
+      "mean_difference": -0.16620486671442336,
+      "wasserstein": 0.8383753264177137
+    },
+    "sampling": {
+      "frames": 4000,
+      "common_duration_ps": 20.0,
+      "frame_statistics_correlated": true
+    },
+    "windows": [
+      {
+        "start_ps": 0,
+        "stop_ps": 1,
+        "translation_eV": {
+          "SMDP": {
+            "mean": 2.3001335728865637,
+            "std": 0.33780521621994486,
+            "variance": 0.11411236410540371,
+            "block_mean_std": 0.27846840173538917,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.2549548564406776,
+            "std": 0.23155654874269913,
+            "variance": 0.053618435265629996,
+            "block_mean_std": 0.16104469217047754,
+            "blocks": 8
+          },
+          "mean_difference": 0.04517871644588611,
+          "wasserstein": 0.11559978906637582
+        },
+        "rotation_eV": {
+          "SMDP": {
+            "mean": 2.3118238498439356,
+            "std": 0.25268109591839,
+            "variance": 0.06384773623451862,
+            "block_mean_std": 0.16027434788041992,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.426815280652266,
+            "std": 0.2273441924354539,
+            "variance": 0.05168538183412869,
+            "block_mean_std": 0.11528606494968005,
+            "blocks": 8
+          },
+          "mean_difference": -0.11499143080833019,
+          "wasserstein": 0.1151474383585773
+        },
+        "internal_eV": {
+          "SMDP": {
+            "mean": 3.4885318968055525,
+            "std": 0.43436431293506944,
+            "variance": 0.1886723563515549,
+            "block_mean_std": 0.37511920432173024,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.648720645338924,
+            "std": 0.2189199557460476,
+            "variance": 0.047925947023851445,
+            "block_mean_std": 0.1374057433496905,
+            "blocks": 8
+          },
+          "mean_difference": 0.8398112514666285,
+          "wasserstein": 0.8398112514666287
+        },
+        "total_KE_eV": {
+          "SMDP": {
+            "mean": 8.100489319536052,
+            "std": 0.536694411702259,
+            "variance": 0.28804089155243384,
+            "block_mean_std": 0.3708648379618375,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 7.330490782431868,
+            "std": 0.4352794515618987,
+            "variance": 0.1894682009520273,
+            "block_mean_std": 0.28498607610265014,
+            "blocks": 8
+          },
+          "mean_difference": 0.7699985371041844,
+          "wasserstein": 0.7699985371041846
+        }
+      },
+      {
+        "start_ps": 1,
+        "stop_ps": 5,
+        "translation_eV": {
+          "SMDP": {
+            "mean": 1.4209113857225384,
+            "std": 0.21563306461681875,
+            "variance": 0.046497618556041134,
+            "block_mean_std": 0.17028741071367387,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.282077525390619,
+            "std": 0.20675625188950286,
+            "variance": 0.042748147695395554,
+            "block_mean_std": 0.053683746856473535,
+            "blocks": 8
+          },
+          "mean_difference": -0.8611661396680808,
+          "wasserstein": 0.8611661396680806
+        },
+        "rotation_eV": {
+          "SMDP": {
+            "mean": 1.444951635506882,
+            "std": 0.23589495877529973,
+            "variance": 0.055646431575600355,
+            "block_mean_std": 0.19340024670633896,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.452406210800466,
+            "std": 0.2250325728973495,
+            "variance": 0.050639658864800915,
+            "block_mean_std": 0.07968398931691927,
+            "blocks": 8
+          },
+          "mean_difference": -1.0074545752935837,
+          "wasserstein": 1.0074545752935835
+        },
+        "internal_eV": {
+          "SMDP": {
+            "mean": 5.076403672664462,
+            "std": 0.5130347945881633,
+            "variance": 0.26320470045811883,
+            "block_mean_std": 0.33036260283324126,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.7339602782081256,
+            "std": 0.23973212311735054,
+            "variance": 0.05747149085435251,
+            "block_mean_std": 0.08957431768700634,
+            "blocks": 8
+          },
+          "mean_difference": 2.3424433944563363,
+          "wasserstein": 2.342443394456337
+        },
+        "total_KE_eV": {
+          "SMDP": {
+            "mean": 7.942266693893883,
+            "std": 0.5051813439739608,
+            "variance": 0.2552081902993372,
+            "block_mean_std": 0.15511514826982853,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 7.468444014399211,
+            "std": 0.41060299076468865,
+            "variance": 0.168594816024907,
+            "block_mean_std": 0.12338164873152825,
+            "blocks": 8
+          },
+          "mean_difference": 0.47382267949467227,
+          "wasserstein": 0.47382267949467277
+        }
+      },
+      {
+        "start_ps": 5,
+        "stop_ps": 20,
+        "translation_eV": {
+          "SMDP": {
+            "mean": 1.0570868958326347,
+            "std": 0.13900620867133678,
+            "variance": 0.019322726049179225,
+            "block_mean_std": 0.09660819177125424,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.387027755759934,
+            "std": 0.22047708071824398,
+            "variance": 0.048610143122039075,
+            "block_mean_std": 0.06892094709465253,
+            "blocks": 8
+          },
+          "mean_difference": -1.3299408599272993,
+          "wasserstein": 1.3299408599272997
+        },
+        "rotation_eV": {
+          "SMDP": {
+            "mean": 1.2499828951538698,
+            "std": 0.1303734002992793,
+            "variance": 0.016997223505596116,
+            "block_mean_std": 0.042706420596980245,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.3840357553332443,
+            "std": 0.2316413196503835,
+            "variance": 0.05365770096937115,
+            "block_mean_std": 0.07243015296786191,
+            "blocks": 8
+          },
+          "mean_difference": -1.1340528601793745,
+          "wasserstein": 1.1340528601793747
+        },
+        "internal_eV": {
+          "SMDP": {
+            "mean": 5.518492593187253,
+            "std": 0.46815598345767767,
+            "variance": 0.2191700248472254,
+            "block_mean_std": 0.09081631796618471,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 2.7158596879900148,
+            "std": 0.2440712816838714,
+            "variance": 0.05957079054280771,
+            "block_mean_std": 0.05423028808579451,
+            "blocks": 8
+          },
+          "mean_difference": 2.8026329051972385,
+          "wasserstein": 2.8026329051972376
+        },
+        "total_KE_eV": {
+          "SMDP": {
+            "mean": 7.8255623841737565,
+            "std": 0.520091151552921,
+            "variance": 0.2704948059236434,
+            "block_mean_std": 0.08746923877568821,
+            "blocks": 8
+          },
+          "reference": {
+            "mean": 7.486923199083193,
+            "std": 0.43515732789304934,
+            "variance": 0.18936190001901884,
+            "block_mean_std": 0.09904126346610649,
+            "blocks": 8
+          },
+          "mean_difference": 0.3386391850905639,
+          "wasserstein": 0.3386391850905631
+        }
+      }
+    ]
+  },
+  "failure_reason": null,
+  "elapsed_s": 1.2585666170343757
+}

@@ -1,0 +1,175 @@
+{
+  "completed": true,
+  "metrics": {
+    "duration_ps": 4.33,
+    "reference_coverage_ps": 4.33,
+    "components": {
+      "pe": {
+        "change_eV": 942.988116099402,
+        "statistics": {
+          "mean": -2.8564525747482654,
+          "std": 104.54622117543518,
+          "variance": 10929.91236206301,
+          "block_mean_std": 46.485262217620125,
+          "blocks": 8
+        },
+        "slope_eV_ps": 25.59079614568417
+      },
+      "ebond": {
+        "change_eV": 933.3955306354894,
+        "statistics": {
+          "mean": 23.2918808620008,
+          "std": 103.70130261356498,
+          "variance": 10753.960163750178,
+          "block_mean_std": 45.068701230965026,
+          "blocks": 8
+        },
+        "slope_eV_ps": 23.411882895184156
+      },
+      "eangle": {
+        "change_eV": 0.7426845399151882,
+        "statistics": {
+          "mean": 2.1585726912683594,
+          "std": 0.45005868653237413,
+          "variance": 0.2025528213232458,
+          "block_mean_std": 0.2004656489534611,
+          "blocks": 8
+        },
+        "slope_eV_ps": 0.1572558215758686
+      },
+      "evdwl": {
+        "change_eV": -1.305174112767773,
+        "statistics": {
+          "mean": 6.15954820605212,
+          "std": 0.8342133754663124,
+          "variance": 0.6959119558068987,
+          "block_mean_std": 0.560275642953886,
+          "blocks": 8
+        },
+        "slope_eV_ps": -0.38197947480575134
+      },
+      "ecoul": {
+        "change_eV": 8.335023058456585,
+        "statistics": {
+          "mean": 239.81652238506499,
+          "std": 2.834649237626634,
+          "variance": 8.035236300377258,
+          "block_mean_std": 2.675251007405751,
+          "blocks": 8
+        },
+        "slope_eV_ps": 2.08345098452846
+      },
+      "elong": {
+        "change_eV": 1.82005197830847,
+        "statistics": {
+          "mean": -274.2829767191345,
+          "std": 0.42967842234997217,
+          "variance": 0.18462354663316108,
+          "block_mean_std": 0.3966294902151307,
+          "blocks": 8
+        },
+        "slope_eV_ps": 0.3201859192014102
+      },
+      "nonbonded": {
+        "change_eV": 8.849900923997268,
+        "statistics": {
+          "mean": -28.30690612801742,
+          "std": 2.647805519487247,
+          "variance": 7.010874069027129,
+          "block_mean_std": 2.5419614159332267,
+          "blocks": 8
+        },
+        "slope_eV_ps": 2.0216574289241507
+      },
+      "translation_eV": {
+        "change_eV": 5.570382683463228,
+        "statistics": {
+          "mean": 3.76800353603376,
+          "std": 1.1536822905524544,
+          "variance": 1.3309828275343578,
+          "block_mean_std": 1.0706370139819112,
+          "blocks": 8
+        },
+        "slope_eV_ps": 0.8378362788435212
+      },
+      "rotation_eV": {
+        "change_eV": 4.154536487057201,
+        "statistics": {
+          "mean": 3.504317418650329,
+          "std": 0.7400110748186637,
+          "variance": 0.5476163908542738,
+          "block_mean_std": 0.6590581664918115,
+          "blocks": 8
+        },
+        "slope_eV_ps": 0.5269155390175773
+      },
+      "internal_eV": {
+        "change_eV": 3.4381647025026045,
+        "statistics": {
+          "mean": 6.225754722920226,
+          "std": 1.4325402346301606,
+          "variance": 2.0521715238342355,
+          "block_mean_std": 1.2759079498021952,
+          "blocks": 8
+        },
+        "slope_eV_ps": 0.7497981722583064
+      },
+      "total_KE_eV": {
+        "change_eV": 13.163083873023032,
+        "statistics": {
+          "mean": 13.498075677604314,
+          "std": 2.9114509552079637,
+          "variance": 8.476546664581363,
+          "block_mean_std": 2.7476005390587943,
+          "blocks": 8
+        },
+        "slope_eV_ps": 2.1145499901194085
+      },
+      "total": {
+        "change_eV": 956.151199972425,
+        "statistics": {
+          "mean": 10.641623102856052,
+          "std": 105.50989028924526,
+          "variance": 11132.336948848573,
+          "block_mean_std": 48.03293335038268,
+          "blocks": 8
+        },
+        "slope_eV_ps": 27.70534613580358
+      }
+    },
+    "windows": [
+      {
+        "start_ps": 0,
+        "stop_ps": 1,
+        "change_eV": {
+          "pe": 5.341585848345996,
+          "total_KE_eV": 5.6647131316169865,
+          "total": 11.006298979962985,
+          "ebond": 1.8420915376197144,
+          "eangle": -0.20071999556112918,
+          "nonbonded": 3.700214306287421,
+          "translation_eV": 1.0185588507040055,
+          "rotation_eV": 0.5828084845834787,
+          "internal_eV": 4.063345796329504
+        }
+      },
+      {
+        "start_ps": 1,
+        "stop_ps": 4.33,
+        "change_eV": {
+          "pe": 937.646530251056,
+          "total_KE_eV": 7.498370741406045,
+          "total": 945.144900992462,
+          "ebond": 931.5534390978697,
+          "eangle": 0.9434045354763174,
+          "nonbonded": 5.149686617709847,
+          "translation_eV": 4.551823832759222,
+          "rotation_eV": 3.5717280024737224,
+          "internal_eV": -0.6251810938268987
+        }
+      }
+    ]
+  },
+  "failure_reason": null,
+  "elapsed_s": 4.515513706021011
+}

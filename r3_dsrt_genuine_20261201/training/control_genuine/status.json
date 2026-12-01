@@ -1,0 +1,18 @@
+{
+  "state": "completed",
+  "mode": "control",
+  "updates": 10000,
+  "best_val": 6.215214709835276e-05,
+  "final_val": {
+    "loss": 6.215214709835276e-05,
+    "final_loss": 4.564418452494298e-05,
+    "midpoint_loss": 0.000165079625734098,
+    "position_MAE_A": 0.00017559163433385688,
+    "velocity_MAE_A_fs": 7.96233642731358e-05,
+    "samples": 1250
+  },
+  "elapsed_seconds": 13270.934604883194,
+  "init_checkpoint": "experiments/r3_dsrt_upgrade_20261129/training/random_control/milestone_50000.pt",
+  "train_data": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_dsrt_genuine_20261201/data/train_genuine_mid.pt",
+  "val_data": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_dsrt_genuine_20261201/data/val_genuine_mid.pt"
+}

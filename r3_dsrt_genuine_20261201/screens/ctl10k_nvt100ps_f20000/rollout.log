@@ -1,0 +1,32 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+{"step": 1000, "total": 30000, "temperature_K": 305.39308761816534, "minimum_A": 0.9394440802726444, "elapsed_s": 331.27992644393817}
+{"step": 2000, "total": 30000, "temperature_K": 232.51955413542586, "minimum_A": 0.9466220068606281, "elapsed_s": 662.5663908757269}
+{"step": 3000, "total": 30000, "temperature_K": 304.5163591843439, "minimum_A": 0.9468571762419511, "elapsed_s": 926.0615935446694}
+{"step": 4000, "total": 30000, "temperature_K": 276.2417212501224, "minimum_A": 0.9418274489489381, "elapsed_s": 1121.3164248778485}
+{"step": 5000, "total": 30000, "temperature_K": 292.4522452259505, "minimum_A": 0.9383307191901614, "elapsed_s": 1318.80298983166}
+{"step": 6000, "total": 30000, "temperature_K": 274.5979669042258, "minimum_A": 0.9750297167467838, "elapsed_s": 1514.1767857009545}
+{"step": 7000, "total": 30000, "temperature_K": 280.4424494994605, "minimum_A": 0.9520484654790972, "elapsed_s": 1708.7202716609463}
+{"step": 8000, "total": 30000, "temperature_K": 253.15570956901027, "minimum_A": 0.9547213181546841, "elapsed_s": 1896.584254882764}
+{"step": 9000, "total": 30000, "temperature_K": 280.97940314248706, "minimum_A": 0.9367504043772589, "elapsed_s": 2085.304418202024}
+{"step": 10000, "total": 30000, "temperature_K": 287.47162743788886, "minimum_A": 0.9535396285298322, "elapsed_s": 2307.6464833309874}
+{"step": 11000, "total": 30000, "temperature_K": 283.24587287368666, "minimum_A": 0.9426926436112649, "elapsed_s": 2505.553956228774}
+{"step": 12000, "total": 30000, "temperature_K": 280.57137171881664, "minimum_A": 0.9589235901661128, "elapsed_s": 2700.2788663250394}
+{"step": 13000, "total": 30000, "temperature_K": 296.16298500800957, "minimum_A": 0.9635626745988997, "elapsed_s": 2894.254524709657}
+{"step": 14000, "total": 30000, "temperature_K": 301.41582205647865, "minimum_A": 0.953252732431641, "elapsed_s": 3089.725293677766}
+{"step": 15000, "total": 30000, "temperature_K": 300.18639239214383, "minimum_A": 0.9516683069126908, "elapsed_s": 3285.094971039798}
+{"step": 16000, "total": 30000, "temperature_K": 276.04486945628946, "minimum_A": 0.9599966751157443, "elapsed_s": 3481.885439836886}
+{"step": 17000, "total": 30000, "temperature_K": 255.72764921380738, "minimum_A": 0.9498456729084193, "elapsed_s": 3677.676521481015}
+{"step": 18000, "total": 30000, "temperature_K": 285.23941853768815, "minimum_A": 0.9504007416774117, "elapsed_s": 3874.134947378654}
+{"step": 19000, "total": 30000, "temperature_K": 284.863628908552, "minimum_A": 0.9523784851216781, "elapsed_s": 4068.5455999490805}
+{"step": 20000, "total": 30000, "temperature_K": 265.18223675936935, "minimum_A": 0.9555248311932437, "elapsed_s": 4258.020968464669}
+{"step": 21000, "total": 30000, "temperature_K": 279.98595575949054, "minimum_A": 0.9537395993983715, "elapsed_s": 4448.461653017905}
+{"step": 22000, "total": 30000, "temperature_K": 258.5838805281678, "minimum_A": 0.9258242402281587, "elapsed_s": 4670.33638768876}
+{"step": 23000, "total": 30000, "temperature_K": 314.7701926902506, "minimum_A": 0.9392993496385883, "elapsed_s": 4868.678046834655}
+{"step": 24000, "total": 30000, "temperature_K": 336.06998386373317, "minimum_A": 0.9470825369378785, "elapsed_s": 5063.1420603948645}
+{"step": 25000, "total": 30000, "temperature_K": 283.71722133562304, "minimum_A": 0.9336016395791816, "elapsed_s": 5257.660817417782}
+{"step": 26000, "total": 30000, "temperature_K": 287.8393241482199, "minimum_A": 0.9380467834931057, "elapsed_s": 5451.500370279886}
+{"step": 27000, "total": 30000, "temperature_K": 294.6331023166347, "minimum_A": 0.9434127766010759, "elapsed_s": 5645.784916963894}
+{"step": 28000, "total": 30000, "temperature_K": 252.43707852673663, "minimum_A": 0.9487222753768126, "elapsed_s": 5840.451504027937}
+{"step": 29000, "total": 30000, "temperature_K": 295.63804932404486, "minimum_A": 0.9487016885591509, "elapsed_s": 6036.109081455041}
+{"step": 30000, "total": 30000, "temperature_K": 268.08009112905756, "minimum_A": 0.935150862458977, "elapsed_s": 6231.367940376978}
+{"completed_steps": 30000, "requested_steps": 20000, "production_steps": 20000, "simulated_ps": 150.0, "simulated_ns": 0.15, "production_ps": 100.0, "production_ns": 0.1, "stable": true, "failure_reason": null, "elapsed_seconds": 6231.369023167063, "model_and_graph_seconds": 6087.470431897324, "ns_day_end_to_end": 2.0797997922795375, "production_ns_day": 1.386533194853025, "throughput_units": "ns/day; simulated fs converted to ns with 1e6", "checkpoint": "experiments/r3_dsrt_genuine_20261201/training/control_genuine/milestone_10000.pt", "checkpoint_sha256": "b3dcf0c74b7635ce5d44a7767e8737e9de705f6d4f1aea465bab3d06ea860cef", "execution_note": "genuine control 10k; val_04 f20000; 50 ps thermalization + 100 ps NVT"}

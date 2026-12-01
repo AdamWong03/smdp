@@ -1,0 +1,19 @@
+{
+  "completed_steps": 4000,
+  "requested_steps": 4000,
+  "production_steps": 4000,
+  "simulated_ps": 20.0,
+  "simulated_ns": 0.02,
+  "production_ps": 20.0,
+  "production_ns": 0.02,
+  "stable": true,
+  "failure_reason": null,
+  "elapsed_seconds": 887.2978081116453,
+  "model_and_graph_seconds": 867.6661369651556,
+  "ns_day_end_to_end": 1.9474859333615895,
+  "production_ns_day": 1.9474859333615895,
+  "throughput_units": "ns/day; simulated fs converted to ns with 1e6",
+  "checkpoint": "experiments/r3_dsrt_genuine_20261201/training/control_genuine/milestone_05000.pt",
+  "checkpoint_sha256": "2243fa473eabe3c56db839a8ac9757247047cf1572535ddf0e2c9b95927e35e6",
+  "execution_note": "genuine control 5k; val_04 f0; 20 ps NVT"
+}
