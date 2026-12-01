@@ -36,7 +36,9 @@ Original TRAIN metadata:
 | graph edges/shifts/edge vectors | exact |
 
 The raw files store 0.5 fs frames; the transition horizon is 10 frames = 5 fs,
-and midpoint is 5 frames = 2.5 fs.
+and midpoint is 5 frames = 2.5 fs. Neither construction path shifts the COM
+of the stored positions; both use the same cell/masses and rely on the model's
+conservation layer for momentum handling.
 
 ## 3. Original reconstructed graphs
 

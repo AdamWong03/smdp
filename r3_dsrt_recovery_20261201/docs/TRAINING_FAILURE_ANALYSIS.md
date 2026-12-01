@@ -82,10 +82,18 @@ genuine labels).
 
 Genuine/ordinary/tail mid-velocity NMSE medians are ~`0.424–0.432`; 90th
 percentiles ~`0.47–0.48`; 99th percentiles ~`0.51–0.52`. A small number of
-samples do not dominate. The largest-error samples are ordinary and tail
-states distributed across TRAIN trajectory 0 and multiple times, not one
-corrupted frame. Forward and reverse orientations are nearly identical
-(reverse NMSE within `~0.001` of forward).
+samples do not dominate. Examples of the largest genuine/extra errors:
+
+| group | index | trajectory | frame |
+|---|---:|---:|---:|
+| original genuine | 851 | 0 | 51,741 |
+| original genuine | 946 | 0 | 56,703 |
+| extra ordinary | 968 | 0 | 53,493 |
+| extra tail | 1,188 | 0 | 70,643 |
+
+These are different times and both ordinary/tail categories, not one corrupted
+frame. Forward and reverse orientations are nearly identical (reverse NMSE
+within `~0.001` of forward).
 
 Tail selection is therefore not the cause: ordinary, tail, forward and reverse
 groups all show the same genuine-vs-cached gap.
