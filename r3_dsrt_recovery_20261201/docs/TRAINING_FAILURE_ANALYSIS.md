@@ -172,9 +172,13 @@ H-dominated; it is not caused by tail selection or reverse augmentation.
 After correcting the original midpoint labels, all three short arms reduce the
 genuine midpoint loss from `0.413` to `0.00060–0.00067` within 1,000 updates,
 while endpoint position MAE returns to `0.000237–0.000253 Å` (init
-`0.000231 Å`). The endpoint is slightly below the initialization, not
-catastrophically degraded. The original DSRT training foundation is therefore
-restorable with corrected labels and the original clip 0.5, without any
-architecture modification.
+`0.000231 Å`). Endpoint velocity remains `~21–23%` above initialization at
+1,000 updates, so exact endpoint restoration is not yet established. The
+catastrophic shared degradation is removed and the midpoint target is
+restored; a longer controlled run would be required to match the initialization
+endpoint exactly.
 
-No full-length training campaign is authorized or run in this round.
+The original DSRT training foundation is therefore restorable in the sense
+that the failure has a concrete, correctable cause and corrected labels do not
+reproduce it. No full-length training campaign is authorized or run in this
+round.
