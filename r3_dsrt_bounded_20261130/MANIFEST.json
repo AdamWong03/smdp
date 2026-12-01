@@ -3,12 +3,12 @@
   "date": "2026-12-01",
   "files": {
     "BOUNDED_DSRT_DESIGN.md": {
-      "size_bytes": 6188,
-      "sha256": "69f328e5644560513dd40244e2e673b7f96523657e70ddfc3ea952c23fc81a3e"
+      "size_bytes": 6264,
+      "sha256": "0f94c9ceee430014ca380323c36675ac53d3c7f9fcc86fe87fbd09d67327e02f"
     },
     "TRAIN_CALIBRATION.md": {
-      "size_bytes": 2051,
-      "sha256": "bd1160fc4320ef63c0b62ccd4e365cd39f1763f676005c809d24afdaec3ebecc"
+      "size_bytes": 2106,
+      "sha256": "67fd9c1130a70a4660a43553d503e1432ce4ea6f7a71cbe8f7ab518a1a9f564c"
     },
     "DATA_PROVENANCE.md": {
       "size_bytes": 2179,
@@ -19,12 +19,12 @@
       "sha256": "ac5e27da8c97bd5304cf3c4ce498504063481558cde9e27fc5f67560a66eeb45"
     },
     "RESULTS.md": {
-      "size_bytes": 8271,
-      "sha256": "4f1a30394ca107510e739279f68da8b13bc604a95efdbe4af8cca027b2266b3a"
+      "size_bytes": 8581,
+      "sha256": "d801a68f852b2ada4873b443c7731a48a7106ab212520223bedc8cf93f86a1c9"
     },
     "GO_NO_GO.md": {
-      "size_bytes": 4368,
-      "sha256": "70f0acb898fafc0b33e2a021a2e7ddfa1223d203601465547af3e8dd80693aa9"
+      "size_bytes": 4542,
+      "sha256": "b13834ed26920fa44ab24446bcae48000454b212044d594a86d952b6d88fb902"
     },
     "SOURCE_DIFF.patch": {
       "size_bytes": 39115,
@@ -468,7 +468,7 @@
     },
     "LARGE_ARTIFACTS.json": {
       "size_bytes": 11482,
-      "sha256": "106e608015f46a8d20c659dd1393e621496de49acf5e9f07f3e5b8328d523f45"
+      "sha256": "a992f4e2a28376ce420b10ff22f177bfbca788558c32ebcb5c93e31c8dad3d52"
     }
   }
 }

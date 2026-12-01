@@ -47,6 +47,7 @@ endpoint accuracy under the expanded training protocol.
 ### NVT 20 ps
 
 - Dynamic 5k: translation/rotation/internal `0.212/0.502/7.042 eV` (f0);
+  this is excessive internal kinetic energy, not frozen internal motion;
   VDOS H/O `0.322/0.363`.
 - Dynamic 25k: `3.276/2.949/1.248 eV` (f0); O–H RDF RMSE `1.636`;
   VDOS `0.678/0.899`.
@@ -59,10 +60,11 @@ endpoint accuracy under the expanded training protocol.
 - 25k NVE f20000: unbounded `29.8 Å` → bounded `0.319 Å`.
 - 50k NVT f0: unbounded `2.78e16 Å` → bounded **`7.99e6 Å`**.
 
-The first two bounding effects are real. The 50k NVT failure still has a
-catastrophic dynamic contribution because the calibrated B ranges are broad
-and the upstream midpoint state is already extreme. Thresholds were not
-retuned against failure states.
+The first two bounding effects are real but do not establish physical
+accuracy. The 50k NVT failure still has a catastrophic dynamic contribution;
+the dynamic-disabled replay is also severely inaccurate (`16.3 Å`). The
+calibrated B ranges are broad and the upstream midpoint state is already
+extreme. Thresholds were not retuned against failure states.
 
 ## Attribution limit
 

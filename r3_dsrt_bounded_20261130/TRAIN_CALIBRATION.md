@@ -40,9 +40,10 @@ Each layer has 30 tensor-product paths × 64 weights.
   (`B=229.09`, raw max 190.91), followed by paths 8, 24, 26, and 17.
 - Block 4 paths 0–2 have exactly zero TRAIN activation and use the numerical
   floor `1e-6`.
-- The broad paths mean the first conservative bound still permits corrections
-  much larger than the typical `W0` (about 0.16). This is reported explicitly;
-  the thresholds were not retuned against VAL or failure states.
+- The broad paths mean the first conservative bound still permits a wide
+  residual range. Raw maximum residual weights and global mean base weights
+  are different statistics and are not compared as operator norms. Thresholds
+  were not retuned against VAL or failure states.
 
 ## Saturation during training
 

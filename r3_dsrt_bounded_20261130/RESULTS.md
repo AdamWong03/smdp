@@ -55,8 +55,10 @@ Full data: `tests/results.json`.
 | 25k NVE f20000 frame 946 | `29.8 Å` | `0.319 Å` | `0.257 Å` |
 | 50k NVT f0 frame 20077 | `2.78e16 Å` | **`7.99e6 Å`** | `16.3 Å` |
 
-The bounded model removes the worst 25k amplification but the 50k NVT failure
-still produces `~8e6 Å` one-step displacement. The upstream midpoint error is
+The bounded model reduces the worst 25k amplification but does not establish
+physical accuracy; the 50k NVT failure still produces `~8e6 Å` one-step
+displacement, and the dynamic-disabled 50k replay remains severely inaccurate
+(`16.3 Å` one-step displacement). The upstream midpoint error is
 already `1.93 Å` displacement / `0.617 Å/fs` velocity before the kernel. The
 archived 50k failure also has standardized relation absmax `4219`, block-3 raw
 `delta_W` absmax `612.5`, block-3 node RMS `349` after bounding, and block-4
@@ -92,7 +94,9 @@ Best endpoint by forward position MAE:
 | Control 25k | 0.0005486 | 1.182e-4 | 0.0009194 | 0.0407° |
 
 **Endpoint accuracy is not preserved.** Dynamic 5k is 24% worse in
-displacement than init; Dynamic 25k is about 2× worse. Control 5k is
+displacement than init; Dynamic 25k is about 2× worse. The combined validation
+loss and the endpoint loss are separate quantities; the former is dominated by
+the midpoint term on tail data. Control 5k is
 approximately tied in displacement but has worse velocity; Control 25k is
 substantially worse. The 25k fixed checkpoints are worse than 5k.
 
@@ -162,9 +166,10 @@ Both complete but are kinetically wrong:
 | O–H RDF RMSE | `1.636` | `1.633` | — |
 | H/O VDOS overlap | `0.678/0.899` | `0.678/0.913` | — |
 
-The 5k model freezes internal motion and collapses translation/rotation; the
-25k model overheats translation/rotation and freezes internal motion. Both
-complete numerically while being physically invalid. No 100 ps NVT run was
+The 5k model has excessive internal kinetic energy (~7 eV) with collapsed
+translation/rotation; the 25k model overheats translation/rotation and has
+too little internal kinetic energy. Both complete numerically while being
+physically invalid. No 100 ps NVT run was
 started because the 20 ps screen does not support viability.
 
 ## 9. Saturation and kernel statistics

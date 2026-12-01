@@ -85,8 +85,9 @@ Calibration file: `data/train_calibration.json`.
 | unusually broad paths | layer 3 max 229, driven by a raw TRAIN maximum of 190.9 |
 
 The broad per-path ranges are reported rather than hidden. The first version
-therefore bounds catastrophic tails but does not force the residual to be
-small relative to `W0`.
+therefore bounds catastrophic tails but leaves a wide residual range. Raw
+maximum residual weights and global mean base weights are not treated as
+equivalent operator norms.
 
 ## 5. Expanded TRAIN data
 
