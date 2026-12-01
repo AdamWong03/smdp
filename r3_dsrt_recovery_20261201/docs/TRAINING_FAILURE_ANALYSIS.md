@@ -105,18 +105,22 @@ See `OPTIMIZATION_CONFIG.md`.
 The bounded fine-tune used explicit `--clip 10.0`, `lr 0.001`, fresh Adam
 AMSGrad, all parameters. The original 50k training used clip `0.5`.
 
-At initialization, midpoint gradients are ~70–80× endpoint gradients on
-corrected original, new ordinary, new tail, and reverse-tail batches:
+At initialization, the **unweighted** midpoint gradient is ~70–80× the
+endpoint gradient on corrected original, new ordinary, new tail, and
+reverse-tail batches. After the 0.1 midpoint coefficient the effective ratio
+is **7–8×**:
 
 ```text
-grad_mid / grad_final ≈ 71–80
-mid loss ≈ 0.47–0.48
-final loss ≈ 5–7e-5
+grad_mid / grad_final (unweighted) ≈ 71–80
+weighted ratio ≈ 7–8
+mid loss ≈ 0.47–0.48; final loss ≈ 5–7e-5
+combined weighted gradient norm ≈ 0.029
 ```
 
-With clip 10 the midpoint gradient is not constrained. With clip 0.5 it is
-clipped, but still dominates. This is a secondary amplifier; the primary
-cause is the label mismatch.
+The initialization combined norm is below clip 0.5, so these measurements do
+not establish that clip 0.5 was activated. Clipping remains a possible
+secondary factor during training, but the primary cause is the label
+mismatch.
 
 ## 5. Controlled recovery
 

@@ -70,8 +70,9 @@ Measured on two-sample batches with the 50k Static checkpoint:
 | extra tail | `5.22e-5` | `0.4791` | `0.00390` | `0.3120` | `80.0` |
 | extra tail reverse | `5.43e-5` | `0.4793` | `0.00400` | `0.3207` | `80.1` |
 
-The midpoint gradient is ~70–80× the endpoint gradient on every group. With
-clip 10.0 it is not constrained at all; with clip 0.5 it is clipped but still
-dominates the update direction. This is consistent with the midpoint head being
-trained against a different label convention, not with a tail-specific
-outlier.
+The 70–80× ratio is **unweighted**. After the objective's midpoint coefficient
+of 0.1, the effective ratio is **7–8×**. The measured initialization gradient
+norms are `~0.004` (endpoint) and `~0.29` (midpoint); the combined weighted norm
+is only `~0.029`, well below clip 0.5. These initialization measurements do not
+establish that clip 0.5 was activated, and they do not by themselves identify
+clipping as the cause. The label mismatch remains the primary finding.
