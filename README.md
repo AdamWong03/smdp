@@ -523,3 +523,27 @@ included. See `r3_dsrt_upgrade_20261129/GO_NO_GO.md`,
 `r3_dsrt_upgrade_20261129/CONTINUATION_RESULTS.md`,
 `r3_dsrt_upgrade_20261129/ENGINEERING_FIXES.md`, and
 `r3_dsrt_upgrade_20261129/DYNAMIC_KERNEL_STABILITY.md`.
+
+## 13. Addendum 2026-12-01: bounded DSRT and expanded TRAIN coverage
+
+`r3_dsrt_bounded_20261130/` records the first bounded dynamic-kernel version:
+smooth identity-preserving saturation of the nine standardized relation
+features and all 30 dynamic weight paths per layer, calibrated only on the
+original TRAIN data with the frozen 50k checkpoint. The expanded TRAIN set
+adds 5,000 genuine transitions (2,500 ordinary, 2,500 tail-selected) from the
+existing TRAIN-only raw NVE trajectories, plus verified reverse-time labels.
+
+The frozen-bound model is exact on nominal TRAIN/VAL (`~1e-14`), but the first
+max-based calibration still allows catastrophic amplification on the archived
+50k NVT failure (`~8e6 Å` one-step displacement). The 25k bounded checkpoints
+still fail 20 ps NVE; dynamic 5k fails at 2.0–2.8 ps. NVT 20 ps completes but
+has collapsed translation/rotation (5k) or overheated translation/rotation
+(25k), with strongly wrong O–H RDF/VDOS. Endpoint accuracy also degrades:
+dynamic 5k best `0.000308 Å` vs init `0.000248 Å`; 25k `0.000497 Å`. The
+matched control 5k also loses `~12.7 eV` in 20 ps NVE, so the training
+distribution and kernel change are confounded.
+
+Decision: **NO-GO for the first bounded version**. No 100 ps NVT, 100k,
+Quartz, or 2.5 ns run. See `r3_dsrt_bounded_20261130/GO_NO_GO.md` and
+`r3_dsrt_bounded_20261130/RESULTS.md`. Branch:
+`research/dsrt-bounded-20261130`.

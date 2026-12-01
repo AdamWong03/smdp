@@ -1,0 +1,20 @@
+{
+  "trajectory_completed": false,
+  "physical_analysis_completed": true,
+  "analysis_failure_reason": {},
+  "common_duration_ps": 15.15,
+  "requested_tasks": [
+    "full_energy",
+    "motion"
+  ],
+  "task_status": {
+    "motion": {
+      "completed": true,
+      "failure_reason": null
+    },
+    "full_energy": {
+      "completed": true,
+      "failure_reason": null
+    }
+  }
+}

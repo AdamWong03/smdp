@@ -1,0 +1,52 @@
+{
+  "bounded_state_missing_keys": [
+    "relation_b",
+    "delta_b"
+  ],
+  "bounded_state_unexpected_keys": [],
+  "train_nominal_max_abs_normalized": 9.492406860545088e-15,
+  "val_nominal_max_abs_normalized": 8.326672684688674e-15,
+  "train_nominal_disp_max_A": 5.323518910940183e-16,
+  "train_nominal_vel_max_A_fs": 1.2218395762386861e-16,
+  "saturation_identity_inside": 0.0,
+  "saturation_bound": 8.0,
+  "saturation_bound_2b": 8.0,
+  "saturation_odd": 0.0,
+  "o3_disp_rms": 6.011484058708928e-08,
+  "o3_vel_rms": 7.5632379729136e-09,
+  "translation_max_abs": 2.6086524822499513e-06,
+  "pbc_reimage_max_abs": 8.193445921733655e-14,
+  "permutation_max_abs": 6.128431095930864e-14,
+  "zero_correction_max_abs": 1.3322676295501878e-15,
+  "gradient_finite": true,
+  "gradient_nonzero": 22,
+  "output_disp_absmax_normalized": 4.623538080379744,
+  "output_disp_absmax_A": 0.25929664381179124,
+  "output_vel_absmax_normalized": 3.561308501104162,
+  "output_vel_absmax_A_fs": 0.04584029881747473,
+  "output_disp_scale": 0.05608186616049121,
+  "output_vel_scale": 0.012871757333929992,
+  "cutoff_values": [
+    1.0,
+    0.13484689357567525,
+    2.576432045486854e-07,
+    0.0,
+    -0.0
+  ],
+  "relation_b": [
+    4.0,
+    4.0,
+    8.196565764361607,
+    8.493867065799751,
+    8.953230499572406,
+    8.555205992681515,
+    9.295904853292681,
+    78.4467301760088,
+    8.731312587871304
+  ],
+  "delta_b_shape": [
+    2,
+    30
+  ],
+  "status": "pass"
+}

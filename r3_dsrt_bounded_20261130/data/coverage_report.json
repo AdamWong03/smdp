@@ -1,0 +1,34 @@
+{
+  "n_existing": 5000,
+  "n_new": 5000,
+  "n_tail": 2500,
+  "n_ordinary": 2500,
+  "per_trajectory": {
+    "0": 1666,
+    "1": 1666,
+    "2": 1668
+  },
+  "min_frame_gap": 20,
+  "feature_mean": [
+    0.05603994555947372,
+    0.012252679136200751,
+    0.0539327187614195,
+    0.08577518907873109,
+    17.613227375897356,
+    0.04644937991150696
+  ],
+  "feature_std": [
+    0.005651442569688765,
+    0.0014338395612185498,
+    0.007620319586850708,
+    0.01040931042679211,
+    2.3073133733385007,
+    0.006144527090794929
+  ],
+  "tail_threshold": 2.0718512864146232,
+  "source_sha256": {
+    "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/raw_nve/train_01/trajectory.h5": "2a19bf978437c5d2a9bfd10e536faf3ab7af937e1bbc07d9899316d0a6028ac5",
+    "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/raw_nve/train_02/trajectory.h5": "6774bdeac9f7c248e188afdbba63b765599980f87e766fc030aef47bb385fb46",
+    "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/raw_nve/train_03/trajectory.h5": "407b22079d478cde1cb0ae3951581b07331ace93d97e4d2b41977e15e18bcd2c"
+  }
+}

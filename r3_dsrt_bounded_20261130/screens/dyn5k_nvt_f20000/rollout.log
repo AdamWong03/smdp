@@ -1,0 +1,6 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+{"step": 1000, "total": 4000, "temperature_K": 317.2035935488031, "minimum_A": 0.9202763737449051, "elapsed_s": 186.06585039990023}
+{"step": 2000, "total": 4000, "temperature_K": 279.4919727007875, "minimum_A": 0.9219114803257309, "elapsed_s": 369.4632271719165}
+{"step": 3000, "total": 4000, "temperature_K": 318.6413693192515, "minimum_A": 0.9135850944182071, "elapsed_s": 553.9871640349738}
+{"step": 4000, "total": 4000, "temperature_K": 329.0471302261172, "minimum_A": 0.9181923905517939, "elapsed_s": 737.071040103212}
+{"completed_steps": 4000, "requested_steps": 4000, "production_steps": 4000, "simulated_ps": 20.0, "simulated_ns": 0.02, "production_ps": 20.0, "production_ns": 0.02, "stable": true, "failure_reason": null, "elapsed_seconds": 737.0718804090284, "model_and_graph_seconds": 718.9661739245057, "ns_day_end_to_end": 2.3444117811699305, "production_ns_day": 2.3444117811699305, "throughput_units": "ns/day; simulated fs converted to ns with 1e6", "checkpoint": "experiments/r3_dsrt_bounded_20261130/training/dynamic_bounded/milestone_05000.pt", "checkpoint_sha256": "665a89150fa27d6f1070efadf6d15f36c73cc443b24e97ba23136963c66d5c8a", "execution_note": "bounded dynamic 5k; val_04 f20000; 20 ps NVT"}

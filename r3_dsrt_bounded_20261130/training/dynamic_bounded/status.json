@@ -1,0 +1,27 @@
+{
+  "state": "completed",
+  "mode": "dynamic",
+  "updates": 25000,
+  "best_val": 0.009185459887527128,
+  "best_endpoint": 0.00023076389514458743,
+  "final_val": {
+    "loss": 0.011645643809846352,
+    "final_loss": 7.85328298262937e-05,
+    "midpoint_loss": 0.11567110980020062,
+    "position_MAE_A": 0.00034097554945907593,
+    "velocity_MAE_A_fs": 8.381481970012053e-05,
+    "forward_loss": 0.011647207889532513,
+    "reverse_loss": 0.011644079730160191,
+    "forward_position_MAE_A": 0.000341289202526505,
+    "reverse_position_MAE_A": 0.00034066189639164686,
+    "forward_velocity_MAE_A_fs": 8.379778669952108e-05,
+    "reverse_velocity_MAE_A_fs": 8.383185270071999e-05,
+    "samples": 2500
+  },
+  "elapsed_seconds": 34367.91962313652,
+  "checkpoint_missing_keys": [
+    "relation_b",
+    "delta_b"
+  ],
+  "init_checkpoint": "experiments/r3_dsrt_upgrade_20261129/training/random_dynamic/milestone_50000.pt"
+}
