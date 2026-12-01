@@ -1,0 +1,24 @@
+{
+  "train": {
+    "split": "train",
+    "n": 5000,
+    "cached_mid_is_average": true,
+    "cached_vs_genuine_mid_pos_max": 0.11025500297546387,
+    "cached_vs_genuine_mid_pos_rmse": 0.013380647213445621,
+    "cached_vs_genuine_mid_vel_max": 0.07697913516312838,
+    "cached_vs_genuine_mid_vel_rmse": 0.008349265144270847,
+    "output": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_dsrt_recovery_20261201/data/train_genuine_mid.pt",
+    "output_sha256": "90b106b7b4d336f2d7eefbd842001a17907c999a4e5ad13c7d1cc6735852bbbd"
+  },
+  "val": {
+    "split": "val",
+    "n": 1250,
+    "cached_mid_is_average": true,
+    "cached_vs_genuine_mid_pos_max": 0.10500526428222656,
+    "cached_vs_genuine_mid_pos_rmse": 0.012649678972177572,
+    "cached_vs_genuine_mid_vel_max": 0.06862042099237442,
+    "cached_vs_genuine_mid_vel_rmse": 0.007832031424345184,
+    "output": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_dsrt_recovery_20261201/data/val_genuine_mid.pt",
+    "output_sha256": "26129808b371a8bbc9a2e27cfccf50ca5e6f0884af1874e88619a4709e32de01"
+  }
+}

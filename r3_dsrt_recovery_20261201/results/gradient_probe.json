@@ -1,0 +1,30 @@
+{
+  "corrected_original": {
+    "final_loss": 5.61073598095263e-05,
+    "mid_loss": 0.468284368603905,
+    "grad_final_norm": 0.004025541408801738,
+    "grad_mid_norm": 0.29022538925157887,
+    "ratio_mid_final": 72.09598903069507
+  },
+  "extra_ordinary": {
+    "final_loss": 6.907251217427339e-05,
+    "mid_loss": 0.48103291742537635,
+    "grad_final_norm": 0.004103256627269797,
+    "grad_mid_norm": 0.29164150911728715,
+    "ratio_mid_final": 71.07562007676279
+  },
+  "extra_tail": {
+    "final_loss": 5.2184378592227e-05,
+    "mid_loss": 0.47908726465001905,
+    "grad_final_norm": 0.0039010092482612536,
+    "grad_mid_norm": 0.31199964306202876,
+    "ratio_mid_final": 79.97921132873303
+  },
+  "extra_tail_reverse": {
+    "final_loss": 5.4270558559851157e-05,
+    "mid_loss": 0.47934619771128867,
+    "grad_final_norm": 0.004001833604458067,
+    "grad_mid_norm": 0.32065795762444543,
+    "ratio_mid_final": 80.12775875219563
+  }
+}

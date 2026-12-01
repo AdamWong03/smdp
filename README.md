@@ -547,3 +547,21 @@ Decision: **NO-GO for the first bounded version**. No 100 ps NVT, 100k,
 Quartz, or 2.5 ns run. See `r3_dsrt_bounded_20261130/GO_NO_GO.md` and
 `r3_dsrt_bounded_20261130/RESULTS.md`. Branch:
 `research/dsrt-bounded-20261130`.
+
+## 14. Addendum 2026-12-01: DSRT recovery audit and corrected midpoint labels
+
+`r3_dsrt_recovery_20261201/` resolves the shared midpoint degradation found in the
+bounded experiment. The original cached TRAIN/VAL/TEST midpoint labels are exact
+linear interpolations `(q0+qh)/2` and `(v0+vh)/2`; the expanded samples use genuine
+raw 2.5 fs states. Source-chain reconstruction confirms all other fields are exact.
+Frozen 50k models have midpoint-velocity NMSE `0.00049` on cached labels but `0.43`
+on genuine labels, while final endpoint error is unchanged. The failure is systematic,
+H-dominated, and independent of forward/reverse orientation and ordinary/tail group.
+
+Three 1,000-update recovery arms from the preserved 50k Static checkpoint, using
+corrected genuine midpoint labels, lr 0.001 and clip 0.5, reduce genuine midpoint loss
+from `0.413` to `0.00060–0.00067`; endpoint position MAE returns to
+`0.000237–0.000253 Å` (init `0.000231 Å`). The original DSRT foundation is restorable
+with corrected labels; no architecture change or full training campaign was run.
+See `r3_dsrt_recovery_20261201/docs/TRAINING_FAILURE_ANALYSIS.md` and
+`r3_dsrt_recovery_20261201/docs/DATA_CONSISTENCY_AUDIT.md`.
