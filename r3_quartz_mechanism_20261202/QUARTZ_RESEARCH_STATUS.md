@@ -64,3 +64,8 @@ Matched Full/Current-Only:
 The final mechanism decision is in `QUARTZ_MECHANISM_RESULTS.md` and
 `QUARTZ_GO_NO_GO.md`: modest prediction advantage for Full, mixed physical
 evidence, no validated methodological claim.
+
+Evaluation completed: independent test endpoint, 30/60/120/240 fs autonomous
+prediction, two-start 20 ps and 100 ps NVE, two-start 100 ps NVT, and 15 ns NVT
+on val07. Current-Only 15 ns used the GPU2 run (the GPU3 partial was terminated
+and is not used).
