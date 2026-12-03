@@ -1,0 +1,43 @@
+{
+  "samples": 999,
+  "checkpoint": "experiments/r3_quartz_mechanism_20261202/current_only/best.pt",
+  "selected_epoch": 399,
+  "batch_size": 8,
+  "elapsed_seconds": 282.29773332411423,
+  "model_seconds": 23.838744338601828,
+  "neighbor_graph_seconds": 258.17923737177625,
+  "horizons": {
+    "1": {
+      "time_fs": 30.0,
+      "position_RMSE_A": 0.0018329342234926407,
+      "position_MAE_A": 0.0014543651868110647,
+      "velocity_RMSE_A_fs": 0.00012347378666032987,
+      "velocity_MAE_A_fs": 9.780954061096463e-05,
+      "temperature_RMSE_K": 0.9845784884538554
+    },
+    "2": {
+      "time_fs": 60.0,
+      "position_RMSE_A": 0.004090915632317263,
+      "position_MAE_A": 0.0032179957656314445,
+      "velocity_RMSE_A_fs": 0.00019283449703935663,
+      "velocity_MAE_A_fs": 0.00015286505626220921,
+      "temperature_RMSE_K": 1.7092028316922536
+    },
+    "4": {
+      "time_fs": 120.0,
+      "position_RMSE_A": 0.009113023021240514,
+      "position_MAE_A": 0.007105986899931867,
+      "velocity_RMSE_A_fs": 0.000306113129908938,
+      "velocity_MAE_A_fs": 0.0002424147050959976,
+      "temperature_RMSE_K": 2.5904145089492108
+    },
+    "8": {
+      "time_fs": 240.0,
+      "position_RMSE_A": 0.019894023302660994,
+      "position_MAE_A": 0.01494743738196556,
+      "velocity_RMSE_A_fs": 0.00051239660979779,
+      "velocity_MAE_A_fs": 0.0004041425968877566,
+      "temperature_RMSE_K": 4.296485666656483
+    }
+  }
+}

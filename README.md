@@ -589,3 +589,23 @@ Conclusion: genuine midpoint labels fix the learning/target defect but not auton
 physical viability. No architecture change, bounded V2, extra loss, dataset expansion,
 100k, or 2.5 ns run. See `r3_dsrt_genuine_20261201/docs/GENUINE_RESULTS.md` and
 `GO_NO_GO.md`.
+
+## 16. Addendum 2026-12-03: Quartz Full vs Current-Only mechanism comparison
+
+`r3_quartz_mechanism_20261202/` contains the single authorized matched Quartz
+Current-Only control, initialized/trained with the exact Full config except
+`model.relation_conditioning="current_only"` (2,357,616 parameters, seed 20261102,
+250,000 updates, same cache/splits, mass-weighted endpoint supervision).
+
+Test endpoint: Full pos/vel RMSE `0.0017764 Å / 0.00012088 Å/fs`; Current-Only
+`0.0018330 / 0.00012347`. Full's position advantage grows from 3.2% at 30 fs to
+9.3% at 240 fs in matched autonomous prediction. Physical results are mixed:
+Full is better in 100 ps/15 ns NVT RDF and most VDOS/VACF; Current-Only has lower
+NVE energy drift on val08 but worse structure on val07. Both are stable at 300 K
+for 16.5 ns. No consistent efficiency advantage was measured.
+
+Decision: **NO-GO for claiming predicted-future relations as a validated
+methodological contribution** from this single-seed comparison. Full has a
+modest prediction advantage; physical evidence is mixed. See
+`r3_quartz_mechanism_20261202/QUARTZ_MECHANISM_RESULTS.md` and
+`QUARTZ_GO_NO_GO.md`. Branch: `research/quartz-mechanism-20261202`.

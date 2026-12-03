@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "failure_reason": null,
+  "metrics": {
+    "VDOS": {
+      "macro_30fs": {
+        "nyquist_THz": 16.666666666666668,
+        "elements": {
+          "8": {
+            "overlap": 0.9520998098014304,
+            "block_overlap": {
+              "mean": 0.9440952369996559,
+              "std": 0.014064009544683644,
+              "variance": 0.00019779636447295263,
+              "block_mean_std": 0.014064009544683644,
+              "blocks": 6
+            },
+            "reference_split_half_overlap": 0.9846282605100498
+          },
+          "14": {
+            "overlap": 0.9574398200380418,
+            "block_overlap": {
+              "mean": 0.9405702536842254,
+              "std": 0.010907498834781528,
+              "variance": 0.0001189735308307604,
+              "block_mean_std": 0.010907498834781528,
+              "blocks": 6
+            },
+            "reference_split_half_overlap": 0.9830770565001763
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 0.6045830878429115
+}

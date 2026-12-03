@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "failure_reason": null,
+  "metrics": {
+    "RDF": {
+      "14-8": {
+        "RMSE": 0.16330764607286205,
+        "peak_position_A": {
+          "SMDP": 1.6033405657411766,
+          "reference": 1.6033405657411766,
+          "difference": 0.0
+        },
+        "peak_height": {
+          "SMDP": 33.04086042026832,
+          "reference": 34.829309785308794,
+          "difference": -1.7884493650404778
+        },
+        "block_curve_RMSE": {
+          "mean": 0.17950366144852087,
+          "std": 0.022653864580890654,
+          "variance": 0.0005131975804493321,
+          "block_mean_std": 0.022653864580890654,
+          "blocks": 8
+        }
+      },
+      "8-8": {
+        "RMSE": 0.027819639272680514,
+        "peak_position_A": {
+          "SMDP": 2.6009746955356867,
+          "reference": 2.6009746955356867,
+          "difference": 0.0
+        },
+        "peak_height": {
+          "SMDP": 9.213341806602596,
+          "reference": 9.181410932317672,
+          "difference": 0.03193087428492447
+        },
+        "block_curve_RMSE": {
+          "mean": 0.05389457989026222,
+          "std": 0.005354664278976121,
+          "variance": 2.8672429540542864e-05,
+          "block_mean_std": 0.005354664278976121,
+          "blocks": 8
+        }
+      }
+    }
+  },
+  "elapsed_s": 13.904280031099916
+}

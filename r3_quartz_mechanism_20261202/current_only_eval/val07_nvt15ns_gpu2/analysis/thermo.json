@@ -1,0 +1,87 @@
+{
+  "completed": true,
+  "failure_reason": null,
+  "metrics": {
+    "temperature_K": {
+      "SMDP": {
+        "mean": 300.3811354862491,
+        "std": 19.800487567534766,
+        "variance": 392.0593079120988,
+        "block_mean_std": 1.1569444057158493,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": 299.44793851697665,
+        "std": 19.11687703636057,
+        "variance": 365.4549876233301,
+        "block_mean_std": 0.7046432336726863,
+        "blocks": 8
+      },
+      "mean_difference": 0.9331969692724442,
+      "wasserstein": 1.3172700770305747
+    },
+    "kinetic_energy_eV": {
+      "SMDP": {
+        "mean": 6.251189705604018,
+        "std": 0.4120651712956187,
+        "variance": 0.1697977053948876,
+        "block_mean_std": 0.02407700785623468,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": 6.231769074284501,
+        "std": 0.3978386483543528,
+        "variance": 0.15827559012441839,
+        "block_mean_std": 0.014664231564767876,
+        "blocks": 8
+      },
+      "mean_difference": 0.01942063131951688,
+      "wasserstein": 0.027413522928808224
+    },
+    "element_kinetic_energy_eV": {
+      "8": {
+        "SMDP": {
+          "mean": 4.228082262464428,
+          "std": 0.3338430006919369,
+          "variance": 0.11145114911099657,
+          "block_mean_std": 0.017451749217692478,
+          "blocks": 8
+        },
+        "reference": {
+          "mean": 4.158416303432151,
+          "std": 0.32783910011527906,
+          "variance": 0.10747847556439598,
+          "block_mean_std": 0.016021398011334047,
+          "blocks": 8
+        },
+        "mean_difference": 0.06966595903227635,
+        "wasserstein": 0.06990534295427883
+      },
+      "14": {
+        "SMDP": {
+          "mean": 2.023107443139591,
+          "std": 0.2326247267759638,
+          "variance": 0.054114263507591805,
+          "block_mean_std": 0.011128004546851103,
+          "blocks": 8
+        },
+        "reference": {
+          "mean": 2.07335277085235,
+          "std": 0.23241394363992413,
+          "variance": 0.05401624119826183,
+          "block_mean_std": 0.011542762371182933,
+          "blocks": 8
+        },
+        "mean_difference": -0.050245327712759025,
+        "wasserstein": 0.05042386277160125
+      }
+    },
+    "segment_join_derivative_RMS_A_fs": {
+      "available": false,
+      "reason": "endpoint-only model has no dense segment derivative"
+    },
+    "minimum_distance_A": 1.443760633468628,
+    "thermodynamic_sampling": "2000 uniform production frames, matching R1"
+  },
+  "elapsed_s": 0.09790284978225827
+}

@@ -1,0 +1,108 @@
+{
+  "experiment": "r3_quartz_mechanism_20261202",
+  "created": "2026-12-03T00:23:51.753011+00:00",
+  "checkpoints": {
+    "full_best.pt": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/quartz30/best.pt",
+      "size_bytes": 37936309,
+      "sha256": "58b7e7b544b4149e9fdd43a7793442bbb8b6bb9946d468b2ca618d1166615166"
+    },
+    "current_only_best.pt": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only/best.pt",
+      "size_bytes": 37936373,
+      "sha256": "138b77d96507614817180f9859987474be334053a193fbd44d07aae77487c8c7"
+    }
+  },
+  "trajectories": {
+    "full_eval/val07_nve100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val07_nve100ps/trajectory.h5",
+      "size_bytes": 13619862,
+      "sha256": "9baccaaae1a62171dd179dd31113b6758cb42ae4eca7708c5110779ec80579aa",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val07_nve100ps/trajectory.summary.json"
+    },
+    "full_eval/val07_nvt100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val07_nvt100ps/trajectory.h5",
+      "size_bytes": 20209535,
+      "sha256": "e1de066b762eb9528b9b83b5abaf1785888c0ad66517a43c681ff54f5d482108",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val07_nvt100ps/trajectory.summary.json"
+    },
+    "full_eval/val08_nve100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val08_nve100ps/trajectory.h5",
+      "size_bytes": 13619861,
+      "sha256": "32e1ad4529db31358bcd1908f22821464fc6715a101794329be8f4e577540c69",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val08_nve100ps/trajectory.summary.json"
+    },
+    "full_eval/val08_nve20ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val08_nve20ps/trajectory.h5",
+      "size_bytes": 2673154,
+      "sha256": "4b82a4da4263fa34975140b49815a40564ce6b638e1740fb8f0082c580165d62",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val08_nve20ps/trajectory.summary.json"
+    },
+    "full_eval/val08_nvt100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val08_nvt100ps/trajectory.h5",
+      "size_bytes": 20209539,
+      "sha256": "78080fb25f19462c3fed6bcd3c440085192990b9584f56c54d4c5fc7e10258b8",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/full_eval/val08_nvt100ps/trajectory.summary.json"
+    },
+    "current_only_eval/val07_nve100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val07_nve100ps/trajectory.h5",
+      "size_bytes": 13619864,
+      "sha256": "8a10c5b5f41a69dc2f06d405568cf5eeb9a328a3fd8674db937034e73c9c365a",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val07_nve100ps/trajectory.summary.json"
+    },
+    "current_only_eval/val07_nve20ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val07_nve20ps/trajectory.h5",
+      "size_bytes": 2673174,
+      "sha256": "4c7eec3b43267a68ff5ce8ccfeff418dfaeb84c74742fd9b4c1247d3578aa943",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val07_nve20ps/trajectory.summary.json"
+    },
+    "current_only_eval/val07_nvt100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val07_nvt100ps/trajectory.h5",
+      "size_bytes": 20209474,
+      "sha256": "0dcc5c62e6e7ef953c47528c3e52ac5fd86eb31e36626e31f7d399ae1dc27d7d",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val07_nvt100ps/trajectory.summary.json"
+    },
+    "current_only_eval/val07_nvt15ns_gpu2/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val07_nvt15ns_gpu2/trajectory.h5",
+      "size_bytes": 2180397286,
+      "sha256": "9578350b1ed112c306945b9d0f5629597d454ba706db364f0d76ce99c556e5f8",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val07_nvt15ns_gpu2/trajectory.summary.json"
+    },
+    "current_only_eval/val08_nve100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val08_nve100ps/trajectory.h5",
+      "size_bytes": 13619810,
+      "sha256": "4c80dc710686b7763f71c855eaea08403e05d0f69e4bed68c6f97b9cb70fbf6b",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val08_nve100ps/trajectory.summary.json"
+    },
+    "current_only_eval/val08_nve20ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val08_nve20ps/trajectory.h5",
+      "size_bytes": 2673130,
+      "sha256": "6316179d344544aa5743f95538b982aa7ed5a12ab0beea0ce55ab9d3b4ecc77b",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val08_nve20ps/trajectory.summary.json"
+    },
+    "current_only_eval/val08_nvt100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val08_nvt100ps/trajectory.h5",
+      "size_bytes": 20209492,
+      "sha256": "f59c4fbcc60ea1dc6721229cde19fc03f30677b2279577c398031e911ce69d3e",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/current_only_eval/val08_nvt100ps/trajectory.summary.json"
+    },
+    "timing/full_nve20ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/full_nve20ps/trajectory.h5",
+      "size_bytes": 2673161,
+      "sha256": "33d7cd805c8aa9557bfeb8bae18f04b56362d1910557e90e833a857f7f45c5fd",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/full_nve20ps/trajectory.summary.json"
+    },
+    "timing/full_nvt100ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/full_nvt100ps/trajectory.h5",
+      "size_bytes": 20209463,
+      "sha256": "692bf291c2241b29985b4a648fab234e2cf638048ee5bc42aba85597b393dc47",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/full_nvt100ps/trajectory.summary.json"
+    },
+    "full_historical_15ns/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/final/quartz/best_nvt15ns/trajectory.h5",
+      "size_bytes": 2180881288,
+      "sha256": "f32cb4c214ac7ecbc3fb4377418584c8850c6140c39133dcddb3b08deadefd0a",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/final/quartz/best_nvt15ns/trajectory.summary.json"
+    }
+  }
+}

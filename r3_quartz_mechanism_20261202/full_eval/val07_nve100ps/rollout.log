@@ -1,0 +1,4 @@
+{"step": 1000, "total": 3333, "temperature_K": 310.8210914832927, "minimum_A": 1.5203689336776733, "elapsed_s": 29.669323365669698}
+{"step": 2000, "total": 3333, "temperature_K": 311.1775661071662, "minimum_A": 1.5394519567489624, "elapsed_s": 64.67068174201995}
+{"step": 3000, "total": 3333, "temperature_K": 296.09157041775205, "minimum_A": 1.5308046340942383, "elapsed_s": 86.03619943186641}
+{"completed_steps": 3333, "production_steps": 3333, "simulated_ps": 99.99, "stable": true, "failure_reason": null, "elapsed_seconds": 92.22465681796893, "model_and_graph_seconds": 83.86651945160702, "ns_day_end_to_end": 93.67490536778838, "peak_cuda_bytes": 57619456, "hardware": "NVIDIA L40S", "parameters": 2357616, "selected_epoch": 399, "checkpoint_sha256": "58b7e7b544b4149e9fdd43a7793442bbb8b6bb9946d468b2ca618d1166615166", "execution_note": "Full; val_07 f0; 100 ps NVE; matched mechanism"}

@@ -1,0 +1,6 @@
+{"step": 1000, "total": 5000, "temperature_K": 289.8105790625932, "minimum_A": 1.5190283060073853, "elapsed_s": 66.84778623608872}
+{"step": 2000, "total": 5000, "temperature_K": 279.8762936825227, "minimum_A": 1.532585620880127, "elapsed_s": 131.2480716709979}
+{"step": 3000, "total": 5000, "temperature_K": 285.9105661499102, "minimum_A": 1.5102207660675049, "elapsed_s": 195.5352178378962}
+{"step": 4000, "total": 5000, "temperature_K": 322.2432550292885, "minimum_A": 1.511391043663025, "elapsed_s": 260.6603041938506}
+{"step": 5000, "total": 5000, "temperature_K": 332.80743182850637, "minimum_A": 1.5316174030303955, "elapsed_s": 324.1106032868847}
+{"completed_steps": 5000, "production_steps": 3333, "simulated_ps": 150.0, "stable": true, "failure_reason": null, "elapsed_seconds": 324.1106874770485, "model_and_graph_seconds": 308.6779430480674, "ns_day_end_to_end": 39.98633954617046, "peak_cuda_bytes": 82041344, "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "parameters": 2357616, "selected_epoch": 399, "checkpoint_sha256": "138b77d96507614817180f9859987474be334053a193fbd44d07aae77487c8c7", "execution_note": "Current-Only; val_07 f0; 50 ps thermalization + 100 ps NVT"}

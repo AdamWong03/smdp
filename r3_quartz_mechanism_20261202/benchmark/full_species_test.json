@@ -1,0 +1,17 @@
+{
+  "run": "experiments/r3_opt_mass_20261127/quartz30",
+  "checkpoint": "experiments/r3_opt_mass_20261127/quartz30/best.pt",
+  "split": "test",
+  "elements": {
+    "8": {
+      "position_RMSE_A": 0.0018646031385287642,
+      "velocity_RMSE_A_fs": 0.00012853933731094003,
+      "atoms": 108000
+    },
+    "14": {
+      "position_RMSE_A": 0.0015823859721422195,
+      "velocity_RMSE_A_fs": 0.00010381954052718356,
+      "atoms": 54000
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"step": 1000, "total": 3333, "temperature_K": 295.92098435725853, "minimum_A": 1.4969277381896973, "elapsed_s": 35.31382521893829}
+{"step": 2000, "total": 3333, "temperature_K": 322.55305580350233, "minimum_A": 1.5254936218261719, "elapsed_s": 68.90260678296909}
+{"step": 3000, "total": 3333, "temperature_K": 323.5469627655009, "minimum_A": 1.5021032094955444, "elapsed_s": 103.89265683898702}
+{"completed_steps": 3333, "production_steps": 3333, "simulated_ps": 99.99, "stable": true, "failure_reason": null, "elapsed_seconds": 116.1677334192209, "model_and_graph_seconds": 107.39599441550672, "ns_day_end_to_end": 74.36777619499104, "peak_cuda_bytes": 81949184, "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "parameters": 2357616, "selected_epoch": 399, "checkpoint_sha256": "58b7e7b544b4149e9fdd43a7793442bbb8b6bb9946d468b2ca618d1166615166", "execution_note": "Full; val_08 f0; 100 ps NVE; matched mechanism"}

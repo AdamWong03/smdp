@@ -1,0 +1,6 @@
+{"step": 1000, "total": 5000, "temperature_K": 296.2089145548603, "minimum_A": 1.522619366645813, "elapsed_s": 12.746693553868681}
+{"step": 2000, "total": 5000, "temperature_K": 301.81936680297525, "minimum_A": 1.5375341176986694, "elapsed_s": 29.39676933316514}
+{"step": 3000, "total": 5000, "temperature_K": 279.62203273241107, "minimum_A": 1.5176054239273071, "elapsed_s": 47.21621555974707}
+{"step": 4000, "total": 5000, "temperature_K": 327.5616595848591, "minimum_A": 1.5145536661148071, "elapsed_s": 58.37610693881288}
+{"step": 5000, "total": 5000, "temperature_K": 324.3774487256844, "minimum_A": 1.5241813659667969, "elapsed_s": 69.04419521894306}
+{"completed_steps": 5000, "production_steps": 3333, "simulated_ps": 150.0, "stable": true, "failure_reason": null, "elapsed_seconds": 69.04427991481498, "model_and_graph_seconds": 56.596635141409934, "ns_day_end_to_end": 187.70562914103397, "peak_cuda_bytes": 57524736, "hardware": "NVIDIA L40S", "parameters": 2357616, "selected_epoch": 399, "checkpoint_sha256": "58b7e7b544b4149e9fdd43a7793442bbb8b6bb9946d468b2ca618d1166615166", "execution_note": "Full; val_07 f0; 50 ps thermalization + 100 ps NVT"}

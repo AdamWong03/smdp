@@ -1,0 +1,162 @@
+{
+  "completed": true,
+  "failure_reason": null,
+  "metrics": {
+    "potential_energy_eV": {
+      "SMDP": {
+        "mean": -3135.8343470623176,
+        "std": 0.3009397913662294,
+        "variance": 0.09056475802754967,
+        "block_mean_std": 0.09975862198953257,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": -3135.9110937986457,
+        "std": 0.2878002580278222,
+        "variance": 0.08282898852088105,
+        "block_mean_std": 0.027493550664496613,
+        "blocks": 8
+      },
+      "mean_difference": 0.07674673632800477,
+      "wasserstein": 0.07730748914929686
+    },
+    "energy_evaluation": "Unchanged raw BKS buck/coul-dsf energy; offline only",
+    "total_energy_drift_meV_atom_ps": {
+      "SMDP": 0.059842752961979495,
+      "reference": 3.1244146576678625e-05
+    },
+    "energy_change_eV": {
+      "SMDP": 0.10082549256776474,
+      "reference": -0.0028542430090965354
+    },
+    "nve_windows": [
+      {
+        "start_ps": 0,
+        "end_ps": 1,
+        "samples": 34,
+        "endpoint_convention": "interpolated between identical sampled energy frames",
+        "SMDP": {
+          "KE": {
+            "mean_eV": 5.923100377667566,
+            "change_eV": 0.3050176009025476,
+            "mean_change_from_initial_eV": -0.11999547194994976
+          },
+          "PE": {
+            "mean_eV": -3135.8700941737643,
+            "change_eV": -0.4074373165249199,
+            "mean_change_from_initial_eV": 0.0333995753103275
+          },
+          "total": {
+            "mean_eV": -3129.9469937960966,
+            "change_eV": -0.10241971562254548,
+            "mean_change_from_initial_eV": -0.08659589663975834
+          },
+          "temperature_K": 284.61584127703276
+        },
+        "reference": {
+          "KE": {
+            "mean_eV": 5.962754316311589,
+            "change_eV": 0.24182230260609217,
+            "mean_change_from_initial_eV": -0.08034153330592772
+          },
+          "PE": {
+            "mean_eV": -3135.8230469929977,
+            "change_eV": -0.2441402926556293,
+            "mean_change_from_initial_eV": 0.08044675607623182
+          },
+          "total": {
+            "mean_eV": -3129.860292676686,
+            "change_eV": -0.002317990049959917,
+            "mean_change_from_initial_eV": 0.00010522277014334737
+          },
+          "temperature_K": 286.52128578877347
+        }
+      },
+      {
+        "start_ps": 1,
+        "end_ps": 5,
+        "samples": 133,
+        "endpoint_convention": "interpolated between identical sampled energy frames",
+        "SMDP": {
+          "KE": {
+            "mean_eV": 6.025049490430196,
+            "change_eV": -0.29386264973444653,
+            "mean_change_from_initial_eV": -0.018046359187319293
+          },
+          "PE": {
+            "mean_eV": -3135.952800936658,
+            "change_eV": 0.2536883349630443,
+            "mean_change_from_initial_eV": -0.049307187583744416
+          },
+          "total": {
+            "mean_eV": -3129.927751446228,
+            "change_eV": -0.040174314771320496,
+            "mean_change_from_initial_eV": -0.0673535467711949
+          },
+          "temperature_K": 289.5146832088336
+        },
+        "reference": {
+          "KE": {
+            "mean_eV": 6.078573148030086,
+            "change_eV": -0.26555057478574806,
+            "mean_change_from_initial_eV": 0.03547729841257023
+          },
+          "PE": {
+            "mean_eV": -3135.9405414010885,
+            "change_eV": 0.2672650358381361,
+            "mean_change_from_initial_eV": -0.037047652013965614
+          },
+          "total": {
+            "mean_eV": -3129.861968253058,
+            "change_eV": 0.0017144610524155723,
+            "mean_change_from_initial_eV": -0.0015703536015396658
+          },
+          "temperature_K": 292.08659316556054
+        }
+      },
+      {
+        "start_ps": 5,
+        "end_ps": 20,
+        "samples": 500,
+        "endpoint_convention": "interpolated between identical sampled energy frames",
+        "SMDP": {
+          "KE": {
+            "mean_eV": 6.154544514691813,
+            "change_eV": 0.030758938791842994,
+            "mean_change_from_initial_eV": 0.11144866507429674
+          },
+          "PE": {
+            "mean_eV": -3135.800046439912,
+            "change_eV": 0.2149277785861159,
+            "mean_change_from_initial_eV": 0.10344730916135904
+          },
+          "total": {
+            "mean_eV": -3129.6455019252207,
+            "change_eV": 0.24568671737779368,
+            "mean_change_from_initial_eV": 0.21489597423551005
+          },
+          "temperature_K": 295.73715673137804
+        },
+        "reference": {
+          "KE": {
+            "mean_eV": 6.047970224509696,
+            "change_eV": 0.22830866744749745,
+            "mean_change_from_initial_eV": 0.00487437489217937
+          },
+          "PE": {
+            "mean_eV": -3135.9090429656767,
+            "change_eV": -0.2304193474242311,
+            "mean_change_from_initial_eV": -0.005549216602522392
+          },
+          "total": {
+            "mean_eV": -3129.8610727411665,
+            "change_eV": -0.0021106799763401796,
+            "mean_change_from_initial_eV": -0.0006748417104890904
+          },
+          "temperature_K": 290.6160665379631
+        }
+      }
+    ]
+  },
+  "elapsed_s": 14.71427683904767
+}

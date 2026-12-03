@@ -1,0 +1,22 @@
+{
+  "candidate": "experiments/r3_quartz_mechanism_20261202/full_eval/val07_nvt100ps/trajectory.h5",
+  "reference": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/quartz/physical_reference/nvt_15ns/production.h5",
+  "dt_fs": 30.0,
+  "windows": 8,
+  "block_ps": 12.48,
+  "max_lag_fs": 9990.0,
+  "elements": {
+    "8": {
+      "normalized_curve_RMSE": 0.011286666526930644,
+      "first_lag_fs": 30.0,
+      "max_lag_fs": 9990.0,
+      "windows": 8
+    },
+    "14": {
+      "normalized_curve_RMSE": 0.01391026738861511,
+      "first_lag_fs": 30.0,
+      "max_lag_fs": 9990.0,
+      "windows": 8
+    }
+  }
+}

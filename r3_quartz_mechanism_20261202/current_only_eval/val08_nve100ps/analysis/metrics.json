@@ -1,0 +1,391 @@
+{
+  "candidate": "experiments/r3_quartz_mechanism_20261202/current_only_eval/val08_nve100ps/trajectory.h5",
+  "reference": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/quartz/raw_nve/val_08/trajectory.h5",
+  "production_available": true,
+  "trajectory_completed": true,
+  "stable": true,
+  "failure": "",
+  "evaluation_phase": "production",
+  "duration_ps": 99.99,
+  "requested_production_ps": 99.99,
+  "temperature_K": {
+    "SMDP": {
+      "mean": 309.31453892547523,
+      "std": 18.888577204857288,
+      "variance": 356.7783488238544,
+      "block_mean_std": 11.169417616260754,
+      "blocks": 8
+    },
+    "reference": {
+      "mean": 280.6566342579031,
+      "std": 12.43136063285523,
+      "variance": 154.53872718410275,
+      "block_mean_std": 1.2955519462731184,
+      "blocks": 8
+    },
+    "mean_difference": 28.657904667572154,
+    "wasserstein": 28.657904667572137
+  },
+  "kinetic_energy_eV": {
+    "SMDP": {
+      "mean": 6.437101512365447,
+      "std": 0.3930875325621636,
+      "variance": 0.15451780825581005,
+      "block_mean_std": 0.23244518437329664,
+      "blocks": 8
+    },
+    "reference": {
+      "mean": 5.840705875362106,
+      "std": 0.2587073036026696,
+      "variance": 0.06692946893736385,
+      "block_mean_std": 0.02696154995388674,
+      "blocks": 8
+    },
+    "mean_difference": 0.596395637003341,
+    "wasserstein": 0.5963956370033408
+  },
+  "element_kinetic_energy_eV": {
+    "8": {
+      "SMDP": {
+        "mean": 4.327678912007492,
+        "std": 0.3359592644432677,
+        "variance": 0.11286862736526147,
+        "block_mean_std": 0.17063197422894438,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": 3.8942012957073646,
+        "std": 0.24468568227297177,
+        "variance": 0.05987108310938969,
+        "block_mean_std": 0.027845481879168167,
+        "blocks": 8
+      },
+      "mean_difference": 0.4334776163001277,
+      "wasserstein": 0.43347761630012754
+    },
+    "14": {
+      "SMDP": {
+        "mean": 2.1094226003579553,
+        "std": 0.23827367611654446,
+        "variance": 0.05677434473009193,
+        "block_mean_std": 0.07885701245722983,
+        "blocks": 8
+      },
+      "reference": {
+        "mean": 1.9465045796547416,
+        "std": 0.20021537100519932,
+        "variance": 0.04008619478674961,
+        "block_mean_std": 0.029617317680491202,
+        "blocks": 8
+      },
+      "mean_difference": 0.1629180207032137,
+      "wasserstein": 0.16291802070321332
+    }
+  },
+  "segment_join_derivative_RMS_A_fs": {
+    "available": false,
+    "reason": "endpoint-only model has no dense segment derivative"
+  },
+  "minimum_distance_A": 1.4743887186050415,
+  "thermodynamic_sampling": "2000 uniform production frames, matching R1",
+  "RDF": {
+    "14-8": {
+      "RMSE": 0.3128617915373686,
+      "peak_position_A": {
+        "SMDP": 1.6033405657411766,
+        "reference": 1.6033405657411766,
+        "difference": 0.0
+      },
+      "peak_height": {
+        "SMDP": 32.583461385228546,
+        "reference": 35.919220875079276,
+        "difference": -3.33575948985073
+      },
+      "block_curve_RMSE": {
+        "mean": 0.3227597332877822,
+        "std": 0.10343090991852529,
+        "variance": 0.010697953126574091,
+        "block_mean_std": 0.10343090991852529,
+        "blocks": 8
+      }
+    },
+    "8-8": {
+      "RMSE": 0.02422689484202406,
+      "peak_position_A": {
+        "SMDP": 2.6009746955356867,
+        "reference": 2.6009746955356867,
+        "difference": 0.0
+      },
+      "peak_height": {
+        "SMDP": 9.164894962859952,
+        "reference": 9.25775141336668,
+        "difference": -0.0928564505067282
+      },
+      "block_curve_RMSE": {
+        "mean": 0.0509269924604708,
+        "std": 0.008911567833598161,
+        "variance": 7.941604125282142e-05,
+        "block_mean_std": 0.008911567833598161,
+        "blocks": 8
+      }
+    }
+  },
+  "potential_energy_eV": {
+    "SMDP": {
+      "mean": -3135.434126932975,
+      "std": 0.41990802582647646,
+      "variance": 0.1763227501534888,
+      "block_mean_std": 0.2519509668468798,
+      "blocks": 8
+    },
+    "reference": {
+      "mean": -3136.1299041616,
+      "std": 0.2599726835585762,
+      "variance": 0.0675857961966476,
+      "block_mean_std": 0.027752679652195196,
+      "blocks": 8
+    },
+    "mean_difference": 0.6957772286250474,
+    "wasserstein": 0.695777228624915
+  },
+  "energy_evaluation": "Unchanged raw BKS buck/coul-dsf energy; offline only",
+  "total_energy_drift_meV_atom_ps": {
+    "SMDP": 0.07770839226010638,
+    "reference": 0.001115724269546401
+  },
+  "energy_change_eV": {
+    "SMDP": 1.5539880721185,
+    "reference": 0.006784994683130208
+  },
+  "nve_windows": [
+    {
+      "start_ps": 0,
+      "end_ps": 1,
+      "samples": 21,
+      "endpoint_convention": "interpolated between identical sampled energy frames",
+      "SMDP": {
+        "KE": {
+          "mean_eV": 5.763453798013208,
+          "change_eV": 0.269138286173896,
+          "mean_change_from_initial_eV": 0.120492572559916
+        },
+        "PE": {
+          "mean_eV": -3136.008427065674,
+          "change_eV": -0.17494263861499348,
+          "mean_change_from_initial_eV": -0.0707037745032505
+        },
+        "total": {
+          "mean_eV": -3130.2449732676605,
+          "change_eV": 0.09419564755899046,
+          "mean_change_from_initial_eV": 0.04978879805665721
+        },
+        "temperature_K": 276.944530193627
+      },
+      "reference": {
+        "KE": {
+          "mean_eV": 5.801913810605694,
+          "change_eV": 0.34581286799908817,
+          "mean_change_from_initial_eV": 0.1589525851524022
+        },
+        "PE": {
+          "mean_eV": -3136.098303922217,
+          "change_eV": -0.3495535845690938,
+          "mean_change_from_initial_eV": -0.16058063104617845
+        },
+        "total": {
+          "mean_eV": -3130.296390111611,
+          "change_eV": -0.0037407165696095035,
+          "mean_change_from_initial_eV": -0.0016280458937347117
+        },
+        "temperature_K": 278.79260436789014
+      }
+    },
+    {
+      "start_ps": 1,
+      "end_ps": 5,
+      "samples": 80,
+      "endpoint_convention": "interpolated between identical sampled energy frames",
+      "SMDP": {
+        "KE": {
+          "mean_eV": 5.836354534207632,
+          "change_eV": -0.13243148593211362,
+          "mean_change_from_initial_eV": 0.19339330875434024
+        },
+        "PE": {
+          "mean_eV": -3136.00375203399,
+          "change_eV": -0.06040908632803621,
+          "mean_change_from_initial_eV": -0.06602874281967956
+        },
+        "total": {
+          "mean_eV": -3130.167397499783,
+          "change_eV": -0.1928405722601383,
+          "mean_change_from_initial_eV": 0.12736456593466414
+        },
+        "temperature_K": 280.4475443312773
+      },
+      "reference": {
+        "KE": {
+          "mean_eV": 5.881525981645472,
+          "change_eV": -0.0578254118890662,
+          "mean_change_from_initial_eV": 0.23856475619218095
+        },
+        "PE": {
+          "mean_eV": -3136.1797209512874,
+          "change_eV": 0.05751023547600198,
+          "mean_change_from_initial_eV": -0.24199766011677754
+        },
+        "total": {
+          "mean_eV": -3130.298194969642,
+          "change_eV": -0.00031517641355094383,
+          "mean_change_from_initial_eV": -0.0034329039246074446
+        },
+        "temperature_K": 282.6181152644825
+      }
+    },
+    {
+      "start_ps": 5,
+      "end_ps": 20,
+      "samples": 300,
+      "endpoint_convention": "interpolated between identical sampled energy frames",
+      "SMDP": {
+        "KE": {
+          "mean_eV": 6.105258905283719,
+          "change_eV": 0.878912324782644,
+          "mean_change_from_initial_eV": 0.4622976798304274
+        },
+        "PE": {
+          "mean_eV": -3135.846494228427,
+          "change_eV": 0.14643162184984249,
+          "mean_change_from_initial_eV": 0.09122906274310935
+        },
+        "total": {
+          "mean_eV": -3129.741235323144,
+          "change_eV": 1.025343946632347,
+          "mean_change_from_initial_eV": 0.553526742573522
+        },
+        "temperature_K": 293.36889276654216
+      },
+      "reference": {
+        "KE": {
+          "mean_eV": 5.807923544386536,
+          "change_eV": -0.13111017579355,
+          "mean_change_from_initial_eV": 0.1649623189332434
+        },
+        "PE": {
+          "mean_eV": -3136.103775518485,
+          "change_eV": 0.13454724390567208,
+          "mean_change_from_initial_eV": -0.1660522273138031
+        },
+        "total": {
+          "mean_eV": -3130.295851974098,
+          "change_eV": 0.003437068112361885,
+          "mean_change_from_initial_eV": -0.0010899083805528183
+        },
+        "temperature_K": 279.08138310315087
+      }
+    },
+    {
+      "start_ps": 20,
+      "end_ps": 100,
+      "samples": 1599,
+      "endpoint_convention": "interpolated between identical sampled energy frames",
+      "SMDP": {
+        "KE": {
+          "mean_eV": 6.5382642030337035,
+          "change_eV": -0.47671452537595727,
+          "mean_change_from_initial_eV": 0.895302977580411
+        },
+        "PE": {
+          "mean_eV": -3135.320718240352,
+          "change_eV": 1.1040035755631834,
+          "mean_change_from_initial_eV": 0.6170050508182275
+        },
+        "total": {
+          "mean_eV": -3128.782454037319,
+          "change_eV": 0.6272890501873007,
+          "mean_change_from_initial_eV": 1.5123080283986388
+        },
+        "temperature_K": 314.17559183265763
+      },
+      "reference": {
+        "KE": {
+          "mean_eV": 5.845323589026828,
+          "change_eV": 0.3521462039905314,
+          "mean_change_from_initial_eV": 0.20236236357353413
+        },
+        "PE": {
+          "mean_eV": -3136.1327289613414,
+          "change_eV": -0.3447423844363584,
+          "mean_change_from_initial_eV": -0.19500567017088266
+        },
+        "total": {
+          "mean_eV": -3130.287405372315,
+          "change_eV": 0.00740381955392877,
+          "mean_change_from_initial_eV": 0.0073566934026525815
+        },
+        "temperature_K": 280.87852387240565
+      }
+    }
+  ],
+  "VDOS": {
+    "macro_30fs": {
+      "nyquist_THz": 16.666666666666668,
+      "elements": {
+        "8": {
+          "overlap": 0.9520998098014304,
+          "block_overlap": {
+            "mean": 0.9440952369996559,
+            "std": 0.014064009544683644,
+            "variance": 0.00019779636447295263,
+            "block_mean_std": 0.014064009544683644,
+            "blocks": 6
+          },
+          "reference_split_half_overlap": 0.9846282605100498
+        },
+        "14": {
+          "overlap": 0.9574398200380418,
+          "block_overlap": {
+            "mean": 0.9405702536842254,
+            "std": 0.010907498834781528,
+            "variance": 0.0001189735308307604,
+            "block_mean_std": 0.010907498834781528,
+            "blocks": 6
+          },
+          "reference_split_half_overlap": 0.9830770565001763
+        }
+      }
+    }
+  },
+  "task_status": {
+    "thermo": {
+      "completed": true,
+      "failure_reason": null,
+      "elapsed_s": 11.749490961898118
+    },
+    "rdf": {
+      "completed": true,
+      "failure_reason": null,
+      "elapsed_s": 2.7565021007321775
+    },
+    "energy": {
+      "completed": true,
+      "failure_reason": null,
+      "elapsed_s": 41.03069932106882
+    },
+    "thermostat": {
+      "completed": false,
+      "failure_reason": "not requested"
+    },
+    "vdos_macro": {
+      "completed": true,
+      "failure_reason": null,
+      "elapsed_s": 0.6045830878429115
+    },
+    "vdos_dense": {
+      "completed": false,
+      "failure_reason": "not requested"
+    }
+  },
+  "physical_analysis_completed": true,
+  "analysis_failure_reason": {}
+}
