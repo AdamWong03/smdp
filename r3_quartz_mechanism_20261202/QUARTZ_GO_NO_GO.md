@@ -20,7 +20,7 @@ The physical comparison is mixed:
   marginally better on Si VDOS/VACF. Both are stable at 300 K.
 - 100 ps NVE energy drift: Full better on val07 (`0.019` vs `0.036`
   meV/atom/ps); Current-Only better on val08 (`0.078` vs `0.149`).
-- No consistent efficiency advantage was measured; GPU co-tenancy differed.
+- No efficiency advantage was measured: paired same-GPU 20 ps NVE was `24.05` vs `24.37 ns/day` (Full vs Current-Only), within noise.
 
 This is a modest prediction advantage, not a demonstrated physical or
 prediction-efficiency contribution large enough to validate the mechanism.

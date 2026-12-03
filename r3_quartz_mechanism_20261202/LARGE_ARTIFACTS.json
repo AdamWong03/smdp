@@ -1,6 +1,6 @@
 {
   "experiment": "r3_quartz_mechanism_20261202",
-  "created": "2026-12-03T00:24:59.658777+00:00",
+  "created": "2026-12-03T00:28:15.208501+00:00",
   "checkpoints": {
     "full_best.pt": {
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/quartz30/best.pt",
@@ -97,6 +97,18 @@
       "size_bytes": 20209463,
       "sha256": "692bf291c2241b29985b4a648fab234e2cf638048ee5bc42aba85597b393dc47",
       "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/full_nvt100ps/trajectory.summary.json"
+    },
+    "timing/paired_current_nve20ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/paired_current_nve20ps/trajectory.h5",
+      "size_bytes": 2673167,
+      "sha256": "b638e5ac5129a4fb9fce1123ad37823018d0b960c4b336a4bbd175e3589f81d1",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/paired_current_nve20ps/trajectory.summary.json"
+    },
+    "timing/paired_full_nve20ps/trajectory.h5": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/paired_full_nve20ps/trajectory.h5",
+      "size_bytes": 2673152,
+      "sha256": "579ccd9dff45522c3941dafcc1030830918c3666d406861e21b01e4da295d665",
+      "summary": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_quartz_mechanism_20261202/timing/paired_full_nve20ps/trajectory.summary.json"
     },
     "full_historical_15ns/trajectory.h5": {
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/final/quartz/best_nvt15ns/trajectory.h5",

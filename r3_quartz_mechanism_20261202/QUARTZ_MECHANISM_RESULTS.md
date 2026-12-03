@@ -113,10 +113,21 @@ Fresh same-code measurements:
 | 20 ps NVE val07 | 230.1 ns/day | 153.2 ns/day |
 | 100 ps NVE val07 | 93.7 ns/day | 156.6 ns/day |
 | 100 ps NVT val07 | 131.2 ns/day | 40.0 ns/day |
+| paired 20 ps NVE, same GPU | 24.05 ns/day | 24.37 ns/day |
 
-GPU co-tenancy differed substantially between these runs; these are not formal
-architecture speedups. A paired interleaved benchmark is required before any
-efficiency claim.
+GPU co-tenancy differed substantially between the first three rows; they are
+not formal architecture speedups. The paired same-GPU run is the useful
+comparison and shows no material difference (`24.05` vs `24.37 ns/day`, within
+run noise). No efficiency advantage is claimed.
+
+### Potential-energy distribution, 100 ps NVE
+
+| start/model | PE mean (eV) | PE std (eV) | reference mean (eV) |
+|---|---:|---:|---:|
+| val07 Full | -3135.448 | 0.398 | -3135.919 |
+| val07 Current-Only | -3135.357 | 0.394 | -3135.919 |
+| val08 Full | -3135.285 | 0.542 | -3136.130 |
+| val08 Current-Only | -3135.434 | 0.420 | -3136.130 |
 
 ## 6. Interpretation
 

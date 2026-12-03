@@ -15,12 +15,12 @@
       "sha256": "dcf8ac41297df0e67b7e83bc47e492700bb648de786c484af7cfb8e2a6fbeb09"
     },
     "QUARTZ_MECHANISM_RESULTS.md": {
-      "size_bytes": 6137,
-      "sha256": "e6325f63c9f0760241432dc54ed27dba0f8006b1f49dd26c93377b66d1b1314f"
+      "size_bytes": 6640,
+      "sha256": "4ec19150ed275efac3b5912456e73f539998587540ad9288f6ff9b48494441ef"
     },
     "QUARTZ_GO_NO_GO.md": {
-      "size_bytes": 1738,
-      "sha256": "27d463d5475ef6639702c577db2ab4eeb97c6ba0a85a693b6fa7cf5ab22470de"
+      "size_bytes": 1796,
+      "sha256": "f126805c2eb2978ca8728838b256f31e157d7ebe2e99eaf07d968d72ea796f71"
     },
     "current_only/config.json": {
       "size_bytes": 1474,
@@ -574,6 +574,22 @@
       "size_bytes": 552,
       "sha256": "49a6c5fb8659ce383a0c0427defc96e2c7332255772851e9476aa4660d4ab545"
     },
+    "timing/paired_current_nve20ps/rollout.log": {
+      "size_bytes": 481,
+      "sha256": "43312bbbfe95c183d85b33456bc4b5f5a22615571357a831318f21f90a64d74a"
+    },
+    "timing/paired_current_nve20ps/trajectory.summary.json": {
+      "size_bytes": 511,
+      "sha256": "48e2cd05b6b8e8eca40e36acd65032b029bf286703dc8cc8ca3b167ae82ea354"
+    },
+    "timing/paired_full_nve20ps/rollout.log": {
+      "size_bytes": 479,
+      "sha256": "34bf8aa8c86efc03d1f555719253912912694ad9123cc40753695b05b91deb8b"
+    },
+    "timing/paired_full_nve20ps/trajectory.summary.json": {
+      "size_bytes": 509,
+      "sha256": "98f321771d71d2b1bf915f68eb2921288df042ccd4b11de95bbd238cad2f0366"
+    },
     "full_historical_15ns/analysis/analysis_manifest.json": {
       "size_bytes": 439,
       "sha256": "0c14b5802172b2bbd47efd8c7d500830615d033cf0bdf92a87ab7b97d7477504"
@@ -615,8 +631,8 @@
       "sha256": "0bb958284a9ea3cd629e94395cc4f054da9fb6947ecb322cb3fe55e76040ac0c"
     },
     "LARGE_ARTIFACTS.json": {
-      "size_bytes": 7840,
-      "sha256": "7c394179f5ba475351bd5461c594da5a723578c3ef662bad42e992fbe9cbca4e"
+      "size_bytes": 8797,
+      "sha256": "2829b7294235dca999390e1a4089feec34ea64b99f83204c467ae1c6bd76abf3"
     }
   }
 }
