@@ -122,6 +122,96 @@
       "sha256": "76a7e182944148de4e8d209b421aef1c5d13bcb8accd6ac11230b03c2332bfaa",
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/configs/dsrt_official_water_5fs_smoke.json"
     },
+    "code_snapshot/dsrt_primitives.py": {
+      "size_bytes": 1056,
+      "sha256": "506d768de502aa979e94fa1b2069f27461a0c7c51578aec9405d1dc8c6c6e33c",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/dsrt_primitives.py"
+    },
+    "code_snapshot/motion_loss.py": {
+      "size_bytes": 7477,
+      "sha256": "f60306237fd95e11ce682aad03ec0fd22701986faefd0e8e57a8a40517d10a2f",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/motion_loss.py"
+    },
+    "code_snapshot/periodic.py": {
+      "size_bytes": 1768,
+      "sha256": "0d204ab0c8fb3cf5250f35c1a59019dbfee5f5e14aa96dd55e72302d46474fb8",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/periodic.py"
+    },
+    "code_snapshot/phase_space_transition.py": {
+      "size_bytes": 19814,
+      "sha256": "f7eb481bac2cb357d0facde40e72762cdaeec341366e69fc4aa32057fe119352",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/phase_space_transition.py"
+    },
+    "code_snapshot/relational_inference.py": {
+      "size_bytes": 4532,
+      "sha256": "bfa6f4d2b037d6e1b1b57eb73e862af3ed28866f9e3c9dfafd6b5c28467fb555",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/relational_inference.py"
+    },
+    "code_snapshot/relational_transition.py": {
+      "size_bytes": 26703,
+      "sha256": "973722873de1fee30ba5e88831b055bc1bcc2e8fdad2d172fad4aff873014551",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/relational_transition.py"
+    },
+    "code_snapshot/selection_metrics.py": {
+      "size_bytes": 4831,
+      "sha256": "22aa634462d61bed3dc1c40622214957698d885f3523c5bffd16882137b93cb7",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/selection_metrics.py"
+    },
+    "code_snapshot/train_relational.py": {
+      "size_bytes": 34500,
+      "sha256": "d305534209dfd1db342a5577f7b86ff95c116c1bab1ca9c9e21b705ed7ee1f74",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/train_relational.py"
+    },
+    "code_snapshot/validation_energy.py": {
+      "size_bytes": 5187,
+      "sha256": "caa4a3494c12f78e108597eb087f0b430ab87b9dbe12984fbb8ccca8dda6e499",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/validation_energy.py"
+    },
+    "code_snapshot/validation_rollout.py": {
+      "size_bytes": 6072,
+      "sha256": "ea373b5397875509e76d973c61be84d320aa4e97cb69a753466dffe6e4b6eb1b",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/validation_rollout.py"
+    },
+    "code_snapshot/physics/__init__.py": {
+      "size_bytes": 83,
+      "sha256": "1232b3823f8614bd0a9f1a3a509fcf3b64c15f9121c6203419b7f010185908d6",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/physics/__init__.py"
+    },
+    "code_snapshot/physics/bks.py": {
+      "size_bytes": 4116,
+      "sha256": "2ba1fde9b322ada80836ac87f6c5ec24c1dcde437eec84a47d2f49d2ce6238f4",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/physics/bks.py"
+    },
+    "code_snapshot/physics/diffusion.py": {
+      "size_bytes": 539,
+      "sha256": "304539999ab1b3ced8613771aa20f9b66aceb8bba44367eac3ab561b3417b2c6",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/physics/diffusion.py"
+    },
+    "code_snapshot/physics/metrics.py": {
+      "size_bytes": 7656,
+      "sha256": "b171e8b43b2b47203b1b0177f2c4b2815d9bedb283e7249f68668cdd44475e72",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/physics/metrics.py"
+    },
+    "code_snapshot/physics/spcfw.py": {
+      "size_bytes": 7024,
+      "sha256": "8902206eb9db493a24cf1708b76c80c84def9d26e4fe118ed56ca3d2408e7c00",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/physics/spcfw.py"
+    },
+    "code_snapshot/physics/statistics.py": {
+      "size_bytes": 6072,
+      "sha256": "651feaf9343d52e3d0fa27e897d98c4fac39839c5d00ad8b819cd3866e378f14",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/physics/statistics.py"
+    },
+    "code_snapshot/physics/units.py": {
+      "size_bytes": 593,
+      "sha256": "80a9d71a6e18a0b2bf409c05bd61c717d5efe7cd83e8d8ca1ea9f416e30dda04",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/physics/units.py"
+    },
+    "code_snapshot/physics/water_motion.py": {
+      "size_bytes": 3028,
+      "sha256": "a0766027118f13310601bc7e6058808da8ae2feab62b89459a14c736f9eb84f3",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/physics/water_motion.py"
+    },
     "results/data_provenance_audit.json": {
       "size_bytes": 17519,
       "sha256": "b9aca513a3006b17358c94a6b90d3627accc31e4cc343554b32c7dbd8366f97c",
@@ -294,7 +384,7 @@
     },
     "LARGE_ARTIFACTS.json": {
       "size_bytes": 4425,
-      "sha256": "854363adce844e5f6fcbee54f73dc0239472cfa2bc37b802784005bd1f162110",
+      "sha256": "9033cde8701182e7478dc167f31ee5d01a6c185eba8965d2da989130e5473c8b",
       "source": "generated"
     }
   }
