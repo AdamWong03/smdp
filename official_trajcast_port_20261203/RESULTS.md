@@ -163,6 +163,14 @@ checkpoint heats; DSRT dissipates energy and over-structures the liquid. The
 DSRT NVT result therefore cannot be read as energy-consistent dynamics: a
 strong thermostat can mask a dissipative propagator.
 
+### Multi-step reference accuracy is not computable on the official release
+
+The official TEST frames are independent snapshots; there is no contiguous
+reference trajectory behind them. A 2/4/8-step reference error would require
+inventing intermediate/reference states, which was not done. The 10 ps NVT and
+NVE autonomous screens above are therefore the official-data stability/physics
+evaluation; they are not a multi-step reference-accuracy benchmark.
+
 ### VDOS (same AML estimator, self-generated SPC/Fw 277 K reference)
 
 | rollout | H overlap | O overlap |
