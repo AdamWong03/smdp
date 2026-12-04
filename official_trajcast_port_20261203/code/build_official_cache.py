@@ -1,0 +1,21 @@
+import sys, time
+from pathlib import Path
+import torch
+torch.serialization.add_safe_globals([slice])
+_orig = torch.load
+def _load(*a, **k):
+    k.setdefault('weights_only', False)
+    return _orig(*a, **k)
+torch.load = _load
+sys.path.insert(0, '/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107')
+from trajcast.data.dataset import AtomicGraphDataset
+
+root = Path('/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset')
+for name, files in [('water_train', ['train.extxyz']), ('water_val', ['val.extxyz'])]:
+    target = root / f'{name};P:64.pt'
+    if target.exists():
+        print('exists', target, target.stat().st_size, flush=True)
+        continue
+    t = time.time()
+    ds = AtomicGraphDataset(root=str(root), name=name, cutoff_radius=6.0, files=files)
+    print(name, len(ds), 'elapsed', time.time()-t, 'cache', target.stat().st_size, flush=True)

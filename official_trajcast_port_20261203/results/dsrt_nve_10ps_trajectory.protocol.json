@@ -1,0 +1,20 @@
+{
+  "ensemble": "nve",
+  "steps": 2000,
+  "timestep_fs": 5.0,
+  "duration_ps": 10.0,
+  "initial_frame": 0,
+  "initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water_test.extxyz",
+  "initial_temperature_K": 302.791015625,
+  "target_temperature_K": 300.0,
+  "tdamp_fs": null,
+  "extra_dof": 6,
+  "seed": 42,
+  "zero_momentum": "none",
+  "output": "results/dsrt_nve_10ps/trajectory.extxyz",
+  "device": "cuda",
+  "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "selected_epoch": 395,
+  "selected_optimizer_steps": 246875,
+  "checkpoint": "runs/dsrt_official_water_5fs/best.pt"
+}

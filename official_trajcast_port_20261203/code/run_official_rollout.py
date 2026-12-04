@@ -1,0 +1,116 @@
+"""Run the published TrajCast Water checkpoint with the pinned official Forecast engine.
+
+The initial state is an official test frame (positions and velocities are read from
+the extxyz arrays, not ASE's momenta alias).  NVT uses the official CSVR thermostat
+with Tdamp = 50 fs (10 x the 5 fs horizon), 300 K target and 6 removed DOF, matching
+the strongest setting recommended for large horizons in the supplementary.
+"""
+
+import argparse
+import json
+import sys
+import warnings
+from pathlib import Path
+
+import torch
+
+warnings.filterwarnings("ignore")
+torch.serialization.add_safe_globals([slice])
+_ORIGINAL_LOAD = torch.load
+
+
+def _load_with_pickle(*args, **kwargs):
+    kwargs.setdefault("weights_only", False)
+    return _ORIGINAL_LOAD(*args, **kwargs)
+
+
+torch.load = _load_with_pickle
+
+sys.path.insert(0, "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107")
+
+import ase.io  # noqa: E402
+
+from trajcast.model.forecast import Forecast  # noqa: E402
+from trajcast.model.models import EfficientTrajCastModel  # noqa: E402
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--initial", type=Path, required=True)
+    parser.add_argument("--frame", type=int, default=0)
+    parser.add_argument("--ensemble", choices=["nvt", "nve"], required=True)
+    parser.add_argument("--steps", type=int, default=2000)
+    parser.add_argument("--tdamp", type=float, default=50.0)
+    parser.add_argument("--temperature", type=float, default=300.0)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--write-every", type=int, default=1)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--device", default="cuda")
+    args = parser.parse_args()
+
+    torch.set_default_dtype(torch.float64)
+    payload = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
+    config = dict(payload["resolved_native_model_config"])
+    state = payload["model"]
+    config["avg_num_neighbors"] = float(state["avg_num_neighbors"])
+    model = EfficientTrajCastModel(
+        config=config,
+        rms_targets=payload["rms_targets"],
+        mean_targets=[0.0, 0.0],
+    )
+    model.load_state_dict(state, strict=True)
+
+    atoms = ase.io.read(str(args.initial), index=args.frame, format="extxyz")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    device = torch.device(args.device if torch.cuda.is_available() else "cpu")
+    protocol = {
+        "units": "real",
+        "run": args.steps,
+        "temperature": args.temperature,
+        "extra_dof": 6,
+        "timestep": 5.0,
+        "configuration": atoms,
+        "model_type": "EfficientTrajCastModel",
+        "model": model,
+        "write": {"filename": str(args.output), "every": args.write_every},
+        "device": str(device),
+        "seed": args.seed,
+        "set_momenta": {
+            "linear": torch.zeros(3, device=device),
+            "angular": torch.tensor([], device=device),
+        },
+    }
+    if args.ensemble == "nvt":
+        protocol["thermostat"] = {"Tdamp": args.tdamp}
+        protocol["zero_momentum"] = {"every": 100, "linear": False, "angular": True}
+
+    forecaster = Forecast(protocol=protocol)
+    initial_temperature = float(forecaster.temp(forecaster.start_graph))
+    metadata = {
+        "ensemble": args.ensemble,
+        "steps": args.steps,
+        "timestep_fs": 5.0,
+        "duration_ps": args.steps * 5.0 / 1000.0,
+        "initial_frame": args.frame,
+        "initial_file": str(args.initial),
+        "initial_temperature_K": initial_temperature,
+        "target_temperature_K": args.temperature,
+        "tdamp_fs": args.tdamp if args.ensemble == "nvt" else None,
+        "extra_dof": 6,
+        "seed": args.seed,
+        "zero_momentum": "every 100, angular only" if args.ensemble == "nvt" else "none",
+        "output": str(args.output),
+        "device": str(device),
+        "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
+    }
+    (args.output.with_suffix(".protocol.json")).write_text(
+        json.dumps(metadata, indent=2) + "\n"
+    )
+    print(json.dumps(metadata), flush=True)
+    forecaster.generate_trajectory()
+    print("completed", flush=True)
+
+
+if __name__ == "__main__":
+    main()
