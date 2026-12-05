@@ -85,9 +85,12 @@ not about the environment or the port.
 
 ### Decision
 
-**Development GO for the 6 Å unweighted configuration as the new best
-Lightweight DSRT baseline; NO-GO for a production/physical-accuracy claim or
-for starting another architecture.**
+**Development GO for the 6 Å unweighted configuration as the best endpoint /
+short-NVE DSRT variant; NO-GO for a 100 ps production/physical-accuracy claim
+or for starting another architecture. The 4.5 Å mass-weighted model remains the
+only DSRT variant that passes the 100 ps NVT structural/equipartition screen,
+so it remains the physical-stability baseline despite its larger endpoint
+gap.**
 
 ### Why
 
@@ -105,13 +108,22 @@ for starting another architecture.**
   `~3.0` to `~3.5 eV`, translation falls below 2 eV, and O–O RDF RMSE reaches
   `0.159`. The published checkpoint is stable under the identical protocol
   (`2.503/2.464/2.397 eV`; O–O RDF RMSE `0.022`).
+- The frozen 4.5 Å mass-weighted DSRT also passes the same 100 ps screen:
+  `2.536/2.402/2.402 eV` and O–O RDF RMSE `0.0247`, temperature `298.8 K`.
+  The 6 Å failure is therefore not a generic DSRT architecture failure; the
+  development configuration traded long-time NVT equipartition for endpoint
+  and 10 ps NVE gains.
 
 ### Claim boundary
 
-- Report the 6 Å candidate as a substantial optimization improvement and the
-  best DSRT variant, not as a competitive replacement for published TrajCast.
-- Do not claim 100 ps NVT physical validity. The 10 ps NVT result looked
-  reasonable but was not predictive of the 100 ps equipartition failure.
+- Report the 6 Å candidate as a substantial endpoint/NVE optimization
+  improvement, not as the best overall DSRT or a competitive replacement for
+  published TrajCast.
+- Do not claim 100 ps NVT physical validity for the 6 Å candidate. The 10 ps
+  NVT result looked reasonable but was not predictive of the 100 ps
+  equipartition failure.
+- The 4.5 Å mass-weighted model is the physical-stability baseline; its
+  endpoint gap is not erased by that result.
 - Do not claim a converged diffusion coefficient from 10 or 100 ps; the 100 ps
   fits are screens only.
 - Prior TEST exposure: the 4.5 Å model and published checkpoint were evaluated
@@ -120,11 +132,14 @@ for starting another architecture.**
 
 ### What the evidence says about the remaining limitation
 
-The failure is not the official data, the AtomicGraph interface, the Forecast
-engine, or the training loop. It is the learned velocity/energy partition of
-the DSRT propagator over long autonomous rollouts: the model can fit 5 fs
-endpoints and short NVT structure while progressively moving energy into
-internal modes. The endpoint gap and the equipartition failure are separate
+The 6 Å failure is not the official data, the AtomicGraph interface, the
+Forecast engine, or the training loop. It is a configuration-dependent
+velocity/energy partition problem over long autonomous rollouts: the 6 Å
+unweighted model can fit 5 fs endpoints and short NVT structure while
+progressively moving energy into internal modes; the 4.5 Å mass-weighted model
+does not show that failure over the same 100 ps. The evidence does not isolate
+cutoff from loss weighting, and that formal ablation was not launched.
+The endpoint gap and the long-time equipartition behavior are separate
 optimization/representation limitations. No new architecture, bounded V2,
 auxiliary loss, GLR/GLE or external energy correction was introduced in
 response.

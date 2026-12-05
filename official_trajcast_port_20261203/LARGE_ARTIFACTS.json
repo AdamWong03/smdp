@@ -1,6 +1,6 @@
 {
   "experiment": "official_trajcast_port_20261203",
-  "created": "2026-12-05T00:28:55.974188+00:00",
+  "created": "2026-12-05T00:53:42.028498+00:00",
   "official_checkpoint": {
     "path": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
     "size_bytes": 18719751,
@@ -137,6 +137,11 @@
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt6A_nvt_100ps/trajectory.extxyz",
       "size_bytes": 799268852,
       "sha256": "b706dfca9173854ab4d63f59ed0e4d530fa51941ccb6070d22421f2d67fe53eb"
+    },
+    "dsrt4p5_nvt_100ps": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt4p5_nvt_100ps/trajectory.extxyz",
+      "size_bytes": 799268852,
+      "sha256": "72019d7e69e5095facd5e70f48a335ec15b73248a8c1fe83669bdd1069822872"
     }
   }
 }

@@ -203,8 +203,41 @@ frozen external test set; this development report is not that confirmation.
   from ~3.0 to ~3.5 eV, translation falls below 2 eV, and the O–O RDF RMSE
   grows to ~0.16. The thermostat masks this in total temperature but not in
   the observables.
-- The remaining limitation is therefore not the data, the official Forecast
-  engine, or the graph interface. It is the learned velocity/energy partition
-  of the DSRT propagator over long rollouts, plus the residual endpoint gap.
-- No new architecture, bounded V2, additional loss, GLR/GLE, external energy
-  correction or reference MD was introduced.
+- The 100 ps failure is configuration-dependent: the frozen 4.5 Å
+  mass-weighted DSRT passes the same 100 ps screen (`2.536/2.402/2.402 eV`,
+  O–O RDF RMSE `0.0247`), so it is not a generic DSRT architecture failure.
+  The 6 Å unweighted configuration traded long-time NVT equipartition for
+  endpoint and 10 ps NVE gains. The evidence does not isolate cutoff from loss
+  weighting; that formal ablation was not launched.
+- The remaining limitations are therefore (i) the residual endpoint gap,
+  (ii) the configuration-dependent long-time velocity/energy partition, and
+  (iii) the unresolved cutoff-vs-loss attribution. No new architecture,
+  bounded V2, additional loss, GLR/GLE, external energy correction or reference
+  MD was introduced.
+
+## 5b. Frozen 4.5 Å mass-weighted DSRT under the same 100 ps NVT protocol
+
+The prior 4.5 Å mass-weighted checkpoint was run through the identical
+20,000-step / 20 ps-thermalization protocol to separate a shared DSRT
+limitation from a development-configuration effect.
+
+| quantity | published | DSRT 4.5 Å mass | DSRT 6.0 Å unweighted |
+|---|---:|---:|---:|
+| production T (K) | 299.85 ± 17.75 | 298.83 ± 17.58 | 302.94 ± 17.83 |
+| translation / rotation / internal KE (eV) | 2.503 / 2.464 / 2.397 | **2.536 / 2.402 / 2.402** | 1.925 / 2.174 / 3.341 |
+| O–O RDF RMSE | 0.0219 | **0.0247** | 0.1587 |
+| O–H RDF RMSE | 0.0147 | **0.0160** | 0.0913 |
+| H–H RDF RMSE | 0.0153 | **0.0143** | 0.0777 |
+| 10 ps MSD fit D (Å²/ps) | 0.202 | 0.188 | 0.061 |
+
+Block-resolved 4.5 Å behavior is stable: translation/rotation/internal
+`~2.5/2.4/2.4 eV`, O–O RDF RMSE `0.039–0.063`, temperature `297.5–299.9 K`.
+The 4.5 Å mass-weighted model is therefore the only DSRT variant that passes
+the 100 ps NVT structural/equipartition screen; its published-relative endpoint
+gap is the price.
+
+This means the 6 Å unweighted failure is not a generic DSRT architecture
+failure. The development configuration improved endpoint and 10 ps NVE at the
+cost of long-time NVT equipartition. The evidence does not isolate whether the
+change is due to the 6 Å cutoff, the unweighted loss, or their interaction;
+that is a formal ablation and was not launched.

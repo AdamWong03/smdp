@@ -33,13 +33,13 @@
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/RESULTS.md"
     },
     "DEVELOPMENT_6A.md": {
-      "size_bytes": 9894,
-      "sha256": "9cc3728a1dde42f4f253e24b07518179b41dde6e43293504128034468216e761",
+      "size_bytes": 11741,
+      "sha256": "358b2238c489d0512e8e363f9fa253da1606efd44534fb87d534ff8257d9311e",
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/DEVELOPMENT_6A.md"
     },
     "RESEARCH_DECISION.md": {
-      "size_bytes": 6538,
-      "sha256": "9e29a21d17eac47d688167d8c1c634a542716029446bbbda51554f1d522f8b99",
+      "size_bytes": 7446,
+      "sha256": "4c86075d985c259a4be9ba6e4f6c62ae5eeefc78a69f91da31002ea764c1c2f6",
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/RESEARCH_DECISION.md"
     },
     "code/analyze_rollout.py": {
@@ -118,8 +118,8 @@
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/run_official_rollout.py"
     },
     "code/summarize_6A.py": {
-      "size_bytes": 2813,
-      "sha256": "44d5174e4cd8d9d148c3970995358e49402d0a10ed0e29af904c9a14410800ae",
+      "size_bytes": 2978,
+      "sha256": "5bef478cdbb0aaec921a0c251c417befe6dd2161b881ef543c52097491ce23d2",
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/summarize_6A.py"
     },
     "code/summarize_physics.py": {
@@ -308,8 +308,8 @@
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/physical_comparison.json"
     },
     "results/physical_comparison_6A.json": {
-      "size_bytes": 682077,
-      "sha256": "89ee6dc9089cdf160f4d92fd892c2ea0d3afd6b453d99a586aca7f81abf9659c",
+      "size_bytes": 1009145,
+      "sha256": "a8933a797c9a3c760ed0053966c269fb1869eb707867c0e3ca81a8e06ba0f65a",
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/physical_comparison_6A.json"
     },
     "results/published_endpoint_test.json": {
@@ -517,6 +517,26 @@
       "sha256": "26832c00490e84d3b5c6b37758ce8c33be2fed497be1b570023daa1bc03fb92f",
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt6A_nvt_100ps/blocks.json"
     },
+    "results/dsrt4p5_nvt_100ps_analysis.json": {
+      "size_bytes": 1777322,
+      "sha256": "25795e5b05f70a8c7ca5840600e6c766b0b3866738d4a7cb652d64b679f27e3d",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt4p5_nvt_100ps/analysis.json"
+    },
+    "results/dsrt4p5_nvt_100ps_trajectory.protocol.json": {
+      "size_bytes": 791,
+      "sha256": "c25eb97539e99f2ce4d27ea2d8f97b0a5aec1a5832a08b2c474903d15c65b3bd",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt4p5_nvt_100ps/trajectory.protocol.json"
+    },
+    "results/dsrt4p5_nvt_100ps_trajectory.log": {
+      "size_bytes": 268921,
+      "sha256": "2638430fa9add35d1680d5cb5f9885c162827c05a831380d3afedaa77491d784",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt4p5_nvt_100ps/trajectory.log"
+    },
+    "results/dsrt4p5_nvt_100ps_blocks.json": {
+      "size_bytes": 165479,
+      "sha256": "d820a4c23910830f573d7435fd9dd268a499d6f29c4b8ea8f983db24a1a7c9a6",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt4p5_nvt_100ps/blocks.json"
+    },
     "runs/history.jsonl": {
       "size_bytes": 690165,
       "sha256": "3b4057eaf39ee0642a36006507f347ca7e12aa64c65e9aefbd5eb3d9b181251a",
@@ -602,9 +622,14 @@
       "sha256": "50d804138d7c955ff6f88e66f063c7f34f4012abe3a820e303327f2461efb905",
       "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/logs/dsrt6A_nvt_100ps.log"
     },
+    "logs/dsrt4p5_nvt_100ps.log": {
+      "size_bytes": 180036,
+      "sha256": "e63360fb32a981c73e877f499a69f04e615421c4bb81d4120501d360ea9f68ac",
+      "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/logs/dsrt4p5_nvt_100ps.log"
+    },
     "LARGE_ARTIFACTS.json": {
-      "size_bytes": 7682,
-      "sha256": "004a209f3f31cce726313af2c93e6960f724ddf9c1ddf7b5043839dedacd0a68",
+      "size_bytes": 7982,
+      "sha256": "dc144a8b4fde2377f861925d5100f1281ec7499382c469e883e85a67e95a2f7f",
       "source": "generated"
     }
   }

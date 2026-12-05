@@ -55,8 +55,10 @@ control.
 - 100 ps NVT (20 ps thermalization) fails equipartition: internal kinetic
   energy rises to `3.34 eV`, translation falls to `1.93 eV`, O–O RDF RMSE
   `0.159`; published remains stable (`2.503/2.464/2.397 eV`, O–O RMSE
-  `0.022`). Thermostat holds total T near 303 K but masks the internal energy
-  accumulation.
+  `0.022`). The frozen 4.5 Å mass-weighted DSRT also passes the same screen
+  (`2.536/2.402/2.402 eV`, O–O RMSE `0.0247`). The failure is therefore
+  configuration-dependent, not generic to DSRT; cutoff-vs-loss attribution is
+  unresolved and that formal ablation was not launched.
 - Timing, same 6 Å input: model-only `11.0×` faster native / `2.38×` faster
   matched FP64; full Forecast step `12.9×` faster native / `2.80×` matched
   FP64.

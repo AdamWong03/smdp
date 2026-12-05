@@ -54,9 +54,11 @@ result = {
     "nvt_100ps": {
         "published_v2": entry("results/published_nvt_100ps_v2/analysis.json"),
         "dsrt_6p0": entry("results/dsrt6A_nvt_100ps/analysis.json"),
+        "dsrt_4p5_mass": entry("results/dsrt4p5_nvt_100ps/analysis.json"),
         "blocks": {
             "published": load("results/published_nvt_100ps_v2/blocks.json")["blocks"],
-            "dsrt": load("results/dsrt6A_nvt_100ps/blocks.json")["blocks"],
+            "dsrt_6p0": load("results/dsrt6A_nvt_100ps/blocks.json")["blocks"],
+            "dsrt_4p5_mass": load("results/dsrt4p5_nvt_100ps/blocks.json")["blocks"],
         },
     },
     "timing": {
