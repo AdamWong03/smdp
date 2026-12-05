@@ -1,6 +1,6 @@
 {
   "experiment": "official_trajcast_port_20261203",
-  "created": "2026-12-04T01:19:56.707381+00:00",
+  "created": "2026-12-05T00:28:55.974188+00:00",
   "official_checkpoint": {
     "path": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
     "size_bytes": 18719751,
@@ -24,20 +24,35 @@
     }
   },
   "caches": {
-    "train": {
+    "4p5_train": {
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_4p5/water_train;P:64.pt",
       "size_bytes": 1572910401,
       "sha256": "a7c27a26c72f79a90d5f5a719a6eca95a319e86562a8b59b6dcca41dd7c4f7a1"
     },
-    "val": {
+    "4p5_val": {
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_4p5/water_val;P:64.pt",
       "size_bytes": 394250941,
       "sha256": "b171e43059934e23012f593a6e52db93a2a3467195c95882eefcbca860d69a30"
     },
-    "test": {
+    "4p5_test": {
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_4p5/water_test;P:64.pt",
       "size_bytes": 314352159,
       "sha256": "a318766aeef9576e47b8471a867812e9720d2a5b91d789ba117361f3b824b5b5"
+    },
+    "6p0_train": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0/water_train;P:64.pt",
+      "size_bytes": 3562834113,
+      "sha256": "096a56ff1f20f247c621c69c776555160c9ac6016473a9b5531725e3b19a3aec"
+    },
+    "6p0_val": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0/water_val;P:64.pt",
+      "size_bytes": 890411773,
+      "sha256": "e3cb912f4f3a92f07183af09a40c0bc0444db7422cc00a4016b151b4f96064f5"
+    },
+    "6p0_test": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0/water_test;P:64.pt",
+      "size_bytes": 712999391,
+      "sha256": "31bc686b71bf592c3ac76b5cf528dcbf41d230cacb4682b6155c3369b181d2ea"
     }
   },
   "checkpoints": {
@@ -50,6 +65,16 @@
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_official_water_5fs/last.pt",
       "size_bytes": 37937205,
       "sha256": "8e509b482521c25a3b06d2b259de3e35171dfe21886dfc4363062cafa07e935b"
+    },
+    "dsrt_6A_best": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_official_water_5fs_6A_unweighted/best.pt",
+      "size_bytes": 37937077,
+      "sha256": "0873d3f36c2e0781a5dd21d5534aba252fb7960614fefdaf5b33f05c53b52306"
+    },
+    "dsrt_6A_last": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_official_water_5fs_6A_unweighted/last.pt",
+      "size_bytes": 37937077,
+      "sha256": "90240a882411e0579f23cb70daec63fd0069f2d1098e85d6f79707bec28e0254"
     }
   },
   "trajectories": {
@@ -82,6 +107,36 @@
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt_nvt_10ps_seed43/trajectory.extxyz",
       "size_bytes": 79960851,
       "sha256": "4f8769e656360d344b90343866dca07434c9684d72f19adac963e1f4e825a9a6"
+    },
+    "published_nvt_10ps_v2": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/published_nvt_10ps_v2/trajectory.extxyz",
+      "size_bytes": 115052210,
+      "sha256": "388afaac17e9eb1e904191dbcd45129f8e909533e93a9a0c64ab155da2e200ef"
+    },
+    "published_nve_10ps_v2": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/published_nve_10ps_v2/trajectory.extxyz",
+      "size_bytes": 115052210,
+      "sha256": "29f5466aa21fa295a2036e503717d42abd323678f7dccb66f9ff2cf1939c438f"
+    },
+    "dsrt6A_nvt_10ps": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt6A_nvt_10ps/trajectory.extxyz",
+      "size_bytes": 79960851,
+      "sha256": "90462e23b924bb67f73ebf3c43c7f96917e3dabcb0be007e77663b50d7747b26"
+    },
+    "dsrt6A_nve_10ps": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt6A_nve_10ps/trajectory.extxyz",
+      "size_bytes": 79960851,
+      "sha256": "c159d9f926a79c79903974a3efd433c7e2773eefcee00cbd6b4f9ac1f3b1c400"
+    },
+    "published_nvt_100ps_v2": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/published_nvt_100ps_v2/trajectory.extxyz",
+      "size_bytes": 833766211,
+      "sha256": "f2cbce1816d5c0ca748795a6edbdd185eaef56341cabdbacc56a4018e93dd66e"
+    },
+    "dsrt6A_nvt_100ps": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt6A_nvt_100ps/trajectory.extxyz",
+      "size_bytes": 799268852,
+      "sha256": "b706dfca9173854ab4d63f59ed0e4d530fa51941ccb6070d22421f2d67fe53eb"
     }
   }
 }

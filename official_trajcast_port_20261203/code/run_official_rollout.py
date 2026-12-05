@@ -76,10 +76,6 @@ def main():
         "write": {"filename": str(args.output), "every": args.write_every},
         "device": str(device),
         "seed": args.seed,
-        "set_momenta": {
-            "linear": torch.zeros(3, device=device),
-            "angular": torch.tensor([], device=device),
-        },
     }
     if args.ensemble == "nvt":
         protocol["thermostat"] = {"Tdamp": args.tdamp}
@@ -87,6 +83,9 @@ def main():
 
     forecaster = Forecast(protocol=protocol)
     initial_temperature = float(forecaster.temp(forecaster.start_graph))
+    masses = forecaster.start_graph.atomic_masses.reshape(-1)
+    velocities = forecaster.start_graph.velocities
+    initial_com_speed = float(((masses[:, None] * velocities).sum(0) / masses.sum()).norm())
     metadata = {
         "ensemble": args.ensemble,
         "steps": args.steps,
@@ -103,6 +102,8 @@ def main():
         "output": str(args.output),
         "device": str(device),
         "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
+        "set_momenta": "omitted; published ConservationLayer buffers already zero",
+        "initial_com_speed": initial_com_speed,
     }
     (args.output.with_suffix(".protocol.json")).write_text(
         json.dumps(metadata, indent=2) + "\n"

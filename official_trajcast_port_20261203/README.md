@@ -12,7 +12,9 @@ Contents:
 - `MODEL_PORT.md` — preserved Lightweight DSRT interface mapping and rollout
   adapter.
 - `TRAINING_BUDGET.md` — recovered recipe and explicit compute budget.
-- `RESULTS.md` — endpoint, NVT/NVE, data and timing results.
+- `RESULTS.md` — 4.5 Å mass-weighted endpoint, NVT/NVE, data and timing results.
+- `DEVELOPMENT_6A.md` — 6.0 Å unweighted development run, 100 ps NVT
+  equipartition result and matched timing.
 - `RESEARCH_DECISION.md` — final decision and claim boundary.
 - `code/` — runnable scripts used for this experiment.
 - `code_snapshot/` — copies of the preserved DSRT trainer/model and physics

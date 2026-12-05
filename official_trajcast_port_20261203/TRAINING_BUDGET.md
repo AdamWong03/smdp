@@ -45,3 +45,14 @@ Historical Water 5 fs run (same architecture, 4.5 Å self-generated cache):
   do not silently replace it with a shorter arbitrary limit.
 - No hyperparameter sweep. No early termination unless the run is technically
   invalid or the full budget is exhausted.
+
+## 6.0 Å unweighted development run (2026-12-04/05)
+
+- Same 250,000-update schedule, batch 8, FP32, 400 epochs.
+- 6 Å graph: 17,236 directed edges on the official test frame; measured peak
+  CUDA 7.11 GB; steady training ~0.15 s/update under exclusive GPU.
+- Actual training time: 48,535.9 s = **13.48 GPU hours** (within the authorized
+  48 GPU-hour development budget).
+- Selected epoch 400; VAL position RMSE `4.3598e-4 Å`, velocity
+  `1.5527e-4 Å/fs`.
+- No continuation or sweep was started from the learning curve.

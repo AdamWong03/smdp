@@ -42,3 +42,24 @@ control.
 - Endpoint, NVT/NVE, VDOS, physical-comparison and timing JSON in `results/`.
 - Large checkpoints/caches/trajectories are referenced with SHA-256 in
   `LARGE_ARTIFACTS.json`.
+
+## Update — 6.0 Å unweighted development candidate (2026-12-05)
+
+- Same 2,357,616-parameter DSRT, 6.0 Å graph, ordinary unweighted TRAIN-RMS
+  Cartesian endpoint objective, 250k updates, 13.48 GPU hours.
+- TEST: position RMSE `4.323e-4 Å`, velocity `1.545e-4 Å/fs`; 38% better than
+  the 4.5 Å mass-weighted model, still 4.31×/3.06× behind published.
+- 10 ps NVE is much more stable than both prior models (`309.5 K` mean,
+  `~303.8 K` last 2 ps; published heats to `~361.5 K`). 10 ps NVT is stable
+  but structurally worse than published.
+- 100 ps NVT (20 ps thermalization) fails equipartition: internal kinetic
+  energy rises to `3.34 eV`, translation falls to `1.93 eV`, O–O RDF RMSE
+  `0.159`; published remains stable (`2.503/2.464/2.397 eV`, O–O RMSE
+  `0.022`). Thermostat holds total T near 303 K but masks the internal energy
+  accumulation.
+- Timing, same 6 Å input: model-only `11.0×` faster native / `2.38×` faster
+  matched FP64; full Forecast step `12.9×` faster native / `2.80×` matched
+  FP64.
+- Decision: development GO for 6 Å unweighted as the best DSRT baseline;
+  NO-GO for a production/physical-accuracy claim. No new architecture or
+  method family. Full detail: `DEVELOPMENT_6A.md`.

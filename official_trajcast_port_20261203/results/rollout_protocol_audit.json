@@ -1,0 +1,179 @@
+{
+  "official_without_set_momenta": {
+    "n_atoms": 192,
+    "n_dofs": 570,
+    "temperature_K": 302.79102714825956,
+    "c1": 0.9048374180359595,
+    "target_K": 300.0,
+    "zero_momentum": {
+      "freq": 100,
+      "linear": false,
+      "angular": true
+    },
+    "initial_com_velocity": [
+      2.2000156119415564e-09,
+      -6.468697960057713e-09,
+      3.361781848206743e-10
+    ],
+    "initial_com_speed": 6.840843351750624e-09,
+    "initial_angular_momentum": [
+      -0.9990289900901559,
+      2.765720697880853,
+      2.2774939782688652
+    ],
+    "initial_temperature_graph": 302.79102714825956,
+    "pos_sha": "b9230adfa7922907315d1c83c19e23b52fee7f5f378c343a4e31763b32cd21a7",
+    "vel_sha": "bc454a804b148daec266f199d7a92f00dd8692d60fb32324e03888d534949823",
+    "cell": [
+      [
+        12.4172,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        12.4172,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        12.4172
+      ]
+    ],
+    "timestep": 5.0,
+    "edge_index_shape": [
+      2,
+      17236
+    ],
+    "pbc": [
+      true,
+      true,
+      true
+    ]
+  },
+  "official_with_set_momenta": {
+    "n_atoms": 192,
+    "n_dofs": 570,
+    "temperature_K": 302.79102714825956,
+    "c1": 0.9048374180359595,
+    "target_K": 300.0,
+    "zero_momentum": {
+      "freq": 100,
+      "linear": false,
+      "angular": true
+    },
+    "initial_com_velocity": [
+      2.2000156119415564e-09,
+      -6.468697960057713e-09,
+      3.361781848206743e-10
+    ],
+    "initial_com_speed": 6.840843351750624e-09,
+    "initial_angular_momentum": [
+      -0.9990289900901559,
+      2.765720697880853,
+      2.2774939782688652
+    ],
+    "initial_temperature_graph": 302.79102714825956,
+    "pos_sha": "b9230adfa7922907315d1c83c19e23b52fee7f5f378c343a4e31763b32cd21a7",
+    "vel_sha": "bc454a804b148daec266f199d7a92f00dd8692d60fb32324e03888d534949823",
+    "cell": [
+      [
+        12.4172,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        12.4172,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        12.4172
+      ]
+    ],
+    "timestep": 5.0,
+    "edge_index_shape": [
+      2,
+      17236
+    ],
+    "pbc": [
+      true,
+      true,
+      true
+    ]
+  },
+  "dsrt_without_set_momenta": {
+    "n_atoms": 192,
+    "n_dofs": 570,
+    "temperature_K": 302.791015625,
+    "c1": 0.904837429523468,
+    "target_K": 300.0,
+    "zero_momentum": {
+      "freq": 100,
+      "linear": false,
+      "angular": true
+    },
+    "initial_com_velocity": [
+      2.1934424001209303e-09,
+      -6.5022245714708655e-09,
+      3.43064082843389e-10
+    ],
+    "initial_com_speed": 6.870793760943849e-09,
+    "initial_angular_momentum": [
+      -0.999028681306646,
+      2.765720785308593,
+      2.277494071346667
+    ],
+    "initial_temperature_graph": 302.791015625,
+    "pos_sha": "df596c886ee0c255341ccbf13d0eb385e55c8915db6fc40df883ddd0654361c3",
+    "vel_sha": "2e4d81174f53942678379dc401b00a3ec1dccce6e651ceacec85e37de90fcc5d",
+    "cell": [
+      [
+        12.417200088500977,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        12.417200088500977,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        12.417200088500977
+      ]
+    ],
+    "timestep": 5.0,
+    "edge_index_shape": [
+      2,
+      7268
+    ],
+    "pbc": [
+      true,
+      true,
+      true
+    ]
+  },
+  "dsrt_selected_epoch": 395,
+  "published_set_momenta_equivalence": {
+    "pos_max_abs_diff": 4.440892098500626e-16,
+    "vel_max_abs_diff": 2.7755575615628914e-17
+  },
+  "official_vs_dsrt_initial_state": {
+    "pos_max_abs_diff": 4.740161134719756e-07,
+    "vel_max_abs_diff": 1.4861011518596534e-09,
+    "cell_max_abs_diff": 8.850097721335715e-08,
+    "species_equal": true,
+    "masses_max_abs_diff": 4.0435791071047333e-07
+  },
+  "dsrt_forward_output_com_velocity": [
+    2.1934424001209303e-09,
+    -6.5022245714708655e-09,
+    3.43064082843389e-10
+  ],
+  "dsrt_forward_output_com_speed": 6.870793760943849e-09
+}

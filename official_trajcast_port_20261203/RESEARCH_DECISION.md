@@ -80,3 +80,51 @@ not about the environment or the port.
 - A future attempt would need a materially different optimization or
   architecture justification and a new authorization; this run does not
   provide one.
+
+## Update — 6.0 Å unweighted development run (2026-12-05)
+
+### Decision
+
+**Development GO for the 6 Å unweighted configuration as the new best
+Lightweight DSRT baseline; NO-GO for a production/physical-accuracy claim or
+for starting another architecture.**
+
+### Why
+
+- The 6 Å unweighted candidate reduces endpoint RMSE by **38.5%/38.4%**
+  relative to the 4.5 Å mass-weighted model: TEST `4.323e-4 Å` /
+  `1.545e-4 Å/fs`. Training is stable, completes the full 250k schedule in
+  **13.48 GPU hours**, and uses 7.11 GB peak memory.
+- It fixes the 4.5 Å model's strong NVE cooling: 10 ps mean `309.5 K`
+  (last 2 ps `~303.8 K`) vs the published checkpoint's `328.7 K` mean and
+  `~361.5 K` last-2-ps.
+- It is still **4.31×/3.06×** behind the published endpoint accuracy, and the
+  relative O error has grown because the unweighted objective favors H.
+- The decisive long-time screen fails: over 100 ps NVT (20 ps thermalization),
+  total temperature stays near 303 K but internal kinetic energy rises from
+  `~3.0` to `~3.5 eV`, translation falls below 2 eV, and O–O RDF RMSE reaches
+  `0.159`. The published checkpoint is stable under the identical protocol
+  (`2.503/2.464/2.397 eV`; O–O RDF RMSE `0.022`).
+
+### Claim boundary
+
+- Report the 6 Å candidate as a substantial optimization improvement and the
+  best DSRT variant, not as a competitive replacement for published TrajCast.
+- Do not claim 100 ps NVT physical validity. The 10 ps NVT result looked
+  reasonable but was not predictive of the 100 ps equipartition failure.
+- Do not claim a converged diffusion coefficient from 10 or 100 ps; the 100 ps
+  fits are screens only.
+- Prior TEST exposure: the 4.5 Å model and published checkpoint were evaluated
+  on official TEST previously; the 6 Å model read TEST once after VAL
+  selection. Any paper claim needs independent confirmation.
+
+### What the evidence says about the remaining limitation
+
+The failure is not the official data, the AtomicGraph interface, the Forecast
+engine, or the training loop. It is the learned velocity/energy partition of
+the DSRT propagator over long autonomous rollouts: the model can fit 5 fs
+endpoints and short NVT structure while progressively moving energy into
+internal modes. The endpoint gap and the equipartition failure are separate
+optimization/representation limitations. No new architecture, bounded V2,
+auxiliary loss, GLR/GLE or external energy correction was introduced in
+response.

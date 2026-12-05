@@ -86,6 +86,9 @@ def main():
 
     forecaster = Forecast(protocol=protocol)
     initial_temperature = float(forecaster.temp(forecaster.start_graph))
+    masses = forecaster.start_graph.atomic_masses.reshape(-1)
+    velocities = forecaster.start_graph.velocities
+    initial_com_speed = float(((masses[:, None] * velocities).sum(0) / masses.sum()).norm())
     metadata = {
         "ensemble": args.ensemble,
         "steps": args.steps,
@@ -105,6 +108,8 @@ def main():
         "selected_epoch": int(payload["epoch"]) + 1,
         "selected_optimizer_steps": int(payload.get("optimizer_steps", -1)),
         "checkpoint": str(args.checkpoint),
+        "set_momenta": "omitted; DSRT mass-centers velocities internally",
+        "initial_com_speed": initial_com_speed,
     }
     (args.output.with_suffix(".protocol.json")).write_text(
         json.dumps(metadata, indent=2) + "\n"

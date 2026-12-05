@@ -1,0 +1,15 @@
+{
+  "epoch": 1,
+  "reported": {
+    "final": 0.543594479560852,
+    "proposal": 0.7712448835372925,
+    "total": 0.5590192079544067
+  },
+  "reconstructed_unweighted": {
+    "final": 0.5435948371887207,
+    "proposal": 0.7712442874908447,
+    "total": 0.5590197229385376,
+    "formula": "0.5*(normalized position MSE + normalized velocity MSE); total=final+0.02*proposal"
+  },
+  "max_abs_reconstruction_error": 5.960464477539062e-07
+}

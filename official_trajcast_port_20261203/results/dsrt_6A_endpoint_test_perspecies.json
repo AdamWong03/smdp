@@ -1,0 +1,23 @@
+{
+  "samples": 1000,
+  "position_RMSE_A": 0.00043229543058392054,
+  "position_MAE_A": 0.00031419683599637617,
+  "velocity_RMSE_A_fs": 0.00015449336149568526,
+  "velocity_MAE_A_fs": 0.00011260656200142371,
+  "per_species": {
+    "H": {
+      "position_MAE_A": 0.0003985321804260214,
+      "position_RMSE_A": 0.0005124938726460658,
+      "velocity_MAE_A_fs": 0.0001427340313481788,
+      "velocity_RMSE_A_fs": 0.00018317252178732299
+    },
+    "O": {
+      "position_MAE_A": 0.0001455261540443947,
+      "position_RMSE_A": 0.0001879842464229926,
+      "velocity_MAE_A_fs": 5.235162350193908e-05,
+      "velocity_RMSE_A_fs": 6.708390286715849e-05
+    }
+  },
+  "selected_epoch": 400,
+  "selected_optimizer_steps": 250000
+}

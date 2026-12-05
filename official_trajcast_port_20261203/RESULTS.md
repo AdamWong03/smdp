@@ -1,8 +1,9 @@
 # Official TrajCast Water 5 fs port — results
 
-Status: complete. Official-checkpoint positive control, full 250k-update
-Lightweight DSRT run, matched NVT/NVE screens (two NVT seeds), and timing are
-reported below.
+Status: complete for the 4.5 Å mass-weighted baseline. A later 6.0 Å
+unweighted development run is reported in `DEVELOPMENT_6A.md`; it is the new
+best DSRT variant and supersedes the 4.5 Å endpoint/NVE conclusions, while the
+published checkpoint remains the external baseline.
 
 ## 1. Official checkpoint positive control
 
