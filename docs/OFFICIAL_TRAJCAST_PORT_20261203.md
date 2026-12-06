@@ -65,3 +65,27 @@ control.
 - Decision: development GO for 6 Å unweighted as the best DSRT baseline;
   NO-GO for a production/physical-accuracy claim. No new architecture or
   method family. Full detail: `DEVELOPMENT_6A.md`.
+
+## Update — Round 2 accuracy–efficiency (2026-12-06)
+
+- **Long-time 4.5 Å:** two official VAL states stable for ~200 ps then fail
+  at 220–270/270–320 ps by translation explosion (KE 3.8–4.7 eV), with O–O
+  RDF RMSE 0.2–0.34. A matched published 0.5 ns control remains stable
+  (`2.484/2.475/2.401 eV`, O–O RMSE 0.022). The failure is DSRT-specific.
+- **6 Å mass-weighted:** 14.49 GPU hours, TEST `4.506e-4 Å / 1.602e-4 Å/fs`
+  (4.51×/3.18× behind published, 36% better than 4.5 Å). Best DSRT
+  mass-weighted/COM/motion errors. Stable 0.5 ns on two VAL states and 1.43 ns
+  continuous + 0.21 ns continuation; 100 ps blocks show constant partition
+  (`2.31/2.37/2.64 eV`) and O–O RDF RMSE `0.040–0.062`. The 2.5 ns target was
+  not completed when shared-GPU throughput fell to ~3 steps/s; ~171k steps
+  (~16 h) remained.
+- **Corrected analysis:** periodic molecular COM reconstruction with regression
+  test; RDF capped at 6.2 Å; oxygen and COM MSD separated with FFT time-origin
+  averaging and block estimates; matched VDOS estimator. Official source data
+  (`fig4b/c/d`) used for compatible RDF/VDOS comparison; MSD is model-to-model
+  under the mandated 50 fs protocol because source thermostat metadata are
+  unavailable.
+- **Decision:** development GO for 6 Å mass-weighted as the primary DSRT
+  candidate; NO-GO for a reference-accuracy/production claim. 4.5 Å is not a
+  long-time NVT baseline; 6 Å unweighted is not a physical candidate. No new
+  architecture or method family.

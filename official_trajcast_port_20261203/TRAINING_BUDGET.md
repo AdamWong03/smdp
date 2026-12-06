@@ -56,3 +56,11 @@ Historical Water 5 fs run (same architecture, 4.5 Å self-generated cache):
 - Selected epoch 400; VAL position RMSE `4.3598e-4 Å`, velocity
   `1.5527e-4 Å/fs`.
 - No continuation or sweep was started from the learning curve.
+
+## 6.0 Å mass-weighted run (2026-12-05/06)
+
+- Same 250,000-update / 400-epoch schedule, batch 8, FP32, seed 20261204.
+- Actual: 52,305.7 s = **14.49 GPU hours**, peak 7.11 GB.
+- Selected epoch 400; VAL position RMSE `4.5444e-4 Å`, velocity
+  `1.6094e-4 Å/fs`; TEST `4.5063e-4 Å`, `1.6022e-4 Å/fs`.
+- Within the 24-hour initial budget; no continuation started.
