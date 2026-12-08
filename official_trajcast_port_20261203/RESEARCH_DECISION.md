@@ -1,7 +1,9 @@
 # Research decision — official TrajCast Water port
 
-Status: complete. The decision rule was fixed before the TEST read; the result
-and decision are recorded below.
+Status: historical 4.5 Å decision; superseded by the Round 2 and 2026-12-08
+updates below. Current status and the frozen 6 Å mass candidate are summarized
+in `STATUS.md` and `ROUND2_RESULTS.md`. The original decision rule was fixed
+before the TEST read; its result is recorded below.
 
 ## Pre-registered comparison
 
