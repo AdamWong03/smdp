@@ -85,12 +85,12 @@ than 4.5/published, with elevated internal KE.
 
 ## 4. 100 ps NVT
 
-| model | T (K) | trans/rot/int KE | O–O RDF | O–H | H–H | O D 2–8 ps |
+| model | T (K) | trans/rot/int KE | O–O RDF | O–H | H–H | O D 2–8 ps (3D) |
 |---|---:|---|---:|---:|---:|---:|
-| published | 299.85 ± 17.75 | 2.503/2.464/2.397 | 0.0267 | 0.0153 | 0.0148 | 0.0674 |
-| DSRT 4.5 | 298.83 ± 17.58 | 2.536/2.402/2.402 | 0.0253 | 0.0151 | 0.0156 | 0.0653 |
-| DSRT 6 unweighted | 302.94 ± 17.83 | 1.922/2.176/3.343 | 0.1753 | 0.1012 | 0.0859 | 0.0104 |
-| DSRT 6 mass | 300.78 ± 17.78 | 2.350/2.358/2.670 | 0.0444 | 0.0300 | 0.0276 | 0.0460 |
+| published | 299.85 ± 17.75 | 2.503/2.464/2.397 | 0.0267 | 0.0153 | 0.0148 | 0.2022 |
+| DSRT 4.5 | 298.83 ± 17.58 | 2.536/2.402/2.402 | 0.0253 | 0.0151 | 0.0156 | 0.1959 |
+| DSRT 6 unweighted | 302.94 ± 17.83 | 1.922/2.176/3.343 | 0.1753 | 0.1012 | 0.0859 | 0.0311 |
+| DSRT 6 mass | 300.78 ± 17.78 | 2.350/2.358/2.670 | 0.0444 | 0.0300 | 0.0276 | 0.1379 |
 
 Mass weighting fixes the 6 Å unweighted 100 ps structural collapse, but its
 internal KE is already elevated and its O–O RDF remains worse than 4.5.
@@ -107,15 +107,15 @@ internal KE is already elevated and its O–O RDF remains worse than 4.5.
 
 The 6 Å mass model's block partition is stable:
 translation `2.22–2.40`, rotation `2.33–2.41`, internal `2.51–2.84 eV`;
-O–O block RDF RMSE `0.038–0.052`. Diffusion over 50–400 ps:
-`D=0.0522 Å²/ps` (O and COM), block mean `0.0492 ± 0.0139`.
+O–O block RDF RMSE `0.038–0.052`. Corrected 3D diffusion over 50–400 ps:
+`D=0.1567 Å²/ps` (O and COM), block mean `0.1476 ± 0.0416`.
 Its internal KE is ~0.23 eV above the reference and H–H RDF RMSE `0.0319`,
 so it is not fully equilibrated, but it does not show the late translation
 explosion of the 4.5 model.
 
 The second initial state (val600) confirms the result: stable kinetic partition
-(`2.346/2.378/2.618 eV`), O–O block RDF RMSE `0.039–0.059`, D
-`0.0494 Å²/ps`, temperature `300.01 ± 17.85 K`. A 2.5 ns production run from
+(`2.346/2.378/2.618 eV`), O–O block RDF RMSE `0.039–0.059`, 3D D
+`0.1481 Å²/ps`, temperature `300.01 ± 17.85 K`. A 2.5 ns production run from
 val0 was advanced to **1.43 ns continuous** plus a **0.21 ns continuation**
 (1.64 ns total) before shared-GPU throughput fell to ~3 steps/s.
 
@@ -126,20 +126,67 @@ val0 was advanced to **1.43 ns continuous** plus a **0.21 ns continuation**
 - O–O/O–H/H–H RDF RMSE vs official test ensemble: `0.0381/0.0227/0.0228`;
   vs official source-data MD: `0.0400/0.0211/0.0344`.
 - VDOS overlap vs source MD: H `0.966`, O `0.980`.
-- O D fits: `0.0509` (100–1000 ps), `0.0591` (500–1400 ps),
-  `0.0627` (1000–1400 ps).
+- Corrected 3D O D fits: `0.1527` (100–1000 ps), `0.1772` (500–1400 ps),
+  `0.1880` (1000–1400 ps); 100 ps block mean `0.1332`.
 - 100 ps blocks: translation `2.27–2.35`, rotation `2.34–2.41`,
   internal `2.59–2.71 eV`; O–O RDF RMSE `0.040–0.062`. No failure.
 
-The 2.5 ns target was not completed because the shared GPU dropped to
-~3 steps/s at ~66% of the remaining continuation; the concrete remaining cost
-was ~171k steps ≈ 16 h at that rate. The completed 1.64 ns is stable, with the
-caveat that the last 0.21 ns is a thermostat-RNG restart continuation.
+### 2.5 ns combined production (val0)
 
-Continuation segment (0.213 ns): T `300.93 ± 17.84 K`, translation/rotation/
+The target was completed as three provenance-preserving segments:
+
+| segment | frames | duration | provenance |
+|---|---:|---:|---|
+| part1 | 286,356 | 1.431780 ns | continuous from official VAL frame 0 |
+| continuation2 | 42,546 new (frame 0 duplicate) | 0.212730 ns | restart from part1 frame 286,355, seed 42 |
+| continuation4 | 171,099 new (frame 0 duplicate) | 0.855495 ns | restart from continuation2 frame 42,546, seed 42 |
+| **combined** | **500,001 unique** | **2.500000 ns** | 2 thermostat-RNG restarts, continuous positions |
+
+The paper's 10% equilibration rule removes the first 50,000 frames (250 ps),
+leaving 2.25 ns of production. Positions are continuous across both restarts;
+the CSVR noise sequence restarts, so the restart segments are statistically
+equivalent but not one uninterrupted thermostat realization.
+
+| quantity | combined 2.25 ns production |
+|---|---:|
+| T, 3N−6 definition | `300.44 ± 17.84 K` |
+| T, 3N−3 equivalent | `298.87 K` |
+| translation / rotation / internal KE | `2.325 / 2.363 / 2.646 eV` |
+| total KE | `7.334 eV` |
+| O–H bond / H–O–H angle | `1.0348 Å` / `109.12°` |
+| O–O / O–H / H–H RDF RMSE vs official TEST ensemble | `0.0389 / 0.0222 / 0.0242` |
+| O–O / O–H / H–H RDF RMSE vs official source MD | `0.0404 / 0.0206 / 0.0355` |
+| VDOS overlap vs source MD (H / O) | `0.967 / 0.981` |
+| VDOS overlap vs source TC (H / O) | `0.959 / 0.973` |
+
+Corrected 3D oxygen diffusion (COM identical within `0.001 Å²/ps`):
+
+| fit interval | O D (Å²/ps) |
+|---|---:|
+| 1–10 ps | 0.1327 |
+| 2–8 ps | 0.1325 |
+| 50–400 ps | 0.1357 |
+| 100–1000 ps | 0.1388 |
+| 500–2000 ps | 0.1549 |
+| 1000–2250 ps | 0.1608 |
+| 22 × 100 ps blocks (fit 10–90 ps) | **0.1285 ± 0.0189** |
+
+The 100 ps block table is stable: T `299.3–301.5 K`, translation `2.24–2.40 eV`,
+rotation `2.29–2.44 eV`, internal `2.55–2.76 eV`; O–O RDF RMSE
+`0.040–0.098` with no sustained trend. There is no late translation explosion
+or structural collapse. The persistent signature is an equipartition offset:
+translation/rotation are ~0.12–0.14 eV below the reference and internal modes
+are ~0.25 eV above, while total KE matches the reference (`7.33` vs `7.34 eV`).
+
+The model remains less diffusive than the published/source reference:
+`0.13–0.16 Å²/ps` vs published 0.5 ns `0.1896`, source MD `0.1845`, source TC
+`0.2175`. The paper-matched 100 ps DSRT control gives `0.135–0.145 Å²/ps`, so
+the gap is not a thermostat-protocol artifact.
+
+Continuation2 alone (0.213 ns): T `300.93 ± 17.84 K`, translation/rotation/
 internal `2.321/2.377/2.686 eV`, O–O/O–H/H–H RDF RMSE
-`0.0516/0.0298/0.0290`, block KE stable; O D `0.031 Å²/ps` over the short
-20–200 ps window. No late translation growth appears.
+`0.0516/0.0298/0.0290`, block KE stable; corrected 3D O D
+`0.0944` (20–200 ps) / `0.0929` (50–200 ps). No late translation growth appears.
 
 ## 6. Robust timing (interleaved, 20 rounds, same 6 Å graph)
 
@@ -159,7 +206,64 @@ published ~6.1 steps/s (4.3 h); DSRT 6 mass ~69 steps/s (~24 min); DSRT 4.5
 The speed advantage is real but system-size specific; no universal scaling
 claim is made from 192 atoms.
 
-## 7. Accuracy–efficiency reading
+## 7. Formal comparison of the frozen primary candidate
+
+### 7.1 Accuracy (official TEST, single frozen read)
+
+| metric | published | DSRT 6 Å mass | ratio |
+|---|---:|---:|---:|
+| position RMSE (Å) | `1.0033e-4` | `4.5063e-4` | 4.49× |
+| velocity RMSE (Å/fs) | `5.044e-5` | `1.6022e-4` | 3.18× |
+| COM displacement RMSE (Å) | `3.30e-6` | `8.79e-6` | 2.66× |
+| COM velocity RMSE (Å/fs) | `1.154e-5` | `2.68e-5` | 2.32× |
+| molecular motion total-KE RMSE (eV) | `0.00332` | `0.00789` | 2.38× |
+
+### 7.2 Physical comparison (reference vs model-to-model)
+
+| observable | DSRT 6 Å mass, 2.5 ns | published 0.5 ns | official source MD | official source TC |
+|---|---:|---:|---:|---:|
+| O–O RDF RMSE | 0.0404 | 0.0222 | — | — |
+| O–H RDF RMSE | 0.0206 | 0.0135 | — | — |
+| H–H RDF RMSE | 0.0355 | 0.0122 | — | — |
+| VDOS overlap H / O vs MD | 0.967 / 0.981 | 0.988 / 0.991 | — | — |
+| O D 1–10 ps (Å²/ps) | 0.1327 | 0.2032* | 0.1845 | 0.2175 |
+| O D 50–400 ps (Å²/ps) | 0.1357 | 0.1896 | — | — |
+| 100 ps block D (Å²/ps) | 0.1285 ± 0.0189 | 0.2111 ± 0.0351 | — | — |
+
+`*` published 100 ps, main protocol. RDF/VDOS rows against source MD; the
+published 0.5 ns RDF is against the official source MD. The DSRT is ~0.61–0.72×
+the source TrajCast D and ~0.68–0.85× the published checkpoint depending on
+the fit window.
+
+Matched model-to-model diffusion:
+
+| protocol | published | DSRT 6 Å mass | DSRT / published |
+|---|---:|---:|---:|
+| main 100 ps, 3N−6 + angular removal, stored velocities | 0.2032 | 0.1379 | 0.68 |
+| paper-matched A 100 ps, 3N−3, no angular removal, stored velocities | 0.2471 | 0.1379 | 0.56 |
+| paper-matched B 100 ps, 3N−3, no angular removal, Gaussian init | 0.2403 | — | — |
+
+The paper protocol raises the published checkpoint's D by ~20% but leaves the
+DSRT value unchanged. The DSRT under-diffusion is a model property, not a
+thermostat artifact.
+
+### 7.3 Efficiency
+
+| metric | published | DSRT 6 Å mass |
+|---|---:|---:|
+| native forward | `0.0934 s` (FP64) | `0.00598 s` (FP32) |
+| native steps/s | 10.7 | 167.3 |
+| matched FP64 forward | `0.1029 s` | `0.0387 s` |
+| matched FP64 steps/s | 9.7 | 25.8 |
+| peak CUDA memory | 2,288 MB | 222 MB |
+| trainable parameters | ~2.33M | 2.358M |
+| training cost | — | 14.53 GPU h |
+
+Native model-only DSRT is ~16× faster; matched FP64 is ~2.7× faster with ~10×
+lower peak memory. Full-trajectory throughput is system-size and
+shared-GPU dependent; no universal scaling claim is made.
+
+## 8. Accuracy–efficiency reading
 
 - 6 Å unweighted: best ordinary endpoint, fastest, but fails 100 ps NVT and
   long-time physical use.

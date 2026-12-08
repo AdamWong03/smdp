@@ -94,7 +94,7 @@ reseeding. See `results/rollout_protocol_audit.json`.
 | O–O RDF RMSE | 0.0290 | 0.0482 | — |
 | O–H RDF RMSE | 0.0171 | 0.0296 | — |
 | H–H RDF RMSE | 0.0201 | 0.0325 | — |
-| 10 ps MSD fit D (Å²/ps) | 0.142 | 0.188 | — |
+| 10 ps MSD fit D (Å²/ps, 3D) | 0.142 | 0.188 | — |
 
 ### NVE (10 ps, seed 42)
 
@@ -126,7 +126,7 @@ last 80 ps. This is the decisive long-time screen.
 | O–H RDF RMSE | 0.0147 | **0.0913** |
 | H–H RDF RMSE | 0.0153 | **0.0777** |
 | O–H bond (Å) | 1.0339 | 1.0372 |
-| 10 ps MSD fit D (Å²/ps) | 0.202 | 0.061 |
+| 10 ps MSD fit D (Å²/ps, 3D) | 0.2022 | 0.0311 |
 
 Block-resolved DSRT behavior (20 ps thermalization omitted):
 
@@ -164,7 +164,7 @@ limitation from a development-configuration effect.
 | O–O RDF RMSE | 0.0219 | **0.0247** | 0.1587 |
 | O–H RDF RMSE | 0.0147 | **0.0160** | 0.0913 |
 | H–H RDF RMSE | 0.0153 | **0.0143** | 0.0777 |
-| 10 ps MSD fit D (Å²/ps) | 0.202 | 0.188 | 0.061 |
+| 10 ps MSD fit D (Å²/ps, 3D) | 0.2022 | 0.1959 | 0.0311 |
 
 Block-resolved 4.5 Å behavior is stable: translation/rotation/internal
 `~2.5/2.4/2.4 eV`, O–O RDF RMSE `0.039–0.063`, temperature `297.5–299.9 K`.

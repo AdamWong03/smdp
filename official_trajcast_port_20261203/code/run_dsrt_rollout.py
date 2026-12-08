@@ -59,6 +59,11 @@ def main():
     parser.add_argument("--write-every", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--extra-dof", type=int, default=6)
+    parser.add_argument("--zero-angular-every", type=int, default=100,
+                        help="0 disables angular-momentum removal")
+    parser.add_argument("--init-velocities", action="store_true",
+                        help="sample Gaussian 300 K velocities with zero net momentum")
     args = parser.parse_args()
 
     torch.set_default_dtype(torch.float32)
@@ -71,7 +76,7 @@ def main():
         "units": "real",
         "run": args.steps,
         "temperature": args.temperature,
-        "extra_dof": 6,
+        "extra_dof": args.extra_dof,
         "timestep": 5.0,
         "configuration": atoms,
         "model_type": "EfficientTrajCastModel",
@@ -82,7 +87,13 @@ def main():
     }
     if args.ensemble == "nvt":
         protocol["thermostat"] = {"Tdamp": args.tdamp}
-        protocol["zero_momentum"] = {"every": 100, "linear": False, "angular": True}
+        if args.zero_angular_every > 0:
+            protocol["zero_momentum"] = {
+                "every": args.zero_angular_every, "linear": False, "angular": True}
+    if args.init_velocities:
+        protocol["velocities"] = {
+            "Temperature": args.temperature, "linear": True, "angular": True,
+            "distribution": "gaussian"}
 
     forecaster = Forecast(protocol=protocol)
     initial_temperature = float(forecaster.temp(forecaster.start_graph))
@@ -99,9 +110,12 @@ def main():
         "initial_temperature_K": initial_temperature,
         "target_temperature_K": args.temperature,
         "tdamp_fs": args.tdamp if args.ensemble == "nvt" else None,
-        "extra_dof": 6,
+        "extra_dof": args.extra_dof,
         "seed": args.seed,
-        "zero_momentum": "every 100, angular only" if args.ensemble == "nvt" else "none",
+        "zero_momentum": (f"every {args.zero_angular_every}, angular only"
+                          if args.ensemble == "nvt" and args.zero_angular_every > 0
+                          else "none"),
+        "init_velocities": bool(args.init_velocities),
         "output": str(args.output),
         "device": str(device),
         "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",

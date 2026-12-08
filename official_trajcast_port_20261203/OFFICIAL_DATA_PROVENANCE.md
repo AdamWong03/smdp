@@ -21,6 +21,34 @@
   (`0.0575 Å`, `0.0130 Å/fs`) matches the RMS of the official TRAIN split
   (`0.0575425 Å`, `0.0130437 Å/fs`) to four significant figures.
 
+## Published checkpoint identity
+
+- Hugging Face repo `ibm-research/trajcast.models-arxiv2025`, revision
+  `621f5933a1020c68ab7f9bc5071b1362499bbfa7`.
+- File `water/state_dict_e3nn.pt`, 18,717,216 bytes, SHA-256
+  `769d00ab4b8836e19cffe00accb84e13ad7400c8c1065e0d57f42631bd7f59bd`.
+- The local wrapper `published_checkpoint.pt` (SHA-256
+  `a7f189542d655b7675ebc74bfce11b4e36772e68b448fae4ba5a3f1eb15a62ea`)
+  contains the same 179 keys and tensors, verified element-wise (max difference
+  zero).
+- The official `water/config_e3nn.yaml` matches the wrapper's
+  `resolved_native_model_config`: 64 channels, 4 message-passing layers,
+  cutoff 6 Å, lmax 2, 8 Bessel/8 velocity RBFs, `conserve_ang_mom: false`.
+
+## Official Figure 4 source data
+
+- `fig4c_msd.csv` columns: `method,time_index,time,msd,msd_block0..3`.
+  `time` is in fs at 5 fs spacing; `msd` is the **3D oxygen MSD** in Å².
+- A linear fit over 1–10 ps with `D = slope/6` gives MD `0.1845 Å²/ps`
+  (`1.845 × 10⁻⁹ m² s⁻¹`) and TrajCast `0.2175 Å²/ps`
+  (`2.175 × 10⁻⁹ m² s⁻¹`), matching the paper's `1.84 ± 0.03` and
+  `2.18 ± 0.19 × 10⁻⁹ m² s⁻¹`.
+- The paper's water protocol is 3N−3 temperature DOF, 50 fs CSVR, no per-step
+  angular-momentum removal, Gaussian 300 K initial velocities with zero net
+  linear/angular momentum, and 10% of forward passes discarded as equilibration.
+- `fig4b_vdos.csv` frequencies are in cm⁻¹; `fig4d_rdf.csv` is the equilibrium
+  RDF reference.
+
 ## Self-generated Water set (historical evidence only)
 
 - Path: `/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water`.

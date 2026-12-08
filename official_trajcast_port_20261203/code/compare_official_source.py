@@ -1,9 +1,11 @@
 """Compare corrected rollout observables with the official TrajCast source data.
 
 Source data: reference/trajcast_published_water/source_data/fig4{b,c,d}.csv.
-RDF is an equilibrium structural reference. MSD/VDOS comparisons are
-model-to-model under the stated 50 fs CSVR protocol; the source-data protocol
-metadata are unavailable, so they are not claimed as reference accuracy.
+RDF is an equilibrium structural reference. The official MSD is the 3D oxygen
+MSD with time in fs and D fitted over 1–10 ps. MSD/VDOS comparisons are
+model-to-model under the stated 50 fs CSVR protocol; the paper's water protocol
+(3N−3, no angular removal, Gaussian 300 K initial velocities, 50 fs CSVR) is
+matched where stated.
 """
 
 import argparse
@@ -80,12 +82,12 @@ def msd_compare(candidate, method):
         cy = np.asarray(candidate[key]["msd_A2"])
         mask = (ct >= 0) & (ct <= t.max())
         ci = np.interp(t, ct, cy)
-        fit_mask = (t >= 2) & (t <= 8)
+        fit_mask = (t >= 1) & (t <= 10)
         src_d = np.polyfit(t[fit_mask], y[fit_mask], 1)[0] / 6
         cand_d = np.polyfit(t[fit_mask], ci[fit_mask], 1)[0] / 6
         out[key] = {
-            "source_D_2_8ps_A2_per_ps": float(src_d),
-            "candidate_D_2_8ps_A2_per_ps": float(cand_d),
+            "source_D_1_10ps_A2_per_ps": float(src_d),
+            "candidate_D_1_10ps_A2_per_ps": float(cand_d),
             "ratio_candidate_over_source": float(cand_d / src_d),
             "msd_rmse_A2_0_10ps": float(np.sqrt(np.mean((ci - y) ** 2))),
             "msd_at_5ps": {"source": float(y[np.argmin(abs(t - 5))]),
@@ -110,7 +112,7 @@ def main():
             "rdf": "fig4d_rdf.csv",
             "vdos": "fig4b_vdos.csv",
             "msd": "fig4c_msd.csv",
-            "note": "official source data; MSD/VDOS source protocol metadata unavailable",
+            "note": "official source data; 3D oxygen MSD, time in fs, D fit 1-10 ps",
         },
         "rdf_vs_md": rdf_compare(data["rdf"]["production"], "md"),
         "rdf_vs_tc": rdf_compare(data["rdf"]["production"], "tc"),

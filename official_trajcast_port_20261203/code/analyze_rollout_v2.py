@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2")
 
 from analysis_v2 import (  # noqa: E402
-    block_diffusion, fit_diffusion, minimum_image, molecule_com, msd_fft,
+    block_diffusion, fit_diffusion, minimum_image, molecule_com, msd_3d,
     unwrap_trajectory,
 )
 from physics.metrics import reference_vdos, rdf, velocity_autocorrelation_fft  # noqa: E402
@@ -73,6 +73,8 @@ def main():
     parser.add_argument("--reference", type=Path, default=None)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--dt-fs", type=float, default=5.0)
+    parser.add_argument("--extra-dof", type=int, default=6,
+                        help="DOF removed from 3N for the temperature definition")
     parser.add_argument("--thermalization-frames", type=int, default=4000)
     parser.add_argument("--rdf-rmax", type=float, default=6.2)
     parser.add_argument("--rdf-bins", type=int, default=155)
@@ -94,7 +96,7 @@ def main():
 
     # Temperature and exact molecular kinetic partition.
     ke = 0.5 * KINETIC_TO_EV * np.sum(masses[None, :, None] * v ** 2, axis=(1, 2))
-    temperature = 2 * ke / ((3 * len(z) - 6) * KB)
+    temperature = 2 * ke / ((3 * len(z) - args.extra_dof) * KB)
     motion_indices = np.arange(start, n, args.motion_stride)
     motion = motion_partition(q[motion_indices], v[motion_indices], cell, z, masses, mol)
 
@@ -116,8 +118,8 @@ def main():
 
     # Oxygen MSD: unwrap each O atom in time.
     o = z == 8
-    oxygen = unwrap_trajectory(q[:, o, :], cell).reshape(len(q), -1)
-    oxygen_msd = msd_fft(oxygen[start:])
+    oxygen = unwrap_trajectory(q[:, o, :], cell)
+    oxygen_msd = msd_3d(oxygen[start:])
     if args.msd_max_ps:
         max_lag = int(args.msd_max_ps * 1000 / args.dt_fs)
         oxygen_msd = oxygen_msd[:max_lag + 1]
@@ -128,19 +130,17 @@ def main():
     oxygen_fits = fit_diffusion(oxygen_msd, args.dt_fs, intervals)
     block_fit = tuple(float(x) for x in args.block_fit.split("-"))
     oxygen_blocks = block_diffusion(
-        oxygen[start:].reshape(len(q) - start, -1, 1), cell, args.dt_fs,
-        args.block_ps, *block_fit)
+        oxygen[start:], cell, args.dt_fs, args.block_ps, *block_fit)
 
     # Molecular COM MSD.
     com = molecule_com(q, masses, mol, cell)
-    com_unwrapped = unwrap_trajectory(com, cell).reshape(len(q), -1)
-    com_msd = msd_fft(com_unwrapped[start:])
+    com_unwrapped = unwrap_trajectory(com, cell)
+    com_msd = msd_3d(com_unwrapped[start:])
     if args.msd_max_ps:
         com_msd = com_msd[:max_lag + 1]
     com_fits = fit_diffusion(com_msd, args.dt_fs, intervals)
     com_blocks = block_diffusion(
-        com_unwrapped[start:].reshape(len(q) - start, -1, 1), cell, args.dt_fs,
-        args.block_ps, *block_fit)
+        com_unwrapped[start:], cell, args.dt_fs, args.block_ps, *block_fit)
 
     # VDOS/VACF with one estimator for every model.
     vacf = velocity_autocorrelation_fft(vp)

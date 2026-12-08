@@ -1,9 +1,9 @@
 # Official TrajCast Water 5 fs port — results
 
-Status: complete for the 4.5 Å mass-weighted baseline. A later 6.0 Å
-unweighted development run is reported in `DEVELOPMENT_6A.md`; it is the new
-best DSRT variant and supersedes the 4.5 Å endpoint/NVE conclusions, while the
-published checkpoint remains the external baseline.
+Status: historical 4.5 Å mass-weighted report. The current primary candidate
+is the frozen 6 Å mass-weighted DSRT in `ROUND2_RESULTS.md`; the 6 Å unweighted
+development failure is in `DEVELOPMENT_6A.md`. The published checkpoint remains
+the external baseline.
 
 ## 1. Official checkpoint positive control
 
@@ -111,7 +111,7 @@ angular-momentum removal.
 | H–H RDF RMSE | 0.0246 | **0.0166** | — |
 | O–H bond (Å) | 1.0343 | 1.0341 | 1.0340 |
 | H–O–H angle (deg) | 109.15 | 109.06 | 109.15 |
-| 10 ps MSD fit D (Å²/ps) | 0.146 | 0.233 | — |
+| 10 ps MSD fit D (Å²/ps, 3D) | 0.146 | 0.233 | — |
 | VACF integral 0–1 ps (fs) | 1.03 | 1.19 | 0.76 (self SPC/Fw 277 K) |
 
 The DSRT NVT trajectory is thermostatted correctly and its RDF is, in this
@@ -131,7 +131,7 @@ seed, so the CSVR noise sequence is matched.
 | O–O RDF RMSE | 0.0530 | 0.0338 |
 | O–H RDF RMSE | 0.0318 | 0.0232 |
 | H–H RDF RMSE | 0.0260 | 0.0195 |
-| 10 ps MSD fit D (Å²/ps) | 0.279 | 0.153 |
+| 10 ps MSD fit D (Å²/ps, 3D) | 0.279 | 0.153 |
 
 Two-seed mean RDF RMSE:
 

@@ -12,10 +12,17 @@ Contents:
 - `MODEL_PORT.md` — preserved Lightweight DSRT interface mapping and rollout
   adapter.
 - `TRAINING_BUDGET.md` — recovered recipe and explicit compute budget.
-- `RESULTS.md` — 4.5 Å mass-weighted endpoint, NVT/NVE, data and timing results.
-- `DEVELOPMENT_6A.md` — 6.0 Å unweighted development run, 100 ps NVT
-  equipartition result and matched timing.
-- `RESEARCH_DECISION.md` — final decision and claim boundary.
+- `ROUND2_RESULTS.md` — **current primary result**: frozen 6 Å mass-weighted
+  DSRT endpoint, 2.5 ns NVT, diffusion, RDF/VDOS and timing.
+- `LONG_TIME_6A_MASS.md` — frozen-candidate 2.5 ns provenance, stability,
+  structure/spectrum and corrected 3D diffusion.
+- `PROTOCOL_AB.md` — published-checkpoint paper-protocol A/B diffusion test.
+- `ANALYSIS_CORRECTIONS.md` — corrected PBC COM, RDF and 3D-MSD implementation.
+- `LONG_TIME_4P5.md` — 4.5 Å long-time failure evidence.
+- `RESULTS.md` — earlier 4.5 Å mass-weighted endpoint, NVT/NVE and timing.
+- `DEVELOPMENT_6A.md` — 6.0 Å unweighted development run and 100 ps NVT
+  equipartition failure.
+- `RESEARCH_DECISION.md` — decision and claim boundary.
 - `code/` — runnable scripts used for this experiment.
 - `code_snapshot/` — copies of the preserved DSRT trainer/model and physics
   helpers actually imported.

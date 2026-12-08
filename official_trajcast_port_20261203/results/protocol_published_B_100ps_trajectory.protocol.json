@@ -1,0 +1,14 @@
+{
+  "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
+  "steps": 20000,
+  "extra_dof": 3,
+  "temperature_dof": 573,
+  "zero_angular": false,
+  "init_velocities": true,
+  "seed": 42,
+  "initial_temperature_K": 300.0,
+  "set_momenta": "omitted; published ConservationLayer zeros linear momentum",
+  "output": "results/protocol_published_B_100ps/trajectory.extxyz",
+  "device": "cuda",
+  "device_name": "NVIDIA L40S"
+}

@@ -5,7 +5,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code")
-from analysis_v2 import minimum_image, molecule_com, msd_fft, unwrap_trajectory
+from analysis_v2 import minimum_image, molecule_com, msd_fft, msd_3d, unwrap_trajectory
 
 
 def test_molecule_crossing_boundary():
@@ -38,6 +38,15 @@ def test_molecule_crossing_boundary():
     assert np.allclose(unwrapped[1] - unwrapped[0], [0.3, 0.0, 0.0], atol=1e-10)
 
 
+def test_msd_3d_linear_motion():
+    n = 64
+    t = np.arange(n, dtype=np.float64)
+    xyz = np.stack([1.5 * t, 1.5 * t, 1.5 * t], axis=-1)[:, None, :]
+    msd = msd_3d(xyz)
+    expected = 3.0 * (1.5 * t) ** 2
+    assert np.allclose(msd, expected, atol=1e-10), (msd[:5], expected[:5])
+
+
 def test_msd_fft_linear_motion():
     n = 64
     t = np.arange(n, dtype=np.float64)
@@ -50,5 +59,6 @@ def test_msd_fft_linear_motion():
 
 if __name__ == "__main__":
     test_molecule_crossing_boundary()
+    test_msd_3d_linear_motion()
     test_msd_fft_linear_motion()
     print("analysis_v2 regression tests passed")

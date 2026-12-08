@@ -1,0 +1,132 @@
+{
+  "label": "DSRT 6A mass combined 2.5 ns (250 ps equil)",
+  "analysis": "results/long_6A_mass_val0_2p5ns/analysis_combined_2p5ns.json",
+  "source_data": {
+    "rdf": "fig4d_rdf.csv",
+    "vdos": "fig4b_vdos.csv",
+    "msd": "fig4c_msd.csv",
+    "note": "official source data; 3D oxygen MSD, time in fs, D fit 1-10 ps"
+  },
+  "rdf_vs_md": {
+    "O-O": {
+      "rmse": 0.040393102387771565,
+      "max_abs": 0.18124724513995227,
+      "n": 262
+    },
+    "O-H": {
+      "rmse": 0.02059720267233435,
+      "max_abs": 0.09337744552837224,
+      "n": 262
+    },
+    "H-H": {
+      "rmse": 0.035484690618104234,
+      "max_abs": 0.2756858874088377,
+      "n": 262
+    }
+  },
+  "rdf_vs_tc": {
+    "O-O": {
+      "rmse": 0.05738390252377688,
+      "max_abs": 0.26318208413995237,
+      "n": 262
+    },
+    "O-H": {
+      "rmse": 0.030122840889403195,
+      "max_abs": 0.13101248557157552,
+      "n": 262
+    },
+    "H-H": {
+      "rmse": 0.0412690161830758,
+      "max_abs": 0.30234044840883767,
+      "n": 262
+    }
+  },
+  "vdos_vs_md": {
+    "H": {
+      "spectral_overlap": 0.9671839779937367,
+      "source_peak_cm1": 3277.4128,
+      "candidate_peak_cm1": 3277.372568578554,
+      "n_source": 402
+    },
+    "O": {
+      "spectral_overlap": 0.9812686738487048,
+      "source_peak_cm1": 49.9098,
+      "candidate_peak_cm1": 49.90922693266833,
+      "n_source": 402
+    }
+  },
+  "vdos_vs_tc": {
+    "H": {
+      "spectral_overlap": 0.9587344221319866,
+      "source_peak_cm1": 3269.0945,
+      "candidate_peak_cm1": 3277.372568578554,
+      "n_source": 402
+    },
+    "O": {
+      "spectral_overlap": 0.9731708497591128,
+      "source_peak_cm1": 49.9098,
+      "candidate_peak_cm1": 49.90922693266833,
+      "n_source": 402
+    }
+  },
+  "msd_vs_md": {
+    "oxygen_msd": {
+      "source_D_1_10ps_A2_per_ps": 0.1844823715954398,
+      "candidate_D_1_10ps_A2_per_ps": 0.1327173824395073,
+      "ratio_candidate_over_source": 0.7194041430177924,
+      "msd_rmse_A2_0_10ps": 2.091377977729743,
+      "msd_at_5ps": {
+        "source": 6.5881,
+        "candidate": 4.661827140854522
+      },
+      "msd_at_10ps": {
+        "source": 11.9402,
+        "candidate": 8.588930727703538
+      }
+    },
+    "com_msd": {
+      "source_D_1_10ps_A2_per_ps": 0.1844823715954398,
+      "candidate_D_1_10ps_A2_per_ps": 0.13201649961959874,
+      "ratio_candidate_over_source": 0.7156049571451957,
+      "msd_rmse_A2_0_10ps": 2.135756583538693,
+      "msd_at_5ps": {
+        "source": 6.5881,
+        "candidate": 4.61611393654286
+      },
+      "msd_at_10ps": {
+        "source": 11.9402,
+        "candidate": 8.527909495489006
+      }
+    }
+  },
+  "msd_vs_tc": {
+    "oxygen_msd": {
+      "source_D_1_10ps_A2_per_ps": 0.21750375056700108,
+      "candidate_D_1_10ps_A2_per_ps": 0.13271587758990086,
+      "ratio_candidate_over_source": 0.6101774210510376,
+      "msd_rmse_A2_0_10ps": 3.300906033049529,
+      "msd_at_5ps": {
+        "source": 7.6664,
+        "candidate": 4.663410468347043
+      },
+      "msd_at_10ps": {
+        "source": 13.9515,
+        "candidate": 8.593595519958262
+      }
+    },
+    "com_msd": {
+      "source_D_1_10ps_A2_per_ps": 0.21750375056700108,
+      "candidate_D_1_10ps_A2_per_ps": 0.13201521557445287,
+      "ratio_candidate_over_source": 0.6069560420466688,
+      "msd_rmse_A2_0_10ps": 3.3451685608401016,
+      "msd_at_5ps": {
+        "source": 7.6664,
+        "candidate": 4.617688963362505
+      },
+      "msd_at_10ps": {
+        "source": 13.9515,
+        "candidate": 8.532562738185524
+      }
+    }
+  }
+}

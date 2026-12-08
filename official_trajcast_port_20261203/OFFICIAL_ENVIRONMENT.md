@@ -33,6 +33,11 @@ No model, loss, graph, thermostat, or rollout equation was changed.
 
 - File: `reference/trajcast_published_water/published_checkpoint.pt`
 - SHA-256: `a7f189542d655b7675ebc74bfce11b4e36772e68b448fae4ba5a3f1eb15a62ea`
+- Official source: Hugging Face `ibm-research/trajcast.models-arxiv2025`,
+  revision `621f5933a1020c68ab7f9bc5071b1362499bbfa7`,
+  `water/state_dict_e3nn.pt` (18,717,216 bytes), SHA-256
+  `769d00ab4b8836e19cffe00accb84e13ad7400c8c1065e0d57f42631bd7f59bd`.
+  The wrapper's 179 tensors match the official state dict element-wise.
 - Inner state dict is identical to `state_dict_e3nn.pt` (179 tensors).
 - Model type: `EfficientTrajCastModel`.
 - Parameters: 2,258,856.

@@ -51,31 +51,64 @@ Recomputed 10 ps NVE RDF RMSE (official source MD reference):
 
 ## C. Diffusion
 
-Two definitions are reported separately:
+The original implementation averaged squared displacements over the three
+Cartesian components but then divided by the 3D factor `6`. The paper's Figure 4
+MSD is the **3D oxygen MSD** and the diffusion coefficient is fitted over
+**1–10 ps** (`D = slope/6`). The corrected implementation adds `msd_3d`, which
+returns `3 ×` the per-component MSD; the regression test checks
+`msd_3d = 3 (v t)^2` for isotropic ballistic motion.
 
-- **oxygen-atom MSD**: each O atom unwrapped in time; FFT time-origin average;
-- **molecular COM MSD**: corrected COM unwrapped in time.
+Recomputed 3D oxygen/COM diffusion:
 
-For rigid water the two are numerically identical, as expected. Fits use
-`MSD = 6 D t`; block estimates use non-overlapping 50 ps blocks with a 10–40 ps
-fit. Thermalization frames are excluded.
-
-Under the mandated 50 fs CSVR protocol:
-
-| trajectory | O D 50–400 ps (Å²/ps) | block D mean ± std |
+| trajectory | O D (Å²/ps) | block D mean ± std |
 |---|---:|---:|
-| published 0.5 ns, val0 | 0.0632 | 0.0704 ± 0.0117 |
-| DSRT 4.5 100 ps | 0.0653 (2–8 ps fit) | — |
-| DSRT 4.5 stable 20–200 ps, val0 | 0.0809 | first-four median 0.0765 |
-| DSRT 4.5 stable 20–200 ps, val600 | 0.0800 | first-four median 0.0952 |
-| DSRT 6 Å unweighted 100 ps | 0.0104 (2–8 ps fit) | — |
+| published 100 ps, fit 1–10 ps | **0.2032** | 0.1865 ± 0.0360 (5 ps blocks) |
+| DSRT 4.5 100 ps, fit 2–8 ps | **0.1959** | 0.2064 ± 0.0556 |
+| DSRT 6 Å unweighted 100 ps | **0.0311** | 0.0393 |
+| DSRT 6 Å mass 100 ps | **0.1379** | 0.1512 ± 0.0641 |
+| published 0.5 ns, fit 50–400 ps | **0.1896** | 0.2111 ± 0.0351 |
+| DSRT 4.5 stable 20–200 ps, val0 | **0.212–0.243** | first-four median 0.2295 |
+| DSRT 4.5 stable 20–200 ps, val600 | **0.240–0.261** | first-four median 0.2857 |
+| DSRT 6 Å mass 0.5 ns val0 | **0.1567** | 0.1476 ± 0.0416 |
+| DSRT 6 Å mass 0.5 ns val600 | **0.1481** | 0.1454 |
+| DSRT 6 Å mass 1.43 ns val0 | **0.153–0.188** | 0.1332 (100 ps blocks) |
+| DSRT 6 Å mass 2.5 ns val0, 1–10 ps | **0.1327** | 0.1285 ± 0.0189 (22 × 100 ps) |
+| DSRT 6 Å mass 2.5 ns val0, 50–400 ps | **0.1357** | — |
+| DSRT 6 Å mass 2.5 ns val0, 1000–2250 ps | **0.1608** | — |
+| published paper-protocol A 100 ps | **0.2471** | 0.2506 ± 0.0743 |
+| published paper-protocol B 100 ps | **0.2403** | 0.2403 ± 0.0953 |
+| DSRT 6 Å mass paper-protocol A 100 ps | **0.135–0.145** | 0.1423 ± 0.0549 |
 
-The official `fig4c_msd.csv` source data give D `0.186` (MD) and `0.219`
-(TrajCast) over 2–8 ps, about 3× higher than the 50 fs protocol runs. The
-source-data thermostat/equilibration metadata are unavailable. Therefore
-MSD/diffusion is treated as a **model-to-model comparison under the stated
-50 fs protocol**, not as a reference-accuracy claim. The same applies to the
-source-data MSD blocks.
+The official `fig4c_msd.csv` gives 3D oxygen MSD and D `0.1845` (MD) and
+`0.2175` (TrajCast) over 1–10 ps (paper: `1.84 ± 0.03` and
+`2.18 ± 0.19 × 10⁻⁹ m² s⁻¹`). The corrected published-checkpoint values are
+`0.203` under the main protocol and `0.240–0.247` under the paper-matched A/B
+protocol, bracketing the source range. The earlier ~3× discrepancy was the MSD
+normalization, not a thermostat difference. The paper explicitly specifies
+50 fs CSVR for water, matching our setting.
+
+Paper protocol details relevant to the comparison:
+
+- temperature DOF `3N−3` for water, not `3N−6`;
+- no per-step angular-momentum removal for water (only paracetamol is zeroed
+  every 100 passes);
+- initial velocities Gaussian at 300 K with zero net linear and angular
+  momentum;
+- every roll-out is equilibrated for the first 10% of forward passes
+  (50,000 steps = 250 ps for the 2.5 ns water run);
+- Figure 4 MSD is the 3D oxygen MSD, fit over 1–10 ps, D = slope/6;
+- official source D: MD `0.186`, TrajCast `0.219 Å²/ps`
+  (`1.84 ± 0.03`, `2.18 ± 0.19 × 10⁻⁹ m² s⁻¹`).
+
+Our main long-time protocol used `3N−6`, angular removal every 100 steps and
+stored frame velocities. Matched protocol A/B tests (3N−3, no angular removal,
+with stored or Gaussian initial velocities) are reported separately.
+
+The historical 10 ps `analysis.json` files already used a 3D MSD and are not
+rescaled; only outputs of the later `analysis_v2.py` per-component routine were
+affected. For the collapsed 6 Å unweighted 100 ps trajectory the old
+`analysis.py` value (`0.061`) was also inflated by periodic-boundary handling;
+the corrected v2 value is `0.031 Å²/ps`.
 
 ## D. Spectral evaluation
 

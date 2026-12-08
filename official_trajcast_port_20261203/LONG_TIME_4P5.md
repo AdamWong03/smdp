@@ -61,16 +61,16 @@ temperature-control success.
 
 ## Stable-window physical accuracy (20–200 ps)
 
-Stable-window diffusion (FFT MSD, O and COM):
+Stable-window diffusion (corrected 3D FFT MSD, O and COM):
 
 | run | O D 10–100 ps | O D 20–150 ps | O D 50–150 ps | COM D 10–100 ps |
 |---|---:|---:|---:|---:|
-| val0 | 0.0708 | 0.0772 | 0.0809 | 0.0708 |
-| val600 | 0.0870 | 0.0827 | 0.0800 | 0.0870 |
+| val0 | 0.2124 | 0.2316 | 0.2428 | 0.2124 |
+| val600 | 0.2611 | 0.2481 | 0.2401 | 0.2611 |
 
 Block D before failure (non-overlapping 50 ps blocks, fit 10–40 ps):
-val0 first-four median `0.0765 Å²/ps`; val600 `0.0952 Å²/ps`.
-After onset, block D values become `10–120 Å²/ps`, confirming nonstationary
+val0 first-four median `0.2295 Å²/ps`; val600 `0.2857 Å²/ps`.
+After onset, block D values become `10–370 Å²/ps`, confirming nonstationary
 ballistic drift rather than diffusion.
 
 Stable-window RDF/VDOS vs official source data:
@@ -86,17 +86,20 @@ instability, not a static-structure deficit.
 
 ## Diffusion vs official source data
 
-Official `fig4c_msd.csv` gives MD/TC source D over 2–8 ps of
-`0.186 / 0.219 Å²/ps` (oxygen MSD, time in fs). Under the mandated 50 fs CSVR
-protocol, both the published checkpoint and the 4.5 Å DSRT give much lower
-short-time D (~0.067 vs ~0.065 Å²/ps in the first 10 ps). The source-data
-protocol metadata (thermostat damping, equilibration, MSD definition) are not
-available. Therefore:
+Official `fig4c_msd.csv` gives the 3D oxygen MSD, time in fs, and D over
+1–10 ps of `0.186` (MD) and `0.219` (TrajCast) `Å²/ps`; the paper reports
+`1.84 ± 0.03 × 10⁻⁹` and `2.18 ± 0.19 × 10⁻⁹ m² s⁻¹`, i.e. the same values.
+Our earlier `analysis_v2` implementation averaged the three Cartesian
+components but divided by the 3D factor `6`, reporting one third of the 3D D.
+After correcting `msd_3d`, the published checkpoint gives `0.2032 Å²/ps`
+(1–10 ps) and the 4.5 Å DSRT gives `0.1959 Å²/ps`, both inside the official
+MD/TC range. The ~3× discrepancy was therefore the analysis definition, not a
+thermostat difference. The paper explicitly specifies 50 fs CSVR for water,
+matching our setting.
 
-- RDF and VDOS are treated as reference-accuracy comparisons (equilibrium
-  structure/spectrum).
-- MSD/diffusion is a **model-to-model** comparison under the stated 50 fs
-  protocol, not a claim of reproducing the official source MSD.
+RDF and VDOS are reference-accuracy comparisons (equilibrium structure and
+spectrum). MSD/diffusion is reported both against the official source-data
+range and as a model-to-model comparison under the matched protocol.
 
 ## 2.5 ns decision
 
@@ -119,8 +122,8 @@ completed.
 | H–H RDF RMSE | 0.0122 | 0.0827 |
 | 10 ps block KE range | translation 2.43–2.55, rotation 2.45–2.51, internal 2.35–2.46 | translation 2.54→3.82, rotation 2.48→1.57, internal 2.41→1.93 |
 | O–O block RDF RMSE range | 0.033–0.044 | 0.032–0.318 |
-| O D 50–400 ps | 0.0632 | contaminated after failure; stable-window 0.071–0.087 |
-| block D mean ± std (50 ps blocks) | 0.0704 ± 0.0117 | first-four median 0.0765, then 10–120 |
+| O D 50–400 ps | 0.1896 | contaminated after failure; stable-window 0.212–0.243 |
+| block D mean ± std (50 ps blocks) | 0.2111 ± 0.0351 | first-four median 0.2295, then 10–370 |
 
 The published checkpoint is stable for the full 0.5 ns under the same 50 fs
 CSVR protocol. The late translation/equipartition failure is therefore
@@ -130,7 +133,8 @@ CSVR protocol. The late translation/equipartition failure is therefore
 
 - The frozen 4.5 Å DSRT is physically competitive with published TrajCast in
   the 20–200 ps stable window: RDF/VDOS match the official source data and
-  diffusion is of the same order under the 50 fs protocol.
+  diffusion (`0.212–0.243 Å²/ps`) is comparable to, or slightly above, the
+  official MD/TrajCast range (`0.186–0.219 Å²/ps`).
 - It then fails abruptly at 220–270 ps (two independent initial states) by
   transferring energy into molecular translation while total temperature stays
   near 299 K; RDF and diffusion become invalid.

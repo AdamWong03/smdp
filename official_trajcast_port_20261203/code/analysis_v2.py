@@ -91,6 +91,14 @@ def msd_fft(series: np.ndarray) -> np.ndarray:
     return squared.sum(axis=1) / ((n - lags) * x.shape[1])
 
 
+def msd_3d(series: np.ndarray) -> np.ndarray:
+    """3D mean squared displacement for [T,M,3] coordinates."""
+    x = np.asarray(series, dtype=np.float64)
+    if x.ndim == 3 and x.shape[-1] == 3:
+        x = x.reshape(len(x), -1)
+    return 3.0 * msd_fft(x)
+
+
 def fit_diffusion(
     msd: np.ndarray,
     dt_fs: float,
@@ -133,7 +141,7 @@ def block_diffusion(
     fits = []
     for begin in range(0, len(positions) - block_frames + 1, block_frames):
         segment = positions[begin:begin + block_frames]
-        msd = msd_fft(segment.reshape(len(segment), -1))
+        msd = msd_3d(segment)
         fit = fit_diffusion(msd, dt_fs, [(fit_start_ps, fit_stop_ps)])[0]
         if "error" not in fit:
             fits.append(fit["D_A2_per_ps"])

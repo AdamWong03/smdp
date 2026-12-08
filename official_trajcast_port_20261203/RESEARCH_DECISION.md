@@ -163,8 +163,10 @@ mandated 50 fs CSVR protocol. Both are stable for ~200 ps and then fail:
   O–O RDF RMSE grows to 0.2–0.34;
 - total temperature stays ~299 K, so the failure is equipartition/COM motion,
   not temperature control;
-- stable-window (20–200 ps) RDF/VDOS match official source data and D is
-  `0.071–0.087 Å²/ps`, comparable to published `0.063`;
+- stable-window (20–200 ps) RDF/VDOS match official source data and corrected
+  3D D is `0.212–0.261 Å²/ps`, comparable to or slightly above the official
+  MD/TrajCast range `0.186–0.219 Å²/ps` (published checkpoint 0.5 ns
+  `0.1896 Å²/ps`);
 - a matched published 0.5 ns control remains stable
   (`2.484/2.475/2.401 eV`, O–O RDF RMSE `0.0222`).
 
@@ -183,8 +185,9 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   O–O/O–H/H–H RDF RMSE `0.0381/0.0227/0.0228`, 100 ps blocks stable.
 - Internal KE is ~0.23 eV above the reference (`2.64` vs `2.39`) and H–H RDF
   is slightly worse; the model is stable but not fully equilibrated.
-- 2.5 ns target not completed: shared-GPU throughput fell to ~3 steps/s with
-  ~171k steps remaining (~16 h). The 1.64 ns completed segment is stable.
+- 2.5 ns target completed as 1.4318 ns continuous + 0.2127 ns + 0.8555 ns
+  restart segments; 500,001 unique frames. The paper's 250 ps equilibration
+  cut leaves 2.25 ns production; no failure.
 
 ### Interpretation
 
@@ -198,14 +201,46 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
 - No new architecture, auxiliary loss, bounded module, GLR/GLE or external
   energy correction was introduced.
 
+### 2.5 ns completion and diffusion closure (2026-12-08)
+
+- The 6 Å mass run is stable for the full 2.5 ns (`300.44 ± 17.84 K`, 3N−6;
+  translation/rotation/internal `2.325/2.363/2.646 eV`; O–O RDF RMSE `0.040`
+  vs official source MD; VDOS overlap `0.967 H / 0.981 O`).
+- Corrected 3D oxygen D: `0.1327` (1–10 ps), `0.1357` (50–400 ps),
+  `0.1549` (500–2000 ps), `0.1608` (1000–2250 ps); 100 ps block mean
+  `0.1285 ± 0.0189`. COM D is identical within `0.001 Å²/ps`.
+- The model is stable but under-diffusive relative to published 0.5 ns
+  `0.1896`, source MD `0.1845` and source TC `0.2175 Å²/ps`. The paper-matched
+  100 ps DSRT control gives `0.135–0.145`, so this is not a protocol artifact.
+- The diffusion discrepancy is closed: the earlier ~3× was the per-component
+  MSD divided by the 3D factor 6. With `msd_3d`, the official published
+  checkpoint gives `0.203` (main protocol) and `0.235–0.251` (paper-matched
+  A/B), bracketing the official MD/TC range. The paper's 50 fs CSVR, 3N−3,
+  no-angular-removal and Gaussian-initialization protocol is matched by A/B;
+  it changes D by ~20%, not 3×.
+- Paper-protocol A/B on the published checkpoint: A `0.247`, B `0.240`
+  (10 ps equilibration); with 20 ps equilibration A `0.249`, B `0.236`.
+  The Gaussian-vs-stored initial velocity difference is ~5%.
+- The frozen primary model's paper-matched 100 ps control (3N−3, no angular
+  removal, stored velocities) gives `0.135–0.145 Å²/ps`, confirming its
+  under-diffusion is a model property.
+- The parameter-matched Current-Only control was launched from the identical
+  config (only `relation_conditioning: current_only`), seed, budget and
+  selection rule. Training/evaluation is in progress; its endpoint and physical
+  screens will be reported separately.
+
 ### Claim boundary / next step
 
 - Report 6 Å mass as the best balanced DSRT candidate and a genuine
   long-time-stable DSRT variant, not as a replacement for published TrajCast.
-- The remaining limitations are the 4.5×/3.2× endpoint gap, the ~0.23 eV
-  internal-energy offset, and incomplete 2.5 ns production.
+- The remaining limitations are the 4.5×/3.2× endpoint gap, the ~0.25 eV
+  internal-energy/equipartition offset, and ~30–40% under-diffusion.
+- The 2.5 ns validation is one initial state; val600 0.5 ns is the independent
+  second state. A full 2.5 ns independent-state replication remains desirable
+  for a paper claim.
 - Any further work should target these limitations within the existing
   architecture/optimization; no new method family is authorized or started.
 - Prior TEST exposure: published and 4.5 Å were evaluated earlier; 6 Å
-  unweighted earlier; 6 Å mass read TEST once after VAL selection. Independent
+  unweighted earlier; 6 Å mass read TEST once after VAL selection. The
+  Current-Only control will read TEST once after VAL selection. Independent
   confirmation is still required for a paper claim.
