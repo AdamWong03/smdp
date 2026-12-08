@@ -143,5 +143,8 @@ property, not a thermostat-protocol artifact.
 - The second independent initial state (val600) is stable for 0.5 ns
   (`300.01 ± 17.85 K`, D `0.1481`), but a full 2.5 ns replication is still
   needed for an independent-confirmation paper claim.
+- The exact Figure 4 initial frame is not published; the official TEST frame 0
+  is a released equilibrated NVE snapshot. This affects the absolute D at the
+  ~10% level but not the stable/under-diffusive conclusion.
 - No new architecture, auxiliary loss, energy correction or post-processing
   was used.

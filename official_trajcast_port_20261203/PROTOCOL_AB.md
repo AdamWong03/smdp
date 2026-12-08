@@ -55,7 +55,13 @@ With 20 ps equilibration (same as the main run) the A/B fits are:
   protocol sensitivity, not a factor of three.
 - The 100 ps block mean has a large spread (std `0.036–0.095`); these are
   screens. The 2.5 ns official source value remains the reference for the
-  paper claim.
+  paper claim. The exact Figure 4 initial frame is not published; we use the
+  released official TEST frame 0, one of the equilibrated NVE snapshots. A
+  ~10% difference from the source D can arise from the initial state and seed
+  at this duration.
+- Linear momentum is zeroed by the engine/adapter in all runs; A/B test only
+  the angular-removal and DOF choices. The paper's Gaussian initialization
+  with zero net linear/angular momentum is matched by B.
 - The frozen DSRT candidate's paper-matched A run gives `0.1379` (1–10 ps),
   essentially identical to its main-protocol 100 ps value (`0.1379`) and its
   2.5 ns block mean (`0.1285 ± 0.0189`). The published checkpoint's protocol
