@@ -16,7 +16,7 @@
     },
     "LARGE_ARTIFACTS.json": {
       "size_bytes": 14707,
-      "sha256": "9412767d758965058375a20945397bde8eb89491cea7288f1d447f603d34b322"
+      "sha256": "6499c182c895f82ee3eedf44392ad336e8c29ed197af17bfd8e29a4605beda73"
     },
     "LONG_TIME_4P5.md": {
       "size_bytes": 7451,
@@ -59,8 +59,8 @@
       "sha256": "c66d59805a45d3a998101e43cc96a49d5ed22afc7940bedc94b86bce2af11bc7"
     },
     "STATUS.md": {
-      "size_bytes": 2905,
-      "sha256": "e4c57ed90f01780a02e09a7b6f7773004e4b5e540ec2d202edae7a6316d0adf8"
+      "size_bytes": 2911,
+      "sha256": "40530a397133621d1f668852aaf8f5a60950f5b2bcaea2ae93b6220e489ea477"
     },
     "TRAINING_BUDGET.md": {
       "size_bytes": 2922,
@@ -71,8 +71,8 @@
       "sha256": "4c3c50e00d781a4ddb89de8eb5ef849b244c750168807b80d404a684cb5a7b81"
     },
     "build_round3_snapshot.py": {
-      "size_bytes": 6511,
-      "sha256": "5f701cb306e26e79b5c023cbcd9fd5d83e97614ad72c9429f62bbf90eb98d192"
+      "size_bytes": 6604,
+      "sha256": "4a9e501dfdadda1faeb990e96d93a10cec4daacfee322016b8d87fa98ee415f9"
     },
     "build_snapshot.py": {
       "size_bytes": 7524,
@@ -169,6 +169,10 @@
     "code/quick_diffusion.py": {
       "size_bytes": 2265,
       "sha256": "aed5e0217ddfc5f8460748e0131da98ab8ffc1417ead647e1b2ed03af9657f0b"
+    },
+    "code/run_current_only_eval.sh": {
+      "size_bytes": 3674,
+      "sha256": "7b78ecf0128b20a9748031c23c5c4f0135691decd7d9c39ee79e94b81b880b9a"
     },
     "code/run_dsrt_rollout.py": {
       "size_bytes": 5599,
@@ -907,16 +911,16 @@
       "sha256": "5b995743c29cae99c16c50877c6b19570b6c5a485ec7acf087dd80cfe087efbd"
     },
     "runs/6A_mass_current_only/history.jsonl": {
-      "size_bytes": 26069,
-      "sha256": "39231a53ecce266ab8c181645055228684e19d4c59fd7b8147cf2421b856bb25"
+      "size_bytes": 29140,
+      "sha256": "a8b4eda35f839d24c44660ea030d583201c143fbb7482631a0356c65f6f83770"
     },
     "runs/6A_mass_current_only/metadata.json": {
       "size_bytes": 2249,
       "sha256": "a73acf59f9c729fde9038b0c22e3c6715fd637e5cb135a60f95c76f3b60665e2"
     },
     "runs/6A_mass_current_only/status.json": {
-      "size_bytes": 1681,
-      "sha256": "cd08970dcbbc0a961cc118be692969eb414dd89bb7ea121043401705b0d21e40"
+      "size_bytes": 1685,
+      "sha256": "6e48597d80f7717acd1b7eef5dbf4ee2d0d1a17e3477f3c954194f82dc6d6dff"
     },
     "runs/config.json": {
       "size_bytes": 1254,

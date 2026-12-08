@@ -41,6 +41,8 @@ def main():
         copy(EXP / name, name)
     for path in sorted((EXP / "code").glob("*.py")):
         copy(path, f"code/{path.name}")
+    for path in sorted((EXP / "code").glob("*.sh")):
+        copy(path, f"code/{path.name}")
     for path in sorted((EXP / "code_snapshot").glob("*.py")):
         copy(path, f"code_snapshot/{path.name}")
     for path in sorted((EXP / "configs").glob("*.json")):

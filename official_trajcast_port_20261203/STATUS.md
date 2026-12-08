@@ -31,8 +31,8 @@
 - Parameter-matched Current-Only control (`CURRENT_ONLY_CONTROL.md`), launched
   2026-12-08 16:13 CST on an L40S. Same seed, 250k updates, mass-weighted
   objective, 6 Å cutoff, selection and physical protocols; only
-  `relation_conditioning` changed. Training epoch `14` at the time of this
-  status; ETA is compute-contention dependent (roughly 13–24 h).
+  `relation_conditioning` changed. Training is past epoch 14 at the time of
+  this status; ETA is compute-contention dependent (roughly 13–24 h).
 - A detached pipeline (`code/run_current_only_eval.sh`) will run endpoint
   extraction, 10 ps NVT/NVE, 100 ps NVT, 0.5 ns NVT, and corrected
   RDF/MSD/VDOS/source comparisons when training finishes. Results will be
