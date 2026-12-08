@@ -34,7 +34,7 @@
   2026-12-08 16:13 CST, paused at epoch 40 and resumed from `last.pt` on an RTX
   GPU. Same seed, 250k updates, mass-weighted objective, 6 Å cutoff, selection
   and physical protocols; only `relation_conditioning` changed. Training is
-  past epoch 42; ETA remains compute-contention dependent.
+  past epoch 46; ETA remains compute-contention dependent.
 - A detached pipeline (`code/run_current_only_eval.sh`) will run endpoint
   extraction (including proposal errors and corrected COM), 10 ps NVT/NVE,
   100 ps NVT, 0.5 ns NVT at VAL frame 0/seed 42 and VAL frame 600/seed 43, and
@@ -42,8 +42,8 @@
 - Second independent 2.5 ns Full trajectory from VAL frame 600/seed 43 is
   running (`results/long_6A_mass_val600_2p5ns/`).
 - Official Quartz 30 fs Full training was launched, paused after epoch 8, and
-  resumed from `last.pt`; official cache, published baseline and reference RDF
-  are in place.
+  resumed from `last.pt`; it is past epoch 14. Official cache, published
+  baseline and reference RDF are in place.
 - Proposal→final refinement removes ~77% of the proposal position/velocity
   error on the Full Water model (`MECHANISM_ANALYSIS.md`).
 

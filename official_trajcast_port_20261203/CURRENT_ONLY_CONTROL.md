@@ -59,6 +59,8 @@ protocols as the primary:
 - full endpoint metrics including corrected all-molecule COM and proposal
   errors.
 
-The endpoint and physical results will be appended here when the pipeline
-completes. No architecture, auxiliary loss, energy correction or
-post-processing change is introduced.
+The Full model's proposal-to-final refinement removes ~77% of the proposal
+position/velocity error (`MECHANISM_ANALYSIS.md`); the control will show how
+much of that gain depends on the future relation. The endpoint and physical
+results will be appended here when the pipeline completes. No architecture,
+auxiliary loss, energy correction or post-processing change is introduced.
