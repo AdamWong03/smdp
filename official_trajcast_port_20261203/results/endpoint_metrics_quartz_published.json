@@ -1,0 +1,27 @@
+{
+  "kind": "official",
+  "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_quartz/published_checkpoint.pt",
+  "samples": 1000,
+  "position_RMSE_A": 0.001790707841032283,
+  "position_MAE_A": 0.00141240120484182,
+  "velocity_RMSE_A_fs": 0.00014470826034107556,
+  "velocity_MAE_A_fs": 0.00011370081423587627,
+  "mass_weighted_position_RMSE": 0.0077896774682529165,
+  "mass_weighted_position_MAE": 0.006173910881756839,
+  "mass_weighted_velocity_RMSE": 0.0006248952410173853,
+  "mass_weighted_velocity_MAE": 0.0004951554204405709,
+  "per_species": {
+    "O": {
+      "position_RMSE_A": 0.0019095223148205467,
+      "position_MAE_A": 0.0015132681130142949,
+      "velocity_RMSE_A_fs": 0.0001566098422558085,
+      "velocity_MAE_A_fs": 0.0001239622077449548
+    },
+    "Si": {
+      "position_RMSE_A": 0.0015255663781718156,
+      "position_MAE_A": 0.0012106673884968756,
+      "velocity_RMSE_A_fs": 0.00011733778781808954,
+      "velocity_MAE_A_fs": 9.317802721771916e-05
+    }
+  }
+}

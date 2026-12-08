@@ -60,7 +60,7 @@ def molecule_com(
             local[:, mask, :] * masses[mask][None, :, None], axis=1
         )
     com = anchor + weighted / mass[None, :, None]
-    return com[0, 0] if single else com
+    return com[0] if single else com
 
 
 def unwrap_trajectory(positions: np.ndarray, cell: np.ndarray) -> np.ndarray:

@@ -21,6 +21,26 @@ Regression test `code/test_analysis_v2.py`:
 
 Run: `python code/test_analysis_v2.py` → `analysis_v2 regression tests passed`.
 
+### A2. Single-frame multi-molecule COM
+
+The single-frame branch of `molecule_com` returned only the first molecule
+(`com[0, 0]`). It now returns all molecular COMs (`com[0]`, shape `[M,3]`), and
+the regression suite includes a two-molecule single-frame test plus a
+trajectory-consistency check. The endpoint evaluator (`eval_endpoint_metrics.py`)
+therefore now sums COM errors over all 64 water molecules instead of one.
+
+Corrected official TEST COM errors:
+
+| model | COM d RMSE (Å) | COM v RMSE (Å/fs) |
+|---|---:|---:|
+| published | 2.681e-5 | 1.154e-5 |
+| DSRT 4.5 mass | 8.115e-5 | 3.014e-5 |
+| DSRT 6 Å unweighted | 1.628e-4 | 5.819e-5 |
+| DSRT 6 Å mass | 7.092e-5 | 2.679e-5 |
+
+The earlier values were ~8× smaller because only molecule 0 contributed. The
+relative ordering and the DSRT/published ratios are unchanged.
+
 ## B. RDF normalization range
 
 For the 12.4172 Å cubic cell, the maximum minimum-image radius is 6.2086 Å.

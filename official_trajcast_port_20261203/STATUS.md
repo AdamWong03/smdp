@@ -6,7 +6,9 @@
   `runs/dsrt_official_water_5fs_6A_mass/best.pt`, 2,357,616 trainable
   parameters, selected epoch 400 / 250,000 updates, 14.53 GPU h.
 - Endpoint TEST (single frozen read): pos RMSE `4.5063e-4 Å`, vel RMSE
-  `1.6022e-4 Å/fs`; 4.49×/3.18× behind published; best DSRT COM/motion errors.
+  `1.6022e-4 Å/fs`; 4.49×/3.18× behind published. Corrected all-molecule COM
+  d/v RMSE `7.092e-5 Å` / `2.679e-5 Å/fs` (2.65×/2.32× published); best DSRT
+  COM/motion errors.
 - 2.5 ns NVT completed as 1.4318 ns continuous + 0.2127 ns + 0.8555 ns restart
   segments (500,001 unique frames, 250 ps equilibration removed). Stable:
   T `300.44 ± 17.84 K` (3N−6), KE `2.325/2.363/2.646 eV`, O–O RDF RMSE
@@ -29,14 +31,21 @@
 ## In progress
 
 - Parameter-matched Current-Only control (`CURRENT_ONLY_CONTROL.md`), launched
-  2026-12-08 16:13 CST on an L40S. Same seed, 250k updates, mass-weighted
-  objective, 6 Å cutoff, selection and physical protocols; only
-  `relation_conditioning` changed. Training is past epoch 14 at the time of
-  this status; ETA is compute-contention dependent (roughly 13–24 h).
+  2026-12-08 16:13 CST, paused at epoch 40 and resumed from `last.pt` on an RTX
+  GPU. Same seed, 250k updates, mass-weighted objective, 6 Å cutoff, selection
+  and physical protocols; only `relation_conditioning` changed. Training is
+  past epoch 42; ETA remains compute-contention dependent.
 - A detached pipeline (`code/run_current_only_eval.sh`) will run endpoint
-  extraction, 10 ps NVT/NVE, 100 ps NVT, 0.5 ns NVT, and corrected
-  RDF/MSD/VDOS/source comparisons when training finishes. Results will be
-  appended to `CURRENT_ONLY_CONTROL.md` and committed.
+  extraction (including proposal errors and corrected COM), 10 ps NVT/NVE,
+  100 ps NVT, 0.5 ns NVT at VAL frame 0/seed 42 and VAL frame 600/seed 43, and
+  corrected RDF/MSD/VDOS/source comparisons when training finishes.
+- Second independent 2.5 ns Full trajectory from VAL frame 600/seed 43 is
+  running (`results/long_6A_mass_val600_2p5ns/`).
+- Official Quartz 30 fs Full training was launched, paused after epoch 8, and
+  resumed from `last.pt`; official cache, published baseline and reference RDF
+  are in place.
+- Proposal→final refinement removes ~77% of the proposal position/velocity
+  error on the Full Water model (`MECHANISM_ANALYSIS.md`).
 
 ## Claim boundary
 

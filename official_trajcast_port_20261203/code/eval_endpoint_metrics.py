@@ -82,6 +82,8 @@ def main():
         "d_abs_H", "d_sq_H", "v_abs_H", "v_sq_H",
         "d_abs_O", "d_sq_O", "v_abs_O", "v_sq_O",
         "dm_abs", "dm_sq", "vm_abs", "vm_sq",
+        "prop_d_abs", "prop_d_sq", "prop_v_abs", "prop_v_sq",
+        "prop_dm_abs", "prop_dm_sq", "prop_vm_abs", "prop_vm_sq",
         "com_d_abs", "com_d_sq", "com_v_abs", "com_v_sq",
         "tr_abs", "tr_sq", "rot_abs", "rot_sq", "int_abs", "int_sq",
         "tot_abs", "tot_sq",
@@ -102,6 +104,8 @@ def main():
                     lambda x: x.float() if x.is_floating_point() else x).to(device)
                 out = model(graph)
                 pred_d, pred_v = out["displacements"], out["velocities"]
+                prop_d = out["proposal_displacements"]
+                prop_v = out["proposal_velocities"]
             ref_d = ref_d.to(device=device, dtype=pred_d.dtype)
             ref_v = ref_v.to(device=device, dtype=pred_v.dtype)
             de = pred_d - ref_d
@@ -116,6 +120,17 @@ def main():
             sums["dm_sq"] += (masses.sqrt()[:, None] * de).square().sum().item()
             sums["vm_abs"] += (masses.sqrt()[:, None] * ve).abs().sum().item()
             sums["vm_sq"] += (masses.sqrt()[:, None] * ve).square().sum().item()
+            if args.kind == "dsrt":
+                pde = prop_d - ref_d
+                pve = prop_v - ref_v
+                sums["prop_d_abs"] += pde.abs().sum().item()
+                sums["prop_d_sq"] += pde.square().sum().item()
+                sums["prop_v_abs"] += pve.abs().sum().item()
+                sums["prop_v_sq"] += pve.square().sum().item()
+                sums["prop_dm_abs"] += (masses.sqrt()[:, None] * pde).abs().sum().item()
+                sums["prop_dm_sq"] += (masses.sqrt()[:, None] * pde).square().sum().item()
+                sums["prop_vm_abs"] += (masses.sqrt()[:, None] * pve).abs().sum().item()
+                sums["prop_vm_sq"] += (masses.sqrt()[:, None] * pve).square().sum().item()
             for name, mask in [("H", species == 0), ("O", species == 1)]:
                 sums[f"d_abs_{name}"] += de[mask].abs().sum().item()
                 sums[f"d_sq_{name}"] += de[mask].square().sum().item()
@@ -199,6 +214,14 @@ def main():
             "internal": (sums["int_sq"] / counts["frames"]) ** 0.5,
             "total": (sums["tot_sq"] / counts["frames"]) ** 0.5,
         },
+        "proposal": ({
+            "position_RMSE_A": (sums["prop_d_sq"] / counts["atoms"]) ** 0.5,
+            "position_MAE_A": sums["prop_d_abs"] / counts["atoms"],
+            "velocity_RMSE_A_fs": (sums["prop_v_sq"] / counts["atoms"]) ** 0.5,
+            "velocity_MAE_A_fs": sums["prop_v_abs"] / counts["atoms"],
+            "mass_weighted_position_RMSE": (sums["prop_dm_sq"] / counts["atoms"]) ** 0.5,
+            "mass_weighted_velocity_RMSE": (sums["prop_vm_sq"] / counts["atoms"]) ** 0.5,
+        } if args.kind == "dsrt" else None),
         "per_species": {
             name: {
                 "position_MAE_A": sums[f"d_abs_{name}"] / counts[name],

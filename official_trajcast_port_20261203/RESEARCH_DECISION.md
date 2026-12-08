@@ -179,8 +179,9 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
 - Training: 14.49 GPU hours, peak 7.11 GB, selected epoch 400.
 - TEST: pos RMSE `4.506e-4 Å`, vel `1.602e-4 Å/fs`; 4.51×/3.18× behind
   published, but 36% better than 4.5 Å.
-- Best DSRT mass-weighted/COM/motion errors: COM d/v RMSE `8.79e-6 Å` /
-  `2.68e-5 Å/fs`; motion total KE RMSE `0.00789 eV`.
+- Best DSRT mass-weighted/COM/motion errors: COM d/v RMSE `7.092e-5 Å` /
+  `2.679e-5 Å/fs` (corrected all-molecule COM; 2.65×/2.32× published);
+  motion total KE RMSE `0.00789 eV`.
 - Stable 0.5 ns on two independent initial states; stable 1.64 ns on val0
   (1.43 ns continuous + 0.21 ns continuation).
 - 1.43 ns continuous: T `300.38 ± 17.83 K`, KE `2.314/2.372/2.644 eV`,
@@ -230,6 +231,27 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   config (only `relation_conditioning: current_only`), seed, budget and
   selection rule. Training/evaluation is in progress; its endpoint and physical
   screens will be reported separately.
+
+### Analysis correction and next-phase status (2026-12-08)
+
+- The single-frame COM routine returned only molecule 0. It now returns all
+  molecular COMs, with a two-molecule regression test. Corrected TEST COM
+  errors: published `2.681e-5 Å` / `1.154e-5 Å/fs`; DSRT 6 Å mass
+  `7.092e-5 Å` / `2.679e-5 Å/fs` (2.65×/2.32×). The relative ordering and
+  the DSRT/published ratios are unchanged; the absolute values are ~8× larger
+  than previously reported.
+- Proposal→final refinement removes ~77% of the proposal position and velocity
+  error on the Full Water model. The matched Current-Only control will test
+  how much of that gain depends on the predicted-future relation.
+- The second independent 2.5 ns Full Water trajectory (VAL frame 600, seed 43)
+  is running.
+- The official Quartz 30 fs environment is established: official data and
+  checkpoint, 4.5 Å cache, reference RDF, published endpoint baseline, and a
+  Full DSRT training run (paused/resumed from checkpoint under shared-GPU
+  contention).
+- The Current-Only control was paused at epoch 40 and resumed from `last.pt`
+  on a less contended GPU. Its endpoint and paired 0.5 ns evaluations are
+  queued.
 
 ### Claim boundary / next step
 

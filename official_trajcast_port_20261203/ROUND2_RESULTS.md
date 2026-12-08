@@ -30,10 +30,10 @@ VAL curve (unweighted endpoint RMSE):
 
 | model | cutoff | objective | pos RMSE | vel RMSE | mass-w pos RMSE | mass-w vel RMSE | COM d RMSE | COM v RMSE |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| published | 6 | unweighted | `1.0033e-4` | `5.044e-5` | `1.224e-4` | `5.855e-5` | `3.30e-6` | `1.154e-5` |
-| DSRT 4.5 | 4.5 | mass | `7.035e-4` | `2.507e-4` | `7.573e-4` | `2.706e-4` | `9.96e-6` | `3.014e-5` |
-| DSRT 6 unweighted | 6 | unweighted | **`4.323e-4`** | **`1.545e-4`** | `6.041e-4` | `2.157e-4` | `2.08e-5` | `5.82e-5` |
-| DSRT 6 mass | 6 | mass | `4.506e-4` | `1.602e-4` | **`4.952e-4`** | **`1.775e-4`** | **`8.79e-6`** | **`2.68e-5`** |
+| published | 6 | unweighted | `1.0033e-4` | `5.044e-5` | `1.224e-4` | `5.855e-5` | `2.681e-5` | `1.154e-5` |
+| DSRT 4.5 | 4.5 | mass | `7.035e-4` | `2.507e-4` | `7.573e-4` | `2.706e-4` | `8.115e-5` | `3.014e-5` |
+| DSRT 6 unweighted | 6 | unweighted | **`4.323e-4`** | **`1.545e-4`** | `6.041e-4` | `2.157e-4` | `1.628e-4` | `5.819e-5` |
+| DSRT 6 mass | 6 | mass | `4.506e-4` | `1.602e-4` | **`4.952e-4`** | **`1.775e-4`** | **`7.092e-5`** | **`2.679e-5`** |
 
 Per-species pos/vel RMSE:
 
@@ -47,7 +47,9 @@ Per-species pos/vel RMSE:
 The 6 Å mass model is slightly worse than 6 Å unweighted on ordinary RMSE but
 substantially better on mass-weighted, COM and O-species errors. Its molecular
 COM displacement/velocity errors are the closest DSRT values to published:
-`8.8e-6 Å` and `2.7e-5 Å/fs` vs published `3.3e-6` and `1.15e-5`.
+`7.09e-5 Å` and `2.68e-5 Å/fs` vs published `2.68e-5` and `1.15e-5`
+(2.65× and 2.32×). The earlier single-frame COM routine summed only molecule 0;
+these values are the corrected all-molecule numbers.
 
 Molecular-motion KE RMSE (translation/rotation/internal/total, eV):
 
@@ -215,8 +217,8 @@ claim is made from 192 atoms.
 |---|---:|---:|---:|
 | position RMSE (Å) | `1.0033e-4` | `4.5063e-4` | 4.49× |
 | velocity RMSE (Å/fs) | `5.044e-5` | `1.6022e-4` | 3.18× |
-| COM displacement RMSE (Å) | `3.30e-6` | `8.79e-6` | 2.66× |
-| COM velocity RMSE (Å/fs) | `1.154e-5` | `2.68e-5` | 2.32× |
+| COM displacement RMSE (Å) | `2.681e-5` | `7.092e-5` | 2.65× |
+| COM velocity RMSE (Å/fs) | `1.154e-5` | `2.679e-5` | 2.32× |
 | molecular motion total-KE RMSE (eV) | `0.00332` | `0.00789` | 2.38× |
 
 ### 7.2 Physical comparison (reference vs model-to-model)

@@ -26,6 +26,11 @@ Contents:
   equipartition failure.
 - `RESEARCH_DECISION.md` — decision and claim boundary.
 - `STATUS.md` — complete/in-progress checklist and claim boundary.
+- `RESEARCH.md`, `METHOD.md`, `EXPERIMENTS.md` — objective, formulation and
+  experiment registry.
+- `WATER_RESULTS.md`, `QUARTZ_RESULTS.md` — system-specific validation.
+- `MECHANISM_ANALYSIS.md` — proposal/refinement and Current-Only analysis.
+- `COMPUTATIONAL_EFFICIENCY.md` — timing, memory and throughput.
 - `code/` — runnable scripts used for this experiment.
 - `code_snapshot/` — copies of the preserved DSRT trainer/model and physics
   helpers actually imported.

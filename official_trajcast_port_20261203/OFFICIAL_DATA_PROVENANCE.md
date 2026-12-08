@@ -49,6 +49,27 @@
 - `fig4b_vdos.csv` frequencies are in cm⁻¹; `fig4d_rdf.csv` is the equilibrium
   RDF reference.
 
+## Official Quartz dataset and checkpoint
+
+- Source: Hugging Face `ibm-research/trajcast.datasets-arxiv2025`,
+  revision `71cdd22807033010bd0d7a852b84520763822e44`.
+- Files: `quartz/train.extxyz` (168,620,000 bytes), `quartz/val.extxyz`
+  (42,155,000), `quartz/test.extxyz` (33,724,000).
+- SHA-256: TRAIN `6d7a34a1d9f21245f812a3acbed454194f140be0e5de2e8d71dd0bd8b2239507`;
+  VAL `fcd95e8cad3e231714b2b364187570f29d03738f6ae3c22fe982c8ca710acc60`;
+  TEST `c099d1c97c1ad48240e467173b6e57cf92680d3bae98f0204c3f656991bff404`.
+- Composition: 162 atoms (54 Si, 108 O), hexagonal cell
+  `a=(14.7402,0,0)`, `b=(-4.9134,8.510258,0)`, `c=(0,0,16.2156) Å`;
+  timestep 30 fs; 5,000/1,250/1,000 snapshots.
+- Published checkpoint: `reference/trajcast_published_quartz/state_dict_e3nn.pt`
+  SHA-256 `8c4f9f25c05ee37f1c7eb64af972fea033a875456301fe6a2d5e88ab50d06786`;
+  wrapper `published_checkpoint.pt` SHA-256
+  `6f18ac7deb6f1b4ffd7a46f7a8a3f91164b40dc18c3fbabd3d29feb4ca56bdc4`.
+- The official release provides independent snapshots, not a contiguous
+  reference trajectory. RDF can be computed directly; VDOS/VACF and energy
+  distributions require a reference trajectory or a model-generated
+  comparison.
+
 ## Self-generated Water set (historical evidence only)
 
 - Path: `/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water`.

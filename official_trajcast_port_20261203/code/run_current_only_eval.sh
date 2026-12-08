@@ -44,12 +44,16 @@ export CUDA_VISIBLE_DEVICES=$GPU
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export PYTHONPATH=/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107
 
+echo "[$(date -Is)] endpoint metrics"
+$PY code/eval_endpoint_metrics.py --kind dsrt --checkpoint "$CKPT" --cache cache_6p0 --cutoff 6 --output "$OUT/endpoint_metrics_current_only.json" > logs/dsrt6A_mass_current_only_endpoint.log 2>&1
+echo "[$(date -Is)] endpoint metrics exit=$?"
+
 run_rollout () {
-  name=$1; ensemble=$2; steps=$3
+  name=$1; ensemble=$2; steps=$3; initial=${4:-/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water_test.extxyz}; frame=${5:-0}; seed=${6:-42}
   echo "[$(date -Is)] rollout $name"
   $PY code/run_dsrt_rollout.py --checkpoint "$CKPT" \
-    --initial /data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water_test.extxyz \
-    --frame 0 --ensemble "$ensemble" --steps "$steps" --tdamp 50 --seed 42 \
+    --initial "$initial" --frame "$frame" --ensemble "$ensemble" \
+    --steps "$steps" --tdamp 50 --seed "$seed" \
     --write-every 1 --output "$OUT/$name/trajectory.extxyz" \
     > "logs/dsrt6A_mass_current_only_$name.log" 2>&1
   echo "[$(date -Is)] $name exit=$?"
@@ -59,6 +63,7 @@ run_rollout nvt_10ps nvt 2000
 run_rollout nve_10ps nve 2000
 run_rollout nvt_100ps nvt 20000
 run_rollout nvt_500ps nvt 100000
+run_rollout nvt_500ps_val600 nvt 100000 /data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz 600 43
 
 analyze () {
   name=$1; therm=$2; msdmax=$3; block=$4; blockfit=$5; fits=$6
@@ -76,6 +81,7 @@ analyze nvt_10ps 200 10 2 1-4 2-8
 analyze nve_10ps 200 10 2 1-4 2-8
 analyze nvt_100ps 4000 10 5 1-4 1-10,2-8
 analyze nvt_500ps 4000 0 50 10-40 50-400,100-400,200-400
+analyze nvt_500ps_val600 4000 0 50 10-40 50-400,100-400,200-400
 
 $PY code/compare_official_source.py --analysis "$OUT/nvt_100ps/analysis_v2.json" \
   --label 'DSRT 6A mass Current-Only 100 ps' \

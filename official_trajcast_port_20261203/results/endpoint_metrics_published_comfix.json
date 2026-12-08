@@ -1,0 +1,45 @@
+{
+  "kind": "official",
+  "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
+  "samples": 1000,
+  "position_RMSE_A": 0.00010033164246943953,
+  "position_MAE_A": 6.986766474681115e-05,
+  "velocity_RMSE_A_fs": 5.0444687643672825e-05,
+  "velocity_MAE_A_fs": 3.456447706735805e-05,
+  "mass_weighted_position_RMSE": 0.00012243714041277422,
+  "mass_weighted_position_MAE": 9.381060011682896e-05,
+  "mass_weighted_velocity_RMSE": 5.85526561491229e-05,
+  "mass_weighted_velocity_MAE": 4.484011455336891e-05,
+  "mass_weighted_normalized_position_MSE": 2.874537379070703e-06,
+  "mass_weighted_normalized_velocity_MSE": 1.3759687627096791e-05,
+  "com_displacement_MAE_A": 2.030855834174697e-05,
+  "com_displacement_RMSE_A": 2.6805645556838693e-05,
+  "com_velocity_MAE_A_fs": 8.85741795664993e-06,
+  "com_velocity_RMSE_A_fs": 1.1539916313196377e-05,
+  "motion_KE_MAE_eV": {
+    "translation": 0.0018175589461049252,
+    "rotation": 0.0013655980028461317,
+    "internal": 0.0013369422404868067,
+    "total": 0.0027081513107707405
+  },
+  "motion_KE_RMSE_eV": {
+    "translation": 0.0021179940021531893,
+    "rotation": 0.0017160705935737638,
+    "internal": 0.0016670239270046056,
+    "total": 0.0033180051706076445
+  },
+  "per_species": {
+    "H": {
+      "position_MAE_A": 9.295322649617987e-05,
+      "position_RMSE_A": 0.00012089242563964502,
+      "velocity_MAE_A_fs": 4.6770922367114674e-05,
+      "velocity_RMSE_A_fs": 6.107871120826944e-05
+    },
+    "O": {
+      "position_MAE_A": 2.3696541248073675e-05,
+      "position_RMSE_A": 3.113451923142658e-05,
+      "velocity_MAE_A_fs": 1.0151586467844726e-05,
+      "velocity_RMSE_A_fs": 1.3144641823830612e-05
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "dsrt",
+  "checkpoint": "runs/dsrt_official_water_5fs/best.pt",
+  "samples": 1000,
+  "position_RMSE_A": 0.0007034780666590594,
+  "position_MAE_A": 0.0004740600552306407,
+  "velocity_RMSE_A_fs": 0.0002506551595237333,
+  "velocity_MAE_A_fs": 0.00016922576319322819,
+  "mass_weighted_position_RMSE": 0.0007573166104657929,
+  "mass_weighted_position_MAE": 0.0005717328615590103,
+  "mass_weighted_velocity_RMSE": 0.00027056258079448674,
+  "mass_weighted_velocity_MAE": 0.00020468569487436779,
+  "mass_weighted_normalized_position_MSE": 0.00010997565811469946,
+  "mass_weighted_normalized_velocity_MSE": 0.0002937993552941222,
+  "com_displacement_MAE_A": 6.369133547158738e-05,
+  "com_displacement_RMSE_A": 8.115130651765281e-05,
+  "com_velocity_MAE_A_fs": 2.3724194778201094e-05,
+  "com_velocity_RMSE_A_fs": 3.0139720781686988e-05,
+  "motion_KE_MAE_eV": {
+    "translation": 0.0025638899450105023,
+    "rotation": 0.007536412758101135,
+    "internal": 0.004551520190843685,
+    "total": 0.009364146019658428
+  },
+  "motion_KE_RMSE_eV": {
+    "translation": 0.0032088686422425167,
+    "rotation": 0.0096682554932552,
+    "internal": 0.005860710196595547,
+    "total": 0.011952642251037201
+  },
+  "per_species": {
+    "H": {
+      "position_MAE_A": 0.0006631341081035013,
+      "position_RMSE_A": 0.0008572332270311122,
+      "velocity_MAE_A_fs": 0.0002364225584703187,
+      "velocity_RMSE_A_fs": 0.00030537529936520714
+    },
+    "O": {
+      "position_MAE_A": 9.591195128450636e-05,
+      "position_RMSE_A": 0.00012225612874302633,
+      "velocity_MAE_A_fs": 3.483217261236859e-05,
+      "velocity_RMSE_A_fs": 4.445087062089903e-05
+    }
+  }
+}

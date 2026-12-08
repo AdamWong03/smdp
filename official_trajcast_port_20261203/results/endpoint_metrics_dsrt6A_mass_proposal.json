@@ -1,0 +1,53 @@
+{
+  "kind": "dsrt",
+  "checkpoint": "runs/dsrt_official_water_5fs_6A_mass/best.pt",
+  "samples": 1000,
+  "position_RMSE_A": 0.0004506303307698545,
+  "position_MAE_A": 0.0003072716001317733,
+  "velocity_RMSE_A_fs": 0.00016022165043236023,
+  "velocity_MAE_A_fs": 0.00011012643236123646,
+  "mass_weighted_position_RMSE": 0.0004952072128776389,
+  "mass_weighted_position_MAE": 0.0003784072749937574,
+  "mass_weighted_velocity_RMSE": 0.00017752897954397765,
+  "mass_weighted_velocity_MAE": 0.00013681168159625183,
+  "mass_weighted_normalized_position_MSE": 4.7023562495615956e-05,
+  "mass_weighted_normalized_velocity_MSE": 0.00012648932825407537,
+  "com_displacement_MAE_A": 5.4598524283038216e-05,
+  "com_displacement_RMSE_A": 7.091711238127142e-05,
+  "com_velocity_MAE_A_fs": 2.0780191397901452e-05,
+  "com_velocity_RMSE_A_fs": 2.678828999730312e-05,
+  "motion_KE_MAE_eV": {
+    "translation": 0.002159530574926223,
+    "rotation": 0.004449331947230132,
+    "internal": 0.0033055490470270646,
+    "total": 0.006289658266782693
+  },
+  "motion_KE_RMSE_eV": {
+    "translation": 0.0027429210775432177,
+    "rotation": 0.00570241714507798,
+    "internal": 0.004198214895619282,
+    "total": 0.007885926793355364
+  },
+  "proposal": {
+    "position_RMSE_A": 0.0019577160344260466,
+    "position_MAE_A": 0.0013038278812956478,
+    "velocity_RMSE_A_fs": 0.0006968301831979345,
+    "velocity_MAE_A_fs": 0.00047375848630650175,
+    "mass_weighted_position_RMSE": 0.0021000516574503376,
+    "mass_weighted_velocity_RMSE": 0.0007617589222364375
+  },
+  "per_species": {
+    "H": {
+      "position_MAE_A": 0.0004259048508247361,
+      "position_RMSE_A": 0.0005482201341932297,
+      "velocity_MAE_A_fs": 0.00015204880616511218,
+      "velocity_RMSE_A_fs": 0.00019478734082508832
+    },
+    "O": {
+      "position_MAE_A": 7.000509818802433e-05,
+      "position_RMSE_A": 9.006916156881243e-05,
+      "velocity_MAE_A_fs": 2.6281684814118005e-05,
+      "velocity_RMSE_A_fs": 3.3596362160137256e-05
+    }
+  }
+}

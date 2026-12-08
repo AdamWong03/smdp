@@ -36,6 +36,9 @@ def main():
         "DEVELOPMENT_6A.md", "LONG_TIME_4P5.md", "LONG_TIME_6A_MASS.md",
         "ANALYSIS_CORRECTIONS.md", "ROUND2_RESULTS.md", "PROTOCOL_AB.md",
         "CURRENT_ONLY_CONTROL.md", "RESEARCH_DECISION.md", "STATUS.md",
+        "RESEARCH.md", "METHOD.md", "EXPERIMENTS.md", "WATER_RESULTS.md",
+        "QUARTZ_RESULTS.md", "MECHANISM_ANALYSIS.md",
+        "COMPUTATIONAL_EFFICIENCY.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -71,6 +74,7 @@ def main():
         "dsrt6A_mass_nve_10ps", "dsrt_nve_10ps", "dsrt6A_nve_10ps",
         "published_nve_10ps_v2", "protocol_published_A_100ps",
         "protocol_published_B_100ps", "dsrt6A_mass_protocolA_100ps",
+        "long_6A_mass_val600_2p5ns", "quartz_30fs_full",
     ]
     patterns = [
         "analysis_v2.json", "analysis_v2_3d.json",
