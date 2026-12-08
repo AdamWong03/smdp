@@ -40,7 +40,8 @@ paper's 10% equilibration, leaving 2.25 ns of production.
 | O–H bond | `1.0348 ± 0.0280 Å` | 1.0340 Å |
 | H–O–H angle | `109.12 ± 4.59°` | 109.15° |
 
-The total kinetic energy matches the reference. The partition does not:
+T is computed from the exact 5 fs series; the KE partition is from 50 fs
+motion samples. The total kinetic energy matches the reference. The partition does not:
 translation and rotation are low by ~0.12–0.14 eV, internal modes are high by
 ~0.25 eV. This offset is stable across the full run; it does not grow into the
 translation explosion seen for the 4.5 Å model.

@@ -1,7 +1,8 @@
 # Corrected physical-analysis implementation and recomputed comparisons
 
-Reference: commit `1cb372c`. All previous 8 Å RDF and naive-COM MSD screens are
-superseded by this implementation.
+Reference: base commit `1cb372c`; corrected implementation and results
+published in commit `b642164` (2026-12-08). All previous 8 Å RDF and naive-COM
+MSD screens are superseded by this implementation.
 
 ## A. Molecular COM and periodic boundaries
 

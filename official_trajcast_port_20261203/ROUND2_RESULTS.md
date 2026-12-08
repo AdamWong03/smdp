@@ -1,7 +1,8 @@
 # Round 2 — accuracy–efficiency frontier
 
-Reference commit: `1cb372c`. Corrected analysis: `ANALYSIS_CORRECTIONS.md`,
-`LONG_TIME_4P5.md`, `DEVELOPMENT_6A.md`.
+Reference commit: base `1cb372c`; corrected analysis, 2.5 ns completion and
+protocol controls published in `b642164` (2026-12-08). See
+`ANALYSIS_CORRECTIONS.md`, `LONG_TIME_6A_MASS.md`, `PROTOCOL_AB.md`.
 
 ## 1. New 6 Å mass-weighted candidate
 

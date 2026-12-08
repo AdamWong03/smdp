@@ -17,12 +17,15 @@ Contents:
 - `LONG_TIME_6A_MASS.md` — frozen-candidate 2.5 ns provenance, stability,
   structure/spectrum and corrected 3D diffusion.
 - `PROTOCOL_AB.md` — published-checkpoint paper-protocol A/B diffusion test.
+- `CURRENT_ONLY_CONTROL.md` — parameter-matched Current-Only control design,
+  training provenance and matched evaluation protocol.
 - `ANALYSIS_CORRECTIONS.md` — corrected PBC COM, RDF and 3D-MSD implementation.
 - `LONG_TIME_4P5.md` — 4.5 Å long-time failure evidence.
 - `RESULTS.md` — earlier 4.5 Å mass-weighted endpoint, NVT/NVE and timing.
 - `DEVELOPMENT_6A.md` — 6.0 Å unweighted development run and 100 ps NVT
   equipartition failure.
 - `RESEARCH_DECISION.md` — decision and claim boundary.
+- `STATUS.md` — complete/in-progress checklist and claim boundary.
 - `code/` — runnable scripts used for this experiment.
 - `code_snapshot/` — copies of the preserved DSRT trainer/model and physics
   helpers actually imported.
