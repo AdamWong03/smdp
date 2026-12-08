@@ -24,7 +24,7 @@
     },
     "LARGE_ARTIFACTS.json": {
       "size_bytes": 14707,
-      "sha256": "dff7c3e8307d6e663f11e76f1e7bbd681ab7763f826b8a5c8fd5b991e734c49b"
+      "sha256": "e560fe1926c0922177760eccc05af4a45bc7b19eb06791b8fa00020808f3c4eb"
     },
     "LONG_TIME_4P5.md": {
       "size_bytes": 7451,
@@ -111,8 +111,8 @@
       "sha256": "a15d12d84bc585b1cfb3309c1a135c268ee90d73e60ed8427d5d64696380dfe1"
     },
     "code/analyze_combined_2p5ns.py": {
-      "size_bytes": 11683,
-      "sha256": "0efc9c6b53ec7b0f04536058b4e40210a08ee354071dd439e02ed15489ee6f43"
+      "size_bytes": 11801,
+      "sha256": "f8db08b0c140b4e007e3224bbb29bf1ea74443d206f2838aacf853b3a915df92"
     },
     "code/analyze_quartz.py": {
       "size_bytes": 6132,
@@ -233,6 +233,10 @@
     "code/run_quartz_eval.sh": {
       "size_bytes": 2032,
       "sha256": "d328f04f602ff3a5477d3e0703a7d7447c6524e76e12940920b4048258415c18"
+    },
+    "code/run_val600_analysis.sh": {
+      "size_bytes": 1247,
+      "sha256": "db0e31f725b953866f596da33770e3e9386341525b6aeca2e5ace535d4a5d899"
     },
     "code/stable_window_diffusion.py": {
       "size_bytes": 1398,
@@ -995,16 +999,16 @@
       "sha256": "5b995743c29cae99c16c50877c6b19570b6c5a485ec7acf087dd80cfe087efbd"
     },
     "runs/6A_mass_current_only/history.jsonl": {
-      "size_bytes": 72576,
-      "sha256": "e5f90022347ee79d70fd9114d6fbae8ad96df1c9cdee56ffa4e91735af83e0b7"
+      "size_bytes": 74122,
+      "sha256": "f9bff76feb7fadba9afb931a66c92f73e2222f66ae3d8f0bf8fbea27cb86871b"
     },
     "runs/6A_mass_current_only/metadata.json": {
       "size_bytes": 2282,
       "sha256": "3d35b89a4c6c6b0f078bd100814f9eda9b6619c618993c2ecf7b94c96e4b9daa"
     },
     "runs/6A_mass_current_only/status.json": {
-      "size_bytes": 1693,
-      "sha256": "0f32bfc12f15cd05b8c39ddc42922eaa38c31866e67a45aabc75dcb6a0407937"
+      "size_bytes": 1695,
+      "sha256": "44ea87c492b104f8670690af0691dc1b0aa4abacb153ccbbeeff52a052a174ff"
     },
     "runs/config.json": {
       "size_bytes": 1254,

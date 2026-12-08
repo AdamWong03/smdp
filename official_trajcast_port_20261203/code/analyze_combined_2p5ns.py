@@ -102,8 +102,8 @@ def stream_files(paths, skip_first, stride):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--part1", type=Path, required=True)
-    parser.add_argument("--continuation2", type=Path, required=True)
-    parser.add_argument("--continuation4", type=Path, required=True)
+    parser.add_argument("--continuation2", type=Path, default=None)
+    parser.add_argument("--continuation4", type=Path, default=None)
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--equilibration-frames", type=int, default=50000)
@@ -114,7 +114,11 @@ def main():
     parser.add_argument("--vdos-window-frames", type=int, default=20000)
     args = parser.parse_args()
 
-    paths = [args.part1, args.continuation2, args.continuation4]
+    paths = [args.part1]
+    if args.continuation2 is not None:
+        paths.append(args.continuation2)
+    if args.continuation4 is not None:
+        paths.append(args.continuation4)
     # Read the first frame once for cell/masses/species.
     first = ase.io.read(str(args.part1), index=0, format="extxyz")
     cell = np.asarray(first.cell, dtype=np.float64)
