@@ -46,22 +46,47 @@ the proposal residual.
   initial states and thermostat seeds for Full and Current-Only.
 - Long-time stability and diffusion, if both remain physical.
 
-## Current evidence and status
+## Matched control result
 
-- Full proposal→final improvement is large (77%).
-- Current-Only training is in progress with the matched recipe; no result is
-  claimed yet.
-- The previous self-generated Water pilot (different data/seed) found nearly
-  identical endpoint accuracy for Full and Current-Only; that is a useful
-  caution against assuming the future relation is necessary for endpoint
-  accuracy, but it is not the official-data control.
-- The official control's endpoint, proposal/final, COM, motion and paired NVT
-  results will be appended here and in `CURRENT_ONLY_CONTROL.md`.
+The Current-Only control finished with the same budget, seed, data and
+selection rule. Endpoint results:
 
-## Interpretation rule
+| metric | Full | Current-Only | control / full |
+|---|---:|---:|---:|
+| final position RMSE (Å) | 4.5063e-4 | 4.7236e-4 | 1.048 |
+| final velocity RMSE (Å/fs) | 1.6022e-4 | 1.7678e-4 | 1.103 |
+| proposal position RMSE (Å) | 1.9577e-3 | 1.8413e-3 | 0.940 |
+| proposal velocity RMSE (Å/fs) | 6.9683e-4 | 6.2678e-4 | 0.900 |
+| proposal→final position gain | 77.0% | 74.4% | — |
+| proposal→final velocity gain | 77.0% | 71.8% | — |
+| COM d RMSE (Å) | 7.092e-5 | 7.562e-5 | 1.066 |
+| COM v RMSE (Å/fs) | 2.679e-5 | 2.804e-5 | 1.047 |
+| motion total-KE RMSE (eV) | 0.007886 | 0.008513 | 1.080 |
 
-If Current-Only matches Full endpoint accuracy and physical behavior, the
-future relation is not the source of the gain; the contribution is the
-proposal/refinement computation itself. If Full is better, the improvement
-must be shown in proposal→final, species/motion components, and long-time
-behavior, not only aggregate RMSE.
+Long-time physical behavior (100 ps NVT and two 0.5 ns states):
+
+| quantity | Full | Current-Only |
+|---|---:|---:|
+| 100 ps O–O RDF RMSE | 0.0444 | 0.0720 |
+| 100 ps O D 2–8 ps | 0.1371 | 0.0919 |
+| 0.5 ns val0 O–O RDF RMSE | 0.0328 | 0.0504 |
+| 0.5 ns val0 O D 50–400 ps | 0.1567 | 0.1090 |
+| 0.5 ns val600 O–O RDF RMSE | 0.0326 | 0.0541 |
+| 0.5 ns val600 O D 50–400 ps | 0.1481 | 0.0944 |
+
+The control's proposal is slightly better, but its final endpoint is worse and
+its refinement gain is smaller. The long-time consequences are larger:
+removing the future relation worsens O–O RDF by ~54–66%, reduces diffusion by
+~30–36%, and increases the internal-mode/translation imbalance. The effect is
+reproduced at 100 ps and at 0.5 ns on two independent initial states.
+
+## Interpretation
+
+- Dynamic future-relation conditioning is **not** needed for the one-step
+  proposal; the control proposal is better. It is needed for the refinement to
+  learn a physically faithful long-time propagator.
+- The mechanism claim should therefore be stated at the level of the
+  refinement stage and long-time physical behavior, not as a universal
+  endpoint-accuracy improvement.
+- The Full model remains under-diffusive relative to reference MD, but removing
+  dynamic conditioning moves it substantially farther away.

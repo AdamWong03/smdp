@@ -1,0 +1,27 @@
+{
+  "kind": "dsrt",
+  "checkpoint": "runs/dsrt_official_quartz_30fs_4p5_mass/best.pt",
+  "samples": 1000,
+  "position_RMSE_A": 0.0021223886380793804,
+  "position_MAE_A": 0.0016822430742866217,
+  "velocity_RMSE_A_fs": 0.0001402135099814819,
+  "velocity_MAE_A_fs": 0.00011108104604077928,
+  "mass_weighted_position_RMSE": 0.009335321758757162,
+  "mass_weighted_position_MAE": 0.007393826821213397,
+  "mass_weighted_velocity_RMSE": 0.0006103129133548271,
+  "mass_weighted_velocity_MAE": 0.00048573932275482656,
+  "per_species": {
+    "O": {
+      "position_RMSE_A": 0.0022102460612356033,
+      "position_MAE_A": 0.0017557770900520277,
+      "velocity_RMSE_A_fs": 0.00014932597173006104,
+      "velocity_MAE_A_fs": 0.00011880607493106782
+    },
+    "Si": {
+      "position_RMSE_A": 0.0019347416627316265,
+      "position_MAE_A": 0.0015351750297862806,
+      "velocity_RMSE_A_fs": 0.00011992911859448658,
+      "velocity_MAE_A_fs": 9.563098824295549e-05
+    }
+  }
+}

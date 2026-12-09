@@ -115,13 +115,23 @@
     },
     "dsrt_6A_mass_current_only_best": {
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_official_water_5fs_6A_mass_current_only/best.pt",
-      "size_bytes": 37936245,
-      "sha256": "3bd25d140d27b8ef8cbd0aa78760d21d29848d81d5219c8ee12f45880ef56fec"
+      "size_bytes": 37937333,
+      "sha256": "45cfcd2502d692eab48019ca53b309b51cc007d039f3dd0ed8de04fe9bd25bb9"
     },
     "dsrt_6A_mass_current_only_last": {
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_official_water_5fs_6A_mass_current_only/last.pt",
-      "size_bytes": 37936245,
-      "sha256": "c82c3ef769b5474f5a21bfd28460d0bb42f87ad611426e2a177cd495f22fe31e"
+      "size_bytes": 37937333,
+      "sha256": "9b80dad52072babe893485172d34e795ae19499b39d7c12fd2b7f4b484f0a21a"
+    },
+    "dsrt_quartz_30fs_best": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_official_quartz_30fs_4p5_mass/best.pt",
+      "size_bytes": 37936117,
+      "sha256": "a8621a5224be1d5ff743dac8160f595f3f1d9e93f31bac971eb95b73869fac33"
+    },
+    "dsrt_quartz_30fs_last": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_official_quartz_30fs_4p5_mass/last.pt",
+      "size_bytes": 37937205,
+      "sha256": "109a02d015ae55a48fc7da3f4cdfb34cc0bc0129fe2a92edb6f38df356596826"
     }
   },
   "trajectories": {
@@ -249,6 +259,16 @@
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/dsrt6A_mass_protocolA_100ps/trajectory.extxyz",
       "size_bytes": 799268852,
       "sha256": "2dc166d4b6b63fd1c6e0c7b260e0e3e8ee5f3263329ebea4ecd1f8c269132bb0"
+    },
+    "long_6A_mass_val600_2p5ns": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/long_6A_mass_val600_2p5ns/trajectory.extxyz",
+      "size_bytes": 19981428853,
+      "sha256": "753b9d8e58073c8ab7a1dd1096e4911135ca104d7dc5af2f62b2daa75663c547"
+    },
+    "quartz_30fs_full_15ns": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/quartz_30fs_full/trajectory.extxyz",
+      "size_bytes": 681150408,
+      "sha256": "4a7aafe1c54851b2eb4f2bcf509300f3e2f29dd65c027da06efff670c9927938"
     }
   }
 }

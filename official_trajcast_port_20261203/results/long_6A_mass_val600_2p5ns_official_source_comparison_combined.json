@@ -1,0 +1,132 @@
+{
+  "label": "DSRT 6A mass val600 combined 2.5 ns",
+  "analysis": "results/long_6A_mass_val600_2p5ns/analysis_combined_2p5ns.json",
+  "source_data": {
+    "rdf": "fig4d_rdf.csv",
+    "vdos": "fig4b_vdos.csv",
+    "msd": "fig4c_msd.csv",
+    "note": "official source data; 3D oxygen MSD, time in fs, D fit 1-10 ps"
+  },
+  "rdf_vs_md": {
+    "O-O": {
+      "rmse": 0.042949134385422826,
+      "max_abs": 0.1613142603430675,
+      "n": 262
+    },
+    "O-H": {
+      "rmse": 0.020995591496212492,
+      "max_abs": 0.09233649498671093,
+      "n": 262
+    },
+    "H-H": {
+      "rmse": 0.034602456681097835,
+      "max_abs": 0.27551369902974354,
+      "n": 262
+    }
+  },
+  "rdf_vs_tc": {
+    "O-O": {
+      "rmse": 0.05998627323108622,
+      "max_abs": 0.2432490993430676,
+      "n": 262
+    },
+    "O-H": {
+      "rmse": 0.030295960827307615,
+      "max_abs": 0.1254935779867108,
+      "n": 262
+    },
+    "H-H": {
+      "rmse": 0.040309912073786015,
+      "max_abs": 0.3021682600297435,
+      "n": 262
+    }
+  },
+  "vdos_vs_md": {
+    "H": {
+      "spectral_overlap": 0.9631408217766044,
+      "source_peak_cm1": 3277.4128,
+      "candidate_peak_cm1": 3269.054364089776,
+      "n_source": 402
+    },
+    "O": {
+      "spectral_overlap": 0.9778689306011,
+      "source_peak_cm1": 49.9098,
+      "candidate_peak_cm1": 49.90922693266833,
+      "n_source": 402
+    }
+  },
+  "vdos_vs_tc": {
+    "H": {
+      "spectral_overlap": 0.954897128706196,
+      "source_peak_cm1": 3269.0945,
+      "candidate_peak_cm1": 3269.054364089776,
+      "n_source": 402
+    },
+    "O": {
+      "spectral_overlap": 0.9693079600538703,
+      "source_peak_cm1": 49.9098,
+      "candidate_peak_cm1": 49.90922693266833,
+      "n_source": 402
+    }
+  },
+  "msd_vs_md": {
+    "oxygen_msd": {
+      "source_D_1_10ps_A2_per_ps": 0.1844823715954398,
+      "candidate_D_1_10ps_A2_per_ps": 0.13045894983689593,
+      "ratio_candidate_over_source": 0.7071621462184235,
+      "msd_rmse_A2_0_10ps": 2.1883071744914626,
+      "msd_at_5ps": {
+        "source": 6.5881,
+        "candidate": 4.563845864537169
+      },
+      "msd_at_10ps": {
+        "source": 11.9402,
+        "candidate": 8.449681967811951
+      }
+    },
+    "com_msd": {
+      "source_D_1_10ps_A2_per_ps": 0.1844823715954398,
+      "candidate_D_1_10ps_A2_per_ps": 0.1297578567622505,
+      "ratio_candidate_over_source": 0.703361820644862,
+      "msd_rmse_A2_0_10ps": 2.2318188997478288,
+      "msd_at_5ps": {
+        "source": 6.5881,
+        "candidate": 4.519363070977636
+      },
+      "msd_at_10ps": {
+        "source": 11.9402,
+        "candidate": 8.389251163170785
+      }
+    }
+  },
+  "msd_vs_tc": {
+    "oxygen_msd": {
+      "source_D_1_10ps_A2_per_ps": 0.21750375056700108,
+      "candidate_D_1_10ps_A2_per_ps": 0.13045853224053375,
+      "ratio_candidate_over_source": 0.5997990007089398,
+      "msd_rmse_A2_0_10ps": 3.397837220732659,
+      "msd_at_5ps": {
+        "source": 7.6664,
+        "candidate": 4.565400058969992
+      },
+      "msd_at_10ps": {
+        "source": 13.9515,
+        "candidate": 8.454380331625254
+      }
+    },
+    "com_msd": {
+      "source_D_1_10ps_A2_per_ps": 0.21750375056700108,
+      "candidate_D_1_10ps_A2_per_ps": 0.1297576359030577,
+      "ratio_candidate_over_source": 0.5965765443804907,
+      "msd_rmse_A2_0_10ps": 3.4412413403897215,
+      "msd_at_5ps": {
+        "source": 7.6664,
+        "candidate": 4.520908635351866
+      },
+      "msd_at_10ps": {
+        "source": 13.9515,
+        "candidate": 8.393933511535398
+      }
+    }
+  }
+}

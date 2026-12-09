@@ -10,7 +10,7 @@ affected the run.
 |---|---:|---:|
 | trainable parameters | ~2.33M | 2,357,616 |
 | training budget | — | 250,000 updates / 400 epochs |
-| training cost | — | 14.53 GPU h (RTX PRO 6000) |
+| training cost | — | Water 14.53 GPU h; Current-Only 14.16 h; Quartz 10.17 h |
 | peak training memory | — | ~7.1 GB |
 
 ## Model-only forward (192 atoms, 6 Å graph, 17,236 edges)

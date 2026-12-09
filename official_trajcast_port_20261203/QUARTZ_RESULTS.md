@@ -45,8 +45,27 @@ they are the correct baseline for this system.
   `runs/dsrt_official_quartz_30fs_4p5_mass/` and
   `logs/dsrt_official_quartz_30fs_4p5_mass.log`.
 
-Training is in progress; no Quartz DSRT endpoint or physical result is claimed
-yet.
+Training completed; the VAL-selected checkpoint is epoch 399 / 249,375 updates
+(400 epochs run, 10.17 GPU h). Single TEST read:
+
+| metric | published | DSRT 4.5 Å mass | ratio |
+|---|---:|---:|---:|
+| position RMSE (Å) | 1.7907e-3 | 2.1224e-3 | 1.19× |
+| velocity RMSE (Å/fs) | 1.4471e-4 | 1.4021e-4 | 0.97× |
+| mass-weighted position RMSE | 7.7897e-3 | 9.3353e-3 | 1.20× |
+| mass-weighted velocity RMSE | 6.2490e-4 | 6.1031e-4 | 0.98× |
+| O position RMSE (Å) | 1.9095e-3 | 2.2102e-3 | 1.16× |
+| Si position RMSE (Å) | 1.5256e-3 | 1.9347e-3 | 1.27× |
+
+The DSRT endpoint is close to the published 30 fs model: slightly worse
+position, slightly better velocity. This is a much smaller gap than Water's
+4.5×/3.2×.
+
+A 15 ns NVT rollout (500,000 × 30 fs, 100 fs CSVR, 3N−3, Gaussian initial
+velocities) is running from official VAL frame 0/seed 42. An earlier attempt
+used a hard-coded 5 fs propagation timestep and failed the model's horizon
+check; the timestep is now an explicit argument and the corrected run uses
+30 fs. No Quartz long-time physical result is claimed yet.
 
 ## Planned physical evaluation
 

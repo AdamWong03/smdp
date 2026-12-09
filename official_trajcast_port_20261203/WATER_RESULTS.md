@@ -84,6 +84,52 @@ Published-checkpoint 100 ps, corrected 3D D:
 The paper protocol raises the published D by ~20% but leaves the DSRT value
 essentially unchanged. The DSRT under-diffusion is a model property.
 
+## Matched Current-Only control
+
+The parameter-matched control (only `relation_conditioning` changed) finished
+at epoch 400. Its single TEST read:
+
+| metric | Full | Current-Only |
+|---|---:|---:|
+| position RMSE (Å) | 4.5063e-4 | 4.7236e-4 |
+| velocity RMSE (Å/fs) | 1.6022e-4 | 1.7678e-4 |
+| COM d RMSE (Å) | 7.092e-5 | 7.562e-5 |
+| COM v RMSE (Å/fs) | 2.679e-5 | 2.804e-5 |
+| motion total-KE RMSE (eV) | 0.007886 | 0.008513 |
+
+Physical comparison:
+
+| quantity | Full | Current-Only |
+|---|---:|---:|
+| 100 ps O–O RDF RMSE | 0.0444 | 0.0720 |
+| 100 ps O D 2–8 ps | 0.1371 | 0.0919 |
+| 0.5 ns val0 O–O RDF RMSE | 0.0328 | 0.0504 |
+| 0.5 ns val0 O D 50–400 ps | 0.1567 | 0.1090 |
+| 0.5 ns val600 O–O RDF RMSE | 0.0326 | 0.0541 |
+| 0.5 ns val600 O D 50–400 ps | 0.1481 | 0.0944 |
+
+Removing predicted-future conditioning degrades final endpoint accuracy by
+5–10%, long-time O–O structure by ~54–66%, and diffusion by ~30–36%. The
+control's proposal is slightly better, so the future relation acts in the
+refinement stage rather than the proposal.
+
+## Second independent 2.5 ns state (VAL 600, seed 43)
+
+| quantity | val0 | val600 |
+|---|---:|---:|
+| T (K) | 300.44 ± 17.84 | 300.22 ± 17.74 |
+| translation/rotation/internal KE | 2.325 / 2.363 / 2.646 | 2.298 / 2.380 / 2.646 |
+| O–O/O–H/H–H RDF RMSE vs TEST | 0.0389 / 0.0222 / 0.0242 | 0.0402 / 0.0222 / 0.0226 |
+| O D 1–10 ps | 0.1327 | 0.1305 |
+| O D 50–400 ps | 0.1357 | 0.1386 |
+| 100 ps block D | 0.1285 ± 0.0189 | 0.1278 ± 0.0233 |
+| VDOS H/O vs MD | 0.967 / 0.981 | 0.963 / 0.978 |
+
+The short/intermediate diffusion and structure replicate closely across the
+two states. The longest-window fit differs (val0 0.161, val600 0.099 at
+1000–2250 ps), consistent with slow modes and finite sampling; the block means
+agree. Both states are stable and show no translation explosion.
+
 ## Current limitations
 
 - ~30–40% under-diffusion relative to reference MD.

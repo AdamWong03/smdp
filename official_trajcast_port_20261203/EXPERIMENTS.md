@@ -12,16 +12,16 @@ Status as of 2026-12-08. Checkpoints and trajectories remain at the paths in
 | W3 | **DSRT 6 Å mass, 5 fs (primary)** | 250k, 14.53 GPU h | 10 ps NVT/NVE, 100 ps, 0.5 ns × 2, **2.5 ns** | stable 2.25 ns production; under-diffusive |
 | W4 | published TrajCast 5 fs | — | 100 ps main, 100 ps protocol A/B, 0.5 ns | stable; D 0.203–0.251 |
 | W5 | DSRT 6 Å mass, paper protocol A | — | 100 ps | D 0.1379, structure/VDOS consistent |
-| W6 | DSRT 6 Å mass, val600 seed 43, 2.5 ns | — | 2.5 ns | running |
-| W7 | Current-Only control, 6 Å mass | 250k, same seed/budget | endpoint + 10 ps NVT/NVE + 100 ps + 0.5 ns | training |
+| W6 | DSRT 6 Å mass, val600 seed 43, 2.5 ns | — | 2.5 ns | complete; stable, D 0.1278 ± 0.0233 block |
+| W7 | Current-Only control, 6 Å mass | 250k, same seed/budget | endpoint + 10 ps NVT/NVE + 100 ps + 0.5 ns | complete; worse endpoint and long-time physics |
 
 ## Quartz (official 30 fs dataset, 162 atoms)
 
 | id | model / protocol | status |
 |---|---|---|
 | Q0 | published TrajCast quartz checkpoint | endpoint TEST evaluated (pos RMSE 1.791e-3 Å, vel 1.446e-4 Å/fs) |
-| Q1 | DSRT 4.5 Å mass, 30 fs | training launched 2026-12-08, seed 20261208 |
-| Q2 | DSRT long-time 15 ns NVT | planned after Q1 selection |
+| Q1 | DSRT 4.5 Å mass, 30 fs | complete; TEST pos 2.122e-3 Å, vel 1.402e-4 Å/fs |
+| Q2 | DSRT long-time 15 ns NVT | running |
 | Q3 | Quartz RDF/VDOS/energy/stability analysis | reference RDF and analysis code to be completed |
 
 ## Analysis and control experiments
@@ -32,7 +32,7 @@ Status as of 2026-12-08. Checkpoints and trajectories remain at the paths in
 | A2 | single-frame multi-molecule COM fix | complete, regression-tested |
 | A3 | endpoint metrics recomputation | complete for W1–W4 |
 | A4 | paper-protocol A/B on published checkpoint | complete |
-| A5 | Current-Only paired physical comparison | waiting on W7 |
+| A5 | Current-Only paired physical comparison | complete |
 | A6 | efficiency and scaling | complete for 192 atoms; larger-system scaling pending |
 
 ## Data provenance

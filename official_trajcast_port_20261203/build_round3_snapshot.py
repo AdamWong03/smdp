@@ -82,6 +82,7 @@ def main():
         "analysis_continuation2.json", "official_source_comparison*.json",
         "diffusion_3d_th*.json", "trajectory.protocol.json",
         "blocks.json", "stable_window*.json", "analysis.json",
+        "endpoint_metrics*.json",
     ]
     for sub in subdirs:
         for pattern in patterns:
@@ -93,6 +94,13 @@ def main():
                 if path.name == "analysis_v2_3d.json":
                     continue
                 copy(path, f"results/{sub}_{path.name}")
+    for sub in ["nvt_10ps", "nve_10ps", "nvt_100ps", "nvt_500ps",
+                "nvt_500ps_val600"]:
+        for name in ["analysis_v2.json", "trajectory.protocol.json"]:
+            copy(EXP / "results/dsrt6A_mass_current_only" / sub / name,
+                 f"results/dsrt6A_mass_current_only_{sub}_{name}")
+    copy(EXP / "results/dsrt6A_mass_current_only/endpoint_metrics_current_only.json",
+         "results/dsrt6A_mass_current_only_endpoint_metrics.json")
 
     large = json.loads((SNAP / "LARGE_ARTIFACTS.json").read_text())
     large["created"] = "2026-12-08T00:00:00+00:00"
@@ -110,6 +118,10 @@ def main():
          EXP / "runs/dsrt_official_water_5fs_6A_mass_current_only/best.pt"),
         ("dsrt_6A_mass_current_only_last",
          EXP / "runs/dsrt_official_water_5fs_6A_mass_current_only/last.pt"),
+        ("dsrt_quartz_30fs_best",
+         EXP / "runs/dsrt_official_quartz_30fs_4p5_mass/best.pt"),
+        ("dsrt_quartz_30fs_last",
+         EXP / "runs/dsrt_official_quartz_30fs_4p5_mass/last.pt"),
     ]:
         if path.exists():
             large["checkpoints"][name] = {
@@ -128,6 +140,10 @@ def main():
          EXP / "results/protocol_published_B_100ps/trajectory.extxyz"),
         ("dsrt6A_mass_protocolA_100ps",
          EXP / "results/dsrt6A_mass_protocolA_100ps/trajectory.extxyz"),
+        ("long_6A_mass_val600_2p5ns",
+         EXP / "results/long_6A_mass_val600_2p5ns/trajectory.extxyz"),
+        ("quartz_30fs_full_15ns",
+         EXP / "results/quartz_30fs_full/trajectory.extxyz"),
     ]
     for name, path in trajectories:
         if path.exists():

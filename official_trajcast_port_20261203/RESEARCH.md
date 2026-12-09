@@ -45,11 +45,14 @@ mechanism transfers from a liquid to a crystalline solid at a 30 fs horizon.
 ## Current status
 
 - Frozen Water primary: 6 Å mass-weighted DSRT, checkpoint preserved.
-- 2.5 ns Water validation complete; second independent 2.5 ns running.
-- Current-Only control training.
-- Official Quartz 30 fs Full training launched.
-- Analysis: single-frame multi-molecule COM bug fixed; endpoint metrics
-  recomputed; 3D MSD callers audited.
+- 2.5 ns Water validation complete on two independent states.
+- Current-Only control complete: final endpoint 5–10% worse, long-time RDF
+  54–66% worse, diffusion 30–36% lower. Dynamic relation conditioning is a
+  refinement/long-time mechanism.
+- Official Quartz 30 fs Full complete: TEST pos 2.122e-3 Å, vel 1.402e-4 Å/fs
+  vs published 1.791e-3 / 1.447e-4; 15 ns NVT running.
+- Analysis: single-frame multi-molecule COM fixed; endpoint metrics recomputed;
+  3D MSD callers audited.
 
 See `STATUS.md`, `WATER_RESULTS.md`, `QUARTZ_RESULTS.md`,
 `MECHANISM_ANALYSIS.md`, `COMPUTATIONAL_EFFICIENCY.md`.

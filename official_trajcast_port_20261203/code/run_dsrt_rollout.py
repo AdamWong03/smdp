@@ -54,6 +54,7 @@ def main():
     parser.add_argument("--ensemble", choices=["nvt", "nve"], required=True)
     parser.add_argument("--steps", type=int, default=2000)
     parser.add_argument("--tdamp", type=float, default=50.0)
+    parser.add_argument("--timestep", type=float, default=5.0)
     parser.add_argument("--temperature", type=float, default=300.0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--write-every", type=int, default=1)
@@ -77,7 +78,7 @@ def main():
         "run": args.steps,
         "temperature": args.temperature,
         "extra_dof": args.extra_dof,
-        "timestep": 5.0,
+        "timestep": args.timestep,
         "configuration": atoms,
         "model_type": "EfficientTrajCastModel",
         "model": adapter,
@@ -103,8 +104,8 @@ def main():
     metadata = {
         "ensemble": args.ensemble,
         "steps": args.steps,
-        "timestep_fs": 5.0,
-        "duration_ps": args.steps * 5.0 / 1000.0,
+        "timestep_fs": args.timestep,
+        "duration_ps": args.steps * args.timestep / 1000.0,
         "initial_frame": args.frame,
         "initial_file": str(args.initial),
         "initial_temperature_K": initial_temperature,

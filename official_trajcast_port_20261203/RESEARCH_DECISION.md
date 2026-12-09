@@ -253,6 +253,29 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   on a less contended GPU. Its endpoint and paired 0.5 ns evaluations are
   queued.
 
+### Current-Only and Quartz results (2026-12-09)
+
+- The parameter-matched Current-Only control finished at epoch 400. TEST:
+  pos `4.7236e-4 Å`, vel `1.7678e-4 Å/fs` vs Full `4.5063e-4` / `1.6022e-4`
+  (5–10% worse final endpoint).
+- The control's proposal is slightly better than Full (`1.841e-3` vs
+  `1.958e-3 Å`; `6.27e-4` vs `6.97e-4 Å/fs`), but its proposal→final gain is
+  smaller (74.4/71.8% vs 77.0/77.0%).
+- Long-time consequences are larger: at 100 ps and 0.5 ns on val0/val600,
+  removing future conditioning worsens O–O RDF by ~54–66%, lowers D by
+  ~30–36%, and increases the internal-mode/translation imbalance. Dynamic
+  relation conditioning is therefore a refinement/long-time mechanism, not a
+  proposal-accuracy trick.
+- Second independent 2.5 ns (VAL 600 seed 43) is stable: T `300.22 ± 17.74 K`,
+  O–O RDF RMSE `0.0402`, D 1–10 ps `0.1305`, 50–400 ps `0.1386`, block
+  `0.1278 ± 0.0233 Å²/ps`. Short/intermediate D replicates val0; the longest
+  window differs (0.099 vs 0.161), consistent with slow modes/finite sampling.
+- Official Quartz 30 fs Full training finished: TEST pos `2.1224e-3 Å`, vel
+  `1.4021e-4 Å/fs` vs published `1.7907e-3` / `1.4471e-4` (1.19× position,
+  0.97× velocity). The Quartz gap is much smaller than Water's 4.5×/3.2×.
+- A corrected 15 ns Quartz NVT rollout is running after fixing a hard-coded
+  5 fs timestep that violated the 30 fs model horizon.
+
 ### Claim boundary / next step
 
 - Report 6 Å mass as the best balanced DSRT candidate and a genuine

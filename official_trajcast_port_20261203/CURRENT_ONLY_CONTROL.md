@@ -31,36 +31,90 @@ the geometric condition of refinement changes from the proposed future
 displacement/velocity relation to the current relation. Parameter count is
 unchanged (2,357,616 trainable).
 
-## Training
+## Training and evaluation status
 
-Launched 2026-12-08 16:13 CST on an L40S, after the primary 2.5 ns rollout
-completed. At 19:34 CST it was paused at epoch 40 / 25,625 updates and resumed
-from `last.pt` on a less contended RTX GPU with `--resume`; the checkpoint
-restores model, optimizer, scheduler, RNG and loader state. Training logs:
+Completed. Launched 2026-12-08 16:13 CST; paused at epoch 40 and resumed from
+`last.pt` on a less contended RTX GPU; finished 2026-12-09. Selected epoch
+400 / 250,000 updates by the same VAL endpoint rule. The single TEST read is
+recorded as a new exposure.
+
+Training logs:
 `logs/dsrt_official_water_5fs_6A_mass_current_only.log` and
 `logs/dsrt_official_water_5fs_6A_mass_current_only_resume.log`.
 
-The training script performs the single frozen TEST read after VAL selection
-and writes `test_metrics.json`. Prior TEST exposures remain recorded in
-`DEVELOPMENT_6A.md` and `RESEARCH_DECISION.md`; the control's read is a new,
-separate exposure and must be counted in any paper claim.
+## Endpoint results
 
-## Planned matched evaluation
+| metric | Full | Current-Only | control / full |
+|---|---:|---:|---:|
+| position RMSE (Å) | 4.5063e-4 | 4.7236e-4 | 1.048 |
+| velocity RMSE (Å/fs) | 1.6022e-4 | 1.7678e-4 | 1.103 |
+| mass-weighted position RMSE | 4.9521e-4 | 5.1984e-4 | 1.050 |
+| mass-weighted velocity RMSE | 1.7753e-4 | 1.9437e-4 | 1.095 |
+| COM displacement RMSE (Å) | 7.0917e-5 | 7.5622e-5 | 1.066 |
+| COM velocity RMSE (Å/fs) | 2.6788e-5 | 2.8035e-5 | 1.047 |
+| motion total-KE RMSE (eV) | 0.007886 | 0.008513 | 1.080 |
+| motion translation KE RMSE | 0.002743 | 0.002905 | 1.059 |
+| motion rotation KE RMSE | 0.005702 | 0.006126 | 1.074 |
+| motion internal KE RMSE | 0.004198 | 0.004727 | 1.126 |
 
-A detached pipeline (`code/run_current_only_eval.sh`) waits for
-`status.json: training_and_test_completed`, then runs the same physical
-protocols as the primary:
+### Proposal versus final
 
-- 10 ps NVT and 10 ps NVE, seed 42, official TEST frame 0;
-- 100 ps NVT, 20 ps thermalization;
-- 0.5 ns NVT at VAL frame 0/seed 42 and VAL frame 600/seed 43, 20 ps
-  thermalization;
-- corrected v2 RDF/COM-MSD/D/VDOS analysis and official-source comparison;
-- full endpoint metrics including corrected all-molecule COM and proposal
-  errors.
+| metric | Full proposal | Full final | Current proposal | Current final |
+|---|---:|---:|---:|---:|
+| position RMSE (Å) | 1.9577e-3 | 4.5063e-4 | 1.8413e-3 | 4.7236e-4 |
+| velocity RMSE (Å/fs) | 6.9683e-4 | 1.6022e-4 | 6.2678e-4 | 1.7678e-4 |
+| proposal→final position gain | 77.0% | — | 74.4% | — |
+| proposal→final velocity gain | 77.0% | — | 71.8% | — |
 
-The Full model's proposal-to-final refinement removes ~77% of the proposal
-position/velocity error (`MECHANISM_ANALYSIS.md`); the control will show how
-much of that gain depends on the future relation. The endpoint and physical
-results will be appended here when the pipeline completes. No architecture,
-auxiliary loss, energy correction or post-processing change is introduced.
+The Current-Only proposal is slightly better than the Full proposal, but its
+final endpoint is worse and its refinement gain is smaller. The future relation
+therefore matters specifically for the refinement stage, not for the proposal.
+
+## Long-time physical comparison
+
+100 ps NVT (20 ps equilibration, same initial state and seed):
+
+| quantity | Full | Current-Only |
+|---|---:|---:|
+| T (K) | 300.78 ± 17.78 | 300.59 ± 17.86 |
+| translation/rotation/internal KE (eV) | 2.350 / 2.358 / 2.670 | 2.273 / 2.355 / 2.758 |
+| O–O / O–H / H–H RDF RMSE | 0.0444 / 0.0300 / 0.0276 | 0.0720 / 0.0415 / 0.0393 |
+| O D 2–8 ps (Å²/ps) | 0.1371 | 0.0919 |
+| 5 ps block D mean ± std | 0.1512 ± 0.0641 | 0.0995 ± 0.0510 |
+
+0.5 ns NVT, two matched initial states:
+
+| state | model | T (K) | trans/rot/int KE (eV) | O–O RDF RMSE | O D 50–400 ps | block D |
+|---|---|---:|---|---:|---:|---:|
+| val0/seed42 | Full | 300.19 ± 17.75 | 2.343 / 2.368 / 2.629 | 0.0328 | 0.1567 | 0.1476 ± 0.0416 |
+| val0/seed42 | Current-Only | 300.31 ± 17.90 | 2.276 / 2.383 / 2.720 | 0.0504 | 0.1090 | 0.1161 ± 0.0215 |
+| val600/seed43 | Full | 300.01 ± 17.85 | 2.346 / 2.378 / 2.618 | 0.0326 | 0.1481 | 0.1454 |
+| val600/seed43 | Current-Only | 300.13 ± 17.84 | 2.272 / 2.364 / 2.727 | 0.0541 | 0.0944 | 0.1069 ± 0.0179 |
+
+NVE 10 ps (same state, seed 42):
+
+| quantity | Full | Current-Only |
+|---|---:|---:|
+| mean T (K) | 314.3 ± 18.3 | 324.0 ± 20.1 |
+| O–O / O–H / H–H RDF RMSE | 0.0372 / 0.0242 / 0.0316 | 0.0589 / 0.0452 / 0.0375 |
+
+The 10 ps NVT screen is mixed (Current-Only O–O is better, H–H is worse), but
+the 100 ps and 0.5 ns results are consistent: removing predicted-future
+conditioning degrades the long-time propagator.
+
+## Interpretation
+
+- The future relation is not required for the one-step proposal; the control's
+  proposal is slightly better.
+- It is required for the refinement to produce a physically faithful
+  long-time propagator: removing it worsens final endpoint accuracy by
+  5–10%, increases long-time O–O RDF RMSE by ~54–66%, reduces diffusion by
+  ~30–36%, and worsens the internal-mode/translation balance.
+- The effect is not a short-time artifact: it is reproduced at 100 ps and at
+  0.5 ns on two independent initial states.
+- The full model is still under-diffusive relative to reference MD
+  (`0.148–0.157` vs `0.185–0.218 Å²/ps`), but removing dynamic relation
+  conditioning moves it substantially farther from the reference.
+
+No architecture, auxiliary loss, energy correction or post-processing change
+was introduced.
