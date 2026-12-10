@@ -283,10 +283,11 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   T `300.20 ± 19.55 K`, MSD plateau `~0.045 Å²`, tetrahedral rotation
   `7–13°`, structure factor `0.99–1.17`. However, the second official initial
   state (VAL frame 600, seed 43, 75 fs) fails within ~0.3 ns (MSD 425 Å²;
-  tetrahedral rotation ~86° by 5 ns). Quartz stability is therefore
-  **both damping- and initial-state-sensitive**. The 100 fs val0 failure at
-  8.7 ns is not the whole story, and no general Quartz stability claim is
-  supported.
+  tetrahedral rotation ~86° by 5 ns); VAL300 also fails at ~0.2 ns, while
+  VAL900 is stable through 1 ns. Quartz stability is therefore **both
+  damping- and initial-state-sensitive** (2/4 tested states fail early at
+  75 fs). The 100 fs val0 failure at 8.7 ns is not the whole story, and no
+  general Quartz stability claim is supported.
 
 ### Integrated assessment (2026-12-10)
 

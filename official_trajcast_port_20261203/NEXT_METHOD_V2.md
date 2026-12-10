@@ -11,10 +11,11 @@
   T stays 300 K: Si–O bonds and 4-fold coordination survive, SiO₄ tetrahedra
   rotate by ~90–100°, and the structure factor drops. At the paper's 75 fs
   damping the same model is stable for the full 15 ns on VAL frame 0
-  (MSD plateau ~0.045 Å², tetrahedral rotation 7–13°), but the second initial
-  state (VAL frame 600) fails within ~0.3 ns at the same setting. Quartz
-  stability is therefore both damping- and initial-state-sensitive; the
-  100 fs failure is not the whole story.
+  (MSD plateau ~0.045 Å², tetrahedral rotation 7–13°), but VAL600 and VAL300
+  fail within ~0.2 ns at the same setting; VAL900 is stable through 1 ns.
+  Two of four tested states fail early. Quartz stability is therefore both
+  damping- and initial-state-sensitive; the 100 fs failure is not the whole
+  story.
 - The historical Quartz Full checkpoint is stable for 15 ns, but on a 7.8%
   larger cell (7.2% lower density); it is not a same-data control.
 

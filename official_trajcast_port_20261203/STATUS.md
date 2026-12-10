@@ -35,9 +35,10 @@
   `7–13°`, structure factor `0.99–1.17`. But the second initial state
   (VAL frame 600/seed 43, same 75 fs) fails within ~0.3 ns (MSD 425 Å²,
   tetrahedral rotation ~86° by 5 ns), and also fails with stored equilibrated
-  velocities. Quartz stability is therefore both damping- and
-  initial-state-sensitive; the 100 fs failure at 8.7 ns is not the whole story.
-  See `QUARTZ_RESULTS.md`.
+  velocities. A 1 ns screen shows VAL300 also fails at ~0.2 ns, while VAL900
+  is stable through 1 ns (15 ns extension running). Quartz stability is
+  therefore both damping- and initial-state-sensitive; 2/4 tested states fail
+  early at 75 fs. See `QUARTZ_RESULTS.md`.
 
 ## In progress
 

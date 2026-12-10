@@ -174,10 +174,24 @@ Therefore the 75 fs result is **not a general Quartz stability result**:
 - val600 fails within ~0.3 ns at the same protocol and checkpoint;
 - 100 fs fails at 8.7 ns on val0.
 
+A small 1 ns robustness screen at 75 fs confirms this is not one outlier:
+
+| VAL frame | 0–0.1 ns local MSD | 0.2 ns | 0.5 ns | 1 ns | outcome |
+|---:|---:|---:|---:|---:|---|
+| 300 | 0.04 Å² | 0.79 Å² | 8,086 Å² | ~6,700 Å² | early failure |
+| 600 | 0.03 Å² | 0.87 Å² | ~6,500 Å² | — | early failure |
+| 900 | 0.03 Å² | 0.04 Å² | 0.04 Å² | 0.03 Å² | stable 1 ns |
+
+Two of four tested states fail at ~0.2 ns; one is stable through 15 ns, one
+stable through 1 ns (15 ns extension running). The early failures are not
+explained by initial energy, force RMS, one-step endpoint error, or Gaussian
+vs stored velocities. Quartz stability is both damping- and
+initial-state-sensitive, and a paper claim requires a larger initial-state
+screen plus a mechanism for the early mode.
+
 Damping and initial-state sensitivity are both real. A paper-level Quartz
 claim requires a robustness screen over multiple initial states and a
-mechanism for the early val600 instability, not just the successful val0
-trajectory.
+mechanism for the early instability, not just the successful val0 trajectory.
 
 No claim of exact reference-MD accuracy is made: val0 Si–O RDF RMSE is
 `0.169`, and the VDOS comparison is limited by the absence of a released

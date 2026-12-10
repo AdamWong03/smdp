@@ -77,6 +77,8 @@ def main():
         "long_6A_mass_val600_2p5ns", "quartz_30fs_full",
         "quartz_30fs_full_tdamp75", "quartz_30fs_full_tdamp75_val600",
         "quartz_30fs_full_tdamp75_val600_storedvel",
+        "quartz_30fs_full_tdamp75_val300_1ns",
+        "quartz_30fs_full_tdamp75_val900_1ns",
     ]
     patterns = [
         "analysis_v2.json", "analysis_v2_3d.json",
@@ -158,6 +160,10 @@ def main():
          EXP / "results/quartz_30fs_full_tdamp75_val600/trajectory_15ns_combined.extxyz"),
         ("quartz_30fs_full_tdamp75_val600_storedvel_1ns",
          EXP / "results/quartz_30fs_full_tdamp75_val600_storedvel/trajectory.extxyz"),
+        ("quartz_30fs_full_tdamp75_val300_1ns",
+         EXP / "results/quartz_30fs_full_tdamp75_val300_1ns/trajectory.extxyz"),
+        ("quartz_30fs_full_tdamp75_val900_1ns",
+         EXP / "results/quartz_30fs_full_tdamp75_val900_1ns/trajectory.extxyz"),
     ]
     for name, path in trajectories:
         if path.exists():

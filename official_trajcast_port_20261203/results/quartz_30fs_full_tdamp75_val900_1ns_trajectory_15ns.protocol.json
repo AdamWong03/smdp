@@ -1,0 +1,23 @@
+{
+  "ensemble": "nvt",
+  "steps": 466667,
+  "timestep_fs": 30.0,
+  "duration_ps": 14000.01,
+  "initial_frame": 33332,
+  "initial_file": "results/quartz_30fs_full_tdamp75_val900_1ns/trajectory.extxyz",
+  "initial_temperature_K": 300.0,
+  "target_temperature_K": 300.0,
+  "tdamp_fs": 75.0,
+  "extra_dof": 3,
+  "seed": 44,
+  "zero_momentum": "none",
+  "init_velocities": true,
+  "output": "results/quartz_30fs_full_tdamp75_val900_1ns/trajectory_15ns.extxyz",
+  "device": "cuda",
+  "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "selected_epoch": 399,
+  "selected_optimizer_steps": 249375,
+  "checkpoint": "runs/dsrt_official_quartz_30fs_4p5_mass/best.pt",
+  "set_momenta": "omitted; DSRT mass-centers velocities internally",
+  "initial_com_speed": 1.492650447687538e-10
+}
