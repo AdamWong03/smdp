@@ -47,7 +47,7 @@ mechanism transfers from a liquid to a crystalline solid at a 30 fs horizon.
 - Frozen Water primary: 6 Å mass-weighted DSRT, checkpoint preserved.
 - 2.5 ns Water validation complete on two independent states.
 - Current-Only control complete: final endpoint 5–10% worse, long-time RDF
-  54–66% worse, diffusion 30–36% lower. Dynamic relation conditioning is a
+  55–66% worse, diffusion 30–41% lower. Dynamic relation conditioning is a
   refinement/long-time mechanism.
 - Official Quartz 30 fs Full complete: TEST pos 2.122e-3 Å, vel 1.402e-4 Å/fs
   vs published 1.791e-3 / 1.447e-4. The 15 ns NVT completed but melted at

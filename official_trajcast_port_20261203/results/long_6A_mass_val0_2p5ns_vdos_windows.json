@@ -1,0 +1,237 @@
+{
+  "trajectory": "[PosixPath('results/long_6A_mass_val0_2p5ns/trajectory.extxyz'), PosixPath('results/long_6A_mass_val0_2p5ns/continuation2.extxyz'), PosixPath('results/long_6A_mass_val0_2p5ns/continuation4.extxyz')]",
+  "thermalization_frames": 50000,
+  "window_frames": 20000,
+  "stride_frames": 20000,
+  "n_windows": 22,
+  "windows": [
+    {
+      "start_ps": 250.0,
+      "stop_ps": 350.0,
+      "vacf_integral_fs": 0.9477196689659172,
+      "vdos_H_vs_md": 0.9671683037686775,
+      "vdos_H_vs_tc": 0.9586967394082263,
+      "vdos_O_vs_md": 0.9812649877789541,
+      "vdos_O_vs_tc": 0.9731661112117201
+    },
+    {
+      "start_ps": 350.0,
+      "stop_ps": 450.0,
+      "vacf_integral_fs": 0.899184777206237,
+      "vdos_H_vs_md": 0.9585279135208586,
+      "vdos_H_vs_tc": 0.9506023797457677,
+      "vdos_O_vs_md": 0.9767860174131973,
+      "vdos_O_vs_tc": 0.9683172357252895
+    },
+    {
+      "start_ps": 450.0,
+      "stop_ps": 550.0,
+      "vacf_integral_fs": 0.9362441487627401,
+      "vdos_H_vs_md": 0.9603091323286241,
+      "vdos_H_vs_tc": 0.9523194216006418,
+      "vdos_O_vs_md": 0.9770333525327592,
+      "vdos_O_vs_tc": 0.9680679352746369
+    },
+    {
+      "start_ps": 550.0,
+      "stop_ps": 650.0,
+      "vacf_integral_fs": 0.9455291825155072,
+      "vdos_H_vs_md": 0.9708328509045945,
+      "vdos_H_vs_tc": 0.9632479403984671,
+      "vdos_O_vs_md": 0.9806685702914577,
+      "vdos_O_vs_tc": 0.9720125550813228
+    },
+    {
+      "start_ps": 650.0,
+      "stop_ps": 750.0,
+      "vacf_integral_fs": 1.007781870892293,
+      "vdos_H_vs_md": 0.9641450214565093,
+      "vdos_H_vs_tc": 0.9575645059228842,
+      "vdos_O_vs_md": 0.979237883576109,
+      "vdos_O_vs_tc": 0.9703941504647282
+    },
+    {
+      "start_ps": 750.0,
+      "stop_ps": 850.0,
+      "vacf_integral_fs": 0.9552451168290577,
+      "vdos_H_vs_md": 0.9655638564364457,
+      "vdos_H_vs_tc": 0.9571929766705278,
+      "vdos_O_vs_md": 0.9771469715078751,
+      "vdos_O_vs_tc": 0.9682370770143842
+    },
+    {
+      "start_ps": 850.0,
+      "stop_ps": 950.0,
+      "vacf_integral_fs": 0.9745657639752053,
+      "vdos_H_vs_md": 0.9646039758985316,
+      "vdos_H_vs_tc": 0.9574786548996703,
+      "vdos_O_vs_md": 0.9762996440205347,
+      "vdos_O_vs_tc": 0.9671431448687167
+    },
+    {
+      "start_ps": 950.0,
+      "stop_ps": 1050.0,
+      "vacf_integral_fs": 0.843429725775006,
+      "vdos_H_vs_md": 0.9635540629772071,
+      "vdos_H_vs_tc": 0.955962795932288,
+      "vdos_O_vs_md": 0.9788446584135756,
+      "vdos_O_vs_tc": 0.970140844999249
+    },
+    {
+      "start_ps": 1050.0,
+      "stop_ps": 1150.0,
+      "vacf_integral_fs": 0.9249573715454699,
+      "vdos_H_vs_md": 0.9673386195839733,
+      "vdos_H_vs_tc": 0.9585422397665213,
+      "vdos_O_vs_md": 0.9781693181692703,
+      "vdos_O_vs_tc": 0.9693924870188493
+    },
+    {
+      "start_ps": 1150.0,
+      "stop_ps": 1250.0,
+      "vacf_integral_fs": 0.954589750710423,
+      "vdos_H_vs_md": 0.9622959337641014,
+      "vdos_H_vs_tc": 0.9548654488442823,
+      "vdos_O_vs_md": 0.9767448854431626,
+      "vdos_O_vs_tc": 0.9677465853335903
+    },
+    {
+      "start_ps": 1250.0,
+      "stop_ps": 1350.0,
+      "vacf_integral_fs": 1.0752998170724666,
+      "vdos_H_vs_md": 0.9639041954446426,
+      "vdos_H_vs_tc": 0.957956528690969,
+      "vdos_O_vs_md": 0.9849769705063999,
+      "vdos_O_vs_tc": 0.9780041165859159
+    },
+    {
+      "start_ps": 1350.0,
+      "stop_ps": 1450.0,
+      "vacf_integral_fs": 0.9071881260452237,
+      "vdos_H_vs_md": 0.9574261735475496,
+      "vdos_H_vs_tc": 0.9502354284264511,
+      "vdos_O_vs_md": 0.9770786795229071,
+      "vdos_O_vs_tc": 0.9680359986307466
+    },
+    {
+      "start_ps": 1450.0,
+      "stop_ps": 1550.0,
+      "vacf_integral_fs": 0.7692775523428341,
+      "vdos_H_vs_md": 0.948680913457811,
+      "vdos_H_vs_tc": 0.94046484249808,
+      "vdos_O_vs_md": 0.9689114578485704,
+      "vdos_O_vs_tc": 0.9595311202090063
+    },
+    {
+      "start_ps": 1550.0,
+      "stop_ps": 1650.0,
+      "vacf_integral_fs": 0.9280672072311212,
+      "vdos_H_vs_md": 0.9720316971829226,
+      "vdos_H_vs_tc": 0.9644819414343814,
+      "vdos_O_vs_md": 0.9780226102880731,
+      "vdos_O_vs_tc": 0.9691947559781439
+    },
+    {
+      "start_ps": 1650.0,
+      "stop_ps": 1750.0,
+      "vacf_integral_fs": 0.83038072605288,
+      "vdos_H_vs_md": 0.9606480197057328,
+      "vdos_H_vs_tc": 0.9526087187415428,
+      "vdos_O_vs_md": 0.9740880081336404,
+      "vdos_O_vs_tc": 0.9651452452672197
+    },
+    {
+      "start_ps": 1750.0,
+      "stop_ps": 1850.0,
+      "vacf_integral_fs": 0.981021623484471,
+      "vdos_H_vs_md": 0.9621386415496005,
+      "vdos_H_vs_tc": 0.9546200941966887,
+      "vdos_O_vs_md": 0.9808611965629763,
+      "vdos_O_vs_tc": 0.9715577982878735
+    },
+    {
+      "start_ps": 1850.0,
+      "stop_ps": 1950.0,
+      "vacf_integral_fs": 1.152423136572854,
+      "vdos_H_vs_md": 0.9713134168598017,
+      "vdos_H_vs_tc": 0.9646279719937491,
+      "vdos_O_vs_md": 0.9851546792353378,
+      "vdos_O_vs_tc": 0.9764965027731171
+    },
+    {
+      "start_ps": 1950.0,
+      "stop_ps": 2050.0,
+      "vacf_integral_fs": 0.9860339490035839,
+      "vdos_H_vs_md": 0.9635056712081834,
+      "vdos_H_vs_tc": 0.9558163636483693,
+      "vdos_O_vs_md": 0.9795343072623028,
+      "vdos_O_vs_tc": 0.9710180672130335
+    },
+    {
+      "start_ps": 2050.0,
+      "stop_ps": 2150.0,
+      "vacf_integral_fs": 1.0646218575011583,
+      "vdos_H_vs_md": 0.9667526187757192,
+      "vdos_H_vs_tc": 0.9609571851073502,
+      "vdos_O_vs_md": 0.9861825426430907,
+      "vdos_O_vs_tc": 0.9787290198938271
+    },
+    {
+      "start_ps": 2150.0,
+      "stop_ps": 2250.0,
+      "vacf_integral_fs": 1.028008772371413,
+      "vdos_H_vs_md": 0.9639450324587415,
+      "vdos_H_vs_tc": 0.957237732310384,
+      "vdos_O_vs_md": 0.9773603960206713,
+      "vdos_O_vs_tc": 0.9683551088697423
+    },
+    {
+      "start_ps": 2250.0,
+      "stop_ps": 2350.0,
+      "vacf_integral_fs": 0.9993724634556297,
+      "vdos_H_vs_md": 0.9694485124671157,
+      "vdos_H_vs_tc": 0.9619271794489652,
+      "vdos_O_vs_md": 0.9823875699865645,
+      "vdos_O_vs_tc": 0.9740473725895934
+    },
+    {
+      "start_ps": 2350.0,
+      "stop_ps": 2450.0,
+      "vacf_integral_fs": 0.9584831480549556,
+      "vdos_H_vs_md": 0.9572082673974865,
+      "vdos_H_vs_tc": 0.9505572675256364,
+      "vdos_O_vs_md": 0.9756345974793215,
+      "vdos_O_vs_tc": 0.966964390873439
+    }
+  ],
+  "vacf_integral_fs_summary": {
+    "mean": 0.9577011707439295,
+    "std": 0.08185890139232406,
+    "min": 0.7692775523428341,
+    "max": 1.152423136572854
+  },
+  "vdos_H_vs_md_summary": {
+    "mean": 0.9636974013952195,
+    "std": 0.005263899274691611,
+    "min": 0.948680913457811,
+    "max": 0.9720316971829226
+  },
+  "vdos_O_vs_md_summary": {
+    "mean": 0.9787449683925793,
+    "std": 0.0037948555355546833,
+    "min": 0.9689114578485704,
+    "max": 0.9861825426430907
+  },
+  "vdos_H_vs_tc_summary": {
+    "mean": 0.956271107145993,
+    "std": 0.005409426286334722,
+    "min": 0.94046484249808,
+    "max": 0.9646279719937491
+  },
+  "vdos_O_vs_tc_summary": {
+    "mean": 0.9700771647347337,
+    "std": 0.004206612262950487,
+    "min": 0.9595311202090063,
+    "max": 0.9787290198938271
+  }
+}

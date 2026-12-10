@@ -262,8 +262,9 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   `1.958e-3 Å`; `6.27e-4` vs `6.97e-4 Å/fs`), but its proposal→final gain is
   smaller (74.4/71.8% vs 77.0/77.0%).
 - Long-time consequences are larger: at 100 ps and 0.5 ns on val0/val600,
-  removing future conditioning worsens O–O RDF by ~54–66%, lowers D by
-  ~30–36%, and increases the internal-mode/translation imbalance. Dynamic
+  removing future conditioning worsens O–O RDF by ~55–66%, lowers D by
+  ~30–41% (val0 `0.0924` vs `0.1567`; val600 `0.0944` vs `0.1481`), and
+  increases the internal-mode/translation imbalance. Dynamic
   relation conditioning is therefore a refinement/long-time mechanism, not a
   proposal-accuracy trick.
 - Second independent 2.5 ns (VAL 600 seed 43) is stable: T `300.22 ± 17.74 K`,
@@ -278,15 +279,15 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   Å² at 8.7/8.8/8.9 ns while T stays ~300 K. This is a propagator instability,
   not a thermostat failure. Endpoint accuracy does not imply long-time
   stability.
-- A 9 ns Quartz control at 75 fs CSVR damping (paper TrajCast value) is running
-  to distinguish protocol from model failure.
+- A 9 ns Quartz control at 75 fs CSVR damping (paper TrajCast value) has been
+  resumed from a preserved 4.9 ns partial; it is the current protocol control.
 
 ### Integrated assessment (2026-12-10)
 
 - Water supports the central mechanism: predicted-future relation conditioning
   is not needed for the proposal but is needed for refinement and long-time
   physical fidelity. Removing it worsens final endpoint by 5–10%, long-time
-  O–O RDF by 54–66%, and diffusion by 30–36%.
+  O–O RDF by 55–66%, and diffusion by 30–41%.
 - The Water primary is stable on two independent 2.5 ns states and remains
   under-diffusive (~0.13 Å²/ps block mean vs reference 0.185–0.218).
 - Quartz endpoint transfer is good (1.19× published position, 0.97× velocity)

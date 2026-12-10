@@ -47,6 +47,9 @@ Frame duplication at both boundaries was verified exactly.
 | O–O / O–H / H–H RDF RMSE vs TEST ensemble | 0.0389 / 0.0222 / 0.0242 |
 | VDOS overlap H / O vs source MD | 0.967 / 0.981 |
 | VDOS overlap H / O vs source TrajCast | 0.959 / 0.973 |
+| 22 × 100 ps VDOS H vs MD, val0 / val600 | 0.9637 ± 0.0053 / 0.9627 ± 0.0063 |
+| 22 × 100 ps VDOS O vs MD, val0 / val600 | 0.9787 ± 0.0038 / 0.9781 ± 0.0047 |
+| 22 × 100 ps VACF integral (0–1 ps), val0 / val600 | 0.958 ± 0.082 / 0.926 ± 0.111 fs |
 
 The 100 ps blocks are stable: T 299.3–301.5 K, translation 2.24–2.40 eV,
 rotation 2.29–2.44 eV, internal 2.55–2.76 eV; O–O block RDF RMSE 0.040–0.098
@@ -103,13 +106,13 @@ Physical comparison:
 |---|---:|---:|
 | 100 ps O–O RDF RMSE | 0.0444 | 0.0720 |
 | 100 ps O D 2–8 ps | 0.1371 | 0.0919 |
-| 0.5 ns val0 O–O RDF RMSE | 0.0328 | 0.0504 |
-| 0.5 ns val0 O D 50–400 ps | 0.1567 | 0.1090 |
+| 0.5 ns val0 O–O RDF RMSE | 0.0328 | 0.0508 |
+| 0.5 ns val0 O D 50–400 ps | 0.1567 | 0.0924 |
 | 0.5 ns val600 O–O RDF RMSE | 0.0326 | 0.0541 |
 | 0.5 ns val600 O D 50–400 ps | 0.1481 | 0.0944 |
 
 Removing predicted-future conditioning degrades final endpoint accuracy by
-5–10%, long-time O–O structure by ~54–66%, and diffusion by ~30–36%. The
+5–10%, long-time O–O structure by ~55–66%, and diffusion by ~30–41%. The
 control's proposal is slightly better, so the future relation acts in the
 refinement stage rather than the proposal.
 

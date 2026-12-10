@@ -38,7 +38,7 @@ def main():
         "CURRENT_ONLY_CONTROL.md", "RESEARCH_DECISION.md", "STATUS.md",
         "RESEARCH.md", "METHOD.md", "EXPERIMENTS.md", "WATER_RESULTS.md",
         "QUARTZ_RESULTS.md", "MECHANISM_ANALYSIS.md",
-        "COMPUTATIONAL_EFFICIENCY.md",
+        "COMPUTATIONAL_EFFICIENCY.md", "NEXT_METHOD_V2.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -83,7 +83,8 @@ def main():
         "analysis_continuation2.json", "official_source_comparison*.json",
         "diffusion_3d_th*.json", "trajectory.protocol.json",
         "blocks.json", "stable_window*.json", "analysis.json",
-        "endpoint_metrics*.json",
+        "endpoint_metrics*.json", "vdos_windows.json",
+        "instability_diagnostics.json", "bks_energy_samples.json",
     ]
     for sub in subdirs:
         for pattern in patterns:
@@ -97,7 +98,7 @@ def main():
                     continue
                 copy(path, f"results/{sub}_{path.name}")
     for sub in ["nvt_10ps", "nve_10ps", "nvt_100ps", "nvt_500ps",
-                "nvt_500ps_val600"]:
+                "nvt_500ps_val0", "nvt_500ps_val600"]:
         for name in ["analysis_v2.json", "trajectory.protocol.json"]:
             copy(EXP / "results/dsrt6A_mass_current_only" / sub / name,
                  f"results/dsrt6A_mass_current_only_{sub}_{name}")
@@ -146,6 +147,10 @@ def main():
          EXP / "results/long_6A_mass_val600_2p5ns/trajectory.extxyz"),
         ("quartz_30fs_full_15ns",
          EXP / "results/quartz_30fs_full/trajectory.extxyz"),
+        ("dsrt6A_mass_current_only_val0_500ps",
+         EXP / "results/dsrt6A_mass_current_only/nvt_500ps_val0/trajectory.extxyz"),
+        ("quartz_30fs_full_tdamp75",
+         EXP / "results/quartz_30fs_full_tdamp75/trajectory.extxyz"),
     ]
     for name, path in trajectories:
         if path.exists():

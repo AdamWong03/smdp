@@ -88,6 +88,30 @@ errors change from Si–O/O–O/Si–Si ~`0.17/0.06/0.10` to ~`0.08/0.12/0.12`.
 The full 15 ns RDF RMSE is `0.1068/0.0752/0.0794`, but it averages a stable
 crystal and a melted structure and is not a meaningful equilibrium comparison.
 
+Diagnostics from the preserved trajectory (stride 100 = 3 ps):
+
+| time | Si–O neighbor persistence | tetrahedral rotation (mean) | structure factor (all) |
+|---:|---:|---:|---:|
+| 0 ns | 1.00 | ~0° | 1.01 |
+| 8.5 ns | 1.00 | 13° | 1.10 |
+| 8.7 ns | 1.00 | 87° | 0.72 |
+| 9.0 ns | 1.00 | 102° | 0.78 |
+| 15.0 ns | 1.00 | 97° | 0.91 |
+
+Neighbor persistence stays 1.00 throughout: each Si keeps its original four O
+neighbors. The tetrahedra do not break; they rotate collectively by ~90–100°,
+and the structure factor drops sharply at the transition. This rules out a
+simple bond-breaking artifact. Periodic continuity was also checked around the
+transition: the maximum per-step minimum-image displacement is `0.45 Å` per
+30 fs, far below the half-cell minimum-image limit, so the unwrapped MSD is
+not a coordinate-aliasing artifact.
+
+BKS post-processing energies on sampled frames are `-2471.96`, `-2472.77`,
+`-2473.16`, `-2473.82`, `-2473.53 eV` at 0, 8.7, 9, 12, 15 ns, with force RMS
+`1.70–1.87 eV/Å`. The transition is not a large potential-energy collapse;
+it is a collective orientational/network rearrangement at nearly constant
+local bonding.
+
 Local bonding survives the transition: at 0, 8.7, 9 and 15 ns the Si–O
 coordination is 4.0 for every Si and the mean nearest Si–O distance remains
 `1.564 Å` (max `1.60–1.61 Å`). The SiO₄ tetrahedra are not dissociated; the
@@ -106,6 +130,36 @@ protocol effect from a model failure. No Quartz long-time success is claimed.
 An earlier attempt used a hard-coded 5 fs propagation timestep and failed the
 model horizon check; the timestep is now an explicit argument and all corrected
 runs use 30 fs.
+
+## Historical Full checkpoint comparison
+
+The historical mass-weighted Full checkpoint
+`experiments/r3_opt_mass_20261127/quartz30/best.pt`
+(SHA-256 `58b7e7b5…5166`) completed a stable 15 ns NVT trajectory on its own
+reference data. It was trained on the self-generated BKS cache with cell
+`a=15.1133 Å`, `b=8.7257 Å`, `c=16.6260 Å` (volume 2192.5 Å³), whereas the
+official dataset uses `a=14.7402`, `b=8.5103`, `c=16.2156` (volume 2034.1 Å³,
+7.8% smaller; 7.2% higher density).
+
+Local 30 ps MSD (COM-removed) on the historical 15 ns trajectory:
+
+| production time (ns) | historical Full (Å²) | new official Full (Å²) |
+|---:|---:|---:|
+| 0 | 0.136 | 0.045 |
+| 5.0 | 0.100 | 0.027 |
+| 8.5 | 0.144 | 0.035 |
+| 8.7 | 0.065 | 18.4 |
+| 9.0 | 0.063 | 6769 |
+| 12.0 | 0.118 | ~6000 |
+
+The historical model is flat throughout 15 ns, with tetrahedral rotation
+`5–8°`; the new official model jumps to `87–102°` at the transition. The two are **not** evaluated on the same density or
+cell: when the historical checkpoint is applied to the official TEST graphs,
+its position RMSE is `9.95e-3 Å` (large domain shift), so it cannot serve as a
+same-data control. The comparison establishes that a stable 15 ns DSRT
+trajectory is possible for the architecture, but not whether the official-data
+failure is due to training seed, data density, or an intrinsic collective-mode
+limitation.
 
 ## Planned physical evaluation
 

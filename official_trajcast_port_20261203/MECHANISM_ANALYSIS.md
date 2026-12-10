@@ -69,15 +69,16 @@ Long-time physical behavior (100 ps NVT and two 0.5 ns states):
 |---|---:|---:|
 | 100 ps O–O RDF RMSE | 0.0444 | 0.0720 |
 | 100 ps O D 2–8 ps | 0.1371 | 0.0919 |
-| 0.5 ns val0 O–O RDF RMSE | 0.0328 | 0.0504 |
-| 0.5 ns val0 O D 50–400 ps | 0.1567 | 0.1090 |
+| 0.5 ns val0 O–O RDF RMSE | 0.0328 | 0.0508 |
+| 0.5 ns val0 O D 50–400 ps | 0.1567 | 0.0924 |
 | 0.5 ns val600 O–O RDF RMSE | 0.0326 | 0.0541 |
 | 0.5 ns val600 O D 50–400 ps | 0.1481 | 0.0944 |
 
 The control's proposal is slightly better, but its final endpoint is worse and
 its refinement gain is smaller. The long-time consequences are larger:
-removing the future relation worsens O–O RDF by ~54–66%, reduces diffusion by
-~30–36%, and increases the internal-mode/translation imbalance. The effect is
+removing the future relation worsens O–O RDF by ~55–66%, reduces D by ~41%
+at val0 and ~36% at val600, and increases the internal-mode/translation
+imbalance. The effect is
 reproduced at 100 ps and at 0.5 ns on two independent initial states.
 
 ## Interpretation

@@ -87,7 +87,7 @@ therefore matters specifically for the refinement stage, not for the proposal.
 | state | model | T (K) | trans/rot/int KE (eV) | O–O RDF RMSE | O D 50–400 ps | block D |
 |---|---|---:|---|---:|---:|---:|
 | val0/seed42 | Full | 300.19 ± 17.75 | 2.343 / 2.368 / 2.629 | 0.0328 | 0.1567 | 0.1476 ± 0.0416 |
-| val0/seed42 | Current-Only | 300.31 ± 17.90 | 2.276 / 2.383 / 2.720 | 0.0504 | 0.1090 | 0.1161 ± 0.0215 |
+| val0/seed42 | Current-Only | 300.30 ± 17.98 | 2.275 / 2.383 / 2.714 | 0.0508 | 0.0924 | 0.1032 ± 0.0170 |
 | val600/seed43 | Full | 300.01 ± 17.85 | 2.346 / 2.378 / 2.618 | 0.0326 | 0.1481 | 0.1454 |
 | val600/seed43 | Current-Only | 300.13 ± 17.84 | 2.272 / 2.364 / 2.727 | 0.0541 | 0.0944 | 0.1069 ± 0.0179 |
 
@@ -108,8 +108,9 @@ conditioning degrades the long-time propagator.
   proposal is slightly better.
 - It is required for the refinement to produce a physically faithful
   long-time propagator: removing it worsens final endpoint accuracy by
-  5–10%, increases long-time O–O RDF RMSE by ~54–66%, reduces diffusion by
-  ~30–36%, and worsens the internal-mode/translation balance.
+  5–10%, increases long-time O–O RDF RMSE by ~55–66%, reduces D by ~41%
+  (0.0924 vs 0.1567 at val0) and the block D by ~30%, and worsens the
+  internal-mode/translation balance.
 - The effect is not a short-time artifact: it is reproduced at 100 ps and at
   0.5 ns on two independent initial states.
 - The full model is still under-diffusive relative to reference MD

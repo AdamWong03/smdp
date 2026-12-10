@@ -1,0 +1,27 @@
+{
+  "kind": "dsrt",
+  "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/r3_opt_mass_20261127/quartz30/best.pt",
+  "samples": 1000,
+  "position_RMSE_A": 0.009954724430707888,
+  "position_MAE_A": 0.008246505527829929,
+  "velocity_RMSE_A_fs": 0.0005490853122809337,
+  "velocity_MAE_A_fs": 0.00045394063130818277,
+  "mass_weighted_position_RMSE": 0.044522986484986704,
+  "mass_weighted_position_MAE": 0.036350379706410224,
+  "mass_weighted_velocity_RMSE": 0.0024177266106885534,
+  "mass_weighted_velocity_MAE": 0.0019885829224753284,
+  "per_species": {
+    "O": {
+      "position_RMSE_A": 0.009969524633508416,
+      "position_MAE_A": 0.008485580347938303,
+      "velocity_RMSE_A_fs": 0.0005704622983730607,
+      "velocity_MAE_A_fs": 0.00048138401712532396
+    },
+    "Si": {
+      "position_RMSE_A": 0.009925057815624253,
+      "position_MAE_A": 0.007768355914472062,
+      "velocity_RMSE_A_fs": 0.0005036164928836709,
+      "velocity_MAE_A_fs": 0.00039905385663847865
+    }
+  }
+}

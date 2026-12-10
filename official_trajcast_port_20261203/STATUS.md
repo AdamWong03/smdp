@@ -19,8 +19,8 @@
 - Paper-matched 100 ps control of the frozen DSRT: D `0.1379`; protocol does
   not remove the under-diffusion.
 - Current-Only control complete: TEST pos `4.7236e-4 Å`, vel
-  `1.7678e-4 Å/fs` (5–10% worse than Full); long-time O–O RDF ~54–66% worse,
-  D ~30–36% lower, internal-mode error ~13% higher. The control proposal is
+  `1.7678e-4 Å/fs` (5–10% worse than Full); long-time O–O RDF ~55–66% worse,
+  D ~30–41% lower, internal-mode error ~13% higher. The control proposal is
   slightly better, so the future relation acts in refinement and long-time
   physics.
 - Full proposal→final refinement gain: ~77% position and velocity.
@@ -38,8 +38,8 @@
 
 ## In progress
 
-- Quartz 9 ns control at 75 fs CSVR damping (paper TrajCast setting) to
-  distinguish protocol from model failure.
+- Quartz 9 ns control at 75 fs CSVR damping (paper TrajCast setting) resumed
+  from a preserved 4.9 ns partial; currently ~0.3 ns after restart.
 - Quartz BKS energy distribution and larger-system scaling after the stability
   question is resolved.
 - Longer-time Water mechanism analysis and independent-seed replication.
