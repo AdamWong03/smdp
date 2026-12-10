@@ -7,16 +7,22 @@
   persistent ~0.25 eV internal-mode excess. Current-Only is stable but worse:
   long-time RDF +55–66%, diffusion −30–41%.
 - Quartz: endpoint accuracy is close to published (1.19× position, 0.97×
-  velocity), yet the 15 ns NVT trajectory amorphizes at ~8.7 ns while T stays
-  300 K. Si–O bonds and 4-fold coordination survive; SiO₄ tetrahedra rotate
-  collectively by ~90–100°, and the structure factor drops. This is a
-  collective orientational/network instability, not bond breaking.
+  velocity). At 100 fs CSVR the 15 ns trajectory amorphizes at ~8.7 ns while
+  T stays 300 K: Si–O bonds and 4-fold coordination survive, SiO₄ tetrahedra
+  rotate by ~90–100°, and the structure factor drops. At the paper's 75 fs
+  damping the same model is stable for the full 15 ns (MSD plateau ~0.045 Å²,
+  tetrahedral rotation 7–13°, structure factor ~1.0–1.17). The 100 fs failure
+  is therefore a **damping-protocol sensitivity**, not an intrinsic model
+  failure at the paper-aligned setting.
 - The historical Quartz Full checkpoint is stable for 15 ns, but on a 7.8%
-  larger cell (7.2% lower density); it is not a same-data control. The new
-  official-density model fails.
+  larger cell (7.2% lower density); it is not a same-data control.
 
 The common limitation is that the learned map is excellent locally but has no
-explicit state for slow, spatially extended collective modes. The next version
+explicit state for slow, spatially extended collective modes. This is clearest
+in Water (under-diffusion/internal excess) and in the near-critical 100 fs
+Quartz behaviour; the 75 fs stability shows that the architecture is not
+obviously broken, but a collective channel is still the most direct way to
+improve slow-mode fidelity without adding post-hoc physics. The next version
 must keep the local equivariant backbone and future-relation refinement, and
 add a lightweight collective channel.
 
@@ -174,6 +180,6 @@ version.
   gated and the COM is centered.
 - The moment loss may trade local accuracy for collective metrics; weight 0.05
   is deliberately small and will be ablated.
-- Quartz failure may be a data-density/seed effect; the 75 fs control and a
+- Quartz failure at 100 fs is damping-sensitive; the 75 fs control and a
   second-seed endpoint run must be evaluated before attributing it to
-  architecture.
+  architecture. DSRT-C should be tested at the paper-aligned 75 fs protocol.

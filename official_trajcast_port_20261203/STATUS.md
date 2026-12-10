@@ -30,16 +30,19 @@
 - Corrected code, endpoint metrics, Quartz data/config/cache/reference RDF,
   and research records pushed to GitHub at `f4a3f39`.
 
-- Quartz 15 ns NVT completed but **failed structurally at ~8.7 ns**: stable
-  local MSD ~0.03 Å² through 8.5 ns, then abrupt amorphization/ballistic
-  network motion while T remains 300 K. Si–O bonds and 4-fold coordination
-  survive; the tetrahedral network loses long-range order. Endpoint accuracy
-  does not imply long-time stability. See `QUARTZ_RESULTS.md`.
+- Quartz 15 ns NVT at the paper's **75 fs** CSVR damping is stable:
+  T `300.20 ± 19.55 K`, MSD plateau `~0.045 Å²`, tetrahedral rotation
+  `7–13°`, structure factor `0.99–1.17`, neighbor persistence 1.00. The
+  100 fs run amorphized at 8.7 ns, so the earlier failure is
+  **damping-protocol sensitive**, not an intrinsic model failure at the
+  paper-aligned setting. A second initial state (VAL600/seed43, 75 fs) is
+  running. See `QUARTZ_RESULTS.md`.
 
 ## In progress
 
-- Quartz 9 ns control at 75 fs CSVR damping (paper TrajCast setting) resumed
-  from a preserved 4.9 ns partial; currently ~5.1 ns total, still stable.
+- Quartz 15 ns at 75 fs damping is stable (MSD plateau, tetrahedral rotation
+  7–13°, structure factor ~1.0–1.17). The 100 fs failure at 8.7 ns is
+  damping-protocol sensitive. Second initial state running.
 - Quartz BKS energy distribution and larger-system scaling after the stability
   question is resolved.
 - Longer-time Water mechanism analysis and independent-seed replication.

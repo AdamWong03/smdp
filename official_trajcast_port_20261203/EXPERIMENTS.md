@@ -21,8 +21,8 @@ Status as of 2026-12-08. Checkpoints and trajectories remain at the paths in
 |---|---|---|
 | Q0 | published TrajCast quartz checkpoint | endpoint TEST evaluated (pos RMSE 1.791e-3 Å, vel 1.446e-4 Å/fs) |
 | Q1 | DSRT 4.5 Å mass, 30 fs | complete; TEST pos 2.122e-3 Å, vel 1.402e-4 Å/fs |
-| Q2 | DSRT long-time 15 ns NVT | complete; structural failure at ~8.7 ns |
-| Q3 | Quartz RDF/VDOS/energy/stability analysis | complete for 15 ns; failed structure; 75 fs control running |
+| Q2 | DSRT long-time 15 ns NVT | 100 fs fails at 8.7 ns; 75 fs stable 15 ns |
+| Q3 | Quartz RDF/VDOS/energy/stability analysis | 75 fs 15 ns stable (MSD plateau, tetrahedral rotation 7–13°); second state running |
 
 ## Analysis and control experiments
 

@@ -43,12 +43,13 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--stride", type=int, default=100)
     p.add_argument("--times-ns", default="0,5,8.5,8.7,8.9,9,12,15")
+    p.add_argument("--start-ps", type=float, default=0.0)
     args = p.parse_args()
     want = [float(x) * 1000.0 for x in args.times_ns.split(",")]
     frames = []
     for i, atoms in enumerate(ase.io.iread(str(args.trajectory), index="::%d" % args.stride,
                                            format="extxyz")):
-        t_ps = i * args.stride * 30.0 / 1000.0
+        t_ps = args.start_ps + i * args.stride * 30.0 / 1000.0
         if any(abs(t_ps - w) <= args.stride * 30.0 / 1000.0 for w in want):
             frames.append((t_ps, atoms.positions.copy(), atoms.get_atomic_numbers()))
         if t_ps > max(want):

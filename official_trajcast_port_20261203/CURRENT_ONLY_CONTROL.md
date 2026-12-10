@@ -102,6 +102,21 @@ The 10 ps NVT screen is mixed (Current-Only O–O is better, H–H is worse), bu
 the 100 ps and 0.5 ns results are consistent: removing predicted-future
 conditioning degrades the long-time propagator.
 
+### Consistent percentage changes (denominators: Full value)
+
+- Final position RMSE: Current-Only is `(4.7236−4.5063)/4.5063 = +4.8%` worse.
+- Final velocity RMSE: `(1.7678−1.6022)/1.6022 = +10.3%` worse.
+- Proposal position: `(1.8413−1.9577)/1.9577 = −6.0%` (control better).
+- Proposal velocity: `(0.6268−0.6968)/0.6968 = −10.0%` (control better).
+- Final improvement over proposal (denominator proposal): Full `77.0%`
+  position and `77.0%` velocity; Current-Only `74.4%` and `71.8%`.
+- val0 0.5 ns O–O RDF: `(0.0508−0.0328)/0.0328 = +54.9%`; D
+  `(0.0924−0.1567)/0.1567 = −41.0%`; block D `−30.1%`.
+- val600 0.5 ns O–O RDF: `(0.0541−0.0326)/0.0326 = +66.0%`; D
+  `(0.0944−0.1481)/0.1481 = −36.3%`; block D `−26.5%`.
+- 100 ps D 2–8 ps: `(0.0919−0.1371)/0.1371 = −33.0%`; O–O RDF
+  `(0.0720−0.0444)/0.0444 = +62.2%`.
+
 ## Interpretation
 
 - The future relation is not required for the one-step proposal; the control's

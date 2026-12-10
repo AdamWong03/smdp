@@ -123,43 +123,38 @@ This is a genuine long-time failure of the DSRT Quartz propagator. The endpoint
 accuracy (1.19× published position, 0.97× velocity) does not imply 15 ns
 stability.
 
-A 9 ns control at the paper's TrajCast damping time (`75 fs`, not the 100 fs
-reference-MD value) is running from the same initial state to distinguish a
-protocol effect from a model failure. No Quartz long-time success is claimed.
+## 75 fs CSVR control — stable 15 ns
 
-An earlier attempt used a hard-coded 5 fs propagation timestep and failed the
-model horizon check; the timestep is now an explicit argument and all corrected
-runs use 30 fs.
+The paper's TrajCast quartz damping is `2.5 × Δt = 75 fs`, not the 100 fs used
+for the reference MD. The same official-data checkpoint, initial state
+(VAL frame 0), seed and engine were run at 75 fs. The assembled trajectory
+contains 499,999 frames (15.0 ns) after provenance-preserving restarts.
 
-## Historical Full checkpoint comparison
+| quantity | 15 ns result |
+|---|---:|
+| T (K) | `300.20 ± 19.55` |
+| local MSD, 1 / 100 / 1000 / 15000 ps (Å²) | `0.0277 / 0.0355 / 0.0356 / 0.0451` |
+| O MSD, 15000 ps (Å²) | `0.0511` |
+| Si MSD, 15000 ps (Å²) | `0.0330` |
+| Si–O / O–O / Si–Si RDF RMSE | `0.1687 / 0.0642 / 0.1084` |
+| tetrahedral rotation, 0–15 ns | `7–13°` |
+| structure factor (all), 0–15 ns | `0.99–1.17` |
+| neighbor persistence | 1.00 throughout |
 
-The historical mass-weighted Full checkpoint
-`experiments/r3_opt_mass_20261127/quartz30/best.pt`
-(SHA-256 `58b7e7b5…5166`) completed a stable 15 ns NVT trajectory on its own
-reference data. It was trained on the self-generated BKS cache with cell
-`a=15.1133 Å`, `b=8.7257 Å`, `c=16.6260 Å` (volume 2192.5 Å³), whereas the
-official dataset uses `a=14.7402`, `b=8.5103`, `c=16.2156` (volume 2034.1 Å³,
-7.8% smaller; 7.2% higher density).
+The MSD plateaus; the tetrahedra do not rotate collectively; the structure
+factor and RDF blocks remain stable. The 100 fs trajectory amorphized at
+8.7 ns, while this 75 fs trajectory remains crystalline through 15 ns. The
+100 fs failure is therefore **damping-protocol sensitive**. The historical
+stable checkpoint was trained on a 7.8% larger cell, so data density remains a
+separate factor, but the official-density 75 fs trajectory is the
+paper-aligned positive result.
 
-Local 30 ps MSD (COM-removed) on the historical 15 ns trajectory:
+A second independent initial state (VAL frame 600, seed 43, 75 fs) is running
+for the full 15 ns.
 
-| production time (ns) | historical Full (Å²) | new official Full (Å²) |
-|---:|---:|---:|
-| 0 | 0.136 | 0.045 |
-| 5.0 | 0.100 | 0.027 |
-| 8.5 | 0.144 | 0.035 |
-| 8.7 | 0.065 | 18.4 |
-| 9.0 | 0.063 | 6769 |
-| 12.0 | 0.118 | ~6000 |
-
-The historical model is flat throughout 15 ns, with tetrahedral rotation
-`5–8°`; the new official model jumps to `87–102°` at the transition. The two are **not** evaluated on the same density or
-cell: when the historical checkpoint is applied to the official TEST graphs,
-its position RMSE is `9.95e-3 Å` (large domain shift), so it cannot serve as a
-same-data control. The comparison establishes that a stable 15 ns DSRT
-trajectory is possible for the architecture, but not whether the official-data
-failure is due to training seed, data density, or an intrinsic collective-mode
-limitation.
+No claim of exact reference-MD accuracy is made: the Si–O RDF RMSE is `0.169`,
+and the VDOS comparison is limited by the absence of a released reference
+trajectory.
 
 ## Planned physical evaluation
 
