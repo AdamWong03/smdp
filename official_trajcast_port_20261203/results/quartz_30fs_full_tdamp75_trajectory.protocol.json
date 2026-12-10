@@ -1,11 +1,11 @@
 {
   "ensemble": "nvt",
-  "steps": 135828,
+  "steps": 92199,
   "timestep_fs": 30.0,
-  "duration_ps": 4074.84,
-  "initial_frame": 164172,
-  "initial_file": "results/quartz_30fs_full_tdamp75/trajectory.partial.extxyz",
-  "initial_temperature_K": 299.99993896484375,
+  "duration_ps": 2765.97,
+  "initial_frame": 43629,
+  "initial_file": "results/quartz_30fs_full_tdamp75/trajectory.resume1.extxyz",
+  "initial_temperature_K": 300.0,
   "target_temperature_K": 300.0,
   "tdamp_fs": 75.0,
   "extra_dof": 3,
@@ -14,10 +14,10 @@
   "init_velocities": true,
   "output": "results/quartz_30fs_full_tdamp75/trajectory.extxyz",
   "device": "cuda",
-  "device_name": "NVIDIA L40S",
+  "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
   "selected_epoch": 399,
   "selected_optimizer_steps": 249375,
   "checkpoint": "runs/dsrt_official_quartz_30fs_4p5_mass/best.pt",
   "set_momenta": "omitted; DSRT mass-centers velocities internally",
-  "initial_com_speed": 1.7464610313489004e-10
+  "initial_com_speed": 1.0320968385491014e-10
 }

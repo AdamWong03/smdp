@@ -39,7 +39,7 @@
 ## In progress
 
 - Quartz 9 ns control at 75 fs CSVR damping (paper TrajCast setting) resumed
-  from a preserved 4.9 ns partial; currently ~0.3 ns after restart.
+  from a preserved 4.9 ns partial; currently ~5.1 ns total, still stable.
 - Quartz BKS energy distribution and larger-system scaling after the stability
   question is resolved.
 - Longer-time Water mechanism analysis and independent-seed replication.
