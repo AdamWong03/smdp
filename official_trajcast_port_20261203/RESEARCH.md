@@ -50,10 +50,10 @@ mechanism transfers from a liquid to a crystalline solid at a 30 fs horizon.
   55–66% worse, diffusion 30–41% lower. Dynamic relation conditioning is a
   refinement/long-time mechanism.
 - Official Quartz 30 fs Full complete: TEST pos 2.122e-3 Å, vel 1.402e-4 Å/fs
-  vs published 1.791e-3 / 1.447e-4. At the paper's 75 fs CSVR damping the
-  15 ns NVT is stable (MSD plateau ~0.045 Å², tetrahedral rotation 7–13°);
-  at 100 fs the same model amorphizes at 8.7 ns. The earlier failure was
-  damping-protocol sensitive.
+  vs published 1.791e-3 / 1.447e-4. At 75 fs CSVR, VAL frame 0 is stable for
+  15 ns (MSD plateau ~0.045 Å², tetrahedral rotation 7–13°); at 100 fs it
+  amorphizes at 8.7 ns. However, VAL frame 600 fails within ~0.3 ns at 75 fs.
+  Quartz stability is both damping- and initial-state-sensitive.
 - Analysis: single-frame multi-molecule COM fixed; endpoint metrics recomputed;
   3D MSD callers audited.
 

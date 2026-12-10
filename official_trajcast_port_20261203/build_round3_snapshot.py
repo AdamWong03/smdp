@@ -76,6 +76,7 @@ def main():
         "protocol_published_B_100ps", "dsrt6A_mass_protocolA_100ps",
         "long_6A_mass_val600_2p5ns", "quartz_30fs_full",
         "quartz_30fs_full_tdamp75", "quartz_30fs_full_tdamp75_val600",
+        "quartz_30fs_full_tdamp75_val600_storedvel",
     ]
     patterns = [
         "analysis_v2.json", "analysis_v2_3d.json",
@@ -86,6 +87,7 @@ def main():
         "endpoint_metrics*.json", "vdos_windows.json",
         "instability_diagnostics*.json", "bks_energy_samples.json",
         "analysis_15ns.json", "trajectory_15ns.protocol.json",
+        "trajectory.protocol.json",
     ]
     for sub in subdirs:
         for pattern in patterns:
@@ -152,8 +154,10 @@ def main():
          EXP / "results/dsrt6A_mass_current_only/nvt_500ps_val0/trajectory.extxyz"),
         ("quartz_30fs_full_tdamp75_15ns_combined",
          EXP / "results/quartz_30fs_full_tdamp75/trajectory_15ns_combined.extxyz"),
-        ("quartz_30fs_full_tdamp75_val600",
-         EXP / "results/quartz_30fs_full_tdamp75_val600/trajectory.extxyz"),
+        ("quartz_30fs_full_tdamp75_val600_15ns_combined",
+         EXP / "results/quartz_30fs_full_tdamp75_val600/trajectory_15ns_combined.extxyz"),
+        ("quartz_30fs_full_tdamp75_val600_storedvel_1ns",
+         EXP / "results/quartz_30fs_full_tdamp75_val600_storedvel/trajectory.extxyz"),
     ]
     for name, path in trajectories:
         if path.exists():

@@ -30,13 +30,14 @@
 - Corrected code, endpoint metrics, Quartz data/config/cache/reference RDF,
   and research records pushed to GitHub at `f4a3f39`.
 
-- Quartz 15 ns NVT at the paper's **75 fs** CSVR damping is stable:
+- Quartz 15 ns NVT at 75 fs is stable for **VAL frame 0**:
   T `300.20 ± 19.55 K`, MSD plateau `~0.045 Å²`, tetrahedral rotation
-  `7–13°`, structure factor `0.99–1.17`, neighbor persistence 1.00. The
-  100 fs run amorphized at 8.7 ns, so the earlier failure is
-  **damping-protocol sensitive**, not an intrinsic model failure at the
-  paper-aligned setting. A second initial state (VAL600/seed43, 75 fs) is
-  running. See `QUARTZ_RESULTS.md`.
+  `7–13°`, structure factor `0.99–1.17`. But the second initial state
+  (VAL frame 600/seed 43, same 75 fs) fails within ~0.3 ns (MSD 425 Å²,
+  tetrahedral rotation ~86° by 5 ns), and also fails with stored equilibrated
+  velocities. Quartz stability is therefore both damping- and
+  initial-state-sensitive; the 100 fs failure at 8.7 ns is not the whole story.
+  See `QUARTZ_RESULTS.md`.
 
 ## In progress
 

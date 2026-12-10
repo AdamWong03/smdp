@@ -289,6 +289,16 @@
       "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/quartz_30fs_full_tdamp75_val600/trajectory.extxyz",
       "size_bytes": 1039711562,
       "sha256": "99220abbbdb0543c9f79d0dc24ae227694082d2ae9fd5afbbc5a776aa7b2f67f"
+    },
+    "quartz_30fs_full_tdamp75_val600_15ns_combined": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/quartz_30fs_full_tdamp75_val600/trajectory_15ns_combined.extxyz",
+      "size_bytes": 16883311552,
+      "sha256": "1f05455afe70aee46f39723d408973d4034b51ce00ba60c97c6360181de9a214"
+    },
+    "quartz_30fs_full_tdamp75_val600_storedvel_1ns": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/quartz_30fs_full_tdamp75_val600_storedvel/trajectory.extxyz",
+      "size_bytes": 1125544734,
+      "sha256": "64e46f37cecf99c22b430c7b43ace311ca5268d9e4034ea61ae8280d674da0f2"
     }
   }
 }

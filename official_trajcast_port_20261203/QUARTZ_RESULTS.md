@@ -149,12 +149,39 @@ stable checkpoint was trained on a 7.8% larger cell, so data density remains a
 separate factor, but the official-density 75 fs trajectory is the
 paper-aligned positive result.
 
-A second independent initial state (VAL frame 600, seed 43, 75 fs) is running
-for the full 15 ns.
+## Second initial state at 75 fs — early failure
 
-No claim of exact reference-MD accuracy is made: the Si–O RDF RMSE is `0.169`,
-and the VDOS comparison is limited by the absence of a released reference
+The second official initial state (VAL frame 600, seed 43, 75 fs, full 15 ns)
+does **not** share the val0 stability. Local 30 ps MSD is `0.028 Å²` at
+0.1 ns, but `424.9 Å²` (RMS 11.9 Å) at 0.3 ns; after that the trajectory is
+amorphous. Tetrahedral rotation reaches `~86°` by 5 ns and `~100–108°`
+through 15 ns, while neighbor persistence remains 1.00 and T stays ~300 K.
+Full 15 ns val600 metrics: T `300.04 ± 19.40 K`; Si–O/O–O/Si–Si RDF RMSE
+`0.0861/0.0815/0.0751`; MSD at 1 ps/100 ps/1000 ps
+`3.51/34,983/3.10e6 Å²`; tetrahedral rotation `86–108°`. This is a
+non-crystalline, collectively rearranged network.
+
+The initial BKS energy/force state of frame 600 is not anomalous
+(`-2472.34 eV`, force RMS `1.709 eV/Å` vs frame 0 `-2471.96 eV`,
+`1.786 eV/Å`). One-step endpoint errors are also normal on frame 600
+(`pos 2.28e-3 Å`, `vel 1.47e-4 Å/fs`), so the failure is a long-time
+propagator sensitivity, not a bad initial graph or label. A 1 ns control using
+the frame's stored equilibrated velocities instead of Gaussian sampling also
+fails at ~0.2 ns, so Gaussian initialization is not the cause.
+
+Therefore the 75 fs result is **not a general Quartz stability result**:
+- val0 is stable for 15 ns at 75 fs;
+- val600 fails within ~0.3 ns at the same protocol and checkpoint;
+- 100 fs fails at 8.7 ns on val0.
+
+Damping and initial-state sensitivity are both real. A paper-level Quartz
+claim requires a robustness screen over multiple initial states and a
+mechanism for the early val600 instability, not just the successful val0
 trajectory.
+
+No claim of exact reference-MD accuracy is made: val0 Si–O RDF RMSE is
+`0.169`, and the VDOS comparison is limited by the absence of a released
+reference trajectory.
 
 ## Planned physical evaluation
 

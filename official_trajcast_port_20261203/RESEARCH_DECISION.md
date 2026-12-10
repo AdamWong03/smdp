@@ -279,13 +279,14 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   Å² at 8.7/8.8/8.9 ns while T stays ~300 K. This is a propagator instability,
   not a thermostat failure. Endpoint accuracy does not imply long-time
   stability.
-- The 15 ns Quartz control at 75 fs CSVR damping (paper TrajCast value) is
-  stable: T `300.20 ± 19.55 K`, MSD plateau `~0.045 Å²`, tetrahedral rotation
-  `7–13°`, structure factor `0.99–1.17`, neighbor persistence 1.00. The 100 fs
-  failure at 8.7 ns is therefore **damping-protocol sensitive**, not an
-  intrinsic model failure at the paper-aligned setting. The historical
-  lower-density checkpoint remains a separate data-density reference; a
-  second official initial state is running.
+- The 15 ns Quartz control at 75 fs CSVR damping is stable for VAL frame 0:
+  T `300.20 ± 19.55 K`, MSD plateau `~0.045 Å²`, tetrahedral rotation
+  `7–13°`, structure factor `0.99–1.17`. However, the second official initial
+  state (VAL frame 600, seed 43, 75 fs) fails within ~0.3 ns (MSD 425 Å²;
+  tetrahedral rotation ~86° by 5 ns). Quartz stability is therefore
+  **both damping- and initial-state-sensitive**. The 100 fs val0 failure at
+  8.7 ns is not the whole story, and no general Quartz stability claim is
+  supported.
 
 ### Integrated assessment (2026-12-10)
 
