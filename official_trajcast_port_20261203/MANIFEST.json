@@ -19,12 +19,12 @@
       "sha256": "e690ef877696718996088734f7fe49b3ad56634feede0c41e160fcbe215ba0de"
     },
     "EXPERIMENTS.md": {
-      "size_bytes": 2491,
-      "sha256": "988b8242ee58cba1797db03c74bf1c9eaf42cee3e853aca65697a178b3e1b61b"
+      "size_bytes": 2535,
+      "sha256": "83ebe81b14f84361135ae9e2bd3b50af27abb83d2797fd1e73099b720d79e95a"
     },
     "LARGE_ARTIFACTS.json": {
-      "size_bytes": 15942,
-      "sha256": "d768573103e3113d20270dcb7a6e906e6f3666cd03c949688d6d3efffb05ab36"
+      "size_bytes": 15944,
+      "sha256": "65a2e2c8366baadc1875b7825a913441c91465a46473688070432727abc8bb6a"
     },
     "LONG_TIME_4P5.md": {
       "size_bytes": 7451,
@@ -59,20 +59,20 @@
       "sha256": "5a61c137e71a8521e4e0bbcb640d77157928732eecc976662596cd9509f07be6"
     },
     "QUARTZ_RESULTS.md": {
-      "size_bytes": 4113,
-      "sha256": "aad00edcb0f92d1d233899f0944b603061b6cf7a36beba242d83cb94aa83a0ec"
+      "size_bytes": 5818,
+      "sha256": "c9f49368b1815b410f22de76c1bd95f20666636678472627be1898a7a82dc7ec"
     },
     "README.md": {
       "size_bytes": 2445,
       "sha256": "5130ab836fbe119dc125b608bb12d0e73002f62837ce05aaa4404ddee27185d4"
     },
     "RESEARCH.md": {
-      "size_bytes": 3157,
-      "sha256": "536c24b54f8e8206794a489603da93f3dbba6960fb802e61efc4ffcbfb20e298"
+      "size_bytes": 3241,
+      "sha256": "fa0a0dc99bef2699750c9155763e111a4df56eb9843a008115679d63781a5951"
     },
     "RESEARCH_DECISION.md": {
-      "size_bytes": 15809,
-      "sha256": "4f70b36d2a0968ac258159ff7a9b09f7ca3f7d0abc18a4b1d9a069220889dd7c"
+      "size_bytes": 17464,
+      "sha256": "4764fd47d8d33af5dda3a1ec57bcfc36ea4e018f1f4b015e7ded4545fc511346"
     },
     "RESULTS.md": {
       "size_bytes": 11789,
@@ -83,8 +83,8 @@
       "sha256": "d728800bebb3cb1c7fd2dd2c619e601e5c9e77ce48bbe100ba21255dadb38dde"
     },
     "STATUS.md": {
-      "size_bytes": 2859,
-      "sha256": "d9beb37d3887e31f4f5dbd0798861c4301ad4bdd4033f8a76f3e962e09b7e9a1"
+      "size_bytes": 3121,
+      "sha256": "607413923b488e95b22e7837ba3662571f5980374a79791ca9adadf1f75aa11e"
     },
     "TRAINING_BUDGET.md": {
       "size_bytes": 2922,
@@ -99,8 +99,8 @@
       "sha256": "4c3c50e00d781a4ddb89de8eb5ef849b244c750168807b80d404a684cb5a7b81"
     },
     "build_round3_snapshot.py": {
-      "size_bytes": 7734,
-      "sha256": "46f598e47046c7c50c3798fcf61843e5c9a9e49396371a833f1ac74712ee2884"
+      "size_bytes": 7829,
+      "sha256": "827196ea284420957171cd7bfbc24ad10dbb82e2a6ce47c76f9b9ad96c911598"
     },
     "build_snapshot.py": {
       "size_bytes": 7524,
@@ -998,9 +998,17 @@
       "size_bytes": 687,
       "sha256": "ffda11677e5dea182cec57f8d42ca13d05d474bed496b7e5a537877ef1f7d818"
     },
+    "results/quartz_30fs_full_analysis.json": {
+      "size_bytes": 42386739,
+      "sha256": "f6280ed23b2c2cb45150356004a410aa11bc48b2f49623c0b20281375fe3c2c0"
+    },
     "results/quartz_30fs_full_endpoint_metrics.json": {
       "size_bytes": 962,
       "sha256": "fec1ccb69e06caf9ed08e88bb8542d069662667b1fa23e0c9504b3b8c0d7d16a"
+    },
+    "results/quartz_30fs_full_tdamp75_trajectory.protocol.json": {
+      "size_bytes": 790,
+      "sha256": "6fd25918e91e3d9d5f6573d61eb1adb9ad09cb63e3f4467ebfac3c0e9529b27d"
     },
     "results/quartz_30fs_full_trajectory.protocol.json": {
       "size_bytes": 817,

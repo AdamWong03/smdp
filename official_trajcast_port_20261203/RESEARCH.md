@@ -50,7 +50,8 @@ mechanism transfers from a liquid to a crystalline solid at a 30 fs horizon.
   54–66% worse, diffusion 30–36% lower. Dynamic relation conditioning is a
   refinement/long-time mechanism.
 - Official Quartz 30 fs Full complete: TEST pos 2.122e-3 Å, vel 1.402e-4 Å/fs
-  vs published 1.791e-3 / 1.447e-4; 15 ns NVT running.
+  vs published 1.791e-3 / 1.447e-4. The 15 ns NVT completed but melted at
+  ~8.7 ns; endpoint accuracy does not imply long-time stability.
 - Analysis: single-frame multi-molecule COM fixed; endpoint metrics recomputed;
   3D MSD callers audited.
 

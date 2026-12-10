@@ -75,6 +75,7 @@ def main():
         "published_nve_10ps_v2", "protocol_published_A_100ps",
         "protocol_published_B_100ps", "dsrt6A_mass_protocolA_100ps",
         "long_6A_mass_val600_2p5ns", "quartz_30fs_full",
+        "quartz_30fs_full_tdamp75",
     ]
     patterns = [
         "analysis_v2.json", "analysis_v2_3d.json",
@@ -89,7 +90,8 @@ def main():
             for path in sorted((EXP / "results" / sub).glob(pattern)):
                 # The old analysis.json is only useful for 10 ps screens; the
                 # 100 ps old routine had a PBC-inflated diffusion value.
-                if path.name == "analysis.json" and "10ps" not in sub:
+                if (path.name == "analysis.json" and "10ps" not in sub
+                        and not sub.startswith("quartz")):
                     continue
                 if path.name == "analysis_v2_3d.json":
                     continue

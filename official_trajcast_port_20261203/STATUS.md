@@ -30,15 +30,19 @@
 - Corrected code, endpoint metrics, Quartz data/config/cache/reference RDF,
   and research records pushed to GitHub at `f4a3f39`.
 
+- Quartz 15 ns NVT completed but **failed structurally at ~8.7 ns**: stable
+  local MSD ~0.03 Å² through 8.5 ns, then abrupt amorphization/ballistic
+  network motion while T remains 300 K. Si–O bonds and 4-fold coordination
+  survive; the tetrahedral network loses long-range order. Endpoint accuracy
+  does not imply long-time stability. See `QUARTZ_RESULTS.md`.
+
 ## In progress
 
-- Quartz 15 ns NVT rollout (500,000 × 30 fs) from official VAL frame 0/seed 42
-  with 100 fs CSVR, 3N−3 and Gaussian initial velocities. A 5 fs-hardcoded
-  first attempt was rejected by the model horizon check; the corrected run
-  uses 30 fs.
-- Quartz RDF/MSD/VDOS/stability analysis and BKS energy distribution after the
-  rollout.
-- Larger-system Quartz scaling and propagation-horizon study.
+- Quartz 9 ns control at 75 fs CSVR damping (paper TrajCast setting) to
+  distinguish protocol from model failure.
+- Quartz BKS energy distribution and larger-system scaling after the stability
+  question is resolved.
+- Longer-time Water mechanism analysis and independent-seed replication.
 
 ## Claim boundary
 

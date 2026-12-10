@@ -273,8 +273,35 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
 - Official Quartz 30 fs Full training finished: TEST pos `2.1224e-3 Å`, vel
   `1.4021e-4 Å/fs` vs published `1.7907e-3` / `1.4471e-4` (1.19× position,
   0.97× velocity). The Quartz gap is much smaller than Water's 4.5×/3.2×.
-- A corrected 15 ns Quartz NVT rollout is running after fixing a hard-coded
-  5 fs timestep that violated the 30 fs model horizon.
+- The corrected 15 ns Quartz NVT rollout completed but failed structurally at
+  ~8.7 ns: local MSD stays ~0.03 Å² through 8.5 ns, then jumps to 18/2577/6770
+  Å² at 8.7/8.8/8.9 ns while T stays ~300 K. This is a propagator instability,
+  not a thermostat failure. Endpoint accuracy does not imply long-time
+  stability.
+- A 9 ns Quartz control at 75 fs CSVR damping (paper TrajCast value) is running
+  to distinguish protocol from model failure.
+
+### Integrated assessment (2026-12-10)
+
+- Water supports the central mechanism: predicted-future relation conditioning
+  is not needed for the proposal but is needed for refinement and long-time
+  physical fidelity. Removing it worsens final endpoint by 5–10%, long-time
+  O–O RDF by 54–66%, and diffusion by 30–36%.
+- The Water primary is stable on two independent 2.5 ns states and remains
+  under-diffusive (~0.13 Å²/ps block mean vs reference 0.185–0.218).
+- Quartz endpoint transfer is good (1.19× published position, 0.97× velocity)
+  but the 15 ns NVT trajectory amorphizes at ~8.7 ns while T remains 300 K.
+  Si–O bonds and 4-fold coordination survive; the tetrahedral network loses
+  long-range order. This is a propagator stability failure, not a thermostat
+  failure.
+- Therefore the current method has a demonstrated Water mechanism result and a
+  promising but not yet physically validated Quartz extension. Do not claim
+  general crystalline long-time fidelity.
+- The immediate technical question is why the Quartz propagator accumulates
+  network-level error while endpoint and local bonding remain accurate.
+  Candidate causes to test: 75 fs vs 100 fs damping, velocity/rotation
+  readout, long-horizon error accumulation, and the relation-conditioned
+  refinement under near-zero thermal displacement.
 
 ### Claim boundary / next step
 

@@ -61,11 +61,51 @@ The DSRT endpoint is close to the published 30 fs model: slightly worse
 position, slightly better velocity. This is a much smaller gap than Water's
 4.5×/3.2×.
 
-A 15 ns NVT rollout (500,000 × 30 fs, 100 fs CSVR, 3N−3, Gaussian initial
-velocities) is running from official VAL frame 0/seed 42. An earlier attempt
-used a hard-coded 5 fs propagation timestep and failed the model's horizon
-check; the timestep is now an explicit argument and the corrected run uses
-30 fs. No Quartz long-time physical result is claimed yet.
+## 15 ns NVT outcome — structural failure at ~8.7 ns
+
+The corrected 15 ns run (500,000 × 30 fs, 100 fs CSVR, 3N−3, Gaussian initial
+velocities, official VAL frame 0/seed 42) completed, but it does **not** remain
+a crystal.
+
+- Total temperature is controlled: `300.09 ± 19.45 K`, blocks `299.5–300.5 K`.
+- COM drift is small: COM MSD ~`0.2–0.3 Å²` over 15 ns.
+- The COM-removed local MSD is flat at `~0.03 Å²` (RMS `~0.1 Å`) through
+  ~8.5 ns, then jumps abruptly:
+
+| window start (ns) | 30 ps local MSD (Å²) | RMS (Å) |
+|---:|---:|---:|
+| 5.0 | 0.027 | 0.096 |
+| 6.5 | 0.052 | 0.131 |
+| 8.0 | 0.033 | 0.105 |
+| 8.5 | 0.035 | 0.107 |
+| 8.6 | 0.072 | 0.154 |
+| 8.7 | 18.4 | 2.48 |
+| 8.8 | 2576.5 | 29.3 |
+| 8.9 | 6769.5 | 47.5 |
+
+After 8.7 ns the atoms move ballistically by many cell lengths; the RDF block
+errors change from Si–O/O–O/Si–Si ~`0.17/0.06/0.10` to ~`0.08/0.12/0.12`.
+The full 15 ns RDF RMSE is `0.1068/0.0752/0.0794`, but it averages a stable
+crystal and a melted structure and is not a meaningful equilibrium comparison.
+
+Local bonding survives the transition: at 0, 8.7, 9 and 15 ns the Si–O
+coordination is 4.0 for every Si and the mean nearest Si–O distance remains
+`1.564 Å` (max `1.60–1.61 Å`). The SiO₄ tetrahedra are not dissociated; the
+tetrahedral network loses long-range order and the units move/rotate
+collectively. The transition is therefore an amorphization/network instability,
+not bond breaking or a temperature-control failure.
+
+This is a genuine long-time failure of the DSRT Quartz propagator. The endpoint
+accuracy (1.19× published position, 0.97× velocity) does not imply 15 ns
+stability.
+
+A 9 ns control at the paper's TrajCast damping time (`75 fs`, not the 100 fs
+reference-MD value) is running from the same initial state to distinguish a
+protocol effect from a model failure. No Quartz long-time success is claimed.
+
+An earlier attempt used a hard-coded 5 fs propagation timestep and failed the
+model horizon check; the timestep is now an explicit argument and all corrected
+runs use 30 fs.
 
 ## Planned physical evaluation
 
