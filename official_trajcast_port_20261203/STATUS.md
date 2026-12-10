@@ -42,12 +42,10 @@
 
 ## In progress
 
-- Quartz 15 ns at 75 fs damping is stable (MSD plateau, tetrahedral rotation
-  7–13°, structure factor ~1.0–1.17). The 100 fs failure at 8.7 ns is
-  damping-protocol sensitive. Second initial state running.
-- Quartz BKS energy distribution and larger-system scaling after the stability
-  question is resolved.
-- Longer-time Water mechanism analysis and independent-seed replication.
+- VAL900 15 ns extension at 75 fs (stable through 1 ns so far).
+- Quartz initial-state robustness mechanism and a larger screen.
+- DSRT-C collective-context training/evaluation.
+- Larger-system scaling and multi-horizon efficiency.
 
 ## Claim boundary
 

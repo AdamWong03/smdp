@@ -87,3 +87,11 @@ blocks, and 2,357,616 trainable parameters.
   TrajCast Forecast engine.
 - Analysis: `code/analysis_v2.py`, `code/analyze_rollout_v2.py`,
   `code/analyze_combined_2p5ns.py`.
+
+## Next version
+
+`NEXT_METHOD_V2.md` defines DSRT-C: the same local backbone and
+predicted-future refinement, plus hierarchical virtual nodes and a
+collective-moment training term. `code/collective_context.py` is an opt-in
+prototype with an equivariance regression test; it is not yet wired into the
+frozen v1 forward pass.
