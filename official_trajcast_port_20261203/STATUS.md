@@ -59,3 +59,19 @@
 - TEST exposure: published and 4.5 Å earlier; 6 Å unweighted earlier; 6 Å mass
   once after VAL selection; Current-Only will read TEST once after VAL
   selection. No TEST-guided tuning.
+
+## DSRT-C v2 update (2026-12-11)
+
+DSRT-C v2 adds a periodic spectral collective-context module between the
+proposal and refinement stages while preserving the frozen local backbone and
+the predicted-future local relation. Matched 50k A/B runs show B
+(`spectral_future`) improves endpoint over A (`off`) by 4.2%/4.1% on Water and
+2.8%/4.7% on Quartz. At 100 ps/0.5 ns, B restores near-reference Water kinetic
+partition, RDF and diffusion, where A degrades them. Quartz B is stable on
+8/8 VAL states in the 1 ns 75 fs screen; A is stable on 4/8.
+
+Efficiency after optimization is +4.4% per Water MD step and +8.2% per Quartz
+MD step, inside the <10% target. Full details, configs and tests are in
+`METHOD_V2.md`, `IMPLEMENTATION_V2.md`, `INVARIANCE_TESTS_V2.md`,
+`WATER_RESULTS_V2.md`, `QUARTZ_RESULTS_V2.md`, `EFFICIENCY_V2.md` and
+`RESEARCH_STATUS_V2.md`.

@@ -1,0 +1,23 @@
+{
+  "ensemble": "nve",
+  "steps": 2000,
+  "timestep_fs": 5.0,
+  "duration_ps": 10.0,
+  "initial_frame": 0,
+  "initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+  "initial_temperature_K": 289.12115478515625,
+  "target_temperature_K": 300.0,
+  "tdamp_fs": null,
+  "extra_dof": 6,
+  "seed": 42,
+  "zero_momentum": "none",
+  "init_velocities": false,
+  "output": "results/dsrt_c_v2_water_B/nve_10ps/trajectory.extxyz",
+  "device": "cuda",
+  "device_name": "NVIDIA L40S",
+  "selected_epoch": 76,
+  "selected_optimizer_steps": 47500,
+  "checkpoint": "runs/dsrt_c_v2_water_B_50k/best.pt",
+  "set_momenta": "omitted; DSRT mass-centers velocities internally",
+  "initial_com_speed": 4.225277461245014e-09
+}

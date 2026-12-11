@@ -90,8 +90,8 @@ blocks, and 2,357,616 trainable parameters.
 
 ## Next version
 
-`NEXT_METHOD_V2.md` defines DSRT-C: the same local backbone and
-predicted-future refinement, plus hierarchical virtual nodes and a
-collective-moment training term. `code/collective_context.py` is an opt-in
-prototype with an equivariance regression test; it is not yet wired into the
-frozen v1 forward pass.
+`METHOD_V2.md` defines DSRT-C: the same local backbone and predicted-future
+refinement, plus a periodic spectral collective-context module between the
+proposal and refinement stages. `code/spectral_collective.py` implements the
+module; `code/collective_context.py` was an earlier hard-binned prototype and
+is not part of DSRT-C v2.

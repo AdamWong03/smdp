@@ -397,6 +397,8 @@ def main():
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--resume', action='store_true')
     p.add_argument('--evaluate-best', action='store_true')
+    p.add_argument('--init-checkpoint', type=Path, default=None,
+                   help='initialize model weights from a frozen DSRT checkpoint')
     args = p.parse_args()
     cfg = json.loads((args.run/'config.json').read_text())
     if cfg['precision'] not in {'fp32', 'bf16'}:
@@ -418,6 +420,21 @@ def main():
     cfg = dict(cfg, normalization=dict(normalization, rms_targets=[sq, sv],
                                        aggregation_scale=aggregation_scale))
     model = build_model(cfg, (sq, sv), aggregation_scale).to(device)
+    init_info = None
+    if args.init_checkpoint is not None:
+        init_payload = torch.load(args.init_checkpoint, map_location='cpu',
+                                  weights_only=False)
+        init_state = init_payload['model']
+        missing, unexpected = model.load_state_dict(init_state, strict=False)
+        bad_missing = [key for key in missing if not key.startswith('collective.')]
+        if bad_missing or unexpected:
+            raise RuntimeError(
+                f'init checkpoint mismatch: missing={bad_missing[:5]} '
+                f'unexpected={list(unexpected)[:5]}')
+        init_info = dict(path=str(args.init_checkpoint),
+                         missing_collective_keys=len(missing))
+        print(json.dumps(dict(event='initialized_from_checkpoint', **init_info)),
+              flush=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg['learning_rate'],
                                   weight_decay=0., amsgrad=True)
     scheduler, scheduler_type = make_scheduler(optimizer, cfg)
@@ -508,7 +525,9 @@ def main():
                     normalization_train_only=[sq,sv], aggregation_scale=aggregation_scale,
                     parameters=sum(p.numel() for p in model.parameters()),
                     hardware=torch.cuda.get_device_name(), torch_version=torch.__version__,
-                    train_samples=len(train), val_samples=len(val), initialized_from_pretrained=False,
+                    train_samples=len(train), val_samples=len(val),
+                    initialized_from_pretrained=init_info is not None,
+                    init_checkpoint=init_info,
                     optimizer_steps_per_epoch=len(train_loader), scheduler_type=scheduler_type)
     (args.run/'metadata.json').write_text(json.dumps(metadata, indent=2)+'\n')
     print(json.dumps(dict(event='training_started', **metadata)), flush=True)

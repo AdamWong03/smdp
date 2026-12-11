@@ -1,0 +1,23 @@
+{
+  "ensemble": "nvt",
+  "steps": 6683,
+  "timestep_fs": 30.0,
+  "duration_ps": 200.49,
+  "initial_frame": 24352,
+  "initial_file": "results/quartz_v2_A_val150_1ns/trajectory.resume2partial.extxyz",
+  "initial_temperature_K": 300.0,
+  "target_temperature_K": 300.0,
+  "tdamp_fs": 75.0,
+  "extra_dof": 3,
+  "seed": 42,
+  "zero_momentum": "none",
+  "init_velocities": true,
+  "output": "results/quartz_v2_A_val150_1ns/trajectory.extxyz",
+  "device": "cuda",
+  "device_name": "NVIDIA L40S",
+  "selected_epoch": 78,
+  "selected_optimizer_steps": 48750,
+  "checkpoint": "runs/dsrt_c_v2_quartz_A_50k/best.pt",
+  "set_momenta": "omitted; DSRT mass-centers velocities internally",
+  "initial_com_speed": 7.025588444342645e-11
+}

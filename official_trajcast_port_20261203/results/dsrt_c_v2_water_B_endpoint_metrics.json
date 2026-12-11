@@ -1,0 +1,53 @@
+{
+  "kind": "dsrt",
+  "checkpoint": "runs/dsrt_c_v2_water_B_50k/best.pt",
+  "samples": 1000,
+  "position_RMSE_A": 0.00042592395398773525,
+  "position_MAE_A": 0.00029054586255612474,
+  "velocity_RMSE_A_fs": 0.00015147288799517722,
+  "velocity_MAE_A_fs": 0.00010403479430048416,
+  "mass_weighted_position_RMSE": 0.0004675757645335097,
+  "mass_weighted_position_MAE": 0.00035740789106219177,
+  "mass_weighted_velocity_RMSE": 0.00016757556520504089,
+  "mass_weighted_velocity_MAE": 0.0001290290637148751,
+  "mass_weighted_normalized_position_MSE": 4.192234715022113e-05,
+  "mass_weighted_normalized_velocity_MSE": 0.00011270333268486941,
+  "com_displacement_MAE_A": 5.0891983703695444e-05,
+  "com_displacement_RMSE_A": 6.600097516509821e-05,
+  "com_velocity_MAE_A_fs": 1.9254210889693677e-05,
+  "com_velocity_RMSE_A_fs": 2.4842931957759812e-05,
+  "motion_KE_MAE_eV": {
+    "translation": 0.0023235212816526203,
+    "rotation": 0.004105076602142235,
+    "internal": 0.003088755248012722,
+    "total": 0.005669778479178017
+  },
+  "motion_KE_RMSE_eV": {
+    "translation": 0.0028705604273849493,
+    "rotation": 0.005242680771709934,
+    "internal": 0.003896431227264994,
+    "total": 0.0071483611146555244
+  },
+  "proposal": {
+    "position_RMSE_A": 0.0018179326639282602,
+    "position_MAE_A": 0.001208172861693634,
+    "velocity_RMSE_A_fs": 0.0006633485201666562,
+    "velocity_MAE_A_fs": 0.0004506162140621907,
+    "mass_weighted_position_RMSE": 0.0019474633343766136,
+    "mass_weighted_velocity_RMSE": 0.0007227168308402303
+  },
+  "per_species": {
+    "H": {
+      "position_MAE_A": 0.0004029225736351994,
+      "position_RMSE_A": 0.0005182067319313419,
+      "velocity_MAE_A_fs": 0.0001437458247722437,
+      "velocity_RMSE_A_fs": 0.00018417480345349967
+    },
+    "O": {
+      "position_MAE_A": 6.579244083938344e-05,
+      "position_RMSE_A": 8.46002937706732e-05,
+      "velocity_MAE_A_fs": 2.4612732996805184e-05,
+      "velocity_RMSE_A_fs": 3.148636000498527e-05
+    }
+  }
+}

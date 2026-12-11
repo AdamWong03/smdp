@@ -12,8 +12,15 @@ Contents:
 - `MODEL_PORT.md` — preserved Lightweight DSRT interface mapping and rollout
   adapter.
 - `TRAINING_BUDGET.md` — recovered recipe and explicit compute budget.
-- `ROUND2_RESULTS.md` — **current primary result**: frozen 6 Å mass-weighted
-  DSRT endpoint, 2.5 ns NVT, diffusion, RDF/VDOS and timing.
+- `METHOD_V2.md`, `IMPLEMENTATION_V2.md` — **current development result**:
+  DSRT-C periodic spectral collective context, integration and caching.
+- `WATER_RESULTS_V2.md`, `QUARTZ_RESULTS_V2.md` — matched A/B/C endpoint and
+  long-time validation.
+- `INVARIANCE_TESTS_V2.md`, `PHYSICAL_DIAGNOSTICS_V2.md`,
+  `EFFICIENCY_V2.md`, `RESEARCH_STATUS_V2.md` — tests, diagnostics,
+  lightweight profile and status.
+- `ROUND2_RESULTS.md` — frozen 6 Å mass-weighted DSRT endpoint, 2.5 ns NVT,
+  diffusion, RDF/VDOS and timing.
 - `LONG_TIME_6A_MASS.md` — frozen-candidate 2.5 ns provenance, stability,
   structure/spectrum and corrected 3D diffusion.
 - `PROTOCOL_AB.md` — published-checkpoint paper-protocol A/B diffusion test.

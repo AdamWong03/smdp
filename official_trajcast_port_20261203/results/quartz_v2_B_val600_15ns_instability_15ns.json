@@ -1,0 +1,106 @@
+{
+  "trajectory": "results/quartz_v2_B_val600_15ns/trajectory.extxyz",
+  "stride": 100,
+  "frames": [
+    {
+      "time_ps": 0.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 4.422238753140355e-07,
+      "tetrahedral_rotation_deg_std": 7.303201237375144e-07,
+      "structure_factor_Si": 0.4514445814651235,
+      "structure_factor_O": 0.7287897227242814,
+      "structure_factor_all": 1.145301513415513
+    },
+    {
+      "time_ps": 3.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 10.839868292854216,
+      "tetrahedral_rotation_deg_std": 26.417718459384535,
+      "structure_factor_Si": 0.4597767613777787,
+      "structure_factor_O": 0.8381443455003857,
+      "structure_factor_all": 1.2538411057723695
+    },
+    {
+      "time_ps": 999.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 15.241067804794344,
+      "tetrahedral_rotation_deg_std": 30.89566404494505,
+      "structure_factor_Si": 0.3927480094299348,
+      "structure_factor_O": 0.7660105197039876,
+      "structure_factor_all": 1.1050894853291306
+    },
+    {
+      "time_ps": 1002.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 11.799519768715996,
+      "tetrahedral_rotation_deg_std": 25.746481844566777,
+      "structure_factor_Si": 0.3896112088758273,
+      "structure_factor_O": 0.7214773671744111,
+      "structure_factor_all": 1.0751439813104433
+    },
+    {
+      "time_ps": 4998.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 15.165261581698905,
+      "tetrahedral_rotation_deg_std": 30.935478752983283,
+      "structure_factor_Si": 0.39538377571663175,
+      "structure_factor_O": 0.7031279554532889,
+      "structure_factor_all": 1.0440497354416227
+    },
+    {
+      "time_ps": 5001.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 12.713641702985436,
+      "tetrahedral_rotation_deg_std": 26.540352986630435,
+      "structure_factor_Si": 0.3938872877104417,
+      "structure_factor_O": 0.7318185961693806,
+      "structure_factor_all": 1.0877604742499922
+    },
+    {
+      "time_ps": 9999.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 17.246591342714535,
+      "tetrahedral_rotation_deg_std": 33.96934714682129,
+      "structure_factor_Si": 0.4256600093887068,
+      "structure_factor_O": 0.8052477190914702,
+      "structure_factor_all": 1.2196965499694343
+    },
+    {
+      "time_ps": 10002.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 21.034976164031143,
+      "tetrahedral_rotation_deg_std": 38.10933729767015,
+      "structure_factor_Si": 0.37456646308316777,
+      "structure_factor_O": 0.9079180498841977,
+      "structure_factor_all": 1.2653702936564915
+    },
+    {
+      "time_ps": 14997.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 26.765163348112463,
+      "tetrahedral_rotation_deg_std": 45.94776432319977,
+      "structure_factor_Si": 0.40964889485146605,
+      "structure_factor_O": 1.0216790587542217,
+      "structure_factor_all": 1.416040390638147
+    },
+    {
+      "time_ps": 15000.0,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "tetrahedral_rotation_deg_mean": 27.852566333622207,
+      "tetrahedral_rotation_deg_std": 44.89880381407413,
+      "structure_factor_Si": 0.4135350628680949,
+      "structure_factor_O": 0.950334019522482,
+      "structure_factor_all": 1.3525169918054951
+    }
+  ]
+}

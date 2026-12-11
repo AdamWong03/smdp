@@ -1,4 +1,4 @@
-"""Publish the corrected diffusion, 2.5 ns and protocol-control evidence."""
+"""Publish v1 evidence plus DSRT-C v2 spectral collective-context results."""
 
 from __future__ import annotations
 
@@ -39,6 +39,9 @@ def main():
         "RESEARCH.md", "METHOD.md", "EXPERIMENTS.md", "WATER_RESULTS.md",
         "QUARTZ_RESULTS.md", "MECHANISM_ANALYSIS.md",
         "COMPUTATIONAL_EFFICIENCY.md", "NEXT_METHOD_V2.md",
+        "METHOD_V2.md", "IMPLEMENTATION_V2.md", "INVARIANCE_TESTS_V2.md",
+        "PHYSICAL_DIAGNOSTICS_V2.md", "WATER_RESULTS_V2.md",
+        "QUARTZ_RESULTS_V2.md", "EFFICIENCY_V2.md", "RESEARCH_STATUS_V2.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -61,6 +64,14 @@ def main():
         for name in ["history.jsonl", "status.json", "test_metrics.json",
                      "metadata.json", "config.json"]:
             copy(EXP / "runs" / run / name, f"{dest}/{name}")
+    for run in [
+        "dsrt_c_v2_water_A_50k", "dsrt_c_v2_water_B_50k",
+        "dsrt_c_v2_water_C_50k", "dsrt_c_v2_quartz_A_50k",
+        "dsrt_c_v2_quartz_B_50k", "dsrt_c_v2_quartz_C_50k",
+    ]:
+        for name in ["history.jsonl", "status.json", "test_metrics.json",
+                     "metadata.json", "config.json"]:
+            copy(EXP / "runs" / run / name, f"runs/{run}/{name}")
 
     for path in sorted((EXP / "results").glob("*.json")):
         copy(path, f"results/{path.name}")
@@ -110,8 +121,17 @@ def main():
     copy(EXP / "results/dsrt6A_mass_current_only/endpoint_metrics_current_only.json",
          "results/dsrt6A_mass_current_only_endpoint_metrics.json")
 
+    # DSRT-C v2: endpoint/analysis/instability JSONs, flattened by directory.
+    for pattern in ["dsrt_c_v2_water_*/*.json", "dsrt_c_v2_water_*/*/*.json",
+                    "quartz_v2_*/*.json"]:
+        for path in sorted((EXP / "results").glob(pattern)):
+            if path.name == "analysis.json":
+                continue
+            rel = str(path.relative_to(EXP / "results")).replace("/", "_")
+            copy(path, f"results/{rel}")
+
     large = json.loads((SNAP / "LARGE_ARTIFACTS.json").read_text())
-    large["created"] = "2026-12-08T00:00:00+00:00"
+    large["created"] = "2026-12-12T00:00:00+00:00"
     large["official_checkpoint"]["source_state_dict"] = {
         "path": str(OFFICIAL / "state_dict_e3nn.pt"),
         "size_bytes": (OFFICIAL / "state_dict_e3nn.pt").stat().st_size,
@@ -135,6 +155,17 @@ def main():
             large["checkpoints"][name] = {
                 "path": str(path), "size_bytes": path.stat().st_size,
                 "sha256": sha(path)}
+    for run in [
+        "dsrt_c_v2_water_A_50k", "dsrt_c_v2_water_B_50k",
+        "dsrt_c_v2_water_C_50k", "dsrt_c_v2_quartz_A_50k",
+        "dsrt_c_v2_quartz_B_50k", "dsrt_c_v2_quartz_C_50k",
+    ]:
+        for name in ["best.pt", "last.pt"]:
+            path = EXP / "runs" / run / name
+            if path.exists():
+                large["checkpoints"][f"{run}_{name[:-3]}"] = {
+                    "path": str(path), "size_bytes": path.stat().st_size,
+                    "sha256": sha(path)}
     trajectories = [
         ("long_6A_mass_val0_2p5ns_part1",
          EXP / "results/long_6A_mass_val0_2p5ns/trajectory.extxyz"),
@@ -164,6 +195,24 @@ def main():
          EXP / "results/quartz_30fs_full_tdamp75_val300_1ns/trajectory.extxyz"),
         ("quartz_30fs_full_tdamp75_val900_1ns",
          EXP / "results/quartz_30fs_full_tdamp75_val900_1ns/trajectory.extxyz"),
+        ("dsrt_c_v2_water_A_100ps",
+         EXP / "results/dsrt_c_v2_water_A/nvt_100ps/trajectory.extxyz"),
+        ("dsrt_c_v2_water_B_100ps",
+         EXP / "results/dsrt_c_v2_water_B/nvt_100ps/trajectory.extxyz"),
+        ("dsrt_c_v2_water_B_500ps_val0",
+         EXP / "results/dsrt_c_v2_water_B/nvt_500ps_val0/trajectory.extxyz"),
+        ("dsrt_c_v2_water_B_500ps_val600",
+         EXP / "results/dsrt_c_v2_water_B/nvt_500ps_val600/trajectory.extxyz"),
+        ("dsrt_c_v2_water_B_2p5ns_val0",
+         EXP / "results/dsrt_c_v2_water_B/nvt_2p5ns_val0/trajectory.extxyz"),
+        ("dsrt_c_v2_water_B_2p5ns_val600",
+         EXP / "results/dsrt_c_v2_water_B/nvt_2p5ns_val600/trajectory.extxyz"),
+        ("dsrt_c_v2_water_C_500ps_val0",
+         EXP / "results/dsrt_c_v2_water_C/nvt_500ps_val0/trajectory.extxyz"),
+        ("quartz_v2_B_val300_15ns",
+         EXP / "results/quartz_v2_B_val300_15ns/trajectory.extxyz"),
+        ("quartz_v2_B_val600_15ns",
+         EXP / "results/quartz_v2_B_val600_15ns/trajectory.extxyz"),
     ]
     for name, path in trajectories:
         if path.exists():
@@ -178,7 +227,7 @@ def main():
             continue
         rel = str(path.relative_to(SNAP))
         files[rel] = {"size_bytes": path.stat().st_size, "sha256": sha(path)}
-    manifest = {"experiment": EXP.name, "date": "2026-12-08", "files": files}
+    manifest = {"experiment": EXP.name, "date": "2026-12-12", "files": files}
     (SNAP / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
     checksums = [f"{item['sha256']}  ./{rel}" for rel, item in files.items()]
     checksums.append(f"{sha(SNAP / 'MANIFEST.json')}  ./MANIFEST.json")

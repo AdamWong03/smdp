@@ -311,17 +311,75 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   readout, long-horizon error accumulation, and the relation-conditioned
   refinement under near-zero thermal displacement.
 
+### DSRT-C v2 spectral collective context (2026-12-11)
+
+- Water A/B 50k endpoint: A `4.4472e-4/1.5799e-4`, B
+  `4.2592e-4/1.5147e-4`, frozen v1 `4.5063e-4/1.6022e-4`. B improves over A
+  by 4.2%/4.1% and over v1 by 5.5%/5.5%.
+- Water 100 ps VAL0: A degrades long-time physics (internal KE 2.933, O–O
+  RDF 0.0872, D 0.0911); B restores near-reference partition (trans/rot/int
+  `2.483/2.486/2.423`), RDF `0.0318/0.0187/0.0179`, and D
+  `0.2056–0.2105` (block `0.2145`).
+- Water 0.5 ns: B VAL0 block D `0.1816 ± 0.0210`, VAL600 `0.1911 ± 0.0310`;
+  both inside the 0.17–0.20 target, RDF `0.014–0.015`, reference-like
+  kinetic partition.
+- Quartz A/B 50k endpoint: A `2.0755e-3/1.3675e-4`, B
+  `2.0165e-3/1.3032e-4`; B improves over A by 2.8%/4.7%, over v1 by 5.0%/7.0%.
+- Quartz 1 ns 75 fs robustness: B stable **8/8** VAL frames (tetrahedral
+  rotation 9–19°, structure factor >0.96); A stable 4/8
+  (150/300/600/1050 fail at 0.2–0.5 ns).
+- Quartz B 15 ns: VAL300 T `301.12 ± 19.13 K`, VAL600 T `301.42 ± 19.14 K`,
+  persistence/tetrahedra 1.00, structure factor never below 1.03/1.04,
+  Si/O MSD plateaus at 5 ns `0.069/0.131` and `0.059/0.109 Å²`. B passes
+  **2/2** long states where A fails.
+- The spectral collective context is therefore a validated development
+  candidate, not just an endpoint regularizer. It improves endpoint, water
+  transport/partition, and quartz initial-state robustness at matched
+  initialization and budget.
+- Efficiency: +8,026 parameters (+0.34%), +0.3 MB batch-1 memory. The
+  optimized batched/eval-cached implementation adds **4.4%** to a Water MD step
+  and **8.2%** to a Quartz MD step in matched 1,000-step rollouts, inside the
+  <10% target. Batched model forward is 0.99× Water / 1.11× Quartz; the
+  isolated single-graph forward remains 1.33–1.36× and is reported separately.
+- `spectral_current` C (Quartz, 50k) gives TEST `2.0268e-3/1.3111e-4`, better
+  than A (`2.0755e-3/1.3675e-4`) but slightly worse than B
+  (`2.0165e-3/1.3032e-4`). The gain therefore depends on predicted-future
+  phases; C is a negative control, not the selected candidate.
+- Water B 2.5 ns VAL0: D `0.1923/0.1911/0.1820/0.1815` on 1–10/50–400/
+  100–1000/500–2000 ps, block `0.1883 ± 0.0368`, T `300.55 ± 17.75 K`,
+  reference-like kinetic partition and RDF. This is a clean long-time state.
+- Water B 2.5 ns VAL600: first 1.7 ns D `0.15–0.24 Å²/ps`, then the last
+  seven 100 ps blocks jump to `0.40–0.93`; T rises from `298.75` to
+  `307.33 K`, RDF `0.0449/0.0198/0.0408`, block mean `0.3181 ± 0.2134`.
+  The independent-state replication therefore fails: B improves intermediate
+  Water physics but does not remove the state-dependent late transition.
+- Water C endpoint is 0.7% better than B (`4.2303e-4/1.5044e-4` vs
+  `4.2592e-4/1.5147e-4`), and its 100 ps VAL0 physics is excellent, but the
+  matched 0.5 ns C run transitions after ~250 ps into a super-diffusive state
+  (1 ps-origin MSD `1.5–1.9 Å²` through 200 ps, then `16–25 Å²`; D
+  `597–651 Å²/ps`, RDF `0.108/0.066/0.055`). C is rejected as a long-time
+  Water candidate; its 100 ps result was a transient. Quartz C is 0.5% worse
+  than Quartz B. B is the selected candidate for both systems.
+
 ### Claim boundary / next step
 
-- Report 6 Å mass as the best balanced DSRT candidate and a genuine
+- v1: report 6 Å mass as the best balanced DSRT candidate and a genuine
   long-time-stable DSRT variant, not as a replacement for published TrajCast.
-- The remaining limitations are the 4.5×/3.2× endpoint gap, the ~0.25 eV
+  Its remaining limitations are the 4.5×/3.2× endpoint gap, the ~0.25 eV
   internal-energy/equipartition offset, and ~30–40% under-diffusion.
-- The 2.5 ns validation is one initial state; val600 0.5 ns is the independent
-  second state. A full 2.5 ns independent-state replication remains desirable
-  for a paper claim.
-- Any further work should target these limitations within the existing
-  architecture/optimization; no new method family is authorized or started.
+- v2: `spectral_future` B is the selected development candidate. It improves
+  endpoint, fixes the short/intermediate Water transport/equipartition
+  degradation, preserves RDF/VDOS, and passes the Quartz 8/8 1 ns and 2/2
+  15 ns screens. Water long-time stability is state-dependent: VAL0 is clean
+  for 2.5 ns, VAL600 transitions after ~1.7 ns. v2 remains a development
+  result, not a universal long-time Water claim.
+- C is rejected: its endpoint gain is not robust, and its 0.5 ns Water run
+  becomes super-diffusive after ~250 ps.
+- No paper-level claim should be made from the current v2 evidence without
+  resolving the VAL600 late transition and completing the full snapshot
+  review.
+- Further work stays within the existing architecture/optimization; no new
+  method family is authorized or started.
 - Prior TEST exposure: published and 4.5 Å were evaluated earlier; 6 Å
   unweighted earlier; 6 Å mass read TEST once after VAL selection. The
   Current-Only control will read TEST once after VAL selection. Independent

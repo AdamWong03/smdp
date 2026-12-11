@@ -13,6 +13,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from dsrt_primitives import RBF, mlp
+from spectral_collective import SpectralCollective
 
 
 @dataclass
@@ -31,6 +32,10 @@ class RelationalConfig:
     # Only the geometric condition of refinement changes in the control.
     # Both prediction heads, the proposal output residual and all blocks remain.
     relation_conditioning: str = 'predicted_future'
+    # DSRT-C v2 spectral collective context. 'off' preserves v1 exactly.
+    collective_context: str = 'off'
+    collective_scalar_channels: int = 16
+    collective_vector_channels: int = 8
 
 
 def mass_mean(x, masses, batch):
@@ -408,6 +413,8 @@ class RelationalTransition(nn.Module):
             raise ValueError(f'Unknown block_type: {c.block_type}')
         if c.relation_conditioning not in {'predicted_future', 'current_only'}:
             raise ValueError(f'Unknown relation_conditioning: {c.relation_conditioning}')
+        if c.collective_context not in {'off', 'spectral_future', 'spectral_current'}:
+            raise ValueError(f'Unknown collective_context: {c.collective_context}')
         block_class = block_classes[c.block_type]
         if min(c.horizon_fs, c.velocity_scale, *rms_targets) <= 0:
             raise ValueError('Horizon and unit scales must be positive')
@@ -424,6 +431,12 @@ class RelationalTransition(nn.Module):
             block_class(c, self.relations.scalar_size) for _ in range(c.refinement_layers)])
         self.proposal_head = EndpointHead(c)
         self.correction_head = EndpointHead(c)
+        self.collective = None
+        if c.collective_context != 'off':
+            self.collective = SpectralCollective(
+                c.scalar_channels, c.vector_channels,
+                c.collective_scalar_channels, c.collective_vector_channels,
+                mode=c.collective_context)
 
     def set_diagnostics(self, enabled):
         for block in [*self.proposal_blocks, *self.refinement_blocks]:
@@ -482,6 +495,13 @@ class RelationalTransition(nn.Module):
         # NO detach: final endpoint gradients pass through candidate relations.
         d1 = d0 + dq0[src] - dq0[dst]
         u1 = (v0[src] - v0[dst]) / self.cfg.velocity_scale
+        if self.collective is not None:
+            cell = getattr(data, 'cell', None)
+            if cell is None:
+                raise ValueError('Collective context requires data.cell')
+            ds, dv = self.collective(s, v, q + dq0, v0, q, vel, masses, batch, cell)
+            s = s + ds
+            v = v + dv
         if self.cfg.relation_conditioning == 'current_only':
             future = self.relations(d0, u0, d0, u0)
         else:

@@ -48,10 +48,11 @@ made from 192 atoms.
 
 At 5 fs per step:
 
-- DSRT ~69 steps/s → ~0.345 ns simulated per wall-clock hour (192 atoms,
-  favorable contention).
-- Published ~6.1 steps/s → ~0.110 ns per wall-clock hour under the same
-  comparison.
+- DSRT ~69 steps/s → 345 fs/s = 0.345 ps/s = **1.24 ns simulated per
+  wall-clock hour** (192 atoms, favorable contention).
+- Published ~6.1 steps/s → 30.5 fs/s = 0.0305 ps/s = **0.110 ns per
+  wall-clock hour** under the same comparison.
+- Quartz 47 steps/s at 30 fs → 1.41 ps/s = **5.08 ns per wall-clock hour**.
 
 These are measured propagation rates, not a claim about larger systems.
 

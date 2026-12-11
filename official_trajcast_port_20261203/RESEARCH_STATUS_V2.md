@@ -1,0 +1,86 @@
+# RESEARCH_STATUS_V2
+
+## Completed
+
+- v1 Water and Quartz artifacts preserved.
+- Spectral collective-context module implemented and integrated.
+- Exact v1 recovery at initialization: displacement/velocity max diff `0.0`.
+- Invariance tests: translation `1e-9` module / `2.98e-8 Å` integrated;
+  rotation, reflection, periodic image, permutation, batch isolation,
+  nonorthogonal reciprocal modes and finite gradients pass.
+- Water v1: two 2.5 ns states; 22-window VDOS; COM Green–Kubo VAL0
+  `0.140–0.149 Å²/ps` vs MSD `0.136`; under-diffusion confirmed.
+- Quartz v1: 100 fs val0 amorphization diagnosed; 75 fs val0 stable 15 ns;
+  VAL300/600 early failure; VAL900 stable 1 ns and 15 ns extension completed;
+  historical lower-density checkpoint stable 15 ns.
+- Water A/B 50k training complete. Endpoint: A `4.4472e-4/1.5799e-4`, B
+  `4.2592e-4/1.5147e-4` vs frozen v1 `4.5063e-4/1.6022e-4`.
+- Quartz A/B 50k training complete. Endpoint: A `2.0755e-3/1.3675e-4`, B
+  `2.0165e-3/1.3032e-4` vs frozen v1 `2.1224e-3/1.4021e-4`.
+- Water B 100 ps VAL0: T `300.64`, translation/rotation/internal KE
+  `2.483/2.486/2.423`, O–O RDF `0.0318`, D `0.2056–0.2105`, block
+  `0.2145 ± 0.0671`; A is much worse (`0.0872`, `0.090–0.091`). The spectral
+  context restores near-reference partition and diffusion.
+- Water B 0.5 ns: VAL0 T `300.58`, KE `2.446/2.444/2.487`, RDF
+  `0.0141/0.0079/0.0098`, D block `0.1816 ± 0.0210`; VAL600 T `300.19`, KE
+  `2.460/2.467/2.444`, RDF `0.0145/0.0089/0.0087`, D block `0.1911 ± 0.0310`.
+  Both are stable and inside the 0.17–0.20 target on block D.
+- Quartz 1 ns 75 fs screen: B stable 8/8 VAL states (rotation 9–19°,
+  structure factor >0.96); A stable 4/8 (150/300/600/1050 fail at 0.2–0.5 ns).
+- Quartz v1 VAL900 extension reached 13.1 ns and stayed intact
+  (persistence 1.00, tetrahedra intact, structure factor 1.01–1.28).
+- Efficiency optimization complete: batched equal-size aggregation,
+  vectorized mode generation, eval mode/filter caching. End-to-end MD overhead
+  is now 4.4% Water / 8.2% Quartz, inside the <10% target; batched model
+  forward is at parity for Water and 1.11× for Quartz. The isolated
+  single-graph forward is still 1.33–1.36× and is not the simulation claim.
+- C (`spectral_current`) 50k Quartz training complete: TEST pos
+  `2.0268e-3 Å`, vel `1.3111e-4 Å/fs`, selected 77 / 48,125. It beats A but
+  is slightly worse than B (2.0165e-3 / 1.3032e-4), so B remains selected.
+- Water B 2.5 ns VAL0 complete: T `300.55 ± 17.75 K`, trans/rot/int
+  `2.467/2.453/2.460`, RDF `0.0134/0.0080/0.0090`, D 1–10/50–400/
+  100–1000/500–2000 ps `0.1923/0.1911/0.1820/0.1815`, 100 ps block
+  `0.1883 ± 0.0368`. This is inside the target and close to source MD.
+- Water B 2.5 ns VAL600 does **not** replicate the clean state: first 1.7 ns
+  has D `0.15–0.24 Å²/ps`, then the last 7 × 100 ps blocks jump to
+  `0.40–0.93`; T rises from `298.75` to `307.33 K`, RDF
+  `0.0449/0.0198/0.0408`, block mean `0.3181 ± 0.2134`. The 0.5 ns VAL600
+  result was pre-transition. Water long-time stability remains
+  state-dependent.
+- Water B VDOS (4 × 100 ps windows, 0.5 ns): H/O vs MD `0.9868/0.9909`
+  (VAL0) and `0.9902/0.9920` (VAL600), better than v1
+  `0.9637/0.9787` and `0.9627/0.9781`; VACF integrals `1.24/1.34 fs`.
+  The transport fix does not distort the spectrum.
+
+- Quartz B VAL600 15 ns complete: T `301.42 ± 19.14 K`, persistence 1.00,
+  tetrahedra intact, structure factor `1.04–1.42`, Si/O MSD at 5 ns
+  `0.059/0.109 Å²` with D ≈ 0. B is stable on **2/2** 15 ns states
+  (VAL300, VAL600) in addition to 8/8 1 ns states.
+- Water C 100 ps VAL0: T `298.67`, trans/rot/int `2.480/2.408/2.444`, RDF
+  `0.0244/0.0144/0.0159`, D `0.1733/0.1706`, block `0.1904 ± 0.0681`.
+- Water C 0.5 ns VAL0 **fails after ~250 ps**: 1 ps-origin MSD is normal
+  (`1.5–1.9 Å²`) through 200 ps, then jumps to `16–25 Å²`; full-window D
+  `597–651 Å²/ps`, RDF `0.1081/0.0659/0.0546`, T `299.22`. C is rejected as a
+  long-time candidate; its 100 ps result was pre-transition. B remains
+  selected.
+
+## Active
+
+- Final documentation and snapshot publication.
+
+## Pending
+
+- Rebuild the v2 snapshot manifest/checksums and push the research branch.
+- Preserve v1 checkpoints/trajectories; do not overwrite reference runs.
+- A future run should test whether longer thermostat damping or linear
+  momentum removal stabilizes the VAL600 2.5 ns transition.
+
+## Decision rule
+
+- Architecture claim only if B beats A on VAL endpoint and at least one
+  long-time physical metric without losing structural/spectral accuracy.
+- A/B training-budget effect must be separated from architecture: both start
+  from the same frozen checkpoint and use the same 50k schedule.
+- `spectral_current` isolates whether the gain depends on future collective
+  conditioning.
+- Quartz claim requires ≥7/8 stable 1 ns states plus multi-state 15 ns.

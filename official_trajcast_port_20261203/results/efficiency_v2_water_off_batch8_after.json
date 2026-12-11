@@ -1,0 +1,31 @@
+{
+  "system": "water",
+  "mode": "off",
+  "checkpoint": "runs/dsrt_c_v2_water_B_50k/best.pt",
+  "device": "cuda",
+  "device_name": "NVIDIA L40S",
+  "batch_size": 8,
+  "atoms": 1536,
+  "edges": 137894,
+  "parameters": 2357616,
+  "collective_parameters": 0,
+  "forward": {
+    "mean_s": 0.07223817662588772,
+    "median_s": 0.07226469650049694,
+    "std_s": 0.00020862494287171845,
+    "min_s": 0.07190327500211424,
+    "max_s": 0.07256848100223579,
+    "samples": [
+      0.07190327500211424,
+      0.07240783500310499,
+      0.0722940080013359,
+      0.07223538499965798,
+      0.07256848100223579,
+      0.0721256180004275,
+      0.07238134799990803,
+      0.07198946299831732
+    ]
+  },
+  "collective_forward": null,
+  "peak_cuda_bytes": 1116947456
+}
