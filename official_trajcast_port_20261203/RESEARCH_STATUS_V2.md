@@ -66,14 +66,14 @@
 
 ## Active
 
-- Final documentation and snapshot publication.
+- None; v2 snapshot published.
 
-## Pending
+## Pending / next
 
-- Rebuild the v2 snapshot manifest/checksums and push the research branch.
 - Preserve v1 checkpoints/trajectories; do not overwrite reference runs.
 - A future run should test whether longer thermostat damping or linear
   momentum removal stabilizes the VAL600 2.5 ns transition.
+- Resolve the Water VAL600 late transition before any paper-level v2 claim.
 
 ## Decision rule
 
