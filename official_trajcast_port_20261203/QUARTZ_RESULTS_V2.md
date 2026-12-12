@@ -62,14 +62,16 @@ B (`spectral_future`) is stable on **8/8** VAL frames tested:
 | 900 | 0.132 | 0.085 | 11.8° | 0.96 |
 | 1050 | 0.040 | 0.048 | 18.5° | 1.05 |
 
-A (`off`, ordinary continuation) on the same 8 frames: **4/8 stable**
-(VAL0, 450, 750, 900); VAL150, 300, 600 and 1050 fail at 0.2–0.5 ns.
-Examples: VAL300 MSD 1.6 Å² at 0.2 ns then 7,361 Å² at 0.5 ns, tetrahedral
-rotation 94°; VAL600 3.7 Å² → 6,651 Å², rotation 100°; VAL150 7,091 Å² at
-0.5 ns; VAL1050 5,816 Å² at 0.5 ns.
+A (`off`, ordinary continuation) on the same 8 frames: **3/8 strictly
+stable** (VAL0, 450, 900). VAL150, 300, 600 and 1050 collapse at 0.2–0.5 ns.
+VAL750 is a late distortion: tetrahedral rotation reaches 62.7° by 1 ns and
+the O MSD runs to ~27 Å², so it is not counted as stable. If only catastrophic
+collapse is counted, A is 4/8; the strict criterion gives 3/8.
 
-B is therefore **8/8 vs A 4/8** on the same frames, seeds and 75 fs protocol.
-This is the strongest v2 physical result so far.
+B is therefore **8/8 vs A 3/8 strict (4/8 collapse-only)** on the same frames,
+seeds and 75 fs protocol. C is also 8/8 at 1 ns; see
+`QUARTZ_ABC_ABLATION_V2.md`. The 1 ns stability alone does not separate future
+from current collective conditioning; B's endpoint advantage does.
 
 This meets the 7/8 target for B and is the first evidence that the spectral
 collective context addresses the initial-state-dependent Quartz instability,
@@ -88,12 +90,13 @@ not just endpoint accuracy.
 | tetrahedra intact | 1.00 |
 | tetrahedral rotation at 1 / 5 / 10 / 15 ns | 10.9° / 13.7° / 24.6–27.4° / 24.2–30.7° |
 | structure factor range | 1.03–1.28 |
-| Si MSD at 0.1 / 1 / 2 / 5 ns (Å²) | 0.040 / 0.049 / 0.049 / 0.069 |
-| O MSD at 0.1 / 1 / 2 / 5 ns (Å²) | 0.085 / 0.108 / 0.104 / 0.131 |
+| Si MSD at 0.1 / 1 / 2 / 5 / 15 ns (Å²) | 0.040 / 0.049 / 0.049 / 0.069 / 0.193 |
+| O MSD at 0.1 / 1 / 2 / 5 / 15 ns (Å²) | 0.085 / 0.108 / 0.104 / 0.131 / 0.326 |
 
 The run stays crystalline for the full 15 ns: no neighbor loss, no
 tetrahedral collapse, structure factor never drops below 1.03, and the MSD is
-a plateau (fitted D ≈ 0). The tetrahedral rotation distribution broadens at
+a slow subdiffusive creep (Si `0.069 → 0.193 Å²`, O `0.131 → 0.326 Å²` from
+5 to 15 ns; fitted D ≈ 0). The tetrahedral rotation distribution broadens at
 10–15 ns (mean up to 31°, standard deviation up to 44°), indicating increased
 collective orientational fluctuation, but not the amorphization seen in the
 failing v1 states. This is a stable 15 ns result.
@@ -107,22 +110,42 @@ failing v1 states. This is a stable 15 ns result.
 | tetrahedra intact | 1.00 |
 | tetrahedral rotation at 1 / 5 / 10 / 15 ns | 11.8–15.2° / 12.7–15.2° / 17.2–21.0° / 26.8–27.9° |
 | structure factor range | 1.04–1.42 |
-| Si MSD at 0.1 / 1 / 2 / 5 ns (Å²) | 0.040 / 0.044 / 0.045 / 0.059 |
-| O MSD at 0.1 / 1 / 2 / 5 ns (Å²) | 0.081 / 0.093 / 0.094 / 0.109 |
+| Si MSD at 0.1 / 1 / 2 / 5 / 15 ns (Å²) | 0.040 / 0.044 / 0.045 / 0.059 / 0.131 |
+| O MSD at 0.1 / 1 / 2 / 5 / 15 ns (Å²) | 0.081 / 0.093 / 0.094 / 0.109 / 0.179 |
 
 VAL600 also remains crystalline for 15 ns: persistence and tetrahedra stay at
-1.00, structure factor never drops below 1.04, and the MSD is a plateau with
-D ≈ 0. Together with VAL300, B now has **2/2 stable 15 ns states** on the
-frames where A fails, in addition to 8/8 stable 1 ns states.
+1.00, structure factor never drops below 1.04, and the MSD is a slow
+subdiffusive creep (Si `0.059 → 0.131 Å²`, O `0.109 → 0.179 Å²` from 5 to
+15 ns; fitted D ≈ 0). Together with VAL300, B now has **2/2 stable 15 ns
+states** on the frames where A fails, in addition to 8/8 stable 1 ns states.
 
 This completes the multi-state 15 ns requirement for B on the two hardest
 A-failing states. The 1 ns screen remains the matched A/B comparison; the
 15 ns runs test persistence beyond the screen.
 
+## Quartz C 15 ns mechanism control
+
+C is stable at 1 ns on 8/8 states, but fails the 15 ns plateau test on the two
+states used for B:
+
+| state | T (K) | rotation at 1/5/10/15 ns | S range | Si MSD 1/5/15 ns (Å²) | O MSD 1/5/15 ns (Å²) |
+|---|---:|---|---:|---:|---:|
+| VAL300 | 300.91 ± 19.52 | 10.1–15.2 / 22.8–23.2 / 34.5–41.3 / 48.5–56.7° | 0.77–1.48 | 0.052 / 0.237 / 1.575 | 0.096 / 0.282 / 1.617 |
+| VAL600 | 300.82 ± 19.13 | 11.5–15.4 / 19.5–25.0 / 46.3–46.9 / 46.5–46.7° | 1.03–1.25 | 0.060 / 0.310 / 1.636 | 0.114 / 0.360 / 1.680 |
+
+C has good local RDF (`Si–O/O–O` `0.055/0.013` and `0.044/0.015`) and
+persistence 1.00, but the MSD creeps to `~1.6 Å²` and the tetrahedral rotation
+reaches `47–57°`; VAL300 also shows a transient structure-factor dip to 0.77.
+C is therefore a short-time stabilizer, not a long-time replacement for B.
+The mechanism conclusion is that predicted-future collective conditioning is
+required for the Quartz 15 ns plateau, even though current-state phases
+suffice at 1 ns.
+
 ## Evaluation status
 
 - endpoint TEST for the selected candidates: complete.
-- matched A remaining states: complete (4/8 stable).
+- matched A remaining states: complete (3/8 strict; 4/8 collapse-only).
+- Quartz C eight-state 1 ns screen: 8/8 stable; C 15 ns on VAL300/600 running.
 - 15 ns extension: complete on VAL300 and VAL600; both stable.
 - local MSD, structure factor, tetrahedral rotation, temperature: complete.
 - Si–O coordination and neighbor persistence: intact throughout.

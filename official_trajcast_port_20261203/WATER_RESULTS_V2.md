@@ -112,10 +112,11 @@ diffusion inside the target at 100 ps. However, the matched 0.5 ns C run
 fit gives super-diffusive D `597/631/651 Å²/ps` on
 50–400/100–400/200–400 ps (block estimate `95.2 ± 86.2`), with
 T `299.22 ± 17.41 K`, trans/rot/int KE `2.920/2.169/2.261`, and RDF
-`0.1081/0.0659/0.0546`. C is stable for ~250 ps but then enters an unphysical
-transport state; its 100 ps result was pre-transition. C is rejected as a
-long-time Water candidate, and B remains selected. Quartz C is also slightly
-worse than Quartz B.
+`0.1081/0.0659/0.0546`. The mechanism is a **runaway total linear
+momentum**: total COM momentum grows from `~1e-5` to `~5 amu Å/fs` by
+250–500 ps, while every H remains ~`1.0 Å` from its assigned O (no H
+exchange). C is rejected as a long-time Water candidate; its 100 ps result
+was pre-transition. Quartz C is a separate case (stable at 1 ns).
 
 ## 0.5 ns NVT, two matched initial states
 
@@ -176,6 +177,23 @@ physics and gives one clean 2.5 ns state (VAL0), but it does **not** fully
 eliminate the state-dependent long-time instability. VAL600 transitions after
 ~1.7 ns. The v2 Water claim must therefore be limited to a development
 candidate with a demonstrated clean state, not universal 2.5 ns stability.
+
+## Late-transition diagnosis and controlled branches (Round 3)
+
+The VAL600 2.5 ns failure was analyzed in detail in
+`WATER_STABILITY_DIAGNOSTICS_V2.md`. The first sustained anomaly is at
+`1803.5 ps`: H atoms remain bound (~1.0 Å to the nearest O) but exchange
+oxygens (2 at 1806 ps, 8 at 1820 ps, 10 at 1900 ps). This is a spurious
+hydrogen identity/proton-transfer cascade, not free-H dissociation. COM
+momentum is negligible; the thermostat is not the trigger. Refinement
+correction and collective residual norms amplify after the H exchange.
+
+B0–B3 controlled branches from 1.5 ns (Tdamp 50/100/250 fs; linear momentum
+removal off/on; 800 ps each) all remained normal; the event was not
+reproduced. They preserve D `0.183–0.197`, RDF `0.014–0.017`, VDOS
+`0.986–0.991`, and kinetic partition. Longer damping reduces thermostat
+noise but does not help; linear-momentum removal is safe but cannot address
+the H-transfer cause. See `STABILITY_CONTROLS_V2.md`.
 
 ## VDOS / VACF (4 × 100 ps windows, 0.5 ns runs)
 

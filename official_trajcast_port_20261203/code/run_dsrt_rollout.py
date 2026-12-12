@@ -63,8 +63,20 @@ def main():
     parser.add_argument("--extra-dof", type=int, default=6)
     parser.add_argument("--zero-angular-every", type=int, default=100,
                         help="0 disables angular-momentum removal")
+    parser.add_argument("--zero-linear-every", type=int, default=0,
+                        help="0 disables linear-momentum removal")
     parser.add_argument("--init-velocities", action="store_true",
                         help="sample Gaussian 300 K velocities with zero net momentum")
+    parser.add_argument("--diagnostics-log", type=Path, default=None,
+                        help="optional per-step temperature/momentum/thermostat CSV")
+    parser.add_argument("--diagnostics-every", type=int, default=100,
+                        help="write diagnostics every N steps")
+    parser.add_argument("--save-rng-at-step", type=int, default=0,
+                        help="save CPU/CUDA RNG state after this step (0 disables)")
+    parser.add_argument("--rng-output", type=Path, default=None,
+                        help="output path for the saved RNG state")
+    parser.add_argument("--load-rng", type=Path, default=None,
+                        help="restore CPU/CUDA RNG state before the rollout")
     args = parser.parse_args()
 
     torch.set_default_dtype(torch.float32)
@@ -88,9 +100,14 @@ def main():
     }
     if args.ensemble == "nvt":
         protocol["thermostat"] = {"Tdamp": args.tdamp}
-        if args.zero_angular_every > 0:
+        zero_linear = args.zero_linear_every > 0
+        zero_angular = args.zero_angular_every > 0
+        if zero_linear or zero_angular:
+            freq = args.zero_linear_every if zero_linear else args.zero_angular_every
+            if zero_linear and zero_angular and args.zero_linear_every != args.zero_angular_every:
+                raise ValueError("linear and angular removal require the same frequency")
             protocol["zero_momentum"] = {
-                "every": args.zero_angular_every, "linear": False, "angular": True}
+                "every": freq, "linear": zero_linear, "angular": zero_angular}
     if args.init_velocities:
         protocol["velocities"] = {
             "Temperature": args.temperature, "linear": True, "angular": True,
@@ -113,9 +130,11 @@ def main():
         "tdamp_fs": args.tdamp if args.ensemble == "nvt" else None,
         "extra_dof": args.extra_dof,
         "seed": args.seed,
-        "zero_momentum": (f"every {args.zero_angular_every}, angular only"
-                          if args.ensemble == "nvt" and args.zero_angular_every > 0
-                          else "none"),
+        "zero_momentum": (
+            f"every {args.zero_linear_every or args.zero_angular_every}, "
+            f"linear={args.zero_linear_every > 0}, angular={args.zero_angular_every > 0}"
+            if args.ensemble == "nvt" and (args.zero_linear_every > 0 or args.zero_angular_every > 0)
+            else "none"),
         "init_velocities": bool(args.init_velocities),
         "output": str(args.output),
         "device": str(device),
@@ -130,7 +149,86 @@ def main():
         json.dumps(metadata, indent=2) + "\n"
     )
     print(json.dumps(metadata), flush=True)
-    forecaster.generate_trajectory()
+
+    thermo_rows = []
+    if args.diagnostics_log is not None:
+        import csv
+        from physics.units import KINETIC_TO_EV
+
+        masses = forecaster.start_graph.atomic_masses.reshape(-1)
+        orig_factor = None
+        if forecaster.nvt:
+            orig_factor = forecaster.thermo._get_rescale_factor
+
+            def factor_logged(e_kin, step):
+                alpha = orig_factor(e_kin, step)
+                thermo_rows.append(float(alpha.detach().cpu()))
+                return alpha
+
+            forecaster.thermo._get_rescale_factor = factor_logged
+
+        orig_timestep = forecaster._make_timestep
+
+        def timestep_logged(frame, step):
+            out = orig_timestep(frame, step)
+            if step % args.diagnostics_every == 0:
+                vel = out.velocities
+                ke = 0.5 * KINETIC_TO_EV * float(
+                    (masses[:, None] * vel ** 2).sum())
+                momentum = (masses[:, None] * vel).sum(0)
+                row = {
+                    "step": step,
+                    "time_ps": step * args.timestep / 1000.0,
+                    "temperature_K": float(forecaster.temp(out)),
+                    "kinetic_eV": ke,
+                    "com_momentum_norm": float(momentum.norm()),
+                    "com_speed": float(momentum.norm() / masses.sum()),
+                    "thermostat_alpha": (
+                        thermo_rows[-1] if thermo_rows else ""),
+                }
+                writer.writerow(row)
+                handle.flush()
+            return out
+
+        forecaster._make_timestep = timestep_logged
+        args.diagnostics_log.parent.mkdir(parents=True, exist_ok=True)
+        handle = args.diagnostics_log.open("w", newline="")
+        fieldnames = ["step", "time_ps", "temperature_K", "kinetic_eV",
+                      "com_momentum_norm", "com_speed", "thermostat_alpha"]
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+
+    if args.load_rng is not None:
+        rng = _ORIGINAL_LOAD(args.load_rng, map_location="cpu", weights_only=False)
+        torch.set_rng_state(rng["cpu"])
+        if torch.cuda.is_available() and "cuda" in rng:
+            torch.cuda.set_rng_state_all(rng["cuda"])
+        print(json.dumps({"event": "rng_loaded", "path": str(args.load_rng)}), flush=True)
+
+    if args.save_rng_at_step > 0:
+        if args.rng_output is None:
+            raise ValueError("--save-rng-at-step requires --rng-output")
+        previous = forecaster._make_timestep
+
+        def timestep_with_rng(frame, step):
+            out = previous(frame, step)
+            if step == args.save_rng_at_step:
+                state = {"cpu": torch.get_rng_state()}
+                if torch.cuda.is_available():
+                    state["cuda"] = torch.cuda.get_rng_state_all()
+                args.rng_output.parent.mkdir(parents=True, exist_ok=True)
+                torch.save(state, args.rng_output)
+                print(json.dumps({"event": "rng_saved", "step": step,
+                                  "path": str(args.rng_output)}), flush=True)
+            return out
+
+        forecaster._make_timestep = timestep_with_rng
+
+    try:
+        forecaster.generate_trajectory()
+    finally:
+        if args.diagnostics_log is not None:
+            handle.close()
     print("completed", flush=True)
 
 

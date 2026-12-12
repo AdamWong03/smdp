@@ -42,6 +42,9 @@ def main():
         "METHOD_V2.md", "IMPLEMENTATION_V2.md", "INVARIANCE_TESTS_V2.md",
         "PHYSICAL_DIAGNOSTICS_V2.md", "WATER_RESULTS_V2.md",
         "QUARTZ_RESULTS_V2.md", "EFFICIENCY_V2.md", "RESEARCH_STATUS_V2.md",
+        "WATER_STABILITY_DIAGNOSTICS_V2.md", "STABILITY_CONTROLS_V2.md",
+        "IMPLEMENTATION_AUDIT_V2.md", "QUARTZ_ABC_ABLATION_V2.md",
+        "ROUND3_REPORT.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -123,7 +126,8 @@ def main():
 
     # DSRT-C v2: endpoint/analysis/instability JSONs, flattened by directory.
     for pattern in ["dsrt_c_v2_water_*/*.json", "dsrt_c_v2_water_*/*/*.json",
-                    "quartz_v2_*/*.json"]:
+                    "quartz_v2_*/*.json", "water_B_controls/*/*.json",
+                    "water_B_controls/*/*.csv"]:
         for path in sorted((EXP / "results").glob(pattern)):
             if path.name == "analysis.json":
                 continue
@@ -213,6 +217,18 @@ def main():
          EXP / "results/quartz_v2_B_val300_15ns/trajectory.extxyz"),
         ("quartz_v2_B_val600_15ns",
          EXP / "results/quartz_v2_B_val600_15ns/trajectory.extxyz"),
+        ("water_B_control_B0",
+         EXP / "results/water_B_controls/B0/trajectory.extxyz"),
+        ("water_B_control_B2",
+         EXP / "results/water_B_controls/B2/trajectory.extxyz"),
+        ("water_B_control_B0late",
+         EXP / "results/water_B_controls/B0late/trajectory.extxyz"),
+        ("water_B_control_replay_failed_partial",
+         EXP / "results/water_B_controls/replay_failed/trajectory.extxyz"),
+        ("quartz_v2_C_val300_15ns",
+         EXP / "results/quartz_v2_C_val300_15ns/trajectory.extxyz"),
+        ("quartz_v2_C_val600_15ns",
+         EXP / "results/quartz_v2_C_val600_15ns/trajectory.extxyz"),
     ]
     for name, path in trajectories:
         if path.exists():

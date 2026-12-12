@@ -64,16 +64,46 @@
   long-time candidate; its 100 ps result was pre-transition. B remains
   selected.
 
+## Round 3 (2026-12-12)
+
+- Water VAL600 2.5 ns late transition diagnosed: normal through 1.70 ns,
+  first sustained anomaly at 1803.5 ps. H atoms remain ~1.0 Å from the nearest
+  O but exchange oxygens (2 at 1806 ps, 8 at 1820 ps, 10 at 1900 ps). This is
+  a spurious hydrogen identity/proton-transfer cascade, not free-H
+  dissociation.
+- COM momentum stays below 2.7e-5 through the event; thermostat is not the
+  trigger. Proposal norm is normal; refinement correction jumps 0.043→0.187
+  at 1806 ps and collective Δs norm 3.7→7.7 at 1820 ps.
+- Exact RNG replay diverged at 0.5 ps due to non-bitwise process/GPU
+  determinism; the event is a rare stochastic escape. RNG save/load and
+  per-step thermostat diagnostics were added.
+- B0–B3 controlled branches from 1.500 ns, 800 ps each, all remained normal;
+  no event was reproduced. Longer damping reduced CSVR noise but slightly
+  raised T; linear-momentum removal suppressed COM momentum 30–300× but did
+  not change structure. No protocol fix is validated.
+- Full-model audit passed translation/rotation/reflection/permutation, batch
+  isolation, interleaved fallback, nonorthogonal cell, cache, old/new
+  numerical consistency and collective gradients. `max_index=4` is complete
+  for Water (32 modes) and Quartz (18).
+- Quartz A/B/C 1 ns, 8 VAL states: A strict stable 3/8 (0/450/900; VAL750
+  shows a 62.7° late rotation), B 8/8, C 8/8. C also stabilizes Quartz at
+  1 ns, with lower RDF RMSE than B on most states; B retains the endpoint
+  advantage.
+- Quartz C 15 ns on VAL300/600 complete: T `300.91/300.82 K`, rotation
+  `48.5–56.7° / 46.5–46.7°` at 15 ns, Si/O MSD `1.58/1.62` and `1.64/1.68 Å²`.
+  C is stable at 1 ns but not at 15 ns; B remains uniquely long-time stable.
+  Predicted-future conditioning is required for the Quartz 15 ns plateau.
+
 ## Active
 
-- None; v2 snapshot published.
+- None.
 
-## Pending / next
+## Pending
 
-- Preserve v1 checkpoints/trajectories; do not overwrite reference runs.
-- A future run should test whether longer thermostat damping or linear
-  momentum removal stabilizes the VAL600 2.5 ns transition.
-- Resolve the Water VAL600 late transition before any paper-level v2 claim.
+- None; the Round-3 snapshot is published with this commit.
+- Preserve all failed/partial experiments, including the replay divergence.
+- Next round: target H identity/bonding in the propagator; no architecture
+  search in this round.
 
 ## Decision rule
 

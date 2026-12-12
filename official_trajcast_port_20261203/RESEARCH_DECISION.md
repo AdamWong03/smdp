@@ -361,6 +361,29 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   Water candidate; its 100 ps result was a transient. Quartz C is 0.5% worse
   than Quartz B. B is the selected candidate for both systems.
 
+### Round 3 water stability and Quartz mechanism ablation (2026-12-12)
+
+- Water VAL600 late transition is a hydrogen identity-exchange/proton-transfer
+  cascade at ~1.803 ns, followed by refinement/collective amplification. COM
+  drift and thermostat feedback are not the trigger. This is a propagator-side
+  distribution-shift failure.
+- B0–B3 (Tdamp 50/100/250, linear removal off/on) did not reproduce the event
+  in 800 ps branches; all normal-state physics (D, RDF, VDOS, kinetic
+  partition) is preserved. Longer damping is not a fix; linear-momentum
+  removal is safe hygiene but cannot address the H-transfer event.
+- Quartz A/B/C: A strict stable 3/8 at 1 ns, B 8/8, C 8/8. C (current-state
+  collective phases) also stabilizes Quartz; predicted-future conditioning is
+  not uniquely responsible for stability and retains a small endpoint
+  advantage. C 15 ns on VAL300/600 shows MSD creep to `~1.6 Å²` and
+  tetrahedral rotation `47–57°`, versus B’s `0.13–0.33 Å²` creep and `24–28°`;
+  C is stable at 1 ns but not at 15 ns.
+- B is still the selected development checkpoint, but Water is **not ready**
+  for a paper-level claim. The next round should target H-bond/identity
+  consistency in training and require a multi-seed 2.5 ns Water screen.
+- Quartz B is ready for formal multi-state long-time validation against a
+  matched published-checkpoint protocol. Quartz C is rejected for long-time
+  use; predicted-future conditioning is required for the 15 ns plateau.
+
 ### Claim boundary / next step
 
 - v1: report 6 Å mass as the best balanced DSRT candidate and a genuine

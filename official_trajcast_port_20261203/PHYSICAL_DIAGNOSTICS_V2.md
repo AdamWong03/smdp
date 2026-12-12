@@ -66,8 +66,11 @@ The matched VAL600 2.5 ns run does not replicate the clean VAL0 behavior:
 the first 1.7 ns has D `0.15–0.24 Å²/ps`, then the last seven 100 ps blocks
 jump to `0.40–0.93 Å²/ps`; T rises from `298.75 ± 17.69 K` to
 `307.33 ± 21.87 K`, full-window RDF is `0.0449/0.0198/0.0408`, and the
-24-block mean is `0.3181 ± 0.2134`. This is a state-dependent late transition,
-not a universal 2.5 ns failure, but it limits the Water claim.
+24-block mean is `0.3181 ± 0.2134`. The first sustained anomaly is at
+`1803.5 ps`; H atoms remain ~1.0 Å from the nearest O but exchange oxygens
+(2 at 1806 ps, 8 at 1820 ps, 10 at 1900 ps). This is a hydrogen
+identity/proton-transfer cascade followed by refinement amplification, not
+COM drift. See `WATER_STABILITY_DIAGNOSTICS_V2.md`.
 
 The 2.5 ns VAL0 run gives T `300.55 ± 17.75 K`, trans/rot/int
 `2.467/2.453/2.460`, RDF `0.0134/0.0080/0.0090`, and D
@@ -78,9 +81,9 @@ and close to the source MD `0.1845`, supporting a genuine transport fix.
 C (`spectral_current`) is a cautionary control: 100 ps VAL0 looks excellent,
 but the matched 0.5 ns run is normal through ~200 ps and then transitions to
 a super-diffusive state (1 ps-origin MSD `16–25 Å²` for origins after 250 ps;
-full-window D `597–651 Å²/ps`; RDF `0.108/0.066/0.055`). The structure does
-not tetrahedrally collapse, but transport becomes unphysical. This is why C
-is rejected despite its slightly better endpoint.
+full-window D `597–651 Å²/ps`; RDF `0.108/0.066/0.055`). The total linear
+momentum grows from `~1e-5` to `~5 amu Å/fs` while H bonds remain intact; this
+is a COM-drift instability, unlike B's H-exchange event.
 
 ## Quartz v1
 

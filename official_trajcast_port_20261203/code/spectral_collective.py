@@ -122,6 +122,10 @@ class SpectralCollective(nn.Module):
         self._modes_value = None
         self._filter_modes = None
         self._filter_values = None
+        # PyG collation is graph-major by contract.  The strict check is
+        # opt-in for synthetic/interleaved batches because a per-step GPU
+        # comparison would add a synchronization to the MD inner loop.
+        self.strict_batch_order = False
         self.reset_parameters()
 
     def reset_parameters(self):
@@ -196,6 +200,11 @@ class SpectralCollective(nn.Module):
             return None
         counts = torch.bincount(batch, minlength=n_graph)
         if counts.numel() != n_graph or not bool((counts == n).all()):
+            return None
+        # Optional strict guard for synthetic/interleaved batches; the
+        # per-graph fallback handles them when enabled.
+        if self.strict_batch_order and not torch.equal(
+                batch, torch.arange(n_graph, device=batch.device).repeat_interleave(n)):
             return None
         kvec = self._cached_modes(cell)
         if kvec is None:

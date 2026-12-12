@@ -1,0 +1,84 @@
+{
+  "h5": "/data1/wyd/research/foundation_mlip_adaptation/data/smdp_reference_md_v1/water/raw_nve/test_05/trajectory.h5",
+  "ensemble": "NVE",
+  "frames": 100001,
+  "duration_ps": 50.0,
+  "production_start_ps": 5.0,
+  "temperature_K": {
+    "mean": 275.40415480339107,
+    "std": 13.457894896219063
+  },
+  "potential_energy_eV": {
+    "mean": -28.98144531911374,
+    "std": 0.3338419301017367,
+    "drift_per_ps": 0.005051148483134615
+  },
+  "kinetic_energy_eV": {
+    "mean": 6.799367532336615,
+    "std": 0.3322577819084543
+  },
+  "total_energy_eV": {
+    "mean": -22.182077786950583,
+    "std": 0.007140975672832445,
+    "drift_per_ps": -4.811631376546413e-06
+  },
+  "kinetic_partition_eV": {
+    "translation_eV": 2.2622771075123955,
+    "rotation_eV": 2.295582138466481,
+    "internal_eV": 2.24150860858285,
+    "total_KE_eV": 6.7993678545617255
+  },
+  "bond_length_A": {
+    "mean": 1.0317791121398467,
+    "max": 1.1583344985715878,
+    "p999": 1.1052547779225785
+  },
+  "angle_deg": {
+    "mean": 107.59520478705723,
+    "max": 131.9579372316176,
+    "p999": 123.25253444519821
+  },
+  "abnormal_fraction": 0.020321996422261974,
+  "max_atom_speed_A_per_fs": 0.08507886240226782,
+  "msd_fits": {
+    "O": [
+      {
+        "start_ps": 1,
+        "stop_ps": 10,
+        "D_A2_per_ps": 0.10005590155733494
+      },
+      {
+        "start_ps": 2,
+        "stop_ps": 8,
+        "D_A2_per_ps": 0.10067766112963777
+      },
+      {
+        "start_ps": 10,
+        "stop_ps": 40,
+        "D_A2_per_ps": 0.08087156841291436
+      }
+    ],
+    "COM": [
+      {
+        "start_ps": 1,
+        "stop_ps": 10,
+        "D_A2_per_ps": 0.10137282633342014
+      },
+      {
+        "start_ps": 2,
+        "stop_ps": 8,
+        "D_A2_per_ps": 0.10216870707016257
+      },
+      {
+        "start_ps": 10,
+        "stop_ps": 40,
+        "D_A2_per_ps": 0.08104581912291134
+      }
+    ]
+  },
+  "msd_at": {
+    "O_1ps": 1.1700224234264025,
+    "O_10ps": 6.591002428335104,
+    "O_40ps": 21.14429559385992
+  }
+}

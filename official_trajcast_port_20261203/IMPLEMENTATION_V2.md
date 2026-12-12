@@ -7,6 +7,9 @@
 - `code/h1h2/relational_transition.py` — optional collective integration.
 - `code/h1h2/train_relational.py` — `--init-checkpoint` support.
 - `code/h1h2/test_spectral_collective.py` — module invariance/gradient tests.
+- `code/test_full_model_v2.py` — full-model equivariance/batch/cache tests.
+- `code/diagnose_water_val600.py`, `code/screen_control_fast.py`,
+  `code/analyze_transition_outputs.py` — Round-3 diagnostics.
 - `code/spectral_collective.py` — published copy for the experiment snapshot.
 - Configs:
   - `configs/dsrt_c_v2_water_A_50k.json` (off)
@@ -71,8 +74,11 @@ The forward path has two mathematically identical routes:
    radial filters and reconstructions are evaluated as `[G,n,K]` /
    `[G,K,C]` tensor contractions. This removes the per-graph Python loop and
    reduces kernel launches by roughly `G`.
-2. **Per-graph fallback** — unequal atom counts, or cells whose mode counts
-   differ, use the original per-graph loop.
+2. **Per-graph fallback** — unequal atom counts, cells whose mode counts
+   differ, or an interleaved batch when `strict_batch_order=True`, use the
+   original per-graph loop. Production leaves `strict_batch_order=False` to
+   avoid a per-step GPU synchronization; PyG collation is graph-major by
+   contract.
 
 The fast path concatenates scalar and vector feature channels, forms a single
 real `[cos, sin]` basis, and computes the coefficients and reconstruction with

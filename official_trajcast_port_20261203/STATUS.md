@@ -75,3 +75,19 @@ MD step, inside the <10% target. Full details, configs and tests are in
 `METHOD_V2.md`, `IMPLEMENTATION_V2.md`, `INVARIANCE_TESTS_V2.md`,
 `WATER_RESULTS_V2.md`, `QUARTZ_RESULTS_V2.md`, `EFFICIENCY_V2.md` and
 `RESEARCH_STATUS_V2.md`.
+
+## Round 3 update (2026-12-12)
+
+Water VAL600 late transition diagnosed as a hydrogen identity/proton-transfer
+cascade at ~1.803 ns: H atoms remain bound to the nearest O but exchange
+oxygens, followed by refinement/collective amplification. COM drift and
+thermostat feedback are not the trigger. B0–B3 controlled branches from 1.5 ns
+all remained normal for 800 ps and preserved D/RDF/VDOS; longer damping and
+linear-momentum removal do not fix the propagator failure.
+
+Full-model correctness tests pass (equivariance, batch, cache, old/new,
+gradients, max_index completeness). Quartz A/B/C at 1 ns: A 3/8 strict,
+B 8/8, C 8/8. C 15 ns on VAL300/600 is running. Details:
+`ROUND3_REPORT.md`, `WATER_STABILITY_DIAGNOSTICS_V2.md`,
+`STABILITY_CONTROLS_V2.md`, `IMPLEMENTATION_AUDIT_V2.md`,
+`QUARTZ_ABC_ABLATION_V2.md`.

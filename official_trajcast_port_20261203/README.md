@@ -19,6 +19,11 @@ Contents:
 - `INVARIANCE_TESTS_V2.md`, `PHYSICAL_DIAGNOSTICS_V2.md`,
   `EFFICIENCY_V2.md`, `RESEARCH_STATUS_V2.md` — tests, diagnostics,
   lightweight profile and status.
+- `ROUND3_REPORT.md` — Water VAL600 root cause, B0–B3 controls,
+  correctness audit and Quartz A/B/C ablation.
+- `WATER_STABILITY_DIAGNOSTICS_V2.md`, `STABILITY_CONTROLS_V2.md`,
+  `IMPLEMENTATION_AUDIT_V2.md`, `QUARTZ_ABC_ABLATION_V2.md` — supporting
+  Round-3 reports.
 - `ROUND2_RESULTS.md` — frozen 6 Å mass-weighted DSRT endpoint, 2.5 ns NVT,
   diffusion, RDF/VDOS and timing.
 - `LONG_TIME_6A_MASS.md` — frozen-candidate 2.5 ns provenance, stability,

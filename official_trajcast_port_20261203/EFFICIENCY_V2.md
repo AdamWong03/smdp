@@ -51,13 +51,16 @@ block, same initial frame, timestep, thermostat and seed:
 
 | system | off steps/s | future steps/s | throughput ratio | step-time overhead |
 |---|---:|---:|---:|---:|
-| Water, 5 fs | 50.13 | 48.01 | 95.8% | **+4.4%** |
-| Quartz, 30 fs | 48.83 | 45.11 | 92.4% | **+8.2%** |
+| Water, 5 fs | 82.09 | 77.87 | 94.9% | **+5.4%** |
+| Quartz, 30 fs | 86.70 | 79.62 | 91.8% | **+8.9%** |
 
 This is the lightweight-relevant result: the spectral collective context adds
-4.4% to a Water MD step and 8.2% to a Quartz MD step, both inside the <10%
+5.4% to a Water MD step and 8.9% to a Quartz MD step, both inside the <10%
 target. The difference from the isolated-forward numbers is the graph rebuild,
-thermostat and I/O in every MD step.
+thermostat and I/O in every MD step. These are the Round-3 remeasurements on
+the same L40S with three interleaved 1,000-step blocks; the earlier run gave
+4.4%/8.2% under different shared-GPU contention, so the true overhead is in
+the 4–9% range.
 
 ## Peak allocated memory
 
@@ -82,13 +85,13 @@ the unchanged backbone and graph.
 
 At 5 fs per step (Water):
 
-- future 48.01 steps/s = 240.05 fs/s = 0.240 ps/s = **0.864 ns/hour**.
-- off 50.13 steps/s = 250.65 fs/s = 0.251 ps/s = **0.902 ns/hour**.
+- future 77.87 steps/s = 389.3 fs/s = 0.389 ps/s = **1.40 ns/hour**.
+- off 82.09 steps/s = 410.5 fs/s = 0.411 ps/s = **1.48 ns/hour**.
 
 At 30 fs per step (Quartz):
 
-- future 45.11 steps/s = 1,353.3 fs/s = 1.353 ps/s = **4.87 ns/hour**.
-- off 48.83 steps/s = 1,464.9 fs/s = 1.465 ps/s = **5.27 ns/hour**.
+- future 79.62 steps/s = 2,388.7 fs/s = 2.389 ps/s = **8.60 ns/hour**.
+- off 86.70 steps/s = 2,601.0 fs/s = 2.601 ps/s = **9.36 ns/hour**.
 
 The earlier `COMPUTATIONAL_EFFICIENCY.md` value of 0.345 ns/hour for the first
 case was a ps/hour vs ns/hour unit error; the corrected value is 1.24 ns/hour
@@ -116,8 +119,9 @@ wall-clock is not an A/B efficiency comparison.
 
 The optimized implementation removes the per-graph Python loop for equal-size
 batches, vectorizes mode generation, and caches modes/filters in eval. The
-end-to-end MD overhead is now **4.4% Water / 8.2% Quartz**, meeting the <10%
-lightweight target. The isolated single-graph forward is still 1.33–1.36×;
+graph-major guard is opt-in, so the production MD loop does not pay a GPU
+synchronization for it. The end-to-end MD overhead is **5.4% Water / 8.9%
+Quartz** in the Round-3 remeasurement, meeting the <10% lightweight target. The isolated single-graph forward is still 1.33–1.36×;
 that number should not be used as the simulation-cost claim. No retraining was
 required for the optimization: the batched path matches the per-graph path to
 float64 round-off and all A/B/C checkpoints load strictly.

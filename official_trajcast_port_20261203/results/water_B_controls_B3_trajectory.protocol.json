@@ -1,0 +1,23 @@
+{
+  "ensemble": "nvt",
+  "steps": 160000,
+  "timestep_fs": 5.0,
+  "duration_ps": 800.0,
+  "initial_frame": 300000,
+  "initial_file": "results/dsrt_c_v2_water_B/nvt_2p5ns_val600/trajectory.extxyz",
+  "initial_temperature_K": 297.9877624511719,
+  "target_temperature_K": 300.0,
+  "tdamp_fs": 100.0,
+  "extra_dof": 6,
+  "seed": 43,
+  "zero_momentum": "every 100, linear=True, angular=True",
+  "init_velocities": false,
+  "output": "results/water_B_controls/B3/trajectory.extxyz",
+  "device": "cuda",
+  "device_name": "NVIDIA L40S",
+  "selected_epoch": 76,
+  "selected_optimizer_steps": 47500,
+  "checkpoint": "runs/dsrt_c_v2_water_B_50k/best.pt",
+  "set_momenta": "omitted; DSRT mass-centers velocities internally",
+  "initial_com_speed": 1.4765898725954685e-08
+}
