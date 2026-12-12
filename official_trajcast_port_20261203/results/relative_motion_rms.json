@@ -1,0 +1,12 @@
+{
+  "dataset": "water_train",
+  "species_pair": [
+    8,
+    1
+  ],
+  "cutoff_angstrom": 1.35,
+  "rms_position_A": 0.12217739034082638,
+  "rms_velocity_A_per_fs": 0.028097687070522147,
+  "n_train_graphs": 5000,
+  "local_edges_per_graph": 128
+}

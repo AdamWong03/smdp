@@ -47,7 +47,7 @@ peak LR 1e-4, warmup 2000, cosine to 1e-5.
 - B: `spectral_future`.
 - Logs: `logs/dsrt_c_v2_quartz_{A,B}_50k.log`.
 
-## 1 ns robustness screen (75 fs, seed 42)
+## 1 ns robustness screen (30 fs timestep, 75 fs Tdamp, seed 42)
 
 B (`spectral_future`) is stable on **8/8** VAL frames tested:
 
@@ -81,7 +81,7 @@ not just endpoint accuracy.
 
 ### VAL300, spectral_future B
 
-500,000 steps at 30 fs (15.0 ns), seed 42, 75 fs thermostat protocol:
+500,000 steps at 30 fs (15.0 ns), seed 42, 75 fs thermostat damping:
 
 | quantity | B VAL300 |
 |---|---:|
@@ -119,9 +119,25 @@ subdiffusive creep (Si `0.059 → 0.131 Å²`, O `0.109 → 0.179 Å²` from 5 t
 15 ns; fitted D ≈ 0). Together with VAL300, B now has **2/2 stable 15 ns
 states** on the frames where A fails, in addition to 8/8 stable 1 ns states.
 
-This completes the multi-state 15 ns requirement for B on the two hardest
-A-failing states. The 1 ns screen remains the matched A/B comparison; the
-15 ns runs test persistence beyond the screen.
+### VAL0 and VAL900, spectral_future B
+
+The two additional pre-fixed states were run for 15 ns with the same 30 fs
+timestep, 75 fs CSVR Tdamp and seed 42:
+
+| quantity | B VAL0 | B VAL900 |
+|---|---:|---:|
+| T (K) | 300.96 ± 19.17 | 300.93 ± 19.13 |
+| rotation at 5/10/15 ns | 12.2–16.5 / 13.1–19.5 / 22.3–23.8° | 9.8–13.7 / 17.5–19.8 / 19.9–22.2° |
+| structure factor range | 1.02–1.30 | 1.01–1.20 |
+| Si MSD at 0.1/1/5/15 ns (Å²) | 0.038/0.044/0.054/0.132 | 0.040/0.044/0.053/0.148 |
+| O MSD at 0.1/1/5/15 ns (Å²) | 0.078/0.095/0.103/0.204 | 0.083/0.094/0.101/0.193 |
+| RDF Si–O / O–O RMSE | 0.0745 / 0.0207 | 0.0776 / 0.0183 |
+
+Both remain crystalline and plateau-like for 15 ns. B now has **4/4 stable
+15 ns states** (VAL0, VAL300, VAL600, VAL900), with no neighbor loss or
+tetrahedral collapse. This completes the multi-state 15 ns requirement for
+B. The 1 ns screen remains the matched A/B comparison; the 15 ns runs test
+persistence beyond the screen.
 
 ## Quartz C 15 ns mechanism control
 
@@ -146,7 +162,7 @@ suffice at 1 ns.
 - endpoint TEST for the selected candidates: complete.
 - matched A remaining states: complete (3/8 strict; 4/8 collapse-only).
 - Quartz C eight-state 1 ns screen: 8/8 stable; C 15 ns on VAL300/600 running.
-- 15 ns extension: complete on VAL300 and VAL600; both stable.
+- 15 ns extension: complete on VAL0, VAL300, VAL600 and VAL900; all stable.
 - local MSD, structure factor, tetrahedral rotation, temperature: complete.
 - Si–O coordination and neighbor persistence: intact throughout.
 - A full VDOS overlap score for Quartz is not available because no released

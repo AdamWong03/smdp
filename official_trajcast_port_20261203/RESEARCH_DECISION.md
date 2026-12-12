@@ -384,6 +384,22 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   matched published-checkpoint protocol. Quartz C is rejected for long-time
   use; predicted-future conditioning is required for the 15 ns plateau.
 
+### Round 4 relative-motion supervision (2026-12-13)
+
+- Local relative-motion loss (λ=0.3578, 15% gradient share) is implemented and
+  passes PBC, λ=0, gradient and empty-edge tests.
+- D0/D1 20k matched continuations from B: D1 has the best VAL endpoint
+  position (`4.1286e-4`) and local O–H bond error, but the 0.5 ns screen shows
+  both D0 and D1 lose the B transport/kinetic basin (D `0.12–0.15`, internal
+  KE `2.67–2.80 eV`, RDF 2–3× worse, VDOS `0.958–0.981`). No H exchange
+  occurred in these screens.
+- Neither candidate passed the 0.5 ns screen; no D0/D1 2.5 ns expansion was
+  launched. B remains the long-time Water reference. The relative term is a
+  valid local control, but not a long-time fix at this budget/LR.
+- Quartz B VAL0/VAL900 15 ns complete; B now has **4/4 stable 15 ns states**
+  (VAL0/300/600/900) with no collapse. Protocol audit confirms 30 fs timestep
+  / 75 fs Tdamp. Round-3 C remains rejected at 15 ns.
+
 ### Claim boundary / next step
 
 - v1: report 6 Å mass as the best balanced DSRT candidate and a genuine

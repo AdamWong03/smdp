@@ -108,12 +108,16 @@ and is lower in absolute terms, but the conversion is the same.
 | Quartz B (future) | 48,125 | 1.73 h | shared L40S |
 | Water C (current) | 49,375 | 4.63 h | shared L40S |
 | Quartz C (current) | 48,125 | 3.57 h | shared L40S |
+| Water D0 (off, 20k) | 17,500 | 1.15 h | shared RTX 6000 |
+| Water D1 (relative, 20k) | 18,125 | 1.65 h | shared L40S |
 
 Wall-clock times are not a clean architecture comparison because the shared
 cluster moved jobs between GPUs; they are reported as actual cost. B trains
 more slowly per update in the matched Quartz pair, consistent with the extra
 forward work. C was trained as a control after B showed physical gains; its
-wall-clock is not an A/B efficiency comparison.
+wall-clock is not an A/B efficiency comparison. D1’s relative-edge
+computation adds ~40% to training time but no inference cost; the model
+parameter count is unchanged.
 
 ## Conclusion
 

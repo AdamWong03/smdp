@@ -3,7 +3,7 @@
 ## Protocol
 
 Matched A/B/C checkpoints from the frozen v1 Quartz initialization, same 50k
-schedule, same eight VAL initial frames, 75 fs NVT, Tdamp 75 fs, seed 42,
+schedule, same eight VAL initial frames, 30 fs propagation timestep, 75 fs CSVR Tdamp, seed 42,
 1 ns (33,333 steps), `init_velocities` Gaussian 300 K, no angular removal.
 All three use identical evaluation code and the same reference RDF.
 
@@ -72,7 +72,7 @@ B has slightly lower O MSD on several states and better endpoint.
 ## Long-time C (15 ns)
 
 C was extended on the same two states used for B’s 15 ns validation. VAL300
-and VAL600 were run 15 ns (500,000 steps), 75 fs, seed 42, same thermostat.
+and VAL600 were run 15 ns (500,000 steps), 30 fs timestep, 75 fs Tdamp, seed 42, same thermostat.
 
 | state | model | T (K) | rotation at 1 / 5 / 10 / 15 ns | S range | Si MSD at 1 / 5 / 15 ns (Å²) | O MSD at 1 / 5 / 15 ns (Å²) | RDF Si–O/O–O |
 |---|---:|---:|---|---:|---:|---:|---:|
@@ -81,8 +81,13 @@ and VAL600 were run 15 ns (500,000 steps), 75 fs, seed 42, same thermostat.
 | VAL300 | C | 300.91 ± 19.52 | 10.1–15.2 / 22.8–23.2 / 34.5–41.3 / 48.5–56.7° | 0.77–1.48 | 0.052 / 0.237 / 1.575 | 0.096 / 0.282 / 1.617 | 0.0547 / 0.0126 |
 | VAL600 | C | 300.82 ± 19.13 | 11.5–15.4 / 19.5–25.0 / 46.3–46.9 / 46.5–46.7° | 1.03–1.25 | 0.060 / 0.310 / 1.636 | 0.114 / 0.360 / 1.680 | 0.0439 / 0.0145 |
 
-B’s MSD grows only slowly (subdiffusive creep) to `0.13–0.33 Å²` at 15 ns;
-C’s MSD creeps to `1.6 Å²` on both states. C VAL300 also has a transient
+B was also extended to VAL0 and VAL900 at 15 ns (T `300.96/300.93 K`,
+rotation `22–24°` / `20–22°`, structure factor `1.02–1.30` / `1.01–1.20`,
+Si/O MSD at 15 ns `0.132/0.204` and `0.148/0.193 Å²`). B therefore has
+**4/4 stable 15 ns states** (VAL0/300/600/900), while C was tested on the two
+A-failing states and failed both long-time plateaus. B’s MSD grows only
+slowly (subdiffusive creep) to `0.13–0.33 Å²` at 15 ns; C’s MSD creeps to
+`1.6 Å²` on both states. C VAL300 also has a transient
 structure-factor dip to `0.77` at 5 ns, and both C states reach `47–57°`
 tetrahedral rotation. Persistence and local RDF remain acceptable, but C is
 far from B’s long-time structural state. **C is stable at 1 ns but not at

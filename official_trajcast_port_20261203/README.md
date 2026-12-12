@@ -21,6 +21,11 @@ Contents:
   lightweight profile and status.
 - `ROUND3_REPORT.md` — Water VAL600 root cause, B0–B3 controls,
   correctness audit and Quartz A/B/C ablation.
+- `ROUND4_REPORT.md` — relative-motion loss, D0/D1 training and screening,
+  Quartz B new 15 ns extension and protocol corrections.
+- `RELATIVE_MOTION_LOSS_V2.md`, `WATER_D0_D1_RESULTS_V2.md`,
+  `WATER_LOCAL_TRANSITION_V2.md`, `PROTOCOL_AUDIT_V2.md` — Round-4
+  supporting reports.
 - `WATER_STABILITY_DIAGNOSTICS_V2.md`, `STABILITY_CONTROLS_V2.md`,
   `IMPLEMENTATION_AUDIT_V2.md`, `QUARTZ_ABC_ABLATION_V2.md` — supporting
   Round-3 reports.

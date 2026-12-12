@@ -1,0 +1,7 @@
+{
+  "lambda_zero_grad_maxdiff": 5.238689482212067e-10,
+  "old_grad_norm": 0.02344539202749729,
+  "relative_grad_norm_at_lambda": 0.0032261377200484276,
+  "relative_share": 0.1376,
+  "note": "full-model B checkpoint, one TRAIN batch of 8; lambda=0 adds zero gradient to within float32 round-off"
+}

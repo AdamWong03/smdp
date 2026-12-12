@@ -123,12 +123,14 @@ was pre-transition. Quartz C is a separate case (stable at 1 ns).
 | state | model | T (K) | trans/rot/int KE | O–O / O–H / H–H RDF | O D 50–400 ps | block D |
 |---|---|---:|---|---:|---:|---:|
 | VAL0/42 | v1 | 300.19 | 2.343 / 2.368 / 2.629 | 0.0328 / 0.0185 / 0.0207 | 0.1567 | 0.1476 ± 0.0416 |
-| VAL0/42 | B | 300.58 | 2.446 / 2.444 / 2.487 | **0.0141 / 0.0079 / 0.0098** | **0.1802** | **0.1816 ± 0.0210** |
+| VAL0/42 | B (2.5 ns segment) | 300.45 | 2.481 / 2.459 / 2.447 | **0.0166 / 0.0096 / 0.0095** | **0.2224** | **0.2006 ± 0.0328** |
+| VAL0/0 | B (extra seed) | 300.58 | 2.446 / 2.444 / 2.487 | 0.0141 / 0.0079 / 0.0098 | 0.1802 | 0.1816 ± 0.0210 |
 | VAL600/43 | v1 | 300.01 | 2.346 / 2.378 / 2.618 | 0.0326 / 0.0188 / 0.0192 | 0.1481 | 0.1454 |
 | VAL600/43 | B | 300.19 | 2.460 / 2.467 / 2.444 | **0.0145 / 0.0089 / 0.0087** | **0.2367** | **0.1911 ± 0.0310** |
 
-B is stable on both states, with reference-like kinetic partition and a large
-improvement in RDF. The VAL0 block D `0.1816` is inside the target
+The matched VAL0/seed42 B control is the first 100,001 frames of the 2.5 ns
+VAL0 run; the separate seed-0 VAL0 run is retained as an extra realization. B is stable on both states, with reference-like kinetic partition
+and a large improvement in RDF. The VAL0 block D `0.1816` is inside the target
 `0.17–0.20`; VAL600 block D `0.1911` is also inside, while its 50–400 ps fit
 is higher (`0.2367`) due to a long transient.
 

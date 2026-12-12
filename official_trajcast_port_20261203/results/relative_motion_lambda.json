@@ -1,0 +1,32 @@
+{
+  "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_c_v2_water_B_50k/best.pt",
+  "batches": 3,
+  "target_gradient_ratio": 0.15,
+  "old_grad_norm_mean": 0.023412803032779855,
+  "relative_grad_norm_mean": 0.00989223535898162,
+  "old_over_relative_mean": 2.3853520203359615,
+  "lambda": 0.3578028030503942,
+  "gradient_ratio_at_lambda": 0.15,
+  "module_grad_norms_old": {
+    "input_encoder": 0.018737648395747167,
+    "proposal_head": 0.003904176050545718,
+    "correction_head": 0.003220532324228767,
+    "proposal_block_0": 0.011813333330654638,
+    "proposal_block_1": 0.0031220146792570167,
+    "refinement_block_0": 0.0024093418360707163,
+    "refinement_block_1": 0.00372991542454148,
+    "collective": 4.7638173151598433e-05
+  },
+  "relative_motion_rms": {
+    "dataset": "water_train",
+    "species_pair": [
+      8,
+      1
+    ],
+    "cutoff_angstrom": 1.35,
+    "rms_position_A": 0.12217739034082638,
+    "rms_velocity_A_per_fs": 0.028097687070522147,
+    "n_train_graphs": 5000,
+    "local_edges_per_graph": 128
+  }
+}

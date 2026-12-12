@@ -17,6 +17,7 @@ from trajcast.data.dataset import AtomicGraphDataset
 from phase_space_transition import PhaseSpaceTransition, train_normalization
 from relational_transition import (RelationalConfig, RelationalTransition,
                                    endpoint_loss_components, endpoint_objective)
+from relative_motion import (relative_motion_loss, relative_motion_rms)
 from motion_loss import motion_balanced_objective, train_mode_rms
 from selection_metrics import molecular_kinetic_partition, partition_relative_error
 from validation_rollout import build_rollout_starts, rollout_partition_error
@@ -461,6 +462,22 @@ def main():
     mass_scales = (cfg.get('normalization', {})
                    .get('mass_weighted', {}).get('rms_targets'))
     system = dataset_system(cfg)
+    rel_cfg = dict(cfg.get('relative_motion') or {})
+    rel_enabled = bool(rel_cfg.get('enabled', False))
+    if rel_enabled:
+        pair = tuple(int(x) for x in rel_cfg.get(
+            'species_pair', [8, 1] if system == 'water' else [14, 8]))
+        cutoff = float(rel_cfg.get('cutoff_angstrom', 1.35 if system == 'water' else 2.2))
+        rms_q, rms_v = relative_motion_rms(train, pair[0], pair[1], cutoff)
+        for key, value in [('rms_position', rms_q), ('rms_velocity', rms_v)]:
+            if key in rel_cfg and abs(float(rel_cfg[key]) - value) > 1e-6:
+                raise ValueError(f'configured {key} does not match TRAIN: '
+                                 f'{rel_cfg[key]} vs {value}')
+        rel_cfg.update(species_pair=list(pair), cutoff_angstrom=cutoff,
+                       rms_position=rms_q, rms_velocity=rms_v,
+                       source='complete TRAIN split only; unweighted local O-H or Si-O edges')
+        cfg = dict(cfg, relative_motion=rel_cfg)
+        print(json.dumps(dict(event='relative_motion_ready', **rel_cfg)), flush=True)
     if motion_loss and system != 'water':
         raise ValueError('motion-balanced loss is defined for molecular water only')
     if mass_loss and motion_loss:
@@ -522,6 +539,7 @@ def main():
         raise FileExistsError('Use --resume; never overwrite an experiment')
     signal.signal(signal.SIGTERM, request_stop); signal.signal(signal.SIGINT, request_stop)
     metadata = dict(architecture=cfg.get('architecture', 'dsrt'), config=cfg,
+                    relative_motion=(cfg.get('relative_motion') if rel_enabled else None),
                     normalization_train_only=[sq,sv], aggregation_scale=aggregation_scale,
                     parameters=sum(p.numel() for p in model.parameters()),
                     hardware=torch.cuda.get_device_name(), torch_version=torch.__version__,
@@ -533,7 +551,7 @@ def main():
     print(json.dumps(dict(event='training_started', **metadata)), flush=True)
     for epoch in range(first,cfg['max_epochs']):
         tic = time.perf_counter(); model.train()
-        running = torch.zeros(7,device=device); seen=0
+        running = torch.zeros(7,device=device); running_rel=0.0; seen=0
         torch.cuda.reset_peak_memory_stats()
         for batch in train_loader:
             if optimizer_steps >= cfg.get('total_optimizer_steps', float('inf')):
@@ -556,6 +574,14 @@ def main():
                 else:
                     loss, pieces=endpoint_objective(model,out,batch.displacements,batch.update_velocities,
                                                     proposal_weight=cfg['proposal_weight'])
+                if rel_enabled:
+                    rel_loss, rel_pieces = relative_motion_loss(
+                        out, batch, rel_cfg['species_pair'][0], rel_cfg['species_pair'][1],
+                        rel_cfg['cutoff_angstrom'], rel_cfg['rms_position'],
+                        rel_cfg['rms_velocity'])
+                    loss = loss + float(rel_cfg['weight']) * rel_loss
+                    pieces.update(rel_pieces)
+                    running_rel += float(rel_loss.detach()) * batch.num_graphs
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),cfg['gradient_clip'],error_if_nonfinite=True)
             optimizer.step()
@@ -610,6 +636,7 @@ def main():
                     train_normalized_velocity_MSE=float(running[4]/seen),
                     train_proposal_normalized_position_MSE=float(running[5]/seen),
                     train_proposal_normalized_velocity_MSE=float(running[6]/seen),
+                    train_relative_loss=(float(running_rel/seen) if rel_enabled else None),
                     validation=validation,train_seconds=train_seconds,epoch_seconds=time.perf_counter()-tic,
                     samples_per_second=seen/train_seconds,lr=optimizer.param_groups[0]['lr'],
                     peak_cuda_bytes=torch.cuda.max_memory_allocated(),improved=improved,

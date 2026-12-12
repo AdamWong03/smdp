@@ -94,16 +94,41 @@
   C is stable at 1 ns but not at 15 ns; B remains uniquely long-time stable.
   Predicted-future conditioning is required for the Quartz 15 ns plateau.
 
+## Round 4 (2026-12-13)
+
+- Relative Motion Loss implemented with initial-geometry O–H edges, PBC
+  discovery, TRAIN-only relative RMS (`0.122177 Å / 0.028098 Å/fs`) and
+  `λ=0.3578028` selected from a 15% gradient-share target. PBC, λ=0,
+  gradient and empty-edge tests pass.
+- D0/D1 20k matched training from B complete. D0 TEST `4.1865e-4/1.4733e-4`;
+  D1 `4.1286e-4/1.4772e-4`. D1 has the best VAL endpoint position and local
+  O–H bond error, but local velocity is unchanged.
+- 0.5 ns VAL0/VAL600 screen: D0/D1 lose the B transport/kinetic basin
+  (D `0.12–0.15`, internal KE `2.67–2.80 eV`, RDF 2–3× worse, VDOS
+  `0.958–0.981`). No H exchange occurred in these screens. Neither candidate
+  passed, so no D0/D1 2.5 ns expansion was launched. B remains the Water
+  long-time reference.
+- Local transition diagnosis: first exchanged H is bounded to 1803–1806 ps;
+  H64 original O63 / new O141 and H181 original O180 / new O63. Proposal and
+  final already carry the exchange at 1806; H64 refinement correction jumps to
+  0.099 Å and new-edge future relation norm 1.94→18.4. This separates a local
+  proposal crossing from refinement amplification.
+- Quartz B VAL0/VAL900 new 15 ns runs complete: T `300.96/300.93 K`,
+  rotation `22–24°` / `20–22°`, structure factor `1.02–1.30` / `1.01–1.20`,
+  Si/O MSD at 5 ns `0.054/0.103` and `0.053/0.101 Å²`. B now has **4/4
+  stable 15 ns states** (VAL0/300/600/900). Protocol audit corrected historical
+  75 fs wording and records all duration checks.
+
 ## Active
 
 - None.
 
 ## Pending
 
-- None; the Round-3 snapshot is published with this commit.
+- Round-4 snapshot/push.
+- Water remains unfrozen; next round should test parameter isolation or a
+  lower-LR preservation constraint, not another broad hyperparameter sweep.
 - Preserve all failed/partial experiments, including the replay divergence.
-- Next round: target H identity/bonding in the propagator; no architecture
-  search in this round.
 
 ## Decision rule
 

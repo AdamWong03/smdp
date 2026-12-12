@@ -44,7 +44,9 @@ def main():
         "QUARTZ_RESULTS_V2.md", "EFFICIENCY_V2.md", "RESEARCH_STATUS_V2.md",
         "WATER_STABILITY_DIAGNOSTICS_V2.md", "STABILITY_CONTROLS_V2.md",
         "IMPLEMENTATION_AUDIT_V2.md", "QUARTZ_ABC_ABLATION_V2.md",
-        "ROUND3_REPORT.md",
+        "ROUND3_REPORT.md", "RELATIVE_MOTION_LOSS_V2.md",
+        "WATER_D0_D1_RESULTS_V2.md", "ROUND4_REPORT.md",
+        "PROTOCOL_AUDIT_V2.md", "WATER_LOCAL_TRANSITION_V2.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -71,6 +73,7 @@ def main():
         "dsrt_c_v2_water_A_50k", "dsrt_c_v2_water_B_50k",
         "dsrt_c_v2_water_C_50k", "dsrt_c_v2_quartz_A_50k",
         "dsrt_c_v2_quartz_B_50k", "dsrt_c_v2_quartz_C_50k",
+        "dsrt_c_v2_water_D0_20k", "dsrt_c_v2_water_D1_20k",
     ]:
         for name in ["history.jsonl", "status.json", "test_metrics.json",
                      "metadata.json", "config.json"]:
@@ -127,9 +130,10 @@ def main():
     # DSRT-C v2: endpoint/analysis/instability JSONs, flattened by directory.
     for pattern in ["dsrt_c_v2_water_*/*.json", "dsrt_c_v2_water_*/*/*.json",
                     "quartz_v2_*/*.json", "water_B_controls/*/*.json",
-                    "water_B_controls/*/*.csv"]:
+                    "water_B_controls/*/*.csv", "water_D0_500ps_*/*.json",
+                    "water_D1_500ps_*/*.json"]:
         for path in sorted((EXP / "results").glob(pattern)):
-            if path.name == "analysis.json":
+            if path.name == "analysis.json" and not path.parent.name.startswith("quartz_v2_"):
                 continue
             rel = str(path.relative_to(EXP / "results")).replace("/", "_")
             copy(path, f"results/{rel}")
@@ -163,6 +167,7 @@ def main():
         "dsrt_c_v2_water_A_50k", "dsrt_c_v2_water_B_50k",
         "dsrt_c_v2_water_C_50k", "dsrt_c_v2_quartz_A_50k",
         "dsrt_c_v2_quartz_B_50k", "dsrt_c_v2_quartz_C_50k",
+        "dsrt_c_v2_water_D0_20k", "dsrt_c_v2_water_D1_20k",
     ]:
         for name in ["best.pt", "last.pt"]:
             path = EXP / "runs" / run / name
@@ -217,6 +222,10 @@ def main():
          EXP / "results/quartz_v2_B_val300_15ns/trajectory.extxyz"),
         ("quartz_v2_B_val600_15ns",
          EXP / "results/quartz_v2_B_val600_15ns/trajectory.extxyz"),
+        ("quartz_v2_B_val0_15ns",
+         EXP / "results/quartz_v2_B_val0_15ns/trajectory.extxyz"),
+        ("quartz_v2_B_val900_15ns",
+         EXP / "results/quartz_v2_B_val900_15ns/trajectory.extxyz"),
         ("water_B_control_B0",
          EXP / "results/water_B_controls/B0/trajectory.extxyz"),
         ("water_B_control_B2",
@@ -229,6 +238,14 @@ def main():
          EXP / "results/quartz_v2_C_val300_15ns/trajectory.extxyz"),
         ("quartz_v2_C_val600_15ns",
          EXP / "results/quartz_v2_C_val600_15ns/trajectory.extxyz"),
+        ("water_D0_500ps_val0",
+         EXP / "results/water_D0_500ps_val0/trajectory.extxyz"),
+        ("water_D0_500ps_val600",
+         EXP / "results/water_D0_500ps_val600/trajectory.extxyz"),
+        ("water_D1_500ps_val0",
+         EXP / "results/water_D1_500ps_val0/trajectory.extxyz"),
+        ("water_D1_500ps_val600",
+         EXP / "results/water_D1_500ps_val600/trajectory.extxyz"),
     ]
     for name, path in trajectories:
         if path.exists():

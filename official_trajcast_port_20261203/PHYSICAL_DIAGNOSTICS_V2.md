@@ -98,7 +98,7 @@ is a COM-drift instability, unlike B's H-exchange event.
 - BKS energy changes only ~1.6 eV; force RMS 1.70–1.87 eV/Å.
 - This is a collective orientational/network instability, not bond breaking.
 
-### 75 fs, VAL0
+### VAL0: 30 fs timestep, 75 fs Tdamp
 
 - Stable 15 ns: T `300.20 ± 19.55 K`, MSD plateau `~0.045 Å²`,
   tetrahedral rotation 7–13°, structure factor 0.99–1.17, neighbor
@@ -109,7 +109,7 @@ is a COM-drift instability, unlike B's H-exchange event.
   (~3.7–4.0 THz) positions; no released reference trajectory exists for a
   full overlap score.
 
-### Initial-state robustness at 75 fs
+### Initial-state robustness at 30 fs timestep, 75 fs Tdamp
 
 | VAL | 0.1 ns | 0.2 ns | 0.5 ns | 1 ns | outcome |
 |---:|---:|---:|---:|---:|---|
@@ -129,7 +129,7 @@ instability, not a bad graph/label or Gaussian initialization artifact.
 
 ## Quartz v2 (spectral_future B)
 
-- 1 ns 75 fs screen: 8/8 VAL frames stable; tetrahedral rotation 9–19°,
+- 1 ns screen (30 fs timestep, 75 fs Tdamp): 8/8 VAL frames stable; tetrahedral rotation 9–19°,
   structure factor minimum 0.96–1.14, local MSD plateau ~0.03–0.13 Å².
 - Matched A: 4/8 stable; VAL150/300/600/1050 collapse at 0.2–0.5 ns.
 - 15 ns extension VAL300: T `301.12 ± 19.13 K`, persistence 1.00, tetrahedra

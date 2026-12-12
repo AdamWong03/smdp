@@ -30,7 +30,7 @@
 - Corrected code, endpoint metrics, Quartz data/config/cache/reference RDF,
   and research records pushed to GitHub at `f4a3f39`.
 
-- Quartz 15 ns NVT at 75 fs is stable for **VAL frame 0**:
+- Quartz 15 ns NVT at 30 fs timestep / 75 fs Tdamp is stable for **VAL frame 0**:
   T `300.20 ± 19.55 K`, MSD plateau `~0.045 Å²`, tetrahedral rotation
   `7–13°`, structure factor `0.99–1.17`. But the second initial state
   (VAL frame 600/seed 43, same 75 fs) fails within ~0.3 ns (MSD 425 Å²,
@@ -68,7 +68,7 @@ the predicted-future local relation. Matched 50k A/B runs show B
 (`spectral_future`) improves endpoint over A (`off`) by 4.2%/4.1% on Water and
 2.8%/4.7% on Quartz. At 100 ps/0.5 ns, B restores near-reference Water kinetic
 partition, RDF and diffusion, where A degrades them. Quartz B is stable on
-8/8 VAL states in the 1 ns 75 fs screen; A is stable on 4/8.
+8/8 VAL states in the 1 ns screen (30 fs timestep, 75 fs Tdamp); A is stable on 4/8.
 
 Efficiency after optimization is +4.4% per Water MD step and +8.2% per Quartz
 MD step, inside the <10% target. Full details, configs and tests are in
@@ -91,3 +91,14 @@ B 8/8, C 8/8. C 15 ns on VAL300/600 is running. Details:
 `ROUND3_REPORT.md`, `WATER_STABILITY_DIAGNOSTICS_V2.md`,
 `STABILITY_CONTROLS_V2.md`, `IMPLEMENTATION_AUDIT_V2.md`,
 `QUARTZ_ABC_ABLATION_V2.md`.
+
+## Round 4 update (2026-12-13)
+
+Local relative-motion loss implemented and validated (PBC, λ=0, gradients).
+D0/D1 20k matched training from B: D1 improves endpoint position and local
+O–H bond error, but both D0/D1 lose the B transport/kinetic basin in the
+0.5 ns VAL0/VAL600 screen. Neither passed; no 2.5 ns D0/D1 expansion was
+launched. B remains the Water long-time reference. Quartz B VAL0/VAL900 15 ns
+extension is running. Details: `ROUND4_REPORT.md`,
+`RELATIVE_MOTION_LOSS_V2.md`, `WATER_D0_D1_RESULTS_V2.md`,
+`WATER_LOCAL_TRANSITION_V2.md`, `PROTOCOL_AUDIT_V2.md`.
