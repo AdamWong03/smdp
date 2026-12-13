@@ -173,5 +173,9 @@
 - Independent Quartz B/C develop COM momentum drift `~4e-3 Å/fs` at 1 ns;
   original B/C stay `<1e-6`. Internal structure after COM subtraction is
   stable; the drift is a momentum-conservation reproducibility limitation.
-- Independent B VAL300/600 15 ns are running; original B VAL900 and C VAL600
-  corrected audits are pending.
+- Independent B VAL300/600 15 ns completed. Corrected audit: internal MSD
+  `0.073–0.128 Å²`, rotation `11.7–13.8°`, S_Si `0.265–0.268`, COM drift
+  `4.0–4.2e-3 Å/fs`. Original B VAL900 and C VAL600 corrected audits also
+  completed (stable; COM `<1e-6 Å/fs`).
+- Independent-seed B/C 1 ns Si–O RDF RMSE `0.28–0.44` vs original B
+  `0.05–0.14`: endpoint reproduces, long-time RDF does not.
