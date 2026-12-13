@@ -139,3 +139,39 @@
 - `spectral_current` isolates whether the gain depends on future collective
   conditioning.
 - Quartz claim requires ≥7/8 stable 1 ns states plus multi-state 15 ns.
+
+## Round 5 (2026-12-13)
+
+- Architecture frozen; original Water/Quartz B checkpoints retained. D0/D1
+  archived as failed optimization experiments; no new Water fine-tuning.
+- Water formal matrix launched: VAL0/300/600/900 × thermostat seeds 42/43,
+  2.5 ns each. Six new traces plus reused VAL0/seed42 and VAL600/seed43;
+  cumulative exposure 20.0 ns.
+- Seven of eight traces are clean. VAL600/seed43 has the known sustained
+  O–H topology event at frame 360,696 = 1803.48 ps; VAL600/seed42 is clean,
+  so the event is seed-dependent. Event rate `0.050 ns⁻¹`.
+- Clean-trace B transport: block D `0.176–0.203 Å²/ps`, T
+  `300.36–300.55 K`, translation/rotation/internal KE `~2.46/2.45/2.46 eV`,
+  O–O RDF RMSE `0.013–0.014`, VDOS overlap H/O vs MD `0.987–0.991`.
+- Matched v1 2.5 ns: VAL300 block D `0.1335`, VAL900 `0.1315`, internal KE
+  `2.67/2.64 eV`, O–O RDF `0.038/0.037`. B restores reference-like
+  partition, RDF and diffusion.
+- Rollout label audit: `displacements/update_velocities` are stale
+  initial-frame arrays. The earlier 0.162 Å normal local error is retracted;
+  corrected consecutive-frame errors are `5e-7 Å` and `2.4e-8 Å/fs`.
+- Resumable state implemented and tested: position/velocity resume error
+  `2.86e-6 Å / 5.5e-7 Å/fs`. Six new Water traces save state/RNG at 1.5 ns.
+- Independent Quartz base seed `20261213` completed: TEST
+  `2.1202e-3/1.4056e-4` vs original `2.1224e-3/1.4021e-4`. Independent
+  A `2.0716e-3/1.3724e-4`, B `2.0081e-3/1.3038e-4`, C
+  `2.0101e-3/1.3094e-4`; endpoint ordering replicates.
+- Quartz analysis correction: old structure factor used non-reciprocal
+  vectors; old tetrahedral rotation used wrapped vectors and was corrupted by
+  COM drift. Corrected audit: all original and independent A/B/C 1 ns screens
+  are 8/8 structurally stable; original C VAL300 is stable at 15 ns. The
+  Round-3/4 A/B/C stability separation is retracted.
+- Independent Quartz B/C develop COM momentum drift `~4e-3 Å/fs` at 1 ns;
+  original B/C stay `<1e-6`. Internal structure after COM subtraction is
+  stable; the drift is a momentum-conservation reproducibility limitation.
+- Independent B VAL300/600 15 ns are running; original B VAL900 and C VAL600
+  corrected audits are pending.

@@ -47,6 +47,10 @@ def main():
         "ROUND3_REPORT.md", "RELATIVE_MOTION_LOSS_V2.md",
         "WATER_D0_D1_RESULTS_V2.md", "ROUND4_REPORT.md",
         "PROTOCOL_AUDIT_V2.md", "WATER_LOCAL_TRANSITION_V2.md",
+        "ROUND5_REPORT.md", "FORMAL_EXPERIMENTS.md",
+        "QUARTZ_ANALYSIS_CORRECTION_V2.md", "WATER_FORMAL_MATRIX.md",
+        "QUARTZ_STABILITY_V2.md", "WATER_VDOS_SUMMARY.md",
+        "QUARTZ_SCREEN_SUMMARY.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -74,6 +78,10 @@ def main():
         "dsrt_c_v2_water_C_50k", "dsrt_c_v2_quartz_A_50k",
         "dsrt_c_v2_quartz_B_50k", "dsrt_c_v2_quartz_C_50k",
         "dsrt_c_v2_water_D0_20k", "dsrt_c_v2_water_D1_20k",
+        "dsrt_independent_quartz_v1_seed20261213",
+        "dsrt_independent_quartz_A_50k",
+        "dsrt_independent_quartz_B_50k",
+        "dsrt_independent_quartz_C_50k",
     ]:
         for name in ["history.jsonl", "status.json", "test_metrics.json",
                      "metadata.json", "config.json"]:
@@ -81,6 +89,9 @@ def main():
 
     for path in sorted((EXP / "results").glob("*.json")):
         copy(path, f"results/{path.name}")
+    for name in ["WATER_FORMAL_MATRIX.json", "QUARTZ_STABILITY_V2.json",
+                 "WATER_VDOS_SUMMARY.json", "QUARTZ_SCREEN_SUMMARY.json"]:
+        copy(EXP / name, name)
 
     subdirs = [
         "long_4p5_val0_500ps", "long_4p5_val600_500ps",
@@ -138,6 +149,35 @@ def main():
             rel = str(path.relative_to(EXP / "results")).replace("/", "_")
             copy(path, f"results/{rel}")
 
+    # Round 5 formal Water / independent Quartz compact artifacts.
+    round5_patterns = [
+        "water_B_formal/*/events.json",
+        "water_B_formal/*/vdos_windows.json",
+        "water_B_formal/*/state_300k.json",
+        "water_B_formal/*/topology_v2.json",
+        "water_B_formal/*/analysis_v2_normal.json",
+        "water_B_formal/*/trajectory.protocol.json",
+        "water_v1_formal/*/events.json",
+        "water_v1_formal/*/vdos_windows.json",
+        "water_v1_formal/*/trajectory.protocol.json",
+        "quartz_independent_*/*/analysis.json",
+        "quartz_independent_*/*/instability.json",
+        "quartz_independent_*/*/stability_v2.json",
+        "quartz_independent_*/*/trajectory.protocol.json",
+        "quartz_v2_*/stability_v2.json",
+        "long_6A_mass_val0_2p5ns/analysis_v2.json",
+        "long_6A_mass_val600_2p5ns/analysis_v2.json",
+        "dsrt_c_v2_water_B/nvt_2p5ns_val0/analysis_v2.json",
+        "dsrt_c_v2_water_B/nvt_2p5ns_val600/analysis_v2.json",
+        "dsrt_c_v2_water_B/nvt_2p5ns_val0/events.json",
+        "dsrt_c_v2_water_B/nvt_2p5ns_val600/events.json",
+        "dsrt_c_v2_water_B/nvt_2p5ns_val600/local_transition_corrected.json",
+    ]
+    for pattern in round5_patterns:
+        for path in sorted((EXP / "results").glob(pattern)):
+            rel = str(path.relative_to(EXP / "results")).replace("/", "_")
+            copy(path, f"results/{rel}")
+
     large = json.loads((SNAP / "LARGE_ARTIFACTS.json").read_text())
     large["created"] = "2026-12-12T00:00:00+00:00"
     large["official_checkpoint"]["source_state_dict"] = {
@@ -168,6 +208,10 @@ def main():
         "dsrt_c_v2_water_C_50k", "dsrt_c_v2_quartz_A_50k",
         "dsrt_c_v2_quartz_B_50k", "dsrt_c_v2_quartz_C_50k",
         "dsrt_c_v2_water_D0_20k", "dsrt_c_v2_water_D1_20k",
+        "dsrt_independent_quartz_v1_seed20261213",
+        "dsrt_independent_quartz_A_50k",
+        "dsrt_independent_quartz_B_50k",
+        "dsrt_independent_quartz_C_50k",
     ]:
         for name in ["best.pt", "last.pt"]:
             path = EXP / "runs" / run / name
@@ -247,11 +291,34 @@ def main():
         ("water_D1_500ps_val600",
          EXP / "results/water_D1_500ps_val600/trajectory.extxyz"),
     ]
+    for path in sorted((EXP / "results/water_B_formal").glob("*/trajectory.extxyz")):
+        trajectories.append((f"water_B_formal_{path.parent.name}", path))
+    for path in sorted((EXP / "results/water_B_formal").glob("*/state_300k.extxyz")):
+        trajectories.append((f"water_B_formal_{path.parent.name}_state_300k", path))
+    for path in sorted((EXP / "results/water_v1_formal").glob("*/trajectory.extxyz")):
+        trajectories.append((f"water_v1_formal_{path.parent.name}", path))
+    for tag in ("A", "B", "C"):
+        for path in sorted((EXP / "results").glob(
+                f"quartz_independent_{tag}_val*_1ns/trajectory.extxyz")):
+            trajectories.append((f"quartz_independent_{tag}_{path.parent.name}", path))
+    for path in sorted((EXP / "results").glob(
+            "quartz_independent_B_val*_15ns/trajectory.extxyz")):
+        trajectories.append((f"quartz_independent_B_{path.parent.name}", path))
+
     for name, path in trajectories:
         if path.exists():
+            size = path.stat().st_size
+            old = large["trajectories"].get(name)
+            if old and old.get("size_bytes") == size and old.get("sha256"):
+                continue
+            if size > 8_000_000_000:
+                large["trajectories"][name] = {
+                    "path": str(path), "size_bytes": size, "sha256": None,
+                    "note": "SHA-256 omitted for a >8 GB Round-5 artifact; "
+                            "size is recorded and the path is preserved"}
+                continue
             large["trajectories"][name] = {
-                "path": str(path), "size_bytes": path.stat().st_size,
-                "sha256": sha(path)}
+                "path": str(path), "size_bytes": size, "sha256": sha(path)}
     (SNAP / "LARGE_ARTIFACTS.json").write_text(json.dumps(large, indent=2) + "\n")
 
     files = {}

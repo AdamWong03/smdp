@@ -17,6 +17,10 @@ def mic_dists(pos, cell):
     return np.linalg.norm(minimum_image(d.reshape(-1, 3), cell).reshape(d.shape), axis=-1)
 
 
+def mic_vector(vec, cell):
+    return minimum_image(vec.reshape(-1, 3), cell).reshape(vec.shape)
+
+
 def kabsch_angle(a, b):
     # a,b: [n,3] centered vectors; rotation angle of best alignment
     h = a.T @ b
@@ -33,7 +37,8 @@ def structure_factor(pos, cell, species_mask, gvecs):
     out = []
     for g in gvecs:
         phase = np.exp(1j * (pos[species_mask] @ g))
-        out.append(float(np.abs(phase.sum()) ** 2 / max(1, species_mask.sum())))
+        out.append(float(np.abs(phase.sum()) ** 2 /
+                         max(1, species_mask.sum()) ** 2))
     return float(np.mean(out))
 
 
@@ -51,7 +56,9 @@ def main():
                                            format="extxyz")):
         t_ps = args.start_ps + i * args.stride * 30.0 / 1000.0
         if any(abs(t_ps - w) <= args.stride * 30.0 / 1000.0 for w in want):
-            frames.append((t_ps, atoms.positions.copy(), atoms.get_atomic_numbers()))
+            frames.append((t_ps, atoms.positions.copy(),
+                           atoms.get_atomic_numbers(),
+                           atoms.arrays["velocities"].copy()))
         if t_ps > max(want):
             break
     z = frames[0][2]
@@ -66,12 +73,21 @@ def main():
         neigh0[i] = sorted(idx.tolist(), key=lambda j: d0[i, j])
 
     # low-order reciprocal vectors
-    rec = 2 * np.pi * np.linalg.inv(cell).T
+    # Reciprocal vectors must satisfy g . a_j = 2 pi n_j.  With row-vector
+    # cells this is g = 2 pi inv(cell) @ n (columns of inv(cell)), not
+    # inv(cell).T @ n; the transposed form breaks translation invariance for
+    # non-orthogonal cells and produced drift-correlated structure factors.
+    rec = 2 * np.pi * np.linalg.inv(cell)
+    # Strong allowed quartz reflections for this hexagonal cell.  The
+    # previous (1,0,0)-type set is systematically absent for quartz and the
+    # old normalization hid that.
     gvecs = [rec @ np.array(v, dtype=float) for v in
-             [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1),
-              (0, 1, 1), (1, -1, 0), (2, 0, 0)]]
+             [(0, 2, 0), (0, 2, 3), (3, 0, 0), (3, 0, 3), (3, 2, 0), (3, 2, 3)]]
     out = []
-    for t, q, _ in frames:
+    masses = np.where(frames[0][2] == 14, 28.0855, 15.999)
+    for t, q, _, vel in frames:
+        com_v = float(np.linalg.norm(
+            (masses[:, None] * vel).sum(0) / masses.sum()))
         d = mic_dists(q, cell)
         persistence = []
         angles = []
@@ -79,12 +95,13 @@ def main():
             still = [j for j in n0 if d[i, j] < 2.2]
             persistence.append(len(still) / 4.0)
             if len(still) == 4:
-                a = frames[0][1][n0] - frames[0][1][i]
-                b = q[n0] - q[i]
+                a = mic_vector(frames[0][1][n0] - frames[0][1][i], cell)
+                b = mic_vector(q[n0] - q[i], cell)
                 a -= a.mean(0); b -= b.mean(0)
                 angles.append(kabsch_angle(a, b))
         out.append({
             "time_ps": float(t),
+            "com_velocity_A_per_fs": com_v,
             "neighbor_persistence": float(np.mean(persistence)),
             "frac_tetrahedra_intact": float(np.mean(np.array(persistence) == 1.0)),
             "tetrahedral_rotation_deg_mean": float(np.mean(angles)) if angles else None,

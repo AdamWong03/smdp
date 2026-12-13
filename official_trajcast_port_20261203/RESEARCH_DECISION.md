@@ -423,3 +423,63 @@ The 2.5 ns extension was not launched for 4.5 Å because 0.5 ns already fails.
   unweighted earlier; 6 Å mass read TEST once after VAL selection. The
   Current-Only control will read TEST once after VAL selection. Independent
   confirmation is still required for a paper claim.
+
+# Round 5 decision (2026-12-13): frozen DSRT-C v2
+
+Scope: Water 5 fs / 6 Å and Quartz 30 fs / 4.5 Å, frozen v2 Spectrum-Future
+(B). This supersedes the 4.5 Å development decision above for the v2
+candidate; the earlier NO-GO remains the historical record for that model.
+
+## Water
+
+**Retain frozen B as the primary Water candidate.** Evidence:
+
+- Endpoint TEST `4.2592e-4 Å / 1.5147e-4 Å/fs`, 5.5% better than v1 and
+  4.2% better than the matched A continuation.
+- Formal 8-trace / 20 ns matrix: 7 traces clean for 2.5 ns; one seed-dependent
+  O–H topology event at 1803.48 ps (VAL600 seed43), event rate `0.050 ns⁻¹`.
+- Clean traces have reference-like kinetic partition (`2.46/2.45/2.46 eV`),
+  O–O RDF `0.013–0.014`, block D `0.176–0.203 Å²/ps` vs source MD `0.1845`
+  and published TrajCast `0.2175`.
+- Matched v1 under-diffuses (`0.132–0.134`) and has internal KE `2.64–2.67`;
+  B fixes both.
+
+Reliability boundary: the failure probability is not zero. The VAL600
+seed43 event is a local H-transfer cascade inside one 5 fs step, not a
+thermostat or COM artifact. Report it in every Water claim. No new Water
+fine-tuning or loss search is justified by the current evidence.
+
+## Quartz
+
+**Retain B as the accuracy candidate, but retract the stability argument.**
+Evidence:
+
+- The independent base seed reproduces v1; B beats A by `3.1%/5.0%` and C by
+  `0.1%/0.4%`, consistent with the original seed.
+- Corrected audit: all original and independent A/B/C 1 ns screens are 8/8
+  structurally stable. Original B and C are stable at 15 ns; the earlier
+  “C collapses, B uniquely stable” claim was an analysis artifact.
+- Independent B/C reproduce the endpoint but not the original COM-momentum
+  behaviour (`~4e-3` vs `<1e-6 Å/fs`) or the 1 ns Si–O RDF
+  (`0.28–0.44` vs `0.05–0.14`). This is a reproducibility limitation: the
+  endpoint gain does not yet transfer to long-time structure on a new seed.
+
+No Quartz method change follows from stability. B remains selected on
+endpoint accuracy and RDF; C remains a mechanism control.
+
+## Archived failures
+
+- D0/D1: endpoint gains at 20k do not survive the 0.5 ns Water screen.
+- Water C: runaway total linear momentum at ~250 ps.
+- Historical 4.5 Å DSRT: NO-GO (see above).
+
+## Claim boundary
+
+- Water B: “stable in 7/8 pre-fixed 2.5 ns traces with one seed-dependent
+  topology event; reference-like transport on clean traces.” Do not claim
+  unconditional stability.
+- Quartz B: “replicated endpoint advantage; structurally stable under the
+  corrected audit; independent-seed COM drift unresolved.”
+- Do not use the old Quartz rotation/structure-factor tables.
+- Reference MD: official snapshots plus published source curves; not a new
+  contiguous MD trajectory.

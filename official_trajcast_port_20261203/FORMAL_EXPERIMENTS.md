@@ -1,0 +1,235 @@
+# FORMAL_EXPERIMENTS
+
+Status: Round 5, 2026-12-13. Frozen DSRT-C v2 Spectrum-Future architecture.
+Starting commit: `2a9e66378544a50a4ed0bfcc6a8f7a9d6dc4afb8`.
+
+This document separates **formal experiments** (pre-fixed states, seeds,
+protocols and analysis) from **development experiments** (method iteration),
+**independent seeds/states**, **Reference MD comparison**, **ablations**,
+**failed experiments** and **limitations**. A result is formal only when the
+initial state, thermostat seed, checkpoint and analysis rule are fixed before
+the trajectory is read, and no run is selected on its outcome.
+
+## 1. Freeze and scope
+
+Frozen:
+
+- DSRT-C v2 `spectral_future` collective context (model B).
+- Water B checkpoint `runs/dsrt_c_v2_water_B_50k/best.pt`.
+- Original Quartz B checkpoint `runs/dsrt_c_v2_quartz_B_50k/best.pt`.
+- Water protocol: 5 fs propagation, 50 fs CSVR, 6 removed DOF, angular
+  momentum removal every 100 steps, 500,000 steps = 2.5 ns, seed-dependent
+  Gaussian initial velocities from the official VAL frames.
+- Quartz protocol: 30 fs propagation, 75 fs CSVR, 3 removed DOF, no angular
+  removal, Gaussian 300 K initial velocities, 500,000 steps = 15 ns.
+- Water VAL states 0/300/600/900 and Quartz VAL states 0/150/300/450/600/750/
+  900/1050 (1 ns) and 0/300/600/900 (15 ns).
+
+Not allowed in Round 5: new Water fine-tuning, new Water loss functions, new
+hyperparameter search, replacing the frozen B checkpoint.
+
+## 2. Model lineage
+
+| model | system | initialization | training | collective context | status |
+|---|---|---|---|---|---|
+| v1 | Water/Quartz | official data | 250k, seed 20261204/20261208 | off | frozen reference |
+| A | Water/Quartz | v1 | 50k matched continuation | off | ablation |
+| B | Water/Quartz | v1 | 50k matched continuation | spectral_future | selected |
+| C | Water/Quartz | v1 | 50k matched continuation | spectral_current | control |
+| D0 | Water | B | 20k, endpoint-only | spectral_future | archived failure |
+| D1 | Water | B | 20k, + relative motion | spectral_future | archived failure |
+
+Independent Quartz base: new training seed `20261213`, same data order,
+250k budget, 400 epochs, batch 8, LR 3e-4, same checkpoint selection rule.
+A/B/C independent continuations use seed `20261213`, 50k steps, identical
+initialization and schedule.
+
+## 3. Formal experiment registry
+
+| ID | system | experiment | states / seeds | length | status |
+|---|---|---|---|---|---|
+| W-F1 | Water | frozen B reliability matrix | VAL0/300/600/900 × seed 42/43 | 2.5 ns each | complete |
+| W-F2 | Water | matched v1 control | VAL0/300/600/900, matched seed | 2.5 ns each | complete |
+| W-F3 | Water | native 5 fs first-anomaly audit | VAL600 seed43 | 1.5 ps window | complete |
+| W-F4 | Water | rollout label audit | VAL600 / VAL0 | — | complete |
+| W-F5 | Water | resumable state save/resume | VAL0 | 10+5 steps | complete |
+| Q-F1 | Quartz | independent base seed | seed 20261213 | 250k | complete |
+| Q-F2 | Quartz | independent A/B/C | seed 20261213 | 50k each | complete |
+| Q-F3 | Quartz | independent 1 ns screens | 8 VAL × A/B/C | 1 ns | complete |
+| Q-F4 | Quartz | independent B long-time | VAL300/600 | 15 ns | complete |
+| Q-F5 | Quartz | original-seed B long-time | VAL0/300/600/900 | 15 ns | complete |
+| Q-F6 | Quartz | corrected stability audit | all screens/long runs | — | complete |
+| X-F1 | both | endpoint vs long-time synthesis | v1/A/B/C/D0/D1 | — | complete |
+
+## 4. Independent seeds and independent states
+
+Three different independence axes are reported separately:
+
+1. **Independent training seed (Quartz).** The base v1 model was retrained
+   from scratch with seed `20261213`; A/B/C were then continued from that
+   base. This tests whether the reported endpoint ordering is a seed
+   accident.
+2. **Independent thermostat seed (Water).** The eight-trace matrix uses two
+   thermostat seeds per VAL state. The reused VAL0/seed42 and VAL600/seed43
+   traces are protocol-identical to the new traces.
+3. **Independent initial state (both).** Four Water and eight Quartz VAL
+   frames were fixed before running. No state was dropped after seeing a
+   failure; the VAL600 seed43 event is reported in the denominator.
+
+## 5. Reference MD comparison
+
+### Water
+
+The official release (`ibm-research/trajcast.datasets-arxiv2025`) provides
+5,000/1,250/1,000 independent NVE snapshots at 300 K, 5 fs, 64 H2O in a
+12.4172 Å cubic cell. It is **not** a contiguous trajectory, so RDF, kinetic
+partition, bond/angle and velocity distributions are compared directly, while
+MSD/diffusion and VDOS use the published source-data curves (`fig4c_msd.csv`,
+`fig4b_vdos.csv`, `fig4d_rdf.csv`).
+
+| quantity | official MD | published TrajCast | frozen v1 | B |
+|---|---:|---:|---:|---:|
+| O–O RDF reference | fig4d | fig4d | 0.037–0.039 | 0.013–0.014 |
+| O diffusion (Å²/ps) | 0.1845 | 0.2175 | 0.132–0.136 | 0.176–0.203 |
+| translation KE (eV) | 2.463 | — | 2.33 | 2.47 |
+| rotation KE (eV) | 2.478 | — | 2.36 | 2.45 |
+| internal KE (eV) | 2.398 | — | 2.64–2.67 | 2.45–2.46 |
+
+The historical self-generated SPC/Fw set is **not** treated as equivalent:
+its VAL/TEST replicas are ~277–278 K and its H–O–H angle is ~107.6–107.8°
+versus ~109.1° official. It is retained only as historical evidence.
+
+### Quartz
+
+Official Quartz: 54 Si + 108 O, hexagonal cell
+`a=(14.7402,0,0)`, `b=(-4.9134,8.510258,0)`, `c=(0,0,16.2156) Å`,
+30 fs, 300 K snapshots. RDF and local coordination are compared directly.
+The release has no contiguous reference trajectory, so long-time MSD plateau
+and tetrahedral/structure-factor evolution are model-internal comparisons
+against the initial crystal, not against a reference MD trajectory.
+
+| quantity | official snapshots | original B (15 ns) | independent B (1 ns) |
+|---|---:|---:|---:|
+| Si–O nearest (Å) | 1.56 | 1.56 | 1.56 |
+| O–O nearest (Å) | 2.52 | 2.52 | 2.52 |
+| Si–Si nearest (Å) | 3.01 | 3.01 | 3.01 |
+| RDF Si–O RMSE | 0 | 0.06–0.07 | 0.29–0.44 |
+| tetrahedral rotation | 0 | 7–13° | 9–15° |
+| structure factor S_Si | 0.276 | 0.264–0.273 | 0.264–0.270 |
+| internal MSD at 1 ns (Å²) | 0 | 0.056–0.121 | 0.051–0.207 |
+
+No new classical MD was run: the official snapshot ensemble is the reference,
+and the exact interatomic potential used to generate it is not distributed
+with the release. The published TrajCast endpoint is quoted as the external
+accuracy reference; no external baseline rollout is added.
+
+## 6. Endpoint vs long-time synthesis
+
+The frozen v1, A, B and C endpoint results are tabulated below. D0/D1 are
+endpoint-improved Water failures at 20k.
+
+| model | Water TEST pos/vel | Quartz TEST pos/vel | Water long-time | Quartz long-time |
+|---|---|---|---|---|
+| v1 | 4.5063e-4 / 1.6022e-4 | 2.1224e-3 / 1.4021e-4 | under-diffusion | stable |
+| A | 4.4472e-4 / 1.5799e-4 | 2.0755e-3 / 1.3675e-4 | degraded | stable (corrected) |
+| B | 4.2592e-4 / 1.5147e-4 | 2.0165e-3 / 1.3032e-4 | stable 7/8 | stable (corrected) |
+| C | 4.2303e-4 / 1.5044e-4 | 2.0268e-3 / 1.3111e-4 | fails (~250 ps) | stable (corrected) |
+| D0 | 4.1865e-4 / 1.4733e-4 | — | fails 0.5 ns | — |
+| D1 | 4.1286e-4 / 1.4772e-4 | — | fails 0.5 ns | — |
+
+Key statements:
+
+- Endpoint accuracy and long-time fidelity are not monotone. A improves the
+  endpoint but degrades Water transport; D1 improves the endpoint further but
+  fails the physical screen. C has the best Water endpoint but a runaway COM
+  momentum at ~250 ps.
+- B is the only Water model with both a replicated endpoint gain and a
+  transport/kinetic partition close to the source MD over 2.5 ns.
+- Quartz B's endpoint gain replicates on the independent base seed
+  (`2.0081e-3 / 1.3038e-4` vs A `2.0716e-3 / 1.3724e-4`).
+- **Quartz stability correction:** under the corrected audit
+  (`QUARTZ_ANALYSIS_CORRECTION_V2.md`) all original and independent A/B/C
+  1 ns screens are structurally stable (8/8 each). The Round-3/4 claim that
+  A collapses and B/C uniquely stabilize Quartz is retracted as an analysis
+  artifact. The remaining B evidence on Quartz is endpoint accuracy and RDF,
+  not a stability separation.
+- Independent-seed Quartz B/C reproduce the endpoint but develop a COM
+  momentum drift (~4e-3 Å/fs at 1 ns) absent in the original B/C
+  (<1e-6 Å/fs). Internal structure remains intact after COM subtraction; the
+  drift is a real momentum-conservation difference and is reported as a
+  reproducibility limitation.
+- Independent-seed Quartz B/C also do **not** reproduce the original 1 ns
+  Si–O RDF: RMSE rises from `0.048–0.138` (original B) to `0.282–0.435`
+  (independent B), with C similar. The endpoint ordering reproduces, the
+  long-time RDF does not. This limits any claim that B's endpoint gain
+  transfers to long-time structure.
+
+## 7. Ablations
+
+- **A (off) vs B (future):** B improves Water endpoint by 4.2%/4.1% and
+  Quartz by 2.8%/4.7% on the original seed; independent Quartz reproduces
+  3.1%/5.0%. A is not a stable long-time Water propagator.
+- **C (current) vs B (future):** C is competitive on endpoint (Water 0.7%
+  better, Quartz 0.5% worse) and on corrected 1 ns structure, but fails Water
+  long-time via total linear momentum. The Quartz long-time C “collapse” is
+  retracted under the corrected audit (C VAL300 is stable 15 ns); C is not
+  rejected on Quartz stability grounds.
+- **D0/D1:** endpoint-only 20k and relative-motion 20k both fail the 0.5 ns
+  Water screen; local relative-motion gains do not translate into long-time
+  stability at this budget.
+- **Current-Only control:** parameter-matched current-state-only model is
+  worse than Full/B on RDF and diffusion, supporting a role for
+  predicted-future conditioning, but that control predates the frozen B.
+
+## 8. Failures, retractions and limitations
+
+1. **Water VAL600 seed43 event.** First sustained O–H topology anomaly at
+   frame 360,696 = 1803.48 ps; H64 transfers O63→O141; H181 follows at
+   1804.275 ps. After onset, up to 15 H have a non-original nearest O
+   (abnormal molecule fraction 0.0625) and 1,876 consolidated transfers
+   follow. One of eight formal traces (1/8; 20 ns total exposure) shows this
+   rare event. The other seven traces are clean for 2.5 ns.
+2. **Stale rollout labels.** `displacements/update_velocities` in rollout
+   extxyz are initial-frame constants, not next-step labels. The earlier
+   0.162 Å normal local error is retracted; consecutive-frame errors are
+   `5e-7 Å` and `2.4e-8 Å/fs`. Formal cache labels are genuine.
+3. **Quartz analysis bugs.** The old reciprocal-vector and tetrahedral-vector
+   construction produced drift-correlated structure factors and spurious
+   90–115° rotations. Corrected metrics and retractions are in
+   `QUARTZ_ANALYSIS_CORRECTION_V2.md`. All Quartz stability claims in this
+   document use the corrected audit.
+4. **COM drift.** Original Quartz A and all independent Quartz models develop
+   a total linear momentum drift; raw absolute-position MSD is not a valid
+   structural metric for them. COM-subtracted internal MSD is stable.
+5. **Independent-seed long-time RDF.** Independent B/C reproduce the endpoint
+   but over-structure the Si–O first peak on 1 ns screens (`0.28–0.44` RMSE vs
+   `0.05–0.14` original B). The endpoint gain does not automatically transfer
+   to long-time structure; this is the main Quartz reproducibility caveat.
+6. **Reference MD.** The official release contains independent snapshots, not
+   a contiguous trajectory; VDOS/diffusion comparisons rely on published
+   source curves. No new classical MD was run, and the generating potential
+   is not documented in the release.
+7. **Statistical power.** Water has 8 traces × 2.5 ns and one event; the
+   failure-rate estimate is correspondingly uncertain. Quartz has 8 states
+   per model at 1 ns and 2–4 states at 15 ns.
+8. **Independent seed scope.** One independent Quartz training seed is a
+   reproducibility check, not a seed ensemble. The COM-drift difference
+   between original and independent B/C is not yet attributed to seed,
+   checkpoint selection or optimizer trajectory.
+
+## 9. Artifacts and reproduction
+
+- Code: `code/run_dsrt_rollout.py`, `code/analyze_rollout_v2.py`,
+  `code/detect_water_events.py`, `code/analyze_water_topology.py`,
+  `code/analyze_local_transition_corrected.py`,
+  `code/analyze_quartz_stability_v2.py`, `code/build_water_formal_matrix.py`,
+  `code/build_quartz_stability_table.py`.
+- Protocols: `results/*/trajectory.protocol.json`; Water state/RNG sidecars
+  `state_300k.json`, `rng_300k.pt`.
+- Matrices: `WATER_FORMAL_MATRIX.md`, `WATER_FORMAL_MATRIX.json`,
+  `WATER_VDOS_SUMMARY.md`, `QUARTZ_STABILITY_V2.md`,
+  `QUARTZ_STABILITY_V2.json`, `QUARTZ_SCREEN_SUMMARY.md`.
+- Corrections: `WATER_LOCAL_TRANSITION_V2.md`,
+  `QUARTZ_ANALYSIS_CORRECTION_V2.md`, `PROTOCOL_AUDIT_V2.md`.
+- Raw trajectories and checkpoints are large artifacts listed in
+  `LARGE_ARTIFACTS.json` and are not copied into Git.

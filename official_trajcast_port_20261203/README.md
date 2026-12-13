@@ -23,6 +23,14 @@ Contents:
   correctness audit and Quartz A/B/C ablation.
 - `ROUND4_REPORT.md` — relative-motion loss, D0/D1 training and screening,
   Quartz B new 15 ns extension and protocol corrections.
+- `ROUND5_REPORT.md` — frozen-B Water 8-trace matrix, independent Quartz
+  seed reproduction, corrected Quartz stability audit and Round-5 decision.
+- `FORMAL_EXPERIMENTS.md` — formal vs development registry, independent
+  seeds/states, Reference MD, ablations, failures and limitations.
+- `WATER_FORMAL_MATRIX.md`, `WATER_VDOS_SUMMARY.md`,
+  `QUARTZ_STABILITY_V2.md` — generated Round-5 tables.
+- `QUARTZ_ANALYSIS_CORRECTION_V2.md` — reciprocal-vector / MIC-rotation
+  correction and retraction of the old Quartz stability separation.
 - `RELATIVE_MOTION_LOSS_V2.md`, `WATER_D0_D1_RESULTS_V2.md`,
   `WATER_LOCAL_TRANSITION_V2.md`, `PROTOCOL_AUDIT_V2.md` — Round-4
   supporting reports.

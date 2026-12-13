@@ -75,6 +75,10 @@ def main():
                         help="save CPU/CUDA RNG state after this step (0 disables)")
     parser.add_argument("--rng-output", type=Path, default=None,
                         help="output path for the saved RNG state")
+    parser.add_argument("--save-state-at-step", type=int, default=0,
+                        help="write one complete extxyz state after this step")
+    parser.add_argument("--state-output", type=Path, default=None,
+                        help="output path for the saved simulation state")
     parser.add_argument("--load-rng", type=Path, default=None,
                         help="restore CPU/CUDA RNG state before the rollout")
     args = parser.parse_args()
@@ -205,12 +209,14 @@ def main():
             torch.cuda.set_rng_state_all(rng["cuda"])
         print(json.dumps({"event": "rng_loaded", "path": str(args.load_rng)}), flush=True)
 
-    if args.save_rng_at_step > 0:
-        if args.rng_output is None:
+    if args.save_rng_at_step > 0 or args.save_state_at_step > 0:
+        if args.save_rng_at_step > 0 and args.rng_output is None:
             raise ValueError("--save-rng-at-step requires --rng-output")
+        if args.save_state_at_step > 0 and args.state_output is None:
+            raise ValueError("--save-state-at-step requires --state-output")
         previous = forecaster._make_timestep
 
-        def timestep_with_rng(frame, step):
+        def timestep_with_state(frame, step):
             out = previous(frame, step)
             if step == args.save_rng_at_step:
                 state = {"cpu": torch.get_rng_state()}
@@ -220,9 +226,27 @@ def main():
                 torch.save(state, args.rng_output)
                 print(json.dumps({"event": "rng_saved", "step": step,
                                   "path": str(args.rng_output)}), flush=True)
+            if step == args.save_state_at_step:
+                atoms = out.ASEAtomsObject
+                atoms.set_velocities(out.velocities.detach().cpu().numpy())
+                atoms.arrays.pop("momenta", None)
+                atoms.info.pop("step", None)
+                atoms.info.pop("time_ps", None)
+                args.state_output.parent.mkdir(parents=True, exist_ok=True)
+                ase.io.write(str(args.state_output), atoms, format="extxyz")
+                sidecar = {"step": int(step),
+                           "time_ps": float(step * args.timestep / 1000.0),
+                           "state": str(args.state_output),
+                           "rng": (str(args.rng_output) if args.rng_output else None),
+                           "tdamp_fs": args.tdamp,
+                           "timestep_fs": args.timestep,
+                           "seed": args.seed}
+                args.state_output.with_suffix(".json").write_text(
+                    json.dumps(sidecar, indent=2) + "\n")
+                print(json.dumps({"event": "state_saved", **sidecar}), flush=True)
             return out
 
-        forecaster._make_timestep = timestep_with_rng
+        forecaster._make_timestep = timestep_with_state
 
     try:
         forecaster.generate_trajectory()

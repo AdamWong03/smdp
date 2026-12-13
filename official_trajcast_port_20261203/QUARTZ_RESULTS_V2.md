@@ -1,3 +1,13 @@
+> **Round-5 correction (2026-12-13):** the Quartz rotation and
+> structure-factor numbers in this document were produced by an
+> analysis with a non-reciprocal reciprocal-vector construction and
+> raw (non-MIC) tetrahedral vectors. They are superseded by
+> `QUARTZ_ANALYSIS_CORRECTION_V2.md` and `QUARTZ_STABILITY_V2.md`.
+> The endpoint and RDF results are unaffected. Under the corrected
+> audit, all original A/B/C and independent A/B/C 1 ns screens are
+> structurally stable (8/8 each); the earlier A/B/C stability
+> separation is retracted.
+
 # QUARTZ_RESULTS_V2
 
 ## Frozen v1 reference

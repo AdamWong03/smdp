@@ -1,0 +1,1617 @@
+{
+  "summary": {
+    "b_total_exposure_ps": 19998.65,
+    "b_n_traces": 8,
+    "b_traces_with_event": 1,
+    "b_first_event_times_ps": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      1803.5,
+      null,
+      null
+    ],
+    "b_event_rate_per_ns": 0.05000337522782788,
+    "v1_n_traces": 4,
+    "v1_traces_with_event": 0,
+    "v1_first_event_times_ps": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "traces": [
+    {
+      "label": "B_val0_s42",
+      "model": "B",
+      "val": 0,
+      "seed": 42,
+      "directory": "results/dsrt_c_v2_water_B/nvt_2p5ns_val0",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": false,
+        "topology": false
+      },
+      "duration_ps": 2498.65,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1790033016267085,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 299.1706313643352,
+        "std": 17.894181590671757
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.5491168902483,
+        "production_std": 17.752181514295057,
+        "production_min": 225.81459403144584,
+        "production_max": 387.73545379173936
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.466652981029374,
+        "rotation_eV": 2.4531023129777205,
+        "internal_eV": 2.460370870298567,
+        "total_KE_eV": 7.380126164305661
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0340634484785192,
+          "std": 0.026551172305344067
+        },
+        "angle_deg": {
+          "mean": 109.13412716326533,
+          "std": 4.516058359203022
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.013410300081055785,
+        "O-H": 0.00797823864344066,
+        "H-H": 0.008957837535965787
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 1.0,
+          "stop_ps": 10.0,
+          "n": 1801,
+          "slope_A2_per_ps": 1.1539815835816043,
+          "D_A2_per_ps": 0.1923302639302674,
+          "intercept_A2": 0.6258645810418941,
+          "r2": 0.9999782322396156
+        },
+        {
+          "start_ps": 2.0,
+          "stop_ps": 8.0,
+          "n": 1201,
+          "slope_A2_per_ps": 1.1532517854808866,
+          "D_A2_per_ps": 0.1922086309134811,
+          "intercept_A2": 0.6375210433859745,
+          "r2": 0.9999913812748803
+        },
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.146772218566532,
+          "D_A2_per_ps": 0.191128703094422,
+          "intercept_A2": -1.3183971329540634,
+          "r2": 0.9998815760156645
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 1000.0,
+          "n": 180001,
+          "slope_A2_per_ps": 1.092286153707079,
+          "D_A2_per_ps": 0.18204769228451315,
+          "intercept_A2": 17.074704299610087,
+          "r2": 0.9990516936408
+        },
+        {
+          "start_ps": 500.0,
+          "stop_ps": 2000.0,
+          "n": 300001,
+          "slope_A2_per_ps": 1.0889137690709365,
+          "D_A2_per_ps": 0.18148562817848943,
+          "intercept_A2": 8.086564849932234,
+          "r2": 0.9972554619636009
+        },
+        {
+          "start_ps": 1000.0,
+          "stop_ps": 2250.0,
+          "n": 250001,
+          "slope_A2_per_ps": 1.1879963687023976,
+          "D_A2_per_ps": 0.19799939478373293,
+          "intercept_A2": -142.41344804095252,
+          "r2": 0.997401265031803
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.18828078200022802,
+        "D_std_A2_per_ps": 0.036798035447761814
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.18827302102772037,
+        "D_std_A2_per_ps": 0.036871318917533376
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9905179680255354
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9939932322391813
+      }
+    },
+    {
+      "label": "B_val0_s43",
+      "model": "B",
+      "val": 0,
+      "seed": 43,
+      "directory": "results/water_B_formal/val0_seed43",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1708482125502853,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 298.7062241834894,
+        "std": 17.749434255834032
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.359477342316,
+        "production_std": 17.774997885074757,
+        "production_min": 225.50203630067617,
+        "production_max": 393.2582260316499
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.4679846889796075,
+        "rotation_eV": 2.4496801910413026,
+        "internal_eV": 2.45414566567848,
+        "total_KE_eV": 7.37181054569939
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0340610151539862,
+          "std": 0.026555566253977717
+        },
+        "angle_deg": {
+          "mean": 109.13150246362939,
+          "std": 4.515707245642803
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.0136102612030065,
+        "O-H": 0.007746126544212124,
+        "H-H": 0.008944628498183688
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.1558878968951387,
+          "D_A2_per_ps": 0.19264798281585646,
+          "intercept_A2": -1.4211960269053934,
+          "r2": 0.9998969980623517
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 1.1551656786836813,
+          "D_A2_per_ps": 0.19252761311394687,
+          "intercept_A2": -1.20398347634995,
+          "r2": 0.9998404775520792
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 1.2101510976082956,
+          "D_A2_per_ps": 0.20169184960138262,
+          "intercept_A2": -47.28373052074914,
+          "r2": 0.99904426268726
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.18628779579473023,
+        "D_std_A2_per_ps": 0.018931166689725464
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.18627910005200055,
+        "D_std_A2_per_ps": 0.01890526741168577
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9875553157332223,
+        "std": 0.00209616841564576,
+        "min": 0.9820709741542529,
+        "max": 0.9916027576981311
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.990448701447841,
+        "std": 0.0016176630644036463,
+        "min": 0.9873337239395475,
+        "max": 0.9927233294032325
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.9861897477737092,
+        "std": 0.0037817976368540672,
+        "min": 0.976284350150262,
+        "max": 0.9911825767496293
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9862861304985913,
+        "std": 0.0033568211315001743,
+        "min": 0.9806068473479581,
+        "max": 0.992296588233455
+      },
+      "vacf_integral_fs": {
+        "mean": 1.3409522536247571,
+        "std": 0.08849179544358779,
+        "min": 1.192011908530054,
+        "max": 1.5039874445577324
+      }
+    },
+    {
+      "label": "B_val300_s42",
+      "model": "B",
+      "val": 300,
+      "seed": 42,
+      "directory": "results/water_B_formal/val300_seed42",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": false,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.170726097613435,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 299.1477709902065,
+        "std": 17.712714747860243
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.54902665653,
+        "production_std": 17.786498038260323,
+        "production_min": 226.87316824009932,
+        "production_max": 392.68751012553827
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.4633151057434244,
+        "rotation_eV": 2.451766159151047,
+        "internal_eV": 2.464231620884892,
+        "total_KE_eV": 7.379312885779362
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0340604090273888,
+          "std": 0.02658800136017713
+        },
+        "angle_deg": {
+          "mean": 109.13665982114561,
+          "std": 4.517478617952099
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.01370437198809391,
+        "O-H": 0.007967847939769618,
+        "H-H": 0.008589550053043628
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.081295597543412,
+          "D_A2_per_ps": 0.180215932923902,
+          "intercept_A2": 1.0440442096216507,
+          "r2": 0.999986779422711
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 1.0810400701271046,
+          "D_A2_per_ps": 0.1801733450211841,
+          "intercept_A2": 1.1205524421038588,
+          "r2": 0.9999794811850774
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 1.0720983938016202,
+          "D_A2_per_ps": 0.17868306563360337,
+          "intercept_A2": -4.159389643885301,
+          "r2": 0.9994299364206568
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.1760310381965693,
+        "D_std_A2_per_ps": 0.029647272210458427
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.17606833340388015,
+        "D_std_A2_per_ps": 0.029614528201422075
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9905734433253813
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9940548819702115
+      }
+    },
+    {
+      "label": "B_val300_s43",
+      "model": "B",
+      "val": 300,
+      "seed": 43,
+      "directory": "results/water_B_formal/val300_seed43",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1943149411121585,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 298.47192840902005,
+        "std": 17.90453722323851
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.363701951646,
+        "production_std": 17.76195058705705,
+        "production_min": 218.8635838742348,
+        "production_max": 387.6317874382859
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.434148076622983,
+        "rotation_eV": 2.4459967949312245,
+        "internal_eV": 2.4500360166268806,
+        "total_KE_eV": 7.330180888181089
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0340418086463876,
+          "std": 0.02656035514589528
+        },
+        "angle_deg": {
+          "mean": 109.13042432904348,
+          "std": 4.51952222339725
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.013009370640592032,
+        "O-H": 0.007617345706542992,
+        "H-H": 0.009326968396207601
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.1001288868525867,
+          "D_A2_per_ps": 0.18335481447543112,
+          "intercept_A2": 3.753490628684236,
+          "r2": 0.9999214196667229
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 1.0977480358221798,
+          "D_A2_per_ps": 0.1829580059703633,
+          "intercept_A2": 4.447047963057887,
+          "r2": 0.9998882737374255
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 0.977809904970953,
+          "D_A2_per_ps": 0.16296831749515883,
+          "intercept_A2": 72.36215075162983,
+          "r2": 0.9986474903239236
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.18634953194733384,
+        "D_std_A2_per_ps": 0.020684689891277922
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.18634386280657048,
+        "D_std_A2_per_ps": 0.020672527982000564
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9877080964392686,
+        "std": 0.0027285165776703268,
+        "min": 0.9808618203997427,
+        "max": 0.9921093616276846
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9912517110050892,
+        "std": 0.0013119945252646657,
+        "min": 0.986279236573559,
+        "max": 0.9929479099632408
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.985113001877953,
+        "std": 0.004275496454383249,
+        "min": 0.9742542313057362,
+        "max": 0.9905625211794086
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9861692179478346,
+        "std": 0.0031306145638190733,
+        "min": 0.9778452180058188,
+        "max": 0.9904527129372747
+      },
+      "vacf_integral_fs": {
+        "mean": 1.3291164438780514,
+        "std": 0.08044634195804058,
+        "min": 1.1054989680410348,
+        "max": 1.4466191078463078
+      }
+    },
+    {
+      "label": "B_val600_s42",
+      "model": "B",
+      "val": 600,
+      "seed": 42,
+      "directory": "results/water_B_formal/val600_seed42",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1901781741582755,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 299.3257921798339,
+        "std": 18.160910222190076
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.54962847889163,
+        "production_std": 17.740204385527186,
+        "production_min": 225.83549375930141,
+        "production_max": 386.63838789081376
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.4669597260439002,
+        "rotation_eV": 2.4572823336156757,
+        "internal_eV": 2.454287772141855,
+        "total_KE_eV": 7.378529831801431
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.034055805893906,
+          "std": 0.026542245690211203
+        },
+        "angle_deg": {
+          "mean": 109.13725796140854,
+          "std": 4.50986746086103
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.013419958218982151,
+        "O-H": 0.007548115600869104,
+        "H-H": 0.008637258579220469
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.233112831668556,
+          "D_A2_per_ps": 0.20551880527809266,
+          "intercept_A2": -2.631256328104087,
+          "r2": 0.9999792870830482
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 1.2335690035252376,
+          "D_A2_per_ps": 0.20559483392087294,
+          "intercept_A2": -2.761885101258733,
+          "r2": 0.99996842146364
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 1.337929864118149,
+          "D_A2_per_ps": 0.22298831068635816,
+          "intercept_A2": -72.04781359789148,
+          "r2": 0.9988734049136406
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.20325911051020448,
+        "D_std_A2_per_ps": 0.024980882033075132
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.2031719361154626,
+        "D_std_A2_per_ps": 0.024989758742561076
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.98781410363309,
+        "std": 0.0019342153034239997,
+        "min": 0.9833602711885322,
+        "max": 0.99178621145615
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9904326441380785,
+        "std": 0.0016736448485649836,
+        "min": 0.9866137799130231,
+        "max": 0.9928148809567382
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.9860620763255769,
+        "std": 0.004156456119857994,
+        "min": 0.9763046070621987,
+        "max": 0.9919283282703192
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9861682111991481,
+        "std": 0.0034789261578440293,
+        "min": 0.977930351372854,
+        "max": 0.9923266789787646
+      },
+      "vacf_integral_fs": {
+        "mean": 1.3558895467121148,
+        "std": 0.09944004658009198,
+        "min": 1.172785428682541,
+        "max": 1.5714056570818573
+      }
+    },
+    {
+      "label": "B_val600_s43",
+      "model": "B",
+      "val": 600,
+      "seed": 43,
+      "directory": "results/dsrt_c_v2_water_B/nvt_2p5ns_val600",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": false,
+        "topology": true
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": 1803.5,
+      "max_assigned_OH_A": 10.508382892868187,
+      "final_exchange_count": 15,
+      "event_temperature_K": {
+        "mean": 301.1963705314914,
+        "std": 19.454479472886238
+      },
+      "refined_first_exchange": {
+        "frame": 360696,
+        "time_ps": 1803.48,
+        "H": [
+          64
+        ],
+        "max_assigned_OH_A": 1.5045104182850786,
+        "abnormal_fraction": 0.0
+      },
+      "max_abnormal_molecule_fraction": 0.0625,
+      "max_broken_bonds": 15,
+      "n_transfer_events": 1876,
+      "transfer_events_head": [
+        {
+          "time_ps": 1803.5,
+          "H": 64,
+          "from_O": 63,
+          "to_O": 141
+        },
+        {
+          "time_ps": 1804.5,
+          "H": 181,
+          "from_O": 180,
+          "to_O": 63
+        },
+        {
+          "time_ps": 1807.0,
+          "H": 139,
+          "from_O": 138,
+          "to_O": 75
+        },
+        {
+          "time_ps": 1807.5,
+          "H": 77,
+          "from_O": 75,
+          "to_O": 30
+        },
+        {
+          "time_ps": 1807.5,
+          "H": 182,
+          "from_O": 180,
+          "to_O": 90
+        },
+        {
+          "time_ps": 1808.0,
+          "H": 91,
+          "from_O": 180,
+          "to_O": 90
+        },
+        {
+          "time_ps": 1808.0,
+          "H": 50,
+          "from_O": 48,
+          "to_O": 75
+        },
+        {
+          "time_ps": 1808.5,
+          "H": 92,
+          "from_O": 180,
+          "to_O": 90
+        },
+        {
+          "time_ps": 1809.0,
+          "H": 137,
+          "from_O": 135,
+          "to_O": 54
+        },
+        {
+          "time_ps": 1810.0,
+          "H": 91,
+          "from_O": 90,
+          "to_O": 180
+        },
+        {
+          "time_ps": 1810.5,
+          "H": 49,
+          "from_O": 48,
+          "to_O": 135
+        },
+        {
+          "time_ps": 1811.0,
+          "H": 134,
+          "from_O": 132,
+          "to_O": 3
+        },
+        {
+          "time_ps": 1811.5,
+          "H": 92,
+          "from_O": 180,
+          "to_O": 90
+        },
+        {
+          "time_ps": 1812.0,
+          "H": 182,
+          "from_O": 180,
+          "to_O": 90
+        },
+        {
+          "time_ps": 1813.5,
+          "H": 55,
+          "from_O": 54,
+          "to_O": 138
+        },
+        {
+          "time_ps": 1815.0,
+          "H": 91,
+          "from_O": 180,
+          "to_O": 90
+        },
+        {
+          "time_ps": 1815.0,
+          "H": 46,
+          "from_O": 48,
+          "to_O": 45
+        },
+        {
+          "time_ps": 1816.5,
+          "H": 143,
+          "from_O": 48,
+          "to_O": 45
+        },
+        {
+          "time_ps": 1816.5,
+          "H": 46,
+          "from_O": 45,
+          "to_O": 48
+        },
+        {
+          "time_ps": 1817.0,
+          "H": 182,
+          "from_O": 90,
+          "to_O": 180
+        }
+      ],
+      "temperature_K": {
+        "production_mean": 302.8545419470735,
+        "production_std": 19.68758814969995,
+        "production_min": 227.8698620923368,
+        "production_max": 607.5132208012766
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.486563800328969,
+        "rotation_eV": 2.362363835346004,
+        "internal_eV": 2.5816591146696686,
+        "total_KE_eV": 7.430586750344642
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.1616665835051436,
+          "std": 0.8285226651457192
+        },
+        "angle_deg": {
+          "mean": 107.93818042768355,
+          "std": 10.614942550241759
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.04490376327876189,
+        "O-H": 0.019753008565361295,
+        "H-H": 0.04080433182747135
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 1.0,
+          "stop_ps": 10.0,
+          "n": 1801,
+          "slope_A2_per_ps": 1.948587245667144,
+          "D_A2_per_ps": 0.324764540944524,
+          "intercept_A2": 0.32501312173094593,
+          "r2": 0.9999985104509447
+        },
+        {
+          "start_ps": 2.0,
+          "stop_ps": 8.0,
+          "n": 1201,
+          "slope_A2_per_ps": 1.9512388303408663,
+          "D_A2_per_ps": 0.3252064717234777,
+          "intercept_A2": 0.3105610243639826,
+          "r2": 0.9999990235135492
+        },
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.626498106725047,
+          "D_A2_per_ps": 0.2710830177875078,
+          "intercept_A2": 39.659879910248875,
+          "r2": 0.9973732241069602
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 1000.0,
+          "n": 180001,
+          "slope_A2_per_ps": 1.3732506819137342,
+          "D_A2_per_ps": 0.22887511365228905,
+          "intercept_A2": 112.82423150520835,
+          "r2": 0.99770630604386
+        },
+        {
+          "start_ps": 500.0,
+          "stop_ps": 2000.0,
+          "n": 300001,
+          "slope_A2_per_ps": 1.682615413181326,
+          "D_A2_per_ps": 0.2804359021968877,
+          "intercept_A2": -147.82173317722294,
+          "r2": 0.9932021044965681
+        },
+        {
+          "start_ps": 1000.0,
+          "stop_ps": 2250.0,
+          "n": 250001,
+          "slope_A2_per_ps": 1.8177067437604972,
+          "D_A2_per_ps": 0.3029511239600829,
+          "intercept_A2": -370.80910477158557,
+          "r2": 0.9985398391067787
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.3180621707422442,
+        "D_std_A2_per_ps": 0.21341356151842558
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.318051901058115,
+        "D_std_A2_per_ps": 0.2135529491542951
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9683813463128672
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9750529216120164
+      }
+    },
+    {
+      "label": "B_val900_s42",
+      "model": "B",
+      "val": 900,
+      "seed": 42,
+      "directory": "results/water_B_formal/val900_seed42",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1859345160474029,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 299.05525001349065,
+        "std": 17.831932817114826
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.5364074436391,
+        "production_std": 17.77538309755668,
+        "production_min": 221.10523980102704,
+        "production_max": 385.52382318948804
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.4679407304926526,
+        "rotation_eV": 2.4527459726508183,
+        "internal_eV": 2.456002397721339,
+        "total_KE_eV": 7.37668910086481
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0340621362411329,
+          "std": 0.026550863043078462
+        },
+        "angle_deg": {
+          "mean": 109.13875185142659,
+          "std": 4.514552041756691
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.014118583020421911,
+        "O-H": 0.008341825939109348,
+        "H-H": 0.00851987411326453
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.1063603016614656,
+          "D_A2_per_ps": 0.18439338361024427,
+          "intercept_A2": 3.556533031165478,
+          "r2": 0.9999392974754066
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 1.1014860892715908,
+          "D_A2_per_ps": 0.18358101487859846,
+          "intercept_A2": 4.980765054293446,
+          "r2": 0.9999559787240926
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 1.0751534143589725,
+          "D_A2_per_ps": 0.17919223572649542,
+          "intercept_A2": 23.385664733781788,
+          "r2": 0.999841311270654
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.18980047282077397,
+        "D_std_A2_per_ps": 0.029266223871678272
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.1897715544462646,
+        "D_std_A2_per_ps": 0.029185044264962053
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.988065287542561,
+        "std": 0.001832912856561689,
+        "min": 0.9835965171045216,
+        "max": 0.9906883504148202
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9906256593778245,
+        "std": 0.001841698701473915,
+        "min": 0.9848028254005179,
+        "max": 0.993624914398771
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.9862827681466699,
+        "std": 0.003611762197426695,
+        "min": 0.9795177734161229,
+        "max": 0.9914159404521035
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9860707226068491,
+        "std": 0.0034673974499004937,
+        "min": 0.980088348628475,
+        "max": 0.9924970002054734
+      },
+      "vacf_integral_fs": {
+        "mean": 1.3221596958413293,
+        "std": 0.08449311587397564,
+        "min": 1.1559207120304484,
+        "max": 1.5114602965205035
+      }
+    },
+    {
+      "label": "B_val900_s43",
+      "model": "B",
+      "val": 900,
+      "seed": 43,
+      "directory": "results/water_B_formal/val900_seed43",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1669826035230368,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 298.89884449554023,
+        "std": 17.645767008969155
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.35593442202634,
+        "production_std": 17.751743541667306,
+        "production_min": 225.40165045604684,
+        "production_max": 388.6441329815858
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.4425623450272163,
+        "rotation_eV": 2.4479895169855297,
+        "internal_eV": 2.449856336112787,
+        "total_KE_eV": 7.340408198125534
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0339973396555808,
+          "std": 0.026512598207398357
+        },
+        "angle_deg": {
+          "mean": 109.14780472227702,
+          "std": 4.5114326751591936
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.013981491235787073,
+        "O-H": 0.008451713304744387,
+        "H-H": 0.009127634656201075
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.1553996913416325,
+          "D_A2_per_ps": 0.1925666152236054,
+          "intercept_A2": -2.214896035807457,
+          "r2": 0.9998919723524659
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 1.1606569670580325,
+          "D_A2_per_ps": 0.1934428278430054,
+          "intercept_A2": -3.7498400978460587,
+          "r2": 0.9998862045754405
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 1.2695404983646217,
+          "D_A2_per_ps": 0.2115900830607703,
+          "intercept_A2": -46.909234820853506,
+          "r2": 0.9996089889852617
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.1884767369441905,
+        "D_std_A2_per_ps": 0.03252627100048407
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.18843624153099983,
+        "D_std_A2_per_ps": 0.032502187156082774
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9868223791669912,
+        "std": 0.0031231998164530936,
+        "min": 0.9788186033351434,
+        "max": 0.9911254067857954
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9904537791115161,
+        "std": 0.0018800021773618541,
+        "min": 0.9844563666547146,
+        "max": 0.9927121350351104
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.9855395065003071,
+        "std": 0.004597643507112298,
+        "min": 0.9751803932658188,
+        "max": 0.9911815153356431
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.985778325867923,
+        "std": 0.0038405520864853195,
+        "min": 0.9785777122478223,
+        "max": 0.9925218331170884
+      },
+      "vacf_integral_fs": {
+        "mean": 1.3437102118509452,
+        "std": 0.1304512847865884,
+        "min": 1.068973045382682,
+        "max": 1.64577334294135
+      }
+    },
+    {
+      "label": "v1_val0_s42",
+      "model": "v1",
+      "val": 0,
+      "seed": 42,
+      "directory": "results/long_6A_mass_val0_2p5ns",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.2167334178662674,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 299.03016710986867,
+        "std": 17.844227276975378
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.46057894271064,
+        "production_std": 17.842849936970996,
+        "production_min": 229.35698812764403,
+        "production_max": 389.6750434972123
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.3291726982208947,
+        "rotation_eV": 2.373803035568241,
+        "internal_eV": 2.652873866284842,
+        "total_KE_eV": 7.355849600073978
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0347863930952876,
+          "std": 0.027921100425206666
+        },
+        "angle_deg": {
+          "mean": 109.10223715660156,
+          "std": 4.574242157403293
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.03695286696569581,
+        "O-H": 0.021883689323342087,
+        "H-H": 0.022084458716490445
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 0.8184122641341406,
+          "D_A2_per_ps": 0.13640204402235676,
+          "intercept_A2": -0.9034461516581388,
+          "r2": 0.9999940367456158
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 0.8180122636292836,
+          "D_A2_per_ps": 0.13633537727154726,
+          "intercept_A2": -0.7856312862671835,
+          "r2": 0.9999915638953797
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 0.8972291629489035,
+          "D_A2_per_ps": 0.14953819382481726,
+          "intercept_A2": -44.627468514669935,
+          "r2": 0.9992488262876777
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.13619212040120235,
+        "D_std_A2_per_ps": 0.0235916408005098
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.13618951165567358,
+        "D_std_A2_per_ps": 0.023495120127149938
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9636974013952195,
+        "std": 0.005263899274691611,
+        "min": 0.948680913457811,
+        "max": 0.9720316971829226
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9787449683925793,
+        "std": 0.0037948555355546833,
+        "min": 0.9689114578485704,
+        "max": 0.9861825426430907
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.956271107145993,
+        "std": 0.005409426286334722,
+        "min": 0.94046484249808,
+        "max": 0.9646279719937491
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9700771647347337,
+        "std": 0.004206612262950487,
+        "min": 0.9595311202090063,
+        "max": 0.9787290198938271
+      },
+      "vacf_integral_fs": {
+        "mean": 0.9577011707439295,
+        "std": 0.08185890139232406,
+        "min": 0.7692775523428341,
+        "max": 1.152423136572854
+      }
+    },
+    {
+      "label": "v1_val300_s42",
+      "model": "v1",
+      "val": 300,
+      "seed": 42,
+      "directory": "results/water_v1_formal/val300_seed42",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1826543503029094,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 298.97765769940656,
+        "std": 17.845842288013262
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.39950112292985,
+        "production_std": 17.751560370708255,
+        "production_min": 225.50953994209434,
+        "production_max": 388.3388693757973
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.300206253845227,
+        "rotation_eV": 2.3723006851288932,
+        "internal_eV": 2.6702907156927997,
+        "total_KE_eV": 7.342797654666919
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0347697455557368,
+          "std": 0.02794755567518648
+        },
+        "angle_deg": {
+          "mean": 109.12241565891722,
+          "std": 4.57149522139201
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.03773089506843227,
+        "O-H": 0.022163930046658283,
+        "H-H": 0.02085646738395826
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 0.7824065856187447,
+          "D_A2_per_ps": 0.1304010976031241,
+          "intercept_A2": 1.771279064714797,
+          "r2": 0.9999250868117427
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 0.7793265747873713,
+          "D_A2_per_ps": 0.12988776246456188,
+          "intercept_A2": 2.672057455504449,
+          "r2": 0.9999222943483898
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 0.6912937200572001,
+          "D_A2_per_ps": 0.11521562000953335,
+          "intercept_A2": 50.68113093948754,
+          "r2": 0.997995328149675
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.13345037362916887,
+        "D_std_A2_per_ps": 0.022801903093950117
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.13337461594409142,
+        "D_std_A2_per_ps": 0.022806501670190264
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9621251323724741,
+        "std": 0.004491935064831121,
+        "min": 0.9540543707781022,
+        "max": 0.9737893493438827
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9782958367816027,
+        "std": 0.004561643104362952,
+        "min": 0.9698789563448502,
+        "max": 0.9870985887696452
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.9548098906271812,
+        "std": 0.004838172237850026,
+        "min": 0.9462275625125687,
+        "max": 0.9667690293157557
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9695544891371316,
+        "std": 0.004938782603452584,
+        "min": 0.9605244217519329,
+        "max": 0.9800670463950878
+      },
+      "vacf_integral_fs": {
+        "mean": 0.9455070898076988,
+        "std": 0.07804394482957933,
+        "min": 0.8452097958594674,
+        "max": 1.1467792453514287
+      }
+    },
+    {
+      "label": "v1_val600_s43",
+      "model": "v1",
+      "val": 600,
+      "seed": 43,
+      "directory": "results/long_6A_mass_val600_2p5ns",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1963375344160885,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 298.7239588442297,
+        "std": 17.63477917298927
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.22577764100794,
+        "production_std": 17.72735122473229,
+        "production_min": 221.32898483016572,
+        "production_max": 385.78363471187293
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.308234032429179,
+        "rotation_eV": 2.3738831462585033,
+        "internal_eV": 2.653530299722327,
+        "total_KE_eV": 7.33564747841001
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.034795550586848,
+          "std": 0.02788703794247001
+        },
+        "angle_deg": {
+          "mean": 109.08768109657498,
+          "std": 4.574345866264899
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.03864298186403584,
+        "O-H": 0.022400959344193123,
+        "H-H": 0.021556291295356817
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 0.8194638050194256,
+          "D_A2_per_ps": 0.13657730083657094,
+          "intercept_A2": -0.5983596575844244,
+          "r2": 0.9998863158521871
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 0.8165927824476821,
+          "D_A2_per_ps": 0.13609879707461367,
+          "intercept_A2": 0.24528330745807286,
+          "r2": 0.9998545520706241
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 0.6284215277666096,
+          "D_A2_per_ps": 0.10473692129443495,
+          "intercept_A2": 93.34825432492195,
+          "r2": 0.9946832690636951
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.13195728794639824,
+        "D_std_A2_per_ps": 0.025831815582989207
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.13198957075259807,
+        "D_std_A2_per_ps": 0.02586743107409338
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9627303736788643,
+        "std": 0.006294223446083037,
+        "min": 0.9462295986486049,
+        "max": 0.9738570866459588
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9781314931499541,
+        "std": 0.0046514946287705234,
+        "min": 0.9687652226993004,
+        "max": 0.9878182688237557
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.9551490341876206,
+        "std": 0.006373076985365323,
+        "min": 0.9387858640061661,
+        "max": 0.9662956004138915
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9695291056452444,
+        "std": 0.004908552762322361,
+        "min": 0.9601611338529481,
+        "max": 0.9795069189611559
+      },
+      "vacf_integral_fs": {
+        "mean": 0.9258934869220247,
+        "std": 0.11058871473701849,
+        "min": 0.6989492037873088,
+        "max": 1.170065437896626
+      }
+    },
+    {
+      "label": "v1_val900_s42",
+      "model": "v1",
+      "val": 900,
+      "seed": 42,
+      "directory": "results/water_v1_formal/val900_seed42",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.179951775673402,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 298.8233891508061,
+        "std": 17.69994273000653
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.3195453802479,
+        "production_std": 17.77926211243214,
+        "production_min": 222.1951494180677,
+        "production_max": 390.07564048684355
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.314473189796273,
+        "rotation_eV": 2.382515370516914,
+        "internal_eV": 2.6416680071845886,
+        "total_KE_eV": 7.338656567497774
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0347664815106359,
+          "std": 0.027786607243449134
+        },
+        "angle_deg": {
+          "mean": 109.09259279090551,
+          "std": 4.5663125506923095
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.03651686482100477,
+        "O-H": 0.020974117699846667,
+        "H-H": 0.01940190120327032
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 0.7927836071200106,
+          "D_A2_per_ps": 0.13213060118666844,
+          "intercept_A2": -1.4065740323757456,
+          "r2": 0.9998073810553956
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 0.7983509828118814,
+          "D_A2_per_ps": 0.13305849713531356,
+          "intercept_A2": -3.0325455294805397,
+          "r2": 0.9998310759935999
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 0.8018725666807418,
+          "D_A2_per_ps": 0.13364542778012364,
+          "intercept_A2": -0.12828632770182813,
+          "r2": 0.9997057577328287
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.1315252267949526,
+        "D_std_A2_per_ps": 0.017819589170618773
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.13153687138917922,
+        "D_std_A2_per_ps": 0.017876649355981277
+      },
+      "vdos_overlap_from_analysis": null,
+      "vdos_overlap_H_vs_MD": {
+        "mean": 0.9660180064823839,
+        "std": 0.00544316804790242,
+        "min": 0.9550858798437125,
+        "max": 0.976249660297962
+      },
+      "vdos_overlap_O_vs_MD": {
+        "mean": 0.9799406659599882,
+        "std": 0.0039600052487115366,
+        "min": 0.9698216084098806,
+        "max": 0.9855402672365007
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.9587749234000654,
+        "std": 0.005766844016062624,
+        "min": 0.9472687683020549,
+        "max": 0.9697685714753495
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9713573678799988,
+        "std": 0.0043865151596395565,
+        "min": 0.9604254788551317,
+        "max": 0.978522856566223
+      },
+      "vacf_integral_fs": {
+        "mean": 0.9757090064879751,
+        "std": 0.08292972762836576,
+        "min": 0.7874581973982678,
+        "max": 1.1153145345662328
+      }
+    }
+  ]
+}

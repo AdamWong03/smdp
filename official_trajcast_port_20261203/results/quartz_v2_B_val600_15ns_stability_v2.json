@@ -1,0 +1,76 @@
+{
+  "trajectory": "results/quartz_v2_B_val600_15ns/trajectory.extxyz",
+  "n_frames": 50001,
+  "stride": 10,
+  "duration_ps": 15000.0,
+  "equilibration_ps": 100.2,
+  "temperature_K": {
+    "mean": 301.007784412048,
+    "std": 19.335707307599456
+  },
+  "internal_msd": {
+    "fit_ps": [
+      100.0,
+      5000.0
+    ],
+    "D_A2_per_ps": -1.0291493331613101e-07,
+    "msd_end_A2": 0.08331556461574588,
+    "max_A2": 0.2506541454225554
+  },
+  "com_velocity": {
+    "mean_A_per_fs": 1.5369696920940986e-08,
+    "max_A_per_fs": 7.914934025931139e-08,
+    "end_A_per_fs": 9.98315361012578e-09
+  },
+  "metrics": [
+    {
+      "time_ps": 0.0,
+      "tetrahedral_rotation_deg_mean": 3.380984882716833e-07,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "structure_factor_Si": 0.27308573639805883,
+      "com_velocity_A_per_fs": 5.964299628126616e-09,
+      "internal_msd_A2": 0.10354357594843418
+    },
+    {
+      "time_ps": 999.9,
+      "tetrahedral_rotation_deg_mean": 8.2474175737948,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "structure_factor_Si": 0.2760223125909054,
+      "com_velocity_A_per_fs": 7.2264117028357565e-09,
+      "internal_msd_A2": 0.05940254061476187
+    },
+    {
+      "time_ps": 5000.099999999999,
+      "tetrahedral_rotation_deg_mean": 8.627546083592534,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "structure_factor_Si": 0.2773083314582525,
+      "com_velocity_A_per_fs": 6.934542857689321e-09,
+      "internal_msd_A2": 0.06270557965028141
+    },
+    {
+      "time_ps": 9999.9,
+      "tetrahedral_rotation_deg_mean": 9.377257237103343,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "structure_factor_Si": 0.2770673263493084,
+      "com_velocity_A_per_fs": 4.032480409910313e-09,
+      "internal_msd_A2": 0.057949802772709356
+    },
+    {
+      "time_ps": 15000.0,
+      "tetrahedral_rotation_deg_mean": 10.38502910773046,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "structure_factor_Si": 0.27687360338802236,
+      "com_velocity_A_per_fs": 9.98315361012578e-09,
+      "internal_msd_A2": 0.08331556461574588
+    }
+  ],
+  "max_tetrahedral_rotation_deg": 10.38502910773046,
+  "min_structure_factor_Si": 0.27308573639805883,
+  "min_neighbor_persistence": 1.0,
+  "max_com_velocity_A_per_fs": 9.98315361012578e-09
+}

@@ -55,7 +55,7 @@ VAL0 remains normal through 2.5 ns: T `300.1–300.5 K`, trans/rot/int
 `127–131°`, min O–O `2.34–2.41 Å`, abnormal fraction `0.000–0.003`, O–O RDF
 RMSE `0.025–0.028`.
 
-The first sustained anomaly in VAL600 is at **1803.5 ps** (O–H > 1.3 Å).
+The first sustained anomaly in VAL600 is at **1803.48 ps** (frame 360,696; O–H > 1.3 Å). The native 5 fs audit in `WATER_LOCAL_TRANSITION_V2.md` supersedes the earlier coarse 3 ps sampling and corrects the stale rollout-label issue.
 Before that, bonds and angles are indistinguishable from VAL0. The event is
 abrupt: by 1806 ps two H atoms are assigned to the wrong oxygen, and by
 1820 ps eight are. T is `299.85 K` in 1750–1800 ps; it spikes to `353.45 K`

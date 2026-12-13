@@ -1,0 +1,82 @@
+{
+  "architecture": "dsrt",
+  "config": {
+    "seed": 20261213,
+    "cache": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_quartz30",
+    "dataset_name": "quartz",
+    "atom_type_mapper": {
+      "8": 0,
+      "14": 1
+    },
+    "split_counts": {
+      "train": 5000,
+      "val": 1250,
+      "test": 1000
+    },
+    "model": {
+      "scalar_channels": 192,
+      "vector_channels": 48,
+      "edge_channels": 96,
+      "radial_channels": 16,
+      "cutoff_angstrom": 4.5,
+      "horizon_fs": 30.0,
+      "proposal_layers": 2,
+      "refinement_layers": 2,
+      "velocity_scale": 0.01,
+      "block_type": "geometry_gated"
+    },
+    "batch_size": 8,
+    "precision": "fp32",
+    "learning_rate": 0.0003,
+    "max_epochs": 400,
+    "total_optimizer_steps": 250000,
+    "proposal_weight": 0.02,
+    "gradient_clip": 10.0,
+    "diagnostics_interval_epochs": 10,
+    "scheduler": {
+      "type": "warmup_cosine",
+      "initial_lr": 1e-05,
+      "warmup_steps": 5000,
+      "minimum_lr": 1e-05
+    },
+    "validation_selection": "endpoint selection on official VAL; no test selection",
+    "checkpoint_every_epochs": 10,
+    "selection": {
+      "mode": "endpoint"
+    },
+    "status": "Independent Quartz v1 base, new training seed 20261213, 250k steps",
+    "loss": {
+      "mode": "mass_weighted"
+    },
+    "normalization": {
+      "rms_targets": [
+        0.07189790904521942,
+        0.0036638937890529633
+      ],
+      "aggregation_scale": null,
+      "source": "complete TRAIN split only",
+      "mass_weighted": {
+        "rms_targets": [
+          0.30878734588623047,
+          0.015828624367713928
+        ],
+        "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+      }
+    }
+  },
+  "relative_motion": null,
+  "normalization_train_only": [
+    0.07189790904521942,
+    0.0036638937890529633
+  ],
+  "aggregation_scale": null,
+  "parameters": 2357616,
+  "hardware": "NVIDIA L40S",
+  "torch_version": "2.13.0+cu130",
+  "train_samples": 5000,
+  "val_samples": 1250,
+  "initialized_from_pretrained": false,
+  "init_checkpoint": null,
+  "optimizer_steps_per_epoch": 625,
+  "scheduler_type": "warmup_cosine"
+}

@@ -1,68 +1,83 @@
-# WATER_LOCAL_TRANSITION_V2
+# WATER_LOCAL_TRANSITION_V2 (corrected)
 
-Local frame analysis of the first VAL600 H identity exchange. Raw output:
-`results/dsrt_c_v2_water_B/nvt_2p5ns_val600/local_transition.json`.
+## Label audit: why the earlier 0.162 Å number was wrong
 
-Protocol: B checkpoint, frames 1800/1803/1806/1820 ps, 5 fs, 6 Å graph,
-initial-atom O–H assignment fixed by atom order. “True” labels are the
-trajectory’s stored endpoint labels; the origin of those labels is the
-rollout itself, so this section diagnoses model self-consistency, not an
-independent ground truth.
+The rollout extxyz writer stores the **initial frame's** `displacements` and
+`update_velocities` arrays and never updates them during propagation. In the
+VAL600 trajectory, frames 0 and 9 have identical `displacements` and
+`update_velocities` (max difference `0.0`), while positions and velocities
+change. Those fields are therefore not next-step rollout labels.
 
-## First exchanging hydrogens
+The earlier local analysis used those stale arrays as “true” labels and
+reported a normal local relative-dq error of ~0.162 Å. That number is
+**retracted**. The formal VAL error (~0.00087 Å) uses the official cached
+endpoint labels, which are genuine per-sample endpoint labels. The rollout
+arrays are not.
 
-| time (ps) | H | original O | assigned O–H (Å) | nearest O | nearest O–H (Å) | proposal O–H (Å) | final O–H (Å) | true O–H (Å) |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1800 | 64 | 63 | 1.042 | 63 | 1.042 | 1.041 | 1.043 | 0.963 |
-| 1803 | 64 | 63 | 1.001 | 63 | 1.001 | 1.085 | 1.084 | 0.909 |
-| 1806 | 64 | 63 | 4.318 | 141 | 1.073 | 4.261 | 4.357 | 4.310 |
-| 1800 | 181 | 180 | 1.007 | 180 | 1.007 | 1.037 | 1.034 | 1.079 |
-| 1803 | 181 | 180 | 1.072 | 180 | 1.072 | 1.008 | 1.008 | 1.152 |
-| 1806 | 181 | 180 | 4.194 | 63 | 1.046 | 4.132 | 4.123 | 4.209 |
+Corrected diagnostics (`code/analyze_local_transition_corrected.py`) use
+consecutive actual rollout frames:
 
-At 1803 both bonds are still assigned correctly. The proposal already
-stretches/compresses the H64/H181 bonds in the direction of the next label,
-but the global proposal norm is not anomalous. At 1806 the input geometry
-already carries the exchanged H; proposal and final both preserve it.
+- position increment: `MIC(q_{t+1} - q_t)`;
+- velocity comparison: next-frame velocity divided by the CSVR scalar
+  `alpha = sqrt(KE_{t+1}/KE_{model})`;
+- model forward at frame `t`, not the stale labels.
 
-## Refinement and relation
+With this correction, the normal VAL0 pair at 0.4 ns gives local relative
+errors of `5.02e-7 Å` (dq) and `2.39e-8 Å/fs` (dv), consistent with the formal
+VAL scale. The discrepancy is fully explained by the stale rollout labels.
 
-At 1806:
+## First topology anomaly at native 5 fs resolution
 
-| atom | correction dq norm (Å) | correction dv norm (Å/fs) | new-edge future relation norm | cosine(initial, future) |
-|---|---:|---:|---:|---:|
-| H64 | **0.099** | 0.011 | **18.40** | **0.373** |
-| H181 | 0.003 | 0.002 | 7.99 | 0.998 |
+Scanning frames 360,000–361,500 (1800–1807.5 ps) at every 5 fs frame:
 
-H64’s new O141–H64 edge has a large future-relation change and a large
-refinement correction; H181’s new O63–H181 edge is much less amplified. The
-1803 H64 correction is only `0.003 Å`, so the key sequence is a local
-proposal crossing between 1803 and 1806 followed by H64-specific refinement
-amplification.
+- First input frame with an assigned O–H > 1.3 Å and a different nearest O:
+  **frame 360,696 = 1803.48 ps**.
+- The one exchange at that frame is H64: assigned O63 distance `1.505 Å`,
+  nearest O141 `1.044 Å`.
+- H181 first exceeds 1.3 Å at **frame 360,855 = 1804.275 ps**, nearest O63
+  (`1.227 Å`).
+
+Local sequence for H64:
+
+| frame / time | H64–O63 | H64–O141 | proposal H64–O63 | final H64–O63 | correction H64 |
+|---|---:|---:|---:|---:|---:|
+| 360694 / 1803.470 | 1.206 | 1.152 | — | — | — |
+| 360695 / 1803.475 | 1.244 | 1.143 | **1.370** | **1.505** | **0.128 Å** |
+| 360696 / 1803.480 | 1.505 | 1.044 | 1.594 | 1.704 | 0.137 Å |
+
+At frame 360695 the proposal already stretches H64–O63 from `1.244` to
+`1.370 Å`; the final/refinement step crosses to `1.505 Å` while H64–O141
+shortens from `1.143` to `1.044 Å`. The first topological change is therefore
+generated inside the 360695→360696 propagation, with both proposal stretch
+and refinement crossing. The next frame continues the transfer; by frame
+360696 the input state itself is already exchanged.
+
+CSVR scalar at these steps is `1.0039`, `1.0008`, `0.9840`. It rescales all
+velocities uniformly and does not change positions; the relative-velocity
+comparison removes it. The thermostat is not the source of the position
+topology change.
 
 ## Normal and TRAIN local motion
 
-Normal VAL0 frame at 0.4 ns (model prediction vs stored label):
+| quantity | mean | p95 | p99 |
+|---|---:|---:|---:|
+| corrected normal local dq error (Å) | 5.02e-7 | 9.74e-7 | 1.13e-6 |
+| corrected normal local dv error (Å/fs) | 2.39e-8 | 4.41e-8 | 5.78e-8 |
+| TRAIN relative dq label norm (Å) | 0.1107 | 0.1989 | 0.2418 |
+| TRAIN relative dv label norm (Å/fs) | 0.0256 | 0.0449 | 0.0540 |
 
-| quantity | mean | p95 | p99 | max |
-|---|---:|---:|---:|---:|
-| local relative dq error (Å) | 0.1624 | 0.2724 | 0.3396 | 0.3638 |
-| local relative dv error (Å/fs) | 0.0361 | 0.0632 | 0.0808 | 0.0830 |
-
-TRAIN local relative labels (200 graphs):
-
-| quantity | mean | p95 | p99 | max |
-|---|---:|---:|---:|---:|
-| relative dq norm (Å) | 0.1107 | 0.1989 | 0.2418 | 0.3518 |
-| relative dv norm (Å/fs) | 0.0256 | 0.0449 | 0.0540 | 0.0711 |
-
-The 1803 proposal/final local errors are within the normal tail. The event is
-not exposed by a simple global or local magnitude threshold before 1806; it is
-a rare local barrier crossing, then a large relation/refinement response for
-the newly created O–H edge.
+The first exchange is not a large global proposal outlier. It is a local
+barrier crossing inside one 5 fs step, followed by rapid H64 transfer and
+then H181. The previous “normal error 0.162 Å” was a label artifact, not a
+model error.
 
 ## Evidence boundary
 
-The trajectory stores every 5 fs frame, so the first H exchange is bounded to
-`1803–1806 ps` but not resolved to a single 5 fs step here. A future run
-should save per-step RNG state and local edge diagnostics at 5 fs resolution.
+The corrected analysis is a self-consistency check of the rollout: the model
+generated the next frame, so agreement at `1e-6` is expected and does not
+constitute independent accuracy validation. It does, however, resolve the
+first topology step to 5 fs and proves that the stale rollout labels, not the
+propagator, caused the earlier 0.162 Å diagnostic discrepancy.
+
+The original stale-label script is retained for provenance but must not be
+used for quantitative error claims.

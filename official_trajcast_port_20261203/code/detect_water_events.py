@@ -15,7 +15,7 @@ from physics.units import KB_EV_PER_K, KINETIC_TO_EV  # noqa: E402
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--trajectory", type=Path, required=True)
+    p.add_argument("--trajectory", nargs="+", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--stride", type=int, default=20)
     p.add_argument("--dt-fs", type=float, default=5.0)
@@ -25,13 +25,18 @@ def main():
     q, v = [], []
     z = None
     cell = None
-    for atoms in ase.io.iread(str(args.trajectory), index=f"::{args.stride}",
-                              format="extxyz"):
-        if z is None:
-            z = atoms.get_atomic_numbers()
-            cell = np.asarray(atoms.cell)
-        q.append(atoms.positions.copy())
-        v.append(atoms.arrays["velocities"].copy())
+    for file_index, path in enumerate(args.trajectory):
+        for i, atoms in enumerate(ase.io.iread(str(path), index=f"::{args.stride}",
+                                               format="extxyz")):
+            if file_index > 0 and i == 0:
+                continue
+            if z is None:
+                z = atoms.get_atomic_numbers()
+                cell = np.asarray(atoms.cell)
+            q.append(atoms.positions.copy())
+            v.append(atoms.arrays["velocities"].copy())
+            if args.limit_ps and (len(q) - 1) * args.stride * args.dt_fs / 1000.0 >= args.limit_ps:
+                break
         if args.limit_ps and (len(q) - 1) * args.stride * args.dt_fs / 1000.0 >= args.limit_ps:
             break
     q = np.asarray(q, dtype=np.float64)
@@ -64,7 +69,7 @@ def main():
             first = float(t[i - 1])
             break
     result = {
-        "trajectory": str(args.trajectory),
+        "trajectory": [str(x) for x in args.trajectory],
         "stride": args.stride,
         "dt_ps": args.stride * args.dt_fs / 1000.0,
         "frames": int(len(q)),

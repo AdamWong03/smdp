@@ -36,11 +36,21 @@ def infer_molecules(z):
     return np.repeat(np.arange(len(triplets)), 3)
 
 
-def read_trajectory(path):
+def read_trajectory(paths, max_frames=0):
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
     q, v = [], []
-    for atoms in ase.io.iread(str(path), index=":", format="extxyz"):
-        q.append(atoms.positions.astype(np.float64))
-        v.append(atoms.arrays["velocities"].astype(np.float64))
+    index = f":{max_frames}" if max_frames else ":"
+    for file_index, path in enumerate(paths):
+        for i, atoms in enumerate(ase.io.iread(str(path), index=index, format="extxyz")):
+            if file_index > 0 and i == 0:
+                continue  # duplicated restart boundary frame
+            q.append(atoms.positions.astype(np.float64))
+            v.append(atoms.arrays["velocities"].astype(np.float64))
+            if max_frames and len(q) >= max_frames:
+                break
+        if max_frames and len(q) >= max_frames:
+            break
     return (np.asarray(q), np.asarray(v), np.asarray(atoms.cell, dtype=np.float64),
             np.asarray(atoms.get_atomic_numbers()))
 
@@ -69,7 +79,7 @@ def rdf_rmse(candidate, reference):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--trajectory", type=Path, required=True)
+    parser.add_argument("--trajectory", nargs="+", type=Path, required=True)
     parser.add_argument("--reference", type=Path, default=None)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--dt-fs", type=float, default=5.0)
@@ -85,9 +95,15 @@ def main():
                         help="0 means use all available lags")
     parser.add_argument("--fit-intervals", default="50-400,100-400,200-400")
     parser.add_argument("--block-fit", default="5-40")
+    parser.add_argument("--skip-block-rdf", action="store_true",
+                        help="skip the per-block RDF (keeps block T/KE/geometry)")
+    parser.add_argument("--skip-vacf", action="store_true",
+                        help="skip full-trajectory VACF/VDOS (use vdos_windows.json)")
+    parser.add_argument("--max-frames", type=int, default=0,
+                        help="read only the first N frames (normal-state stats)")
     args = parser.parse_args()
 
-    q, v, cell, z = read_trajectory(args.trajectory)
+    q, v, cell, z = read_trajectory(args.trajectory, args.max_frames)
     masses = np.where(z == 1, 1.008, 15.999)
     mol = infer_molecules(z)
     n = len(q)
@@ -143,12 +159,16 @@ def main():
         com_unwrapped[start:], cell, args.dt_fs, args.block_ps, *block_fit)
 
     # VDOS/VACF with one estimator for every model.
-    vacf = velocity_autocorrelation_fft(vp)
-    vdos = {}
-    for name, mask in [("H", z == 1), ("O", z == 8)]:
-        frequency, intensity = reference_vdos(vp[:, mask], args.dt_fs)
-        vdos[name] = {"frequency_thz": frequency.tolist(),
-                      "intensity": intensity.tolist()}
+    if args.skip_vacf:
+        vacf = None
+        vdos = None
+    else:
+        vacf = velocity_autocorrelation_fft(vp)
+        vdos = {}
+        for name, mask in [("H", z == 1), ("O", z == 8)]:
+            frequency, intensity = reference_vdos(vp[:, mask], args.dt_fs)
+            vdos[name] = {"frequency_thz": frequency.tolist(),
+                          "intensity": intensity.tolist()}
 
     # Block-resolved kinetic partition, temperature and RDF.
     block_frames = int(round(args.block_ps * 1000 / args.dt_fs))
@@ -170,10 +190,11 @@ def main():
             motion["bond_lengths_A"][motion_mask]))
         block["angle_deg"] = float(np.mean(
             motion["angles_deg"][motion_mask]))
-        block_rdf = rdf_block(q[begin:end], cell, z, args.rdf_rmax,
-                              args.rdf_bins, args.rdf_stride)
-        if reference_rdf is not None:
-            block["rdf_rmse"] = rdf_rmse(block_rdf, reference_rdf)
+        if not args.skip_block_rdf:
+            block_rdf = rdf_block(q[begin:end], cell, z, args.rdf_rmax,
+                                  args.rdf_bins, args.rdf_stride)
+            if reference_rdf is not None:
+                block["rdf_rmse"] = rdf_rmse(block_rdf, reference_rdf)
         blocks.append(block)
 
     result = {
@@ -211,10 +232,10 @@ def main():
             "production": production_rdf,
             "rmse": full_rdf_rmse,
         },
-        "vacf": {
+        "vacf": ({
             "lag_fs": (np.arange(len(vacf)) * args.dt_fs).tolist(),
             "value": vacf.tolist(),
-        },
+        } if vacf is not None else None),
         "vdos": vdos,
         "oxygen_msd": {
             "time_ps": (np.arange(len(oxygen_msd)) * args.dt_fs / 1000).tolist(),

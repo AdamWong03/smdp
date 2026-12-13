@@ -1,4 +1,8 @@
-"""Local proposal/final/relation diagnostics around the first H exchange."""
+"""DEPRECATED local diagnostics using rollout displacements/update_velocities.
+
+Those extxyz arrays are constant initial-frame labels, not next-step labels.
+Use analyze_local_transition_corrected.py for quantitative claims.
+"""
 
 import argparse
 import json

@@ -1,0 +1,58 @@
+{
+  "trajectory": "results/quartz_v2_C_val1050_1ns/trajectory.extxyz",
+  "n_frames": 3334,
+  "stride": 10,
+  "duration_ps": 999.9,
+  "equilibration_ps": 100.2,
+  "temperature_K": {
+    "mean": 300.833251189453,
+    "std": 19.196813392225366
+  },
+  "internal_msd": {
+    "fit_ps": [
+      100.0,
+      900.0
+    ],
+    "D_A2_per_ps": 5.925838896245403e-07,
+    "msd_end_A2": 0.034205396703160515,
+    "max_A2": 0.1011031795364849
+  },
+  "com_velocity": {
+    "mean_A_per_fs": 1.4265243943195968e-08,
+    "max_A_per_fs": 9.989557306078272e-08,
+    "end_A_per_fs": 8.253625621368615e-09
+  },
+  "metrics": [
+    {
+      "time_ps": 0.0,
+      "tetrahedral_rotation_deg_mean": 3.5877672108064024e-07,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "structure_factor_Si": 0.26876976540688285,
+      "com_velocity_A_per_fs": 5.983461075766376e-09,
+      "internal_msd_A2": 0.08736423090660649
+    },
+    {
+      "time_ps": 500.09999999999997,
+      "tetrahedral_rotation_deg_mean": 9.167517824543395,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "structure_factor_Si": 0.2741562237348621,
+      "com_velocity_A_per_fs": 4.259751006645723e-09,
+      "internal_msd_A2": 0.05339342758588667
+    },
+    {
+      "time_ps": 999.9,
+      "tetrahedral_rotation_deg_mean": 9.349348876815876,
+      "neighbor_persistence": 1.0,
+      "frac_tetrahedra_intact": 1.0,
+      "structure_factor_Si": 0.27719875527234095,
+      "com_velocity_A_per_fs": 8.253625621368615e-09,
+      "internal_msd_A2": 0.034205396703160515
+    }
+  ],
+  "max_tetrahedral_rotation_deg": 9.349348876815876,
+  "min_structure_factor_Si": 0.26876976540688285,
+  "min_neighbor_persistence": 1.0,
+  "max_com_velocity_A_per_fs": 8.253625621368615e-09
+}
