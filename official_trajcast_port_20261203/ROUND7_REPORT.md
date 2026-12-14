@@ -62,10 +62,10 @@ Validation over the 50 ps NVE production:
 | quantity | corrected reference | official source |
 |---|---:|---:|
 | O–O first peak | `2.729 Å`, g `3.17` | `2.728 Å`, g `3.18` |
-| O–O RDF RMSE vs source | **0.034** | — |
-| O–H bond | `1.028 ± 0.024 Å` | `1.034 Å` |
-| H–O–H angle | `107.8 ± 5.3°` | `109.9°` |
-| T | `299.2 K` | ~300 K |
+| O–O RDF RMSE vs source | **0.028** | — |
+| O–H bond | `1.031 ± 0.024 Å` | `1.034 Å` |
+| H–O–H angle | `107.7 ± 5.3°` | `109.9°` |
+| T | `297.6 K` (3N−3) | ~300 K |
 | PE / KE | `-28.176 eV / 7.331 eV` | — |
 
 The O–O structure and energy match the source; the angle is `~2°` lower than

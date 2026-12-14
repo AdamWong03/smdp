@@ -1,0 +1,180 @@
+{
+  "systems": {
+    "water": {
+      "n_atoms_primitive": 192,
+      "n_atoms_supercell": 1536,
+      "cell_primitive_A": [
+        [
+          12.4172,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          12.4172,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          12.4172
+        ]
+      ],
+      "cell_supercell_A": [
+        [
+          24.8344,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          24.8344,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          24.8344
+        ]
+      ],
+      "cutoff_A": 6.0,
+      "primitive_modes": {
+        "max_index": 4,
+        "n_modes": 32,
+        "kmin_Ainv": 0.5060066123747372,
+        "kmax_Ainv": 1.0120132247494744,
+        "wavelength_min_A": 6.2086,
+        "wavelength_max_A": 12.4172,
+        "max_abs_integer_index": 2
+      },
+      "supercell_modes": {
+        "max_index": 4,
+        "n_modes": 32,
+        "kmin_Ainv": 0.2530033061873686,
+        "kmax_Ainv": 0.5060066123747372,
+        "wavelength_min_A": 12.4172,
+        "wavelength_max_A": 24.8344,
+        "max_abs_integer_index": 2
+      },
+      "physical_k_cutoff_ratio_super_over_prim": 0.5,
+      "mode_count_ratio_super_over_prim": 1.0,
+      "max_index_needed_primitive": 2,
+      "max_index_needed_supercell": 2,
+      "max_index_4_exact_primitive": true,
+      "max_index_4_exact_supercell": true,
+      "max_abs_integer_index_primitive": 2,
+      "max_abs_integer_index_supercell": 2,
+      "tiled_spectral_difference": {
+        "relative_residual_scalar_change": 0.8753375106708279,
+        "relative_residual_vector_change": 0.9308727950449738,
+        "primitive_residual_scalar_rms": 0.022525830004734265,
+        "supercell_residual_scalar_rms": 0.010666935709466646
+      },
+      "neighbor_graph": {
+        "primitive_edges": 17138,
+        "supercell_edges": 137104,
+        "edge_ratio": 8.0,
+        "max_neighbor_count_diff_per_atom": 0,
+        "max_neighbor_distance_diff_A": 8.881784197001252e-15,
+        "tiling_consistent": true
+      },
+      "batch_isolation": {
+        "unequal_batch_matches_individual_s": 2.220446049250313e-16,
+        "unequal_batch_matches_individual_s2": 1.1102230246251565e-16,
+        "unequal_batch_matches_individual_v": 5.421010862427522e-19,
+        "graph1_unchanged_when_graph2_mutated": true
+      },
+      "n_parameters_total": 2365642,
+      "n_parameters_spectral_module": 8026,
+      "spectral_parameter_fraction": 0.003392736517190682
+    },
+    "quartz": {
+      "n_atoms_primitive": 162,
+      "n_atoms_supercell": 1296,
+      "cell_primitive_A": [
+        [
+          14.740200000000002,
+          0.0,
+          0.0
+        ],
+        [
+          -4.9134,
+          8.510258,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          16.2156
+        ]
+      ],
+      "cell_supercell_A": [
+        [
+          29.480400000000003,
+          0.0,
+          0.0
+        ],
+        [
+          -9.8268,
+          17.020516,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          32.4312
+        ]
+      ],
+      "cutoff_A": 4.5,
+      "primitive_modes": {
+        "max_index": 4,
+        "n_modes": 18,
+        "kmin_Ainv": 0.38747781809982895,
+        "kmax_Ainv": 0.7749556361996579,
+        "wavelength_min_A": 8.1078,
+        "wavelength_max_A": 16.2156,
+        "max_abs_integer_index": 2
+      },
+      "supercell_modes": {
+        "max_index": 4,
+        "n_modes": 18,
+        "kmin_Ainv": 0.19373890904991448,
+        "kmax_Ainv": 0.38747781809982895,
+        "wavelength_min_A": 16.2156,
+        "wavelength_max_A": 32.4312,
+        "max_abs_integer_index": 2
+      },
+      "physical_k_cutoff_ratio_super_over_prim": 0.5,
+      "mode_count_ratio_super_over_prim": 1.0,
+      "max_index_needed_primitive": 2,
+      "max_index_needed_supercell": 2,
+      "max_index_4_exact_primitive": true,
+      "max_index_4_exact_supercell": true,
+      "max_abs_integer_index_primitive": 2,
+      "max_abs_integer_index_supercell": 2,
+      "tiled_spectral_difference": {
+        "relative_residual_scalar_change": 0.9364876982440501,
+        "relative_residual_vector_change": 0.9614102846676112,
+        "primitive_residual_scalar_rms": 0.11384849326134425,
+        "supercell_residual_scalar_rms": 0.03990596015330024
+      },
+      "neighbor_graph": {
+        "primitive_edges": 5068,
+        "supercell_edges": 40544,
+        "edge_ratio": 8.0,
+        "max_neighbor_count_diff_per_atom": 0,
+        "max_neighbor_distance_diff_A": 7.105427357601002e-15,
+        "tiling_consistent": true
+      },
+      "batch_isolation": {
+        "unequal_batch_matches_individual_s": 8.881784197001252e-16,
+        "unequal_batch_matches_individual_s2": 6.661338147750939e-16,
+        "unequal_batch_matches_individual_v": 3.469446951953614e-18,
+        "graph1_unchanged_when_graph2_mutated": true
+      },
+      "n_parameters_total": 2365642,
+      "n_parameters_spectral_module": 8026,
+      "spectral_parameter_fraction": 0.003392736517190682
+    }
+  }
+}

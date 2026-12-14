@@ -64,9 +64,9 @@ production (100,000 steps), DOF `3N−3`.
 Corrected Water validation (50 ps NVE):
 
 - O–O first peak `2.729 Å`, g `3.17`; source MD `2.728 Å`, g `3.18`;
-  O–O RDF RMSE `0.034`.
-- O–H `1.028 ± 0.024 Å`; H–O–H `107.8 ± 5.3°` vs official `109.9°`.
-- T `299.2 K`; PE `-28.176 eV`, KE `7.331 eV`.
+  O–O RDF RMSE `0.028`.
+- O–H `1.031 ± 0.024 Å`; H–O–H `107.7 ± 5.3°` vs official `109.9°`.
+- T `297.6 K`; PE `-28.176 eV`, KE `7.331 eV`.
 
 The O–O structure and energy now match the source; the angle difference is
 an unresolved force-field/definition issue. The Water reference is usable
@@ -75,3 +75,23 @@ with the angle caveat.
 Quartz `buck/coul/long + PPPM` is a candidate approximation, not the exact
 official truncated-Coulomb implementation; `buck/coul/cut` is worse
 (Si–O peak `1.625 Å`, RMSE `2.48`). No exact Quartz long reference claim.
+
+
+## Round-7 analysis implementation fix (2026-12-15)
+
+- `in.water_nvt_2p5ns` no longer executes `unfix 2` before production; CSVR
+  (300 K, 50 fs damping) remains active across equilibration and production.
+  The earlier partial trajectory generated with the unfixed thermostat is
+  preserved as `traj.water.nvt_2p5ns_badunfix` and is not used.
+- A separate `in.water_nve_2p5ns` defines 10 ps NVT equilibration followed by
+  NVE production.
+- `code/analyze_reference_md.py` now:
+  - uses the passed `--extra-dof` (`dof = 3N - extra_dof`);
+  - inverts restricted-triclinic dump bounds to the true cell;
+  - derives the time axis and VDOS sampling from dump step indices and the
+    integration timestep;
+  - keeps equilibration and production thermo blocks separate;
+  - streams long dumps instead of loading all frames, with 100 ps chunked
+    VDOS averaging and a bounded reservoir for RDF/geometry.
+- Roundtrip regression tests for orthogonal and nonorthogonal cells were added
+  (`code/test_physics_regressions.py`, 16/16 pass).

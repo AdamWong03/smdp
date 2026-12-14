@@ -6,7 +6,7 @@ Known-answer tests for the Round-6/7 evaluation code. Run:
 python code/test_physics_regressions.py
 ```
 
-Result: **13 tests, all passed** (`OK`).
+Result: **16 tests, all passed** (`OK`).
 
 Core physics (9):
 
@@ -22,6 +22,14 @@ Core physics (9):
 | internal MSD invariant under rigid translation | identical MSD |
 | orthogonal-cell RDF translation invariance | identical g(r) |
 
+Reference-MD regressions (3):
+
+| test | known answer |
+|---|---|
+| orthogonal and nonorthogonal dump roundtrip | true cell recovered to `1e-7 Å` |
+| restricted-triclinic bounds inversion | non-zero tilt bounds map back to input cell |
+| `extra_dof`/time/thermo/VDOS | dof = `3N−extra_dof`, step time axis, production block split, true VDOS sampling |
+
 Energy/unit regressions (4):
 
 | test | known answer |
@@ -30,6 +38,9 @@ Energy/unit regressions (4):
 | LAMMPS Water KE vs Python `0.5 Σ m v²` | agrees within 2% |
 | equipartition at 300 K | target KE in `5–8 eV` for 192/162 atoms |
 | subsampled drift rate | invariant for stride 2/5/10 |
+| LAMMPS dump roundtrip (orthogonal + triclinic) | cell, positions, types recovered |
+| restricted-triclinic bounds inversion | true cell recovered from bounds with tilts |
+| Reference `extra_dof`, time axis, thermo split, VDOS dt | `T ∝ 1/dof`; step/dump time axis; last block = production; Nyquist uses true frame dt |
 
 Water LAMMPS `real` PE/KE is in kcal/mol and is converted by
 `1/23.060548`; Quartz `metal` eV is not converted.

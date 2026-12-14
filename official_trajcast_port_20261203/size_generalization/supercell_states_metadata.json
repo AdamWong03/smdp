@@ -1,0 +1,26 @@
+{
+  "water": {
+    "atoms": 1536,
+    "supercell": [
+      2,
+      2,
+      2
+    ],
+    "equilibration_ps": 20.0,
+    "short_dump_fs": 5.0,
+    "horizon_fs": 5.0,
+    "reference_potential": "flexible SPC candidate (corrected units)"
+  },
+  "quartz": {
+    "atoms": 1296,
+    "supercell": [
+      2,
+      2,
+      2
+    ],
+    "equilibration_ps": 20.0,
+    "short_dump_fs": 30.0,
+    "horizon_fs": 30.0,
+    "reference_potential": "candidate BKS buck/coul/long + PPPM (not exact truncation)"
+  }
+}

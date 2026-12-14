@@ -39,11 +39,21 @@ Contents:
 - `WATER_PROTOCOL_AUDIT_V3.md` — stored-vs-Gaussian velocity audit and
   VAL0/seed42 frame-269 correction.
 - `REFERENCE_MD_POTENTIAL.md` — BKS / flexible-SPC reference-MD provenance.
-- `PHYSICS_REGRESSION_TESTS.md` — 9 known-answer evaluation regressions.
+- `PHYSICS_REGRESSION_TESTS.md` — 16 known-answer evaluation regressions
+  (including reference-MD dump/time/thermo/VDOS fixes).
 - `ROUND7_REPORT.md` — formal protocol, Reference-MD validation, completed
   Water/Quartz comparisons, energy/NVE results, RQ answers and staged status.
 - `ROUND7_QUARTZ_8STATE.md` — original and independent B/C eight-state 1 ns
   Quartz matrix.
+- `ROUND7_WATER_INDEPENDENT.md` — completed independent Water seed 20261214
+  A/B/C 50k continuations and matched 0.5 ns VAL0/VAL600 physics table.
+- `QUARTZ_FORMAL_STATS.md`, `QUARTZ_ABC_8STATE.md` — Quartz B/C uniform
+  statistics/paired differences and full A/B/C eight-state results.
+- `PAPER_EVIDENCE.md` — RQ1–RQ4 evidence map and claim ledger.
+- `METHODS_NMI.md` — Methods-ready mathematical/implementation description.
+- `SIZE_GENERALIZATION_AUDIT.md`, `SIZE_GENERALIZATION_RESULTS.md` —
+  spectral-module size audit, independent 2×2×2 reference cells, zero-shot
+  single-step and short-rollout results.
 - `ENERGY_ANALYSIS_V2.md`, `NVE_ENERGY_DRIFT.md`,
   `EFFICIENCY_ROUND7.md` — Round-7 energy and efficiency results.
 - `reference_md/` — LAMMPS BKS/flexible-SPC inputs, short validation and

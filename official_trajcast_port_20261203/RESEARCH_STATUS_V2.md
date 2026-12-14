@@ -264,3 +264,28 @@
 - Water B/C corrected 2.5 ns reached `~0.9 ns` only; extra 0.5 ns states
   partial. Water independent training reached epoch 107/400.
 - Quartz 15 ns pairs and long reference MD incomplete.
+
+## Round 8 (2026-12-15) status update
+
+- Water independent seed 20261214: base 400 epochs complete (TEST
+  `4.5392e-4/1.6056e-4`); A/B/C 50k complete (A `4.2514e-4/1.5042e-4`,
+  B `4.1998e-4/1.4811e-4`, C `4.3203e-4/1.5239e-4`); matched 0.5 ns
+  VAL0/VAL600 screens + VDOS complete (`ROUND7_WATER_INDEPENDENT.md`).
+  B block D `0.115–0.116` and reference-like RDF/KE; A/C collapse to
+  `0.014–0.031` and wrong partition. B>A/B>C gains reproduce across
+  training seeds.
+- Water B/C 2.5 ns: resumed from verified 300k state/RNG (T match to
+  diagnostics); running 200k remaining steps. Pre-resume C VAL0 failure at
+  865 ps; C VAL600 1.5 ns exchange-free (realization-dependent vs 309.5 ps
+  old 0.5 ns run); B stable.
+- Quartz A remaining 12 states complete; full A/B/C 8-state table generated
+  after analysis. B/C 8-state unchanged. B/C uniform statistics published.
+- Reference MD: Water NVT script CSVR bug fixed; separate NVE input added;
+  analyzer extra_dof/triclinic/time/VDOS/thermo/streaming fixed; 16/16
+  regression tests; corrected Water 2.5 ns NVT reference running on CPU.
+- Size generalization: audit complete (cutoff halves, K fixed, batch/graph
+  sound); independent 1536 Water/1296 Quartz references built; Water
+  size-matched D `0.2249±0.0163`; single-step and 1 ps/6 ps zero-shot A/B/C
+  results complete (`SIZE_GENERALIZATION_RESULTS.md`).
+- Paper assets: `PAPER_EVIDENCE.md`, `METHODS_NMI.md`.
+- Quartz B/C 15 ns pairs (8 runs) running with 250k save.

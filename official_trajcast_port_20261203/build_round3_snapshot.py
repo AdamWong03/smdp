@@ -58,6 +58,10 @@ def main():
         "COM_COUPLING_SUMMARY.md", "ROUND7_REPORT.md",
         "ENERGY_ANALYSIS_V2.md", "NVE_ENERGY_DRIFT.md",
         "EFFICIENCY_ROUND7.md", "ROUND7_QUARTZ_8STATE.md",
+        "ROUND7_WATER_INDEPENDENT.md", "QUARTZ_FORMAL_STATS.md",
+        "QUARTZ_ABC_8STATE.md", "PAPER_EVIDENCE.md", "METHODS_NMI.md",
+        "SIZE_GENERALIZATION_AUDIT.md", "SIZE_GENERALIZATION_RESULTS.md",
+        "WATER_RESUME_AUDIT_20261214.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -89,6 +93,10 @@ def main():
         "dsrt_independent_quartz_A_50k",
         "dsrt_independent_quartz_B_50k",
         "dsrt_independent_quartz_C_50k",
+        "dsrt_independent_water_v1_seed20261214",
+        "dsrt_independent_water_A_50k",
+        "dsrt_independent_water_B_50k",
+        "dsrt_independent_water_C_50k",
     ]:
         for name in ["history.jsonl", "status.json", "test_metrics.json",
                      "metadata.json", "config.json"]:
@@ -101,7 +109,9 @@ def main():
                  "MOMENTUM_AUDIT_V2.json", "COM_COUPLING_SUMMARY.json",
                  "ROUND6_QUARTZ_TABLE.json", "ROUND6_WATER_TABLE.json",
                  "WATER_PROTOCOL_AUDIT_V3.json", "ENERGY_ANALYSIS_V2.json",
-                 "NVE_ENERGY_DRIFT.json", "ROUND7_QUARTZ_8STATE.json"]:
+                 "NVE_ENERGY_DRIFT.json", "ROUND7_QUARTZ_8STATE.json",
+                 "ROUND7_WATER_INDEPENDENT.json", "QUARTZ_FORMAL_STATS.json",
+                 "QUARTZ_ABC_8STATE.json", "SIZE_GENERALIZATION_AUDIT.json"]:
         copy(EXP / name, name)
 
     subdirs = [
@@ -204,6 +214,16 @@ def main():
         "water_B_formal/val0_seed42_frame0_2p5ns/analysis_v2.json",
         "water_B_formal/val0_seed42_frame0_2p5ns/com_coupling.json",
         "formal_round7/*",
+        "round7_water_ind05/*/com_coupling.json",
+        "round7_water_ind05/*/analysis_v2.json",
+        "round7_water_ind05/*/events.json",
+        "round7_water_ind05/*/vdos_windows.json",
+        "round7_water_ind05/*/trajectory.protocol.json",
+        "round7_quartz_1ns/*/com_coupling.json",
+        "round7_quartz_1ns/*/stability_v2.json",
+        "round7_quartz_1ns/*/analysis.json",
+        "round7_quartz_1ns/*/trajectory.protocol.json",
+        "round7_water_2p5ns_partial_analysis/*.json",
     ]
     for pattern in ["reference_md/analysis.*.json", "reference_md/in.*",
                     "reference_md/data.*", "reference_md/out.*.short*",
@@ -217,6 +237,15 @@ def main():
                 continue
             rel = str(path.relative_to(EXP / "results")).replace("/", "_")
             copy(path, f"results/{rel}")
+
+    # Round 8: compact size-generalization assets and in-progress summaries.
+    sg = EXP / "size_generalization"
+    for pattern in ["*.json", "*.tsv", "in.*_super_eq", "data.water_super",
+                    "data.super.*.eq", "*_super_initial.extxyz"]:
+        for path in sorted(sg.glob(pattern)):
+            if path.stat().st_size > 20_000_000:
+                continue
+            copy(path, f"size_generalization/{path.name}")
 
     large = json.loads((SNAP / "LARGE_ARTIFACTS.json").read_text())
     large["created"] = "2026-12-12T00:00:00+00:00"
@@ -252,6 +281,10 @@ def main():
         "dsrt_independent_quartz_A_50k",
         "dsrt_independent_quartz_B_50k",
         "dsrt_independent_quartz_C_50k",
+        "dsrt_independent_water_v1_seed20261214",
+        "dsrt_independent_water_A_50k",
+        "dsrt_independent_water_B_50k",
+        "dsrt_independent_water_C_50k",
     ]:
         for name in ["best.pt", "last.pt"]:
             path = EXP / "runs" / run / name

@@ -155,15 +155,25 @@ class SpectralCollective(nn.Module):
             raise ValueError(f'unexpected cell shape {tuple(cell.shape)}')
         return cell
 
+    @staticmethod
+    def _tensor_version(tensor):
+        # Inference-mode tensors are immutable and do not track a version
+        # counter; reading _version raises RuntimeError in that mode.
+        try:
+            return tensor._version
+        except RuntimeError:
+            return None
+
     def _cached_modes(self, cell):
         ref = self._cell_ref
+        version = self._tensor_version(cell)
         if (ref is not None and cell is ref
-                and getattr(cell, '_version', None) == self._cell_version):
+                and version == self._cell_version):
             return self._modes_value
         kvec = reciprocal_modes_batched(cell)
         if kvec is not None:
             self._cell_ref = cell
-            self._cell_version = getattr(cell, '_version', None)
+            self._cell_version = version
             self._modes_value = kvec
             self._filter_modes = None
             self._filter_values = None

@@ -210,5 +210,119 @@ class EnergyUnitRegressions(unittest.TestCase):
             self.assertAlmostEqual(slope, slope_full, places=12)
 
 
+class ReferenceMDRegressions(unittest.TestCase):
+    def _make_extxyz(self, path, cell):
+        from ase import Atoms
+        cell = np.asarray(cell, dtype=float)
+        rng = np.random.default_rng(7)
+        # One water molecule inside the cell.
+        q = np.array([[2.0, 2.0, 2.0], [2.96, 2.0, 2.0], [2.0, 2.96, 2.0]])
+        v = rng.normal(0.0, 0.01, size=(3, 3))
+        atoms = Atoms(numbers=[8, 1, 1], positions=q, cell=cell, pbc=True)
+        atoms.set_velocities(v)
+        ase.io.write(str(path), atoms, format="extxyz")
+
+    def test_dump_roundtrip_orthogonal_and_triclinic(self):
+        import tempfile
+        from export_traj_for_lammps import export_trajectory
+        from analyze_reference_md import read_dump_stream
+        cells = {
+            "ortho": np.diag([10.0, 10.0, 10.0]),
+            "triclinic": np.array([[10.0, 0.0, 0.0],
+                                   [-1.5, 10.5, 0.0],
+                                   [2.0, -0.7, 11.0]]),
+        }
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            for name, cell in cells.items():
+                traj = td / f"{name}.extxyz"
+                dump = td / f"{name}.dump"
+                self._make_extxyz(traj, cell)
+                export_trajectory(traj, dump, "water", stride=1)
+                frames = list(read_dump_stream(dump))
+                self.assertEqual(len(frames), 1)
+                self.assertEqual(frames[0]["step"], 0)
+                self.assertTrue(frames[0]["triclinic"])
+                np.testing.assert_allclose(frames[0]["cell"], cell,
+                                           atol=1e-7)
+                np.testing.assert_allclose(frames[0]["pos"],
+                                           [[2.0, 2.0, 2.0],
+                                            [2.96, 2.0, 2.0],
+                                            [2.0, 2.96, 2.0]], atol=1e-6)
+                self.assertEqual(list(frames[0]["type"]), [1, 2, 2])
+
+    def test_restricted_triclinic_bounds_inversion(self):
+        from export_traj_for_lammps import write_lammps_frame
+        from analyze_reference_md import read_dump_stream
+        import tempfile
+        cell = np.array([[9.0, 0.0, 0.0],
+                         [-2.0, 10.0, 0.0],
+                         [1.5, -0.8, 12.0]])
+        with tempfile.TemporaryDirectory() as td:
+            dump = Path(td) / "x.dump"
+            with open(dump, "w") as f:
+                write_lammps_frame(f, 5, cell, [1, 2, 2],
+                                   np.zeros((3, 3)), np.zeros((3, 3)))
+            frame = next(read_dump_stream(dump))
+            # Bounds intentionally differ from the true cell on the dump.
+            raw = np.array(frame["bounds"])
+            self.assertLess(raw[0, 0], 0.0)
+            self.assertGreater(raw[0, 1], 9.0)
+            np.testing.assert_allclose(frame["cell"], cell, atol=1e-7)
+
+    def test_extra_dof_time_axis_and_thermo_split(self):
+        import json
+        import tempfile
+        from export_traj_for_lammps import write_lammps_frame
+        import analyze_reference_md as arm
+        cell = np.diag([10.0, 10.0, 10.0])
+        q = np.array([[2.0, 2.0, 2.0], [2.96, 2.0, 2.0], [2.0, 2.96, 2.0]])
+        v = np.array([[0.0, 0.0, 0.0], [0.02, 0.0, 0.0], [-0.01, 0.0, 0.0]])
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            dump = td / "x.dump"
+            with open(dump, "w") as f:
+                for step in range(12):
+                    write_lammps_frame(f, step, cell, [1, 2, 2], q, v)
+            log = td / "x.log"
+            log.write_text(
+                "Step Temp PotEng KinEng TotEng Press\n"
+                "0 100 1 2 3 4\n"
+                "10 100 1 2 3 4\n"
+                "Loop time\n"
+                "Step Temp PotEng KinEng TotEng Press\n"
+                "10 300 5 6 7 8\n"
+                "20 310 5 6 7 8\n")
+            outs = {}
+            for extra in (3, 6):
+                out = td / f"o{extra}.json"
+                old = sys.argv
+                sys.argv = [
+                    "analyze_reference_md.py", "--dump", str(dump),
+                    "--log", str(log), "--system", "water",
+                    "--output", str(out), "--timestep-fs", "200",
+                    "--extra-dof", str(extra)]
+                try:
+                    arm.main()
+                finally:
+                    sys.argv = old
+                outs[extra] = json.loads(out.read_text())
+            a, b = outs[3], outs[6]
+            self.assertEqual(a["dof"], 9 - 3)
+            self.assertEqual(b["dof"], 9 - 6)
+            self.assertAlmostEqual(a["T_total_mean"] / b["T_total_mean"],
+                                   3 / 6, places=10)
+            self.assertEqual(a["dt_fs"], 200.0)
+            self.assertAlmostEqual(a["duration_ps"], 2.4, places=10)
+            self.assertAlmostEqual(a["thermo_production"]["Temp"]["mean"],
+                                   305.0, places=10)
+            self.assertAlmostEqual(a["thermo_equilibration"]["Temp"]["mean"],
+                                   100.0, places=10)
+            # VDOS frequency axis uses the true 200 fs frame spacing:
+            # Nyquist = 1 / (2 * 0.2 ps) = 2.5 THz.
+            freq = np.array(a["vdos"]["O"]["frequency_thz"])
+            self.assertAlmostEqual(float(freq[-1]), 2.5, places=6)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

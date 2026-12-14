@@ -2,7 +2,7 @@
 set -u
 cd /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203
 PY=/data1/wyd/envs/mlip/bin/python
-for tag in orig_B orig_C ind_B ind_C; do
+for tag in orig_B orig_C ind_B ind_C orig_A ind_A; do
   for f in 0 150 450 750 900 1050; do
     out=results/round7_quartz_1ns/${tag}_val${f}_1ns
     traj=$out/trajectory.extxyz

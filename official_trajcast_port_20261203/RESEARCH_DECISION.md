@@ -579,3 +579,22 @@ simulation-protocol correction, not a network component.
   supported for Quartz. No new training or method changes. The Water 2.5 ns
   restart, independent Water seed and Quartz 15 ns remain staged, not reported
   as converged.
+
+# Round 8 decision (2026-12-15)
+
+- Independent Water seed 20261214 confirms B>A and B>C long-time advantages;
+  endpoint and long-time ranking agree on this seed, but local endpoint
+  accuracy alone is insufficient (RQ1 supported).
+- RQ2 supported for spectral collective context B vs A on both systems and
+  both seeds, bounded by candidate references, absolute-D magnitude caveat
+  and unresolved NVE drift.
+- RQ3 remains not established as general future-over-current advantage;
+  B/C state/seed-dependent, preliminary B worst-case robustness from 16
+  Quartz pairs. Long-time realization sensitivity observed for C VAL runs.
+- RQ4: frozen spectral module is not mathematically size-invariant (relative
+  k cutoff halves, K fixed). Short 2×2×2 zero-shot tests stable; long-time
+  size generalization unverified. Use size-matched Water reference
+  (`D 0.225 Å²/ps` at 1536) rather than 192-atom diffusion.
+- All reference-MD analysis bugs fixed; Water NVT reference corrected;
+  Quartz truncated-Coulomb ambiguity remains.
+- No new architecture/loss/hyperparameter search.

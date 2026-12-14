@@ -1,0 +1,35 @@
+units real
+atom_style full
+boundary p p p
+read_data data.water_super
+pair_style lj/cut/coul/long 9.0
+pair_coeff 1 1 0.1553 3.165
+pair_coeff 1 2 0.0 0.0
+pair_coeff 2 2 0.0 0.0
+bond_style harmonic
+bond_coeff 1 529.581 1.012
+angle_style harmonic
+angle_coeff 1 37.95 113.24
+kspace_style pppm 1.0e-4
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+timestep 0.5
+thermo 1000
+thermo_style custom step temp pe ke etotal press
+velocity all create 300.0 918273 mom yes rot yes dist gaussian
+# Independent 20 ps NVT (CSVR 50 fs) equilibration of the 1536-atom supercell.
+fix 1 all nve
+fix 2 all temp/csvr 300.0 300.0 50.0 918273
+run 40000
+# 1 ps high-frequency segment (5 fs frames) for single-step checks.
+reset_timestep 0
+dump 1 all custom 10 traj.super.water.short.dump id type xu yu zu vx vy vz
+dump_modify 1 sort id
+run 2000
+undump 1
+# 0.5 ns production (100 fs frames) for finite-size diffusion / RDF.
+reset_timestep 0
+dump 2 all custom 200 traj.super.water.long.dump id type xu yu zu vx vy vz
+dump_modify 2 sort id
+run 1000000
+write_data data.super.water.eq

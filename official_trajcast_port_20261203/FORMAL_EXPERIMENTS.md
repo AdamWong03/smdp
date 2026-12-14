@@ -348,8 +348,8 @@ stable and reference-like on the two states.
   (0.0005 fs, not 0.5 fs); those outputs are preserved in
   `reference_md/bad_units/` and retracted.
 - Corrected Water 10 ps NVT + 50 ps NVE: O–O peak `2.729 Å / g 3.17` vs
-  source `2.728 / 3.18`, RDF RMSE `0.034`; PE `-28.176 eV`, KE `7.331 eV`;
-  angle `107.8°` vs official `109.9°` (unresolved). Water is a usable
+  source `2.728 / 3.18`, RDF RMSE `0.028`; PE `-28.176 eV`, KE `7.331 eV`;
+  angle `107.7°` vs official `109.9°` (unresolved). Water is a usable
   matched structural/energetic reference with the angle caveat.
 - Quartz `buck/coul/long + PPPM` is a candidate BKS approximation, not the
   exact official truncated-Coulomb implementation; `buck/coul/cut` is worse
@@ -395,3 +395,74 @@ present them as converged experiments.
 - RQ3: supported for Quartz (endpoint and B>A RDF across both seeds and all
   eight states, with C robustness caveat); not established for the independent
   Water seed or the full corrected Water 2.5 ns matrix.
+
+## 12. Round 8 (2026-12-15): independent Water, reference-MD fixes, Quartz A, size audit
+
+This section is the authoritative progress registry; it supersedes earlier
+staged/incomplete notes where they conflict.
+
+### Completed and valid
+
+- **Water independent seed 20261214:** base training resumed from verified
+  `last.pt` (epoch 255 0-based = 256/400; optimizer 160k/250k) and completed
+  400 epochs; TEST `4.5392e-4 / 1.6056e-4` Å/Å/fs. A/B/C 50k matched
+  continuations completed with exact original recipe; TEST endpoints
+  A `4.2514e-4/1.5042e-4`, B `4.1998e-4/1.4811e-4`,
+  C `4.3203e-4/1.5239e-4`. Matched 0.5 ns VAL0/VAL600 screens plus VDOS
+  completed (`ROUND7_WATER_INDEPENDENT.md/.json`,
+  `results/round7_water_ind05/`): B block D `0.115–0.116`, O–O RDF
+  `0.055–0.065`, internal KE `2.72–2.75 eV`; A/C low D `0.014–0.031` and
+  wrong partition/KE. B>A and B>C long-time advantages reproduce on the
+  independent seed; B absolute D remains below reference magnitude.
+- **Quartz A remaining states:** all 12 remaining 1 ns runs (orig + ind,
+  VAL0/150/450/750/900/1050) completed; analysis running/complete per
+  `results/round7_quartz_1ns/` and `QUARTZ_ABC_8STATE.md`. B/C 8-state 1 ns
+  matrices were not rerun.
+- **Quartz B/C uniform statistics:** `QUARTZ_FORMAL_STATS.md/.json` generated
+  (mean/median/std/max and paired B−C over 16 state pairs; no consistent
+  average B>C ordering; B worst-case robustness preliminary).
+- **Reference-MD tooling:** `in.water_nvt_2p5ns` production now retains CSVR
+  (removed erroneous `unfix 2`); separate `in.water_nve_2p5ns` added;
+  `analyze_reference_md.py` now uses passed `extra_dof`, inverts restricted-
+  triclinic bounds, derives time axis/VDOS dt from step/dump stride, splits
+  equilibration/production thermo, streams long dumps. Added 3 reference
+  regression tests; total 16/16 pass.
+- **Size generalization:** `SIZE_GENERALIZATION_AUDIT.md/.json` proves the
+  relative reciprocal cutoff changes physical k coverage (`k_max` halves,
+  mode count fixed 32/18) and batch/local-graph isolation is sound.
+  Independently equilibrated 2×2×2 Water (1536) and Quartz (1296) references
+  built with candidate potentials; size-matched Water reference
+  `D=0.2249±0.0163 Å²/ps` (0.5 ns production). Single-step (50 frames) and
+  short zero-shot rollouts (200 steps: 1 ps Water, 6 ps Quartz) for A/B/C
+  completed (`SIZE_GENERALIZATION_RESULTS.md`, `size_generalization/`).
+- **Paper assets:** `PAPER_EVIDENCE.md` (RQ1–RQ4 ledger),
+  `METHODS_NMI.md` (Methods-ready equations, symmetries, params, flow).
+
+### Running (not yet formal results)
+
+- Water B/C VAL0/VAL600 corrected 2.5 ns: resumed from verified 300k states
+  (`state_300k.extxyz` + `rng_300k.pt`, state/diagnostic T match) with 200k
+  steps remaining, diagnostics/save at 100k. Pre-resume part1 findings:
+  B stable through 1.5 ns; C VAL0 failed (first sustained exchange 865 ps,
+  O–O collapse, T spike 1074 K by 1.5 ns); C VAL600 separate 2.5 ns
+  realization exchange-free through 1.5 ns (contrast with 0.5 ns realization
+  failure at 309.5 ps; realization sensitivity reported).
+- Quartz B/C VAL300/VAL600 15 ns paired runs (8 runs: orig/ind B/C ×
+  VAL300/600) launched under bounded GPU assignment with 250k state/RNG
+  save; partial.
+- Corrected Water 2.5 ns NVT CSVR reference running on CPU (4 MPI, 0.5 fs,
+  5 fs dump); Quartz exact truncated-Coulomb still unresolved (candidate
+  PPPM-BKS only; no long Quartz absolute reference claim).
+
+### Retractions / claim updates
+
+- C VAL600 309.5 ps is a realization-specific failure in the 0.5 ns run,
+  not a deterministic property of all runs; never report without the
+  repeated-run caveat.
+- Old Water reference bad units, old energy kcal/mol comparisons, old C VAL0
+  COM artifact, old Quartz collapse/S_Si claims remain retracted.
+- RQ1 supported (endpoint accuracy insufficient); RQ2 supported for B>A with
+  reference/NVE/magnitude caveats; RQ3 not established as general
+  future-vs-current advantage (state/seed-dependent robustness only); RQ4
+  unverified for long-time size transfer, short stability only, spectral
+  module proved non-size-invariant.

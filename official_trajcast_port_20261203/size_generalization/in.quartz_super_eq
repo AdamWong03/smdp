@@ -1,0 +1,31 @@
+units metal
+atom_style full
+boundary p p p
+read_data ../reference_md/data.quartz
+replicate 2 2 2
+pair_style buck/coul/long 10.0
+pair_coeff 1 1 0.0 1.0 0.0
+pair_coeff 1 2 18003.7572 0.205205 133.5381
+pair_coeff 2 2 1388.7730 0.362319 175.0
+kspace_style pppm 1.0e-4
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+timestep 0.001
+thermo 500
+thermo_style custom step temp pe ke etotal press
+velocity all create 300.0 918273 mom yes rot yes dist gaussian
+# Independent 20 ps NVT equilibration of the 1296-atom supercell.
+fix 1 all nvt temp 300.0 300.0 0.1
+run 20000
+# 6 ps high-frequency segment (30 fs frames, model horizon) for single-step.
+reset_timestep 0
+dump 1 all custom 30 traj.super.quartz.short.dump id type xu yu zu vx vy vz
+dump_modify 1 sort id
+run 6000
+undump 1
+# 0.2 ns production (0.1 ps frames) for RDF / structural statistics.
+reset_timestep 0
+dump 2 all custom 100 traj.super.quartz.long.dump id type xu yu zu vx vy vz
+dump_modify 2 sort id
+run 200000
+write_data data.super.quartz.eq
