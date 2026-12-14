@@ -55,7 +55,9 @@ def main():
         "ROUND6_QUARTZ_TABLE.md", "ROUND6_WATER_TABLE.md",
         "ROUND6_WATER_COMPARISON.md", "WATER_PROTOCOL_AUDIT_V3.md",
         "REFERENCE_MD_POTENTIAL.md", "PHYSICS_REGRESSION_TESTS.md",
-        "COM_COUPLING_SUMMARY.md",
+        "COM_COUPLING_SUMMARY.md", "ROUND7_REPORT.md",
+        "ENERGY_ANALYSIS_V2.md", "NVE_ENERGY_DRIFT.md",
+        "EFFICIENCY_ROUND7.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -98,7 +100,8 @@ def main():
                  "WATER_VDOS_SUMMARY.json", "QUARTZ_SCREEN_SUMMARY.json",
                  "MOMENTUM_AUDIT_V2.json", "COM_COUPLING_SUMMARY.json",
                  "ROUND6_QUARTZ_TABLE.json", "ROUND6_WATER_TABLE.json",
-                 "WATER_PROTOCOL_AUDIT_V3.json"]:
+                 "WATER_PROTOCOL_AUDIT_V3.json", "ENERGY_ANALYSIS_V2.json",
+                 "NVE_ENERGY_DRIFT.json"]:
         copy(EXP / name, name)
 
     subdirs = [
@@ -200,7 +203,13 @@ def main():
         "round6_com_existing/*.json",
         "water_B_formal/val0_seed42_frame0_2p5ns/analysis_v2.json",
         "water_B_formal/val0_seed42_frame0_2p5ns/com_coupling.json",
+        "formal_round7/*",
     ]
+    for pattern in ["reference_md/analysis.*.json", "reference_md/in.*",
+                    "reference_md/data.*", "reference_md/out.*.short*",
+                    "reference_md/log.*.short*"]:
+        for path in sorted((EXP / pattern).parent.glob(Path(pattern).name)):
+            copy(path, f"reference_md/{path.name}")
     for pattern in round6_patterns:
         for path in sorted((EXP / "results").glob(pattern)):
             if path.suffix == ".json" and path.stat().st_size > 20_000_000:

@@ -1,0 +1,19 @@
+units metal
+atom_style full
+boundary p p p
+read_data data.quartz
+pair_style buck/coul/long 10.0
+pair_coeff 1 1 0.0 1.0 0.0
+pair_coeff 1 2 18003.7572 0.205205 133.5381
+pair_coeff 2 2 1388.7730 0.362319 175.0
+pair_modify shift yes
+kspace_style pppm 1.0e-4
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+timestep 0.001
+thermo 1000
+thermo_style custom step temp pe ke etotal press vol lx ly lz
+velocity all create 300.0 4928459 mom yes rot yes dist gaussian
+fix 1 all npt temp 300.0 300.0 0.1 iso 1.0 1.0 1.0
+run 100000
+write_data data.quartz.eq

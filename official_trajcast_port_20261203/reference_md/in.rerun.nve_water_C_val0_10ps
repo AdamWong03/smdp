@@ -1,0 +1,16 @@
+units real
+atom_style full
+boundary p p p
+read_data data.water
+pair_style lj/cut/coul/long 9.0
+pair_coeff 1 1 0.1553 3.165
+pair_coeff 1 2 0.0 0.0
+pair_coeff 2 2 0.0 0.0
+bond_style harmonic
+bond_coeff 1 529.581 1.012
+angle_style harmonic
+angle_coeff 1 37.95 113.24
+kspace_style pppm 1.0e-4
+thermo 1
+thermo_style custom step pe ke etotal temp
+rerun neural.nve_water_C_val0_10ps.dump dump x y z vx vy vz

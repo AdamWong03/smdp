@@ -30,17 +30,29 @@
       "size_bytes": 11758,
       "sha256": "e690ef877696718996088734f7fe49b3ad56634feede0c41e160fcbe215ba0de"
     },
+    "EFFICIENCY_ROUND7.md": {
+      "size_bytes": 2149,
+      "sha256": "9ee43cb3a40d37f950e39dfbd7fed8e6035bb87a8946b65c45e779e9d3a951a5"
+    },
     "EFFICIENCY_V2.md": {
       "size_bytes": 5575,
       "sha256": "7b1be0ae16726dcec1cf828e8f525d3aeb05cf33eb13688192cd1a71cf092327"
+    },
+    "ENERGY_ANALYSIS_V2.json": {
+      "size_bytes": 18356,
+      "sha256": "ff02c0f83c045510e50b4eebaecc4637adbdea10969d578f7a3f21f19693a6a1"
+    },
+    "ENERGY_ANALYSIS_V2.md": {
+      "size_bytes": 3238,
+      "sha256": "5ce26bf27f0e0f0e9e30d84f45792ca59df790e042fec33a07fbbd92baf5ea1b"
     },
     "EXPERIMENTS.md": {
       "size_bytes": 2636,
       "sha256": "ca2882542eab2396658265ae1a9c858987f91fc03c97ec4f541dd61fca13000a"
     },
     "FORMAL_EXPERIMENTS.md": {
-      "size_bytes": 17091,
-      "sha256": "b67e18b604e043c281739fcfd57acdaa42ecd81d0ebc850cd44a9d8192bda9c2"
+      "size_bytes": 19577,
+      "sha256": "9d684d140df51f009366be25aa8dd0d84d0f27810ef298e2d83b2d01d3ce9846"
     },
     "IMPLEMENTATION_AUDIT_V2.md": {
       "size_bytes": 5021,
@@ -93,6 +105,14 @@
     "NEXT_METHOD_V2.md": {
       "size_bytes": 1135,
       "sha256": "4019275df18a2a8f64129f8845fa9ee30ac9d6648afaa4d8205a547c572c2bea"
+    },
+    "NVE_ENERGY_DRIFT.json": {
+      "size_bytes": 2713,
+      "sha256": "d62312bca439619d724985b0f10ca6b90c023faeb00f9b2fc6544cc96959c21f"
+    },
+    "NVE_ENERGY_DRIFT.md": {
+      "size_bytes": 1436,
+      "sha256": "0019e0c64bd4d2da6b3e9bf19deb20f02f7cdb61f0682ebc6716c535037ee3db"
     },
     "OFFICIAL_DATA_PROVENANCE.md": {
       "size_bytes": 7340,
@@ -151,8 +171,8 @@
       "sha256": "b5a0217ffdd9c074c2c273573b9aa914802ddf9f8d5a8447642d9111e5157af7"
     },
     "README.md": {
-      "size_bytes": 4519,
-      "sha256": "a6b0930a2693b377605eceaea78358c33149f2d3e1eea49e9063b98863dd54d9"
+      "size_bytes": 4957,
+      "sha256": "c01e8e8facd61dcb625d7699cc47a60b5d5b743b64bd10163b0bff874417bb79"
     },
     "REFERENCE_MD_POTENTIAL.md": {
       "size_bytes": 2616,
@@ -167,12 +187,12 @@
       "sha256": "6d015df9d45027c6caa02704298058e94330a8360fafce004e7b83bd03328cbc"
     },
     "RESEARCH_DECISION.md": {
-      "size_bytes": 29720,
-      "sha256": "e63a39eafadc5854f50ff9a59843df64ba901583c69d724d5c3fc875f6b688c6"
+      "size_bytes": 30783,
+      "sha256": "bf5ff843201e91d1c0161ee16239990a5de1ba33bb2116f6fccfef8f3e70b4fc"
     },
     "RESEARCH_STATUS_V2.md": {
-      "size_bytes": 12657,
-      "sha256": "9f21612fbc2f41b1baffa7952d9b16e379e0960d6b53f192591dc39fca93a205"
+      "size_bytes": 14215,
+      "sha256": "2154c4b796a00a2a54f9ed329bced463931faea5336f883e6db629d0eb77b9b2"
     },
     "RESULTS.md": {
       "size_bytes": 11789,
@@ -203,8 +223,8 @@
       "sha256": "3900d0e9042abcd31ed096cf82dacfdd600044097d41d68c7d360d9314ac11cc"
     },
     "ROUND6_REPORT.md": {
-      "size_bytes": 15196,
-      "sha256": "723df77d853571d111eeacbf13e402bc7565f02c6870b07e5d9d3e86fdcebf1a"
+      "size_bytes": 15363,
+      "sha256": "0c51f5c1709d0eb36f2dd37965403e6d370286f2feef81de9f6be9b48c52ea6f"
     },
     "ROUND6_WATER_COMPARISON.md": {
       "size_bytes": 2090,
@@ -217,6 +237,10 @@
     "ROUND6_WATER_TABLE.md": {
       "size_bytes": 1219,
       "sha256": "cfe418ac4be4ec3d4d2216c0048e8e245002a5078bbd53b6ede9a12e577f0022"
+    },
+    "ROUND7_REPORT.md": {
+      "size_bytes": 10984,
+      "sha256": "c243f1e6314ba13c10f8641ff273cdcbf9d6a40e342f357e5a9b0ede297b864a"
     },
     "STABILITY_CONTROLS_V2.md": {
       "size_bytes": 4075,
@@ -251,8 +275,8 @@
       "sha256": "9ad37b153f2e8b367c2d3b0d6889e10734841341eb417dff5dbd7e5fae4440aa"
     },
     "WATER_PROTOCOL_AUDIT_V3.md": {
-      "size_bytes": 1946,
-      "sha256": "bbd2d90572bc84f6e61920248aa0ef91da0ca99d6e72aa2449a9cbebb7ca2647"
+      "size_bytes": 2632,
+      "sha256": "a47d00e2b32196bc08c5d67dab95bda988011b4950a1399f3ac654bf39cd3590"
     },
     "WATER_RESULTS.md": {
       "size_bytes": 5991,
@@ -279,8 +303,8 @@
       "sha256": "4c3c50e00d781a4ddb89de8eb5ef849b244c750168807b80d404a684cb5a7b81"
     },
     "build_round3_snapshot.py": {
-      "size_bytes": 19148,
-      "sha256": "97157c8ebb7223c9855df688b0ea002e9e64ff19f225e3a82c5678779705d5e8"
+      "size_bytes": 19676,
+      "sha256": "8626fb22210bde0d651f1128efceb64dd4bf643a5a48fb5297515efd344166aa"
     },
     "build_snapshot.py": {
       "size_bytes": 7524,
@@ -327,8 +351,8 @@
       "sha256": "bd4235b5b00d8d53baf27b5869a5f17ad1e112572c9665505e03cd53e0ab8719"
     },
     "code/analyze_reference_md.py": {
-      "size_bytes": 4761,
-      "sha256": "56a1f87fd1c00a319ee2ac0a5bb20ce44e67cd3b40224f4a98f14221615af223"
+      "size_bytes": 6953,
+      "sha256": "322649c69ecafa53ae990b779c235fc2cddbb771fcf33a94ca9d67cf66f0f5fe"
     },
     "code/analyze_rollout.py": {
       "size_bytes": 9133,
@@ -502,9 +526,21 @@
       "size_bytes": 6117,
       "sha256": "fcb9e389cc0020a73eb1a43495bdd459b55649d89f48f405f8d5681b7ce03a12"
     },
+    "code/export_traj_for_lammps.py": {
+      "size_bytes": 2302,
+      "sha256": "bb7257cf4445675897f45b25c7ff3d39119e0e4d8be7c2dd08b1b5bd0698122b"
+    },
     "code/fast_extxyz.py": {
       "size_bytes": 2007,
       "sha256": "3c8245ab551c85454fc143cb1d473695b040144e5d8caf8fface1fd7aee767ac"
+    },
+    "code/make_quartz_initial_states.py": {
+      "size_bytes": 2644,
+      "sha256": "eb76b77ab863ccc97e7eac955318c450ddc967ef5da18d62a73e7bf5128f6160"
+    },
+    "code/prepare_reference_md.py": {
+      "size_bytes": 3468,
+      "sha256": "da531b73a8372c1c407f5fcdcc783460611576749c1b37294ba0cd456d21894a"
     },
     "code/quartz_rdf_reference.py": {
       "size_bytes": 2773,
@@ -529,6 +565,10 @@
     "code/run_dsrt_rollout.py": {
       "size_bytes": 13061,
       "sha256": "247d543a71677028a931900058b5a0e1a6d7ad763d7d00408976520ecc832ee5"
+    },
+    "code/run_energy_rerun.sh": {
+      "size_bytes": 1385,
+      "sha256": "7a34ad57a1f641c538d02e3ded978af9d26d2f5f7f475a1fd8073f3b334b19d5"
     },
     "code/run_formal_water_analysis.sh": {
       "size_bytes": 2234,
@@ -586,6 +626,18 @@
       "size_bytes": 2590,
       "sha256": "00e043004a913dad2324a1629111f95ee6f46d3e93535663a3300bf3df1ef99e"
     },
+    "code/run_round7_long_rollouts.sh": {
+      "size_bytes": 3624,
+      "sha256": "f960bdb3844ea8002abd1aa6261a194781faa051f0de62ab3bd02f9aed37a02e"
+    },
+    "code/run_round7_matrices.sh": {
+      "size_bytes": 3714,
+      "sha256": "59205ca5db614627aaa80ec02b262ac7ac316f2551192a438bd4e19f1c05308f"
+    },
+    "code/run_round7_quartz1_batch.sh": {
+      "size_bytes": 1440,
+      "sha256": "6c25af9e0b31666adbffa19bd3b8f3e0cd8be5b3f29274c8c8ff56aa88f5e53c"
+    },
     "code/run_val600_analysis.sh": {
       "size_bytes": 1247,
       "sha256": "db0e31f725b953866f596da33770e3e9386341525b6aeca2e5ace535d4a5d899"
@@ -630,9 +682,17 @@
       "size_bytes": 2978,
       "sha256": "5bef478cdbb0aaec921a0c251c417befe6dd2161b881ef543c52097491ce23d2"
     },
+    "code/summarize_energy.py": {
+      "size_bytes": 2591,
+      "sha256": "7c21cde307c95335efed64386a287ec35f00376663b5c0ddee804e5fae9912de"
+    },
     "code/summarize_long_diffusion.py": {
       "size_bytes": 1513,
       "sha256": "b84e69723c553b66716a03eac0c70daca40803a25e39221904d4c32c07831cb1"
+    },
+    "code/summarize_nve_energy.py": {
+      "size_bytes": 2473,
+      "sha256": "2b984d78e670f714e4037d5aa72465c2495ce4917b36c717118ca633893af988"
     },
     "code/summarize_physics.py": {
       "size_bytes": 1631,
@@ -685,6 +745,10 @@
     "code/verify_rollout_protocol.py": {
       "size_bytes": 7746,
       "sha256": "468c377863fc30078bef8d77589d72d012ed829e8241912b521eacd4dcfbc58e"
+    },
+    "code/verify_thermostat_equivalence.py": {
+      "size_bytes": 3434,
+      "sha256": "950df26cb3ef19526527366f12cbbe12b5ae20a0ed5573f76d0c148c2cdcb1ca"
     },
     "code_snapshot/dsrt_primitives.py": {
       "size_bytes": 1056,
@@ -893,6 +957,202 @@
     "logs/published_nvt_10ps.log": {
       "size_bytes": 125174,
       "sha256": "b65a743bb6b5e40dcf77b6e94663fec2217c9c3e7414e523ec7203b02e55d02d"
+    },
+    "reference_md/analysis.quartz.short.json": {
+      "size_bytes": 7797,
+      "sha256": "8e3f250dae5cba8030b6e07eb8f47253777efec29235a0a18fb62ff91d3ce56f"
+    },
+    "reference_md/analysis.water.100ps.json": {
+      "size_bytes": 50840,
+      "sha256": "cb5e6cd2f68f0aad04cbaff672d1f75a7a6aa0e65cd26b7f2141cdb287c1cc3a"
+    },
+    "reference_md/analysis.water.short.json": {
+      "size_bytes": 50869,
+      "sha256": "89c9abd2317ee19df800778275070b931fe1e596824b8f54731ac8b87e51b081"
+    },
+    "reference_md/analysis.water.short2.json": {
+      "size_bytes": 50911,
+      "sha256": "beff6e5dc48537c895f1786deb694d141b715d8c18c9f1a54882f6a6f70c3ce4"
+    },
+    "reference_md/analysis.water.spc109.json": {
+      "size_bytes": 50928,
+      "sha256": "858d5c5f26bcc2a4374f3d3b4095778e615daeca9ddd4656c585ff4d36059414"
+    },
+    "reference_md/data.quartz": {
+      "size_bytes": 16520,
+      "sha256": "4a4b1b126488b43666e137ee5fe4b7901eaf10e1259214414a97916a636f5191"
+    },
+    "reference_md/data.quartz.eq": {
+      "size_bytes": 22133,
+      "sha256": "154264339b60151902efb24320db707f788ce7a09e365a132d33d91bb65a4e37"
+    },
+    "reference_md/data.water": {
+      "size_bytes": 22206,
+      "sha256": "0dcc55a3d6c27ad05cd141d16023e63cc692e3906815b3fa065c9236d88a4c19"
+    },
+    "reference_md/in.quartz_long": {
+      "size_bytes": 613,
+      "sha256": "4f4d61540343d5b07cc9e326f24ad920cbdfe1d55de0844ed50144e41cc7b470"
+    },
+    "reference_md/in.quartz_npt": {
+      "size_bytes": 551,
+      "sha256": "eac77b3eff3345b008e4739e01aa0f7513bc784b5ce069238988a8fd60d86f7a"
+    },
+    "reference_md/in.quartz_short": {
+      "size_bytes": 579,
+      "sha256": "582a9db34e82e1398dc52b54ea73cc1022032f1490ed891d93ff59bfcfa206b4"
+    },
+    "reference_md/in.rerun.nve_quartz_ind_B_val300_10ps": {
+      "size_bytes": 373,
+      "sha256": "f3cf506a1fd7c56b20bfe25a8564e6165cd991c28cc9f5ed3546fd2ec95ba369"
+    },
+    "reference_md/in.rerun.nve_quartz_ind_C_val300_10ps": {
+      "size_bytes": 373,
+      "sha256": "4fb3dcd9254367064f38a3d5de4b361437bfe13b54c09c06b8774bd70b789ea5"
+    },
+    "reference_md/in.rerun.nve_quartz_orig_B_val300_10ps": {
+      "size_bytes": 374,
+      "sha256": "5605391aaadbc009ccbdfbf4437542d7a928d799003c71806802f69b57167c6c"
+    },
+    "reference_md/in.rerun.nve_quartz_orig_C_val300_10ps": {
+      "size_bytes": 374,
+      "sha256": "9886958ebc30cd12342ecd3df1fb5132104e27caa786b5c90bac735fca3cd747"
+    },
+    "reference_md/in.rerun.nve_water_B_val0_10ps": {
+      "size_bytes": 401,
+      "sha256": "2a323c99efa95431b0261acd373cfc9535b2351627b38cc0cfcdfa1922f40367"
+    },
+    "reference_md/in.rerun.nve_water_B_val600_10ps": {
+      "size_bytes": 403,
+      "sha256": "446f755d47c89fa700c03e0586661b6f312219f0d059173d972c4600caee641c"
+    },
+    "reference_md/in.rerun.nve_water_C_val0_10ps": {
+      "size_bytes": 401,
+      "sha256": "07e49b69bd80a8a174ea75e43b1e1fd88d7423123f53004893bec565de5ace43"
+    },
+    "reference_md/in.rerun.nve_water_C_val600_10ps": {
+      "size_bytes": 403,
+      "sha256": "29b6dc0345940fae848a30da394c14432b96cb6741f71022791ccbcca611c9d6"
+    },
+    "reference_md/in.rerun.quartz": {
+      "size_bytes": 356,
+      "sha256": "99b85ac5a9123cb224f172c1b35b2f56c78975c27009ae3e9dbf27d56d325654"
+    },
+    "reference_md/in.rerun.quartz_ind_A300": {
+      "size_bytes": 360,
+      "sha256": "e1a9ac5123c59705cc0785a9bfdc48e571f9e3191605080a9f461cc3a13294d7"
+    },
+    "reference_md/in.rerun.quartz_ind_A600": {
+      "size_bytes": 360,
+      "sha256": "d8b717dedcf696a523ffc201b3d68e6c6987c1968f7c2e571ad6cb66e34af786"
+    },
+    "reference_md/in.rerun.quartz_ind_B300": {
+      "size_bytes": 360,
+      "sha256": "7b2a6739aac9d165d4325a95d3485dc2a229a1ac3db29a4edc40c137c938e5d6"
+    },
+    "reference_md/in.rerun.quartz_ind_B600": {
+      "size_bytes": 360,
+      "sha256": "182a5746247de688bc40433ef4a583d51daf5bf42bac6d88d915119796ba5a9c"
+    },
+    "reference_md/in.rerun.quartz_ind_C300": {
+      "size_bytes": 360,
+      "sha256": "9d2456c2425bd69b71497a205bda0fb68ae92527bc89a922d713414bb8f200fa"
+    },
+    "reference_md/in.rerun.quartz_ind_C600": {
+      "size_bytes": 360,
+      "sha256": "b907a78b5019451fcb6e2d7dfbc0b226b69b0f04b208e550faa3fcb7022da418"
+    },
+    "reference_md/in.rerun.quartz_orig_A300": {
+      "size_bytes": 361,
+      "sha256": "03d7e5d64896dea4a91eab1d7bb11a40cc9f50d185510fd62ef9bc3be95ec024"
+    },
+    "reference_md/in.rerun.quartz_orig_A600": {
+      "size_bytes": 361,
+      "sha256": "eeaa4adfbb78a28fbe257fdeea5a9c6242cab155220f09e8f3086222ffb7a6cb"
+    },
+    "reference_md/in.rerun.quartz_orig_B300": {
+      "size_bytes": 361,
+      "sha256": "78c0e036cd13405b0741225c34eb92211df3a03dd0dbf358c5f4e74507116d8d"
+    },
+    "reference_md/in.rerun.quartz_orig_B600": {
+      "size_bytes": 361,
+      "sha256": "702432592f9961d52622a3b18270e3b9a802e075d6f67c700bb4292ba8974179"
+    },
+    "reference_md/in.rerun.quartz_orig_C300": {
+      "size_bytes": 361,
+      "sha256": "d4711665fb221ac1360857e69d4119d76f3d299c935bdce1179c56cfcb776033"
+    },
+    "reference_md/in.rerun.quartz_orig_C600": {
+      "size_bytes": 361,
+      "sha256": "f01cfec1dda55d5b530ae875d9435a7a20a23089a749d476217613076ae4a676"
+    },
+    "reference_md/in.rerun.water": {
+      "size_bytes": 388,
+      "sha256": "a254c6634510145030808f384d3d9ab99afe5602af2fb5402bcb5cf84073a311"
+    },
+    "reference_md/in.rerun.water_A0": {
+      "size_bytes": 388,
+      "sha256": "2c3f505855be7babd976a541f42540f95d53d47babed05f369cf1af253f43c35"
+    },
+    "reference_md/in.rerun.water_A600": {
+      "size_bytes": 390,
+      "sha256": "fd8d573b98bebf211a0f724d68026efa8941403e997fba721ee6f6522b6ecce1"
+    },
+    "reference_md/in.rerun.water_B0": {
+      "size_bytes": 388,
+      "sha256": "ddf4be526c77e666c4524c127d8799e3f03811b51334cc38a0b8ea9422076859"
+    },
+    "reference_md/in.rerun.water_B600": {
+      "size_bytes": 390,
+      "sha256": "3ca34815b3ed649194ef47de9956d8bb46395fe1e5de67d7fdcdd9c3061a333f"
+    },
+    "reference_md/in.rerun.water_C0": {
+      "size_bytes": 388,
+      "sha256": "585f02b44ab93c7c8b2a33ed38943996c161251ef304e6f8b8b73dc5c6fadfe9"
+    },
+    "reference_md/in.rerun.water_C600": {
+      "size_bytes": 390,
+      "sha256": "bbdd0602bdf0880272695e4a96210b8aea23622ccb72397e387f50920afa308a"
+    },
+    "reference_md/in.water_100ps": {
+      "size_bytes": 615,
+      "sha256": "580a23b689c1244d82690ee3210a4f61b43a7305c6cf7d7b70a5f3f2857fbd40"
+    },
+    "reference_md/in.water_long": {
+      "size_bytes": 649,
+      "sha256": "64e0329c9e67a6593b6ea13c8ac66de995399a8278fd49b1334f5ff3cd2fb67f"
+    },
+    "reference_md/in.water_short": {
+      "size_bytes": 614,
+      "sha256": "00e6f3f6efae5a295bab78f5284b092c9cff76f5dddf8d2163ba035ee38ec2f1"
+    },
+    "reference_md/in.water_spc109": {
+      "size_bytes": 615,
+      "sha256": "9279fb96c04c84e99ab93979a45c347df4bb5f7977b2aebd3a1b4bb360cddf40"
+    },
+    "reference_md/log.quartz.short": {
+      "size_bytes": 21127,
+      "sha256": "a5e4d001453b3167dcf32137c24b323fa74c07f68416bb839c996badefd24e78"
+    },
+    "reference_md/log.water.short": {
+      "size_bytes": 38835,
+      "sha256": "9abbec6150f3cc0c4e19aa4c44cbfe51621030ced1d5fae472e4a43970bb7d87"
+    },
+    "reference_md/log.water.short2": {
+      "size_bytes": 38833,
+      "sha256": "85dbe19c4bd5d0ba190c821b00a573c0bc875db0b0eda796b047ca3a602a751d"
+    },
+    "reference_md/out.quartz.short": {
+      "size_bytes": 20642,
+      "sha256": "9fb51317e4a6da33efe4510cde52f660701bfb5dcf10653c6175868daee1ee9d"
+    },
+    "reference_md/out.water.short": {
+      "size_bytes": 38314,
+      "sha256": "e505fcbda88dc3d6c71d5efdb53bc0fc3c77edbeeca6e34ce870d1e0493e6643"
+    },
+    "reference_md/out.water.short2": {
+      "size_bytes": 38313,
+      "sha256": "f4e0951c36d8a2d2876981388208eed4047febb9af68ff1eb40b4bfb25c68d57"
     },
     "results/accuracy_efficiency_table.json": {
       "size_bytes": 5720,
@@ -1397,6 +1657,54 @@
     "results/endpoint_metrics_quartz_published.json": {
       "size_bytes": 1021,
       "sha256": "d41f7cf537cc40788cd1515a995ba8c68934e972fb02e99ea7974d48a5352825"
+    },
+    "results/formal_round7_com_protocol.md": {
+      "size_bytes": 3203,
+      "sha256": "f44ca96b89adda8db6aed30e894c2789b2a9176bd1a48e51649b07fdf60cc6e4"
+    },
+    "results/formal_round7_efficiency.md": {
+      "size_bytes": 2149,
+      "sha256": "9ee43cb3a40d37f950e39dfbd7fed8e6035bb87a8946b65c45e779e9d3a951a5"
+    },
+    "results/formal_round7_energy_nve.json": {
+      "size_bytes": 2713,
+      "sha256": "d62312bca439619d724985b0f10ca6b90c023faeb00f9b2fc6544cc96959c21f"
+    },
+    "results/formal_round7_energy_nve.md": {
+      "size_bytes": 1436,
+      "sha256": "0019e0c64bd4d2da6b3e9bf19deb20f02f7cdb61f0682ebc6716c535037ee3db"
+    },
+    "results/formal_round7_energy_nvt.json": {
+      "size_bytes": 18356,
+      "sha256": "ff02c0f83c045510e50b4eebaecc4637adbdea10969d578f7a3f21f19693a6a1"
+    },
+    "results/formal_round7_energy_nvt.md": {
+      "size_bytes": 3238,
+      "sha256": "5ce26bf27f0e0f0e9e30d84f45792ca59df790e042fec33a07fbbd92baf5ea1b"
+    },
+    "results/formal_round7_momentum_audit.md": {
+      "size_bytes": 6054,
+      "sha256": "6aff812c0d2027203f5b28ae9905abe429107f9b71e4e5e1d3e55e3e62ced5e0"
+    },
+    "results/formal_round7_quartz_abc_1ns.json": {
+      "size_bytes": 11041,
+      "sha256": "8243144b6e69ac246a24624987200c4cc7abcf82adcade9f77903e32fba36e1c"
+    },
+    "results/formal_round7_quartz_abc_1ns.md": {
+      "size_bytes": 3542,
+      "sha256": "3900d0e9042abcd31ed096cf82dacfdd600044097d41d68c7d360d9314ac11cc"
+    },
+    "results/formal_round7_water_abc_05ns.json": {
+      "size_bytes": 4608,
+      "sha256": "5474079dfd9fe7c83f69c5b33931300476ce1bc5396b0c6e5035186add0250b0"
+    },
+    "results/formal_round7_water_abc_05ns.md": {
+      "size_bytes": 1219,
+      "sha256": "cfe418ac4be4ec3d4d2216c0048e8e245002a5078bbd53b6ede9a12e577f0022"
+    },
+    "results/formal_round7_water_protocol_audit.md": {
+      "size_bytes": 2632,
+      "sha256": "a47d00e2b32196bc08c5d67dab95bda988011b4950a1399f3ac654bf39cd3590"
     },
     "results/interleaved_inference_timing.json": {
       "size_bytes": 12557,

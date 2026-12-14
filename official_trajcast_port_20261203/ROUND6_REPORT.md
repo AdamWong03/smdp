@@ -209,9 +209,11 @@ Conclusions:
 - All eight B traces used `init_velocities=false`, i.e. **stored** velocities
   from the official VAL frame, not Gaussian draws. Initial temperatures are
   `289.1–318.3 K` depending on the frame.
-- The reused VAL0/seed42 trace started from **frame 269**, not frame 0; its
-  duration is `2498.7 ps` (partial+resume). The other seven start from the
-  nominal frames 0/300/600/900.
+- The reused VAL0/seed42 trace records `initial_frame=269`, but its first
+  stored configuration matches neither official VAL frame 269 (MIC RMSD
+  `4.10 Å`) nor frame 0 (`1.75 Å`); 269 is a **partial/resume index**, not an
+  official VAL index. Its duration is `2498.7 ps` (partial+resume). The new
+  frame-0 trace is the unambiguous replacement.
 - The reused VAL600/seed43 trace is stored-velocity, not Gaussian.
 - The Round-5 text claiming “seed-dependent Gaussian initial velocities” and
   “VAL0/seed42 frame 0” is corrected. The matrix is **not fully matched** at

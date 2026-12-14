@@ -1,116 +1,187 @@
-"""Reference MD diagnostics for comparison with the DSRT Water transition."""
+"""Analyze LAMMPS reference-MD custom dumps (positions + velocities)."""
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
-import h5py
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2")
+from analyze_com_coupling import pair_rdf  # noqa: E402
+from analysis_v2 import minimum_image  # noqa: E402
+from physics.metrics import reference_vdos  # noqa: E402
 
-from physics.units import KB_EV_PER_K  # noqa: E402
-from physics.water_motion import motion_partition  # noqa: E402
-from analysis_v2 import msd_3d, unwrap_trajectory  # noqa: E402
+KB = 8.617333262e-5
+KINETIC_TO_EV = 103.6427
+MASS = {1: 15.9994, 2: 1.008, 3: 28.0855}  # water types; quartz remapped below
+
+
+def read_dump(path):
+    frames = []
+    with open(path) as f:
+        lines = f.readlines()
+    i = 0
+    while i < len(lines):
+        if not lines[i].startswith("ITEM: TIMESTEP"):
+            i += 1
+            continue
+        step = int(lines[i + 1])
+        n = int(lines[i + 3])
+        box = lines[i + 5:i + 8]
+        bounds = [list(map(float, ln.split())) for ln in box]
+        start = i + 9
+        rows = []
+        for ln in lines[start:start + n]:
+            rows.append(ln.split())
+        arr = np.array(rows, dtype=float)
+        frames.append({
+            "step": step, "id": arr[:, 0].astype(int),
+            "type": arr[:, 1].astype(int),
+            "pos": arr[:, 2:5], "vel": arr[:, 5:8],
+            "bounds": bounds,
+        })
+        i = start + n
+    return frames
+
+
+def cell_from_bounds(bounds):
+    xlo, xhi, xy = bounds[0]
+    ylo, yhi, xz = bounds[1]
+    zlo, zhi, yz = bounds[2]
+    lx, ly, lz = xhi - xlo, yhi - ylo, zhi - zlo
+    return np.array([[lx, 0, 0], [xy, ly, 0], [xz, yz, lz]])
+
+
+def parse_thermo(log):
+    rows = []
+    header = None
+    for ln in open(log):
+        if ln.startswith("Step "):
+            header = ln.split()
+            continue
+        if header and re.match(r"^\s*\d+\s", ln):
+            vals = ln.split()
+            if len(vals) == len(header):
+                rows.append({k: float(v) for k, v in zip(header, vals)})
+    return rows
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--h5", type=Path, required=True)
-    p.add_argument("--output", type=Path, required=True)
-    args = p.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dump", type=Path, required=True)
+    ap.add_argument("--log", type=Path, required=True)
+    ap.add_argument("--system", choices=["water", "quartz"], required=True)
+    ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--dt-fs", type=float, required=True)
+    ap.add_argument("--extra-dof", type=int, required=True)
+    ap.add_argument("--stride", type=int, default=1)
+    args = ap.parse_args()
 
-    with h5py.File(args.h5, "r") as h:
-        q = h["positions_wrapped_A"][:].astype(np.float64)
-        v = h["velocities_A_per_fs"][:].astype(np.float64)
-        z = h["atomic_numbers"][:].astype(int)
-        masses = h["masses_u"][:].astype(np.float64)
-        mol = h["molecule_ids"][:].astype(int) - 1
-        cell = h["cell_A"][0].astype(np.float64)
-        thermo = {k: h["thermo"][k][:].astype(np.float64)
-                  for k in ["temperature_K", "kinetic_energy_eV",
-                            "potential_energy_eV", "total_energy_eV"]}
-        time_fs = h["time_fs"][:].astype(np.float64)
+    frames = read_dump(args.dump)[::args.stride]
+    z = frames[0]["type"]
+    if args.system == "water":
+        masses = np.where(z == 1, 15.9994, 1.008)
+        pairs = [("O-O", z == 1, z == 1, True),
+                 ("O-H", z == 1, z == 2, False),
+                 ("H-H", z == 2, z == 2, True)]
+        dof = 3 * len(z) - 6
+    else:
+        # quartz dump types: 1 Si, 2 O
+        masses = np.where(z == 1, 28.0855, 15.9994)
+        pairs = [("Si-O", z == 1, z == 2, False),
+                 ("O-O", z == 2, z == 2, True),
+                 ("Si-Si", z == 1, z == 1, True)]
+        dof = 3 * len(z) - 3
 
-    # Use a 5 ps production window after equilibration; the file is 50 ps NVE.
-    start = int(np.searchsorted(time_fs, 5000.0))
-    qp, vp = q[start:], v[start:]
-    motion = motion_partition(qp, vp, cell, z, masses, mol)
-    bonds = motion["bond_lengths_A"]
-    angles = motion["angles_deg"]
-    abnormal = ((bonds < 0.75).any(axis=(1, 2)) | (bonds > 1.25).any(axis=(1, 2))
-                | (angles < 90).any(axis=1) | (angles > 140).any(axis=1))
-    o = z == 8
-    o_msd = msd_3d(unwrap_trajectory(qp[:, o, :], cell))
-    com = np.stack([
-        np.sum(qp[:, mol == m, :] * masses[mol == m][None, :, None], axis=1)
-        / masses[mol == m].sum() for m in range(mol.max() + 1)
-    ], axis=1)
-    com_msd = msd_3d(unwrap_trajectory(com, cell))
-    dt_ps = (time_fs[1] - time_fs[0]) / 1000.0
-    t = np.arange(len(o_msd)) * dt_ps
+    cell = cell_from_bounds(frames[0]["bounds"])
+    q = np.array([f["pos"] for f in frames])
+    v = np.array([f["vel"] for f in frames])
+    if args.system == "quartz":
+        v = v * 1.0e-3  # LAMMPS metal velocities are A/ps, analysis uses A/fs
+    P = np.einsum("i,tij->tj", masses, v)
+    vcom = P / masses.sum()
+    ktot = 0.5 * KINETIC_TO_EV * np.sum(masses[None, :, None] * v ** 2, axis=(1, 2))
+    kcom = 0.5 * KINETIC_TO_EV * masses.sum() * np.sum(vcom ** 2, axis=1)
+    kint = ktot - kcom
+    tint = 2 * kint / (dof * KB)
+    trep = 2 * ktot / (dof * KB)
 
-    fits = {}
-    for name, arr in [("O", o_msd), ("COM", com_msd)]:
-        fits[name] = []
-        for a, b in [(1, 10), (2, 8), (10, 40)]:
-            mask = (t >= a) & (t <= b)
-            slope = np.polyfit(t[mask], arr[mask], 1)[0]
-            fits[name].append({"start_ps": a, "stop_ps": b,
-                               "D_A2_per_ps": float(slope / 6.0)})
+    rdf = {}
+    for name, i1, i2, same in pairs:
+        r, g = pair_rdf(q[::max(1, len(q) // 200)], cell, np.where(i1)[0],
+                        np.where(i2)[0], 6.0 if args.system == "water" else 4.2,
+                        155 if args.system == "water" else 84, same)
+        rdf[name] = {"r_A": r.tolist(), "g": g.tolist()}
 
-    prod = slice(start, None)
+    # Bond/angle geometry.
+    geom = {}
+    if args.system == "water":
+        o = np.where(z == 1)[0]; h = np.where(z == 2)[0]
+        d = q[-1][h][:, None, :] - q[-1][o][None, :, :]
+        d = minimum_image(d.reshape(-1, 3), cell).reshape(d.shape)
+        dist = np.linalg.norm(d, axis=-1)
+        nearest = dist.argmin(1)
+        bonds = dist[np.arange(len(h)), nearest]
+        angles = []
+        for k, oi in enumerate(o):
+            hs = h[nearest == k]
+            if len(hs) == 2:
+                a = minimum_image(q[-1][hs[0]] - q[-1][oi], cell)
+                b = minimum_image(q[-1][hs[1]] - q[-1][oi], cell)
+                angles.append(np.degrees(np.arccos(
+                    np.dot(a, b) / np.linalg.norm(a) / np.linalg.norm(b))))
+        geom = {"bond_A": [float(bonds.mean()), float(bonds.std())],
+                "angle_deg": [float(np.mean(angles)), float(np.std(angles))]}
+    else:
+        si = np.where(z == 1)[0]; ox = np.where(z == 2)[0]
+        d = q[-1][si][:, None, :] - q[-1][ox][None, :, :]
+        d = minimum_image(d.reshape(-1, 3), cell).reshape(d.shape)
+        dist = np.linalg.norm(d, axis=-1)
+        geom = {"Si_O_nearest_A": [float(dist.min(1).mean()),
+                                   float(dist.min(1).std())]}
+
+    # VDOS from internal velocities, 20 ps window.
+    v_int = v - vcom[:, None, :]
+    vdos = {}
+    for name, mask in (("O", z == 1), ("H", z == 2)) if args.system == "water" \
+            else (("Si", z == 1), ("O", z == 2)):
+        freq, inten = reference_vdos(
+            v_int[:, mask], args.dt_fs, correlation_window_fs=2000.0,
+            padding_window_fs=2000.0)
+        vdos[name] = {"frequency_thz": freq.tolist(), "intensity": inten.tolist()}
+
+    thermo = parse_thermo(args.log)
+    thermo_summary = {}
+    if thermo:
+        for key in thermo[0]:
+            vals = np.array([row[key] for row in thermo if key in row])
+            thermo_summary[key] = {"mean": float(vals.mean()),
+                                   "std": float(vals.std()),
+                                   "min": float(vals.min()),
+                                   "max": float(vals.max())}
+
     result = {
-        "h5": str(args.h5),
-        "ensemble": "NVE",
-        "frames": int(len(q)),
-        "duration_ps": float(time_fs[-1] / 1000.0),
-        "production_start_ps": float(time_fs[start] / 1000.0),
-        "temperature_K": {
-            "mean": float(thermo["temperature_K"][prod].mean()),
-            "std": float(thermo["temperature_K"][prod].std()),
-        },
-        "potential_energy_eV": {
-            "mean": float(thermo["potential_energy_eV"][prod].mean()),
-            "std": float(thermo["potential_energy_eV"][prod].std()),
-            "drift_per_ps": float(np.polyfit(time_fs[prod] / 1000.0,
-                                             thermo["potential_energy_eV"][prod], 1)[0]),
-        },
-        "kinetic_energy_eV": {
-            "mean": float(thermo["kinetic_energy_eV"][prod].mean()),
-            "std": float(thermo["kinetic_energy_eV"][prod].std()),
-        },
-        "total_energy_eV": {
-            "mean": float(thermo["total_energy_eV"][prod].mean()),
-            "std": float(thermo["total_energy_eV"][prod].std()),
-            "drift_per_ps": float(np.polyfit(time_fs[prod] / 1000.0,
-                                             thermo["total_energy_eV"][prod], 1)[0]),
-        },
-        "kinetic_partition_eV": {
-            key: float(np.mean(motion[key])) for key in
-            ["translation_eV", "rotation_eV", "internal_eV", "total_KE_eV"]},
-        "bond_length_A": {
-            "mean": float(bonds.mean()), "max": float(bonds.max()),
-            "p999": float(np.percentile(bonds, 99.9)),
-        },
-        "angle_deg": {
-            "mean": float(angles.mean()), "max": float(angles.max()),
-            "p999": float(np.percentile(angles, 99.9)),
-        },
-        "abnormal_fraction": float(abnormal.mean()),
-        "max_atom_speed_A_per_fs": float(np.linalg.norm(vp, axis=-1).max()),
-        "msd_fits": fits,
-        "msd_at": {
-            "O_1ps": float(o_msd[int(round(1 / dt_ps))]),
-            "O_10ps": float(o_msd[int(round(10 / dt_ps))]),
-            "O_40ps": float(o_msd[int(round(40 / dt_ps))]),
-        },
+        "system": args.system,
+        "n_frames": len(frames),
+        "dt_fs": args.dt_fs,
+        "duration_ps": len(frames) * args.dt_fs / 1000.0,
+        "T_total_mean": float(trep.mean()),
+        "T_internal_mean": float(tint.mean()),
+        "K_total_mean": float(ktot.mean()),
+        "K_com_mean": float(kcom.mean()),
+        "com_speed_max": float(np.linalg.norm(vcom, axis=1).max()),
+        "rdf": rdf,
+        "geometry": geom,
+        "vdos": vdos,
+        "thermo": thermo_summary,
     }
-    args.output.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result, indent=2))
+    args.output.write_text(json.dumps(result) + "\n")
+    print(json.dumps({k: result[k] for k in
+                      ["system", "duration_ps", "T_total_mean",
+                       "T_internal_mean", "K_com_mean", "geometry"]}, indent=2))
 
 
 if __name__ == "__main__":

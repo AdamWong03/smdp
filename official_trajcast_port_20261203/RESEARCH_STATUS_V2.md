@@ -211,3 +211,29 @@
 - Reference-MD potentials confirmed: Quartz BKS/truncated Coulomb, Water
   flexible SPC (SPC/Fw family), both LAMMPS. No new long reference MD run.
 - 9 known-answer physics regression tests pass.
+
+## Round 7 (2026-12-14)
+
+- Formal protocol frozen: `round6-com-v1` for Water and Quartz. Per-step
+  linear removal after CSVR; Water angular every 100; Quartz none. Verified
+  equivalence with an internal-velocity thermostat to `5.7e-6 Å / 2.6e-6
+  Å/fs` over 20 steps.
+- Water protocol audit: all eight Round-5 B traces used stored velocities;
+  the old VAL0/seed42 `initial_frame=269` is a partial/resume index, not an
+  official VAL index (first frame matches neither VAL0 nor VAL269). The new
+  frame-0 2.5 ns trace repairs the matrix.
+- Completed formal Water comparison: A/B/C 0.5 ns, VAL0/VAL600. B stable and
+  reference-like; C VAL0 ties B but C VAL600 fails at 309.5 ps; A stable but
+  D `~0.07`, internal KE `~2.95`.
+- Completed formal Quartz comparison: A/B/C 1 ns, VAL300/VAL600, both seeds.
+  B > A consistently; C > A only on the original seed; B/C seed-dependent.
+- Energy: NVT PE distributions reasonable for B/C; A Water is ~23 eV too low.
+  NVE drift is large: Water B `+2.7–4.9 eV/ps`, C `−8.2–−9.6 eV/ps`;
+  independent Quartz B/C `−0.47 eV/ps`. NVE conservation remains unresolved.
+- Reference MD: BKS/flexible-SPC parameters confirmed, but short validation
+  does not match official RDF/angle within tolerance; labelled independent
+  reference. Long runs not completed.
+- Staged/incomplete: Water B/C corrected 2.5 ns matrix, Water independent
+  training seed, Quartz remaining 1 ns states and B/C 15 ns, long reference
+  MD. Shared GPU throughput fell to 2–3 step/s; partial assets preserved but
+  not used for claims.

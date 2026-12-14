@@ -541,3 +541,21 @@ simulation-protocol correction, not a network component.
   separation; endpoint B is slightly better.
 - All long-time claims must state whether the original or corrected COM
   protocol was used. Mixing the two is not allowed.
+
+# Round 7 decision (2026-12-14): formal protocol and claim boundary
+
+- Adopt `round6-com-v1` as the formal simulation protocol for all future work.
+- Water B remains the primary candidate on the completed 0.5 ns corrected
+  comparison and the Round-5 2.5 ns matrix; C VAL0 is retracted as a COM
+  artifact, but C VAL600 still fails at 309.5 ps. A is stable but physically
+  wrong.
+- Quartz B remains the accuracy candidate: B > A is consistent on both seeds;
+  C > A is not. B vs C is seed-dependent and not a basis for a general claim.
+- RQ1 is supported for B vs A. RQ2 is not established in its strong form.
+  RQ3 is partially supported (Quartz endpoint and B > A), not for Water
+  independent training or the full corrected Water matrix.
+- NVE energy conservation is a real limitation; NVT distributions must not be
+  presented as energy conservation.
+- No new training or architecture work. The next step, if compute allows, is
+  to finish the staged Water 2.5 ns matrix, Water independent seed, and
+  Quartz 15 ns pairs before extending to larger systems.

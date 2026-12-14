@@ -40,6 +40,13 @@ Contents:
   VAL0/seed42 frame-269 correction.
 - `REFERENCE_MD_POTENTIAL.md` — BKS / flexible-SPC reference-MD provenance.
 - `PHYSICS_REGRESSION_TESTS.md` — 9 known-answer evaluation regressions.
+- `ROUND7_REPORT.md` — formal protocol, Reference-MD validation, completed
+  Water/Quartz comparisons, energy/NVE results, RQ answers and staged status.
+- `ENERGY_ANALYSIS_V2.md`, `NVE_ENERGY_DRIFT.md`,
+  `EFFICIENCY_ROUND7.md` — Round-7 energy and efficiency results.
+- `reference_md/` — LAMMPS BKS/flexible-SPC inputs, short validation and
+  independent reference system.
+- `results/formal_round7/` — paper-level formal tables.
 - `RELATIVE_MOTION_LOSS_V2.md`, `WATER_D0_D1_RESULTS_V2.md`,
   `WATER_LOCAL_TRANSITION_V2.md`, `PROTOCOL_AUDIT_V2.md` — Round-4
   supporting reports.

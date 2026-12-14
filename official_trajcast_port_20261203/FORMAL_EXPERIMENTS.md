@@ -309,3 +309,57 @@ stable and reference-like on the two states.
   H-transfer event.
 - The old Quartz A “collapse” remains retracted; A is structurally stable but
   structurally inaccurate.
+
+## 11. Round 7 (2026-12-14): formal protocol, energy and staged matrices
+
+### Formal protocol (frozen)
+
+- Water: 5 fs, 50 fs CSVR, linear removal every step, angular every 100,
+  stored official VAL velocities, 20 ps analysis cut.
+- Quartz: 30 fs, 75 fs CSVR, linear removal every step, no angular removal,
+  Gaussian 300 K velocities generated once per frame and shared.
+- The internal-velocity thermostat and per-step linear removal agree to
+  `5.72e-6 Å / 2.65e-6 Å/fs` over 20 Water steps at zero initial COM.
+- All comparisons in this section use this protocol unless explicitly marked
+  “original protocol”.
+
+### Completed formal comparisons
+
+- Water A/B/C 0.5 ns, VAL0/VAL600, seed 42: B stable and reference-like on
+  both; C stable on VAL0 but fails VAL600 at 309.5 ps; A stable but wrong
+  transport. Table: `results/formal_round7/water_abc_05ns.md`.
+- Quartz A/B/C 1 ns, VAL300/VAL600, original and independent seeds: all
+  structurally stable with `K_COM=0`; B is consistently better than A; C > A
+  only on the original seed. Table:
+  `results/formal_round7/quartz_abc_1ns.md`.
+- Energy: NVT PE distributions and 10 ps NVE drift in
+  `results/formal_round7/energy_nvt.md`, `energy_nve.md`. NVE conservation is
+  poor for all Water models and for independent Quartz B/C.
+
+### Reference MD status
+
+BKS and flexible-SPC parameters were confirmed, but 20 ps validation does
+not reproduce the official Water angle/RDF or the Quartz RDF within
+publication tolerance. The new simulations are therefore labelled
+**independent reference systems**. Long 2.5 ns/15 ns reference runs were
+started but not completed; no matched long reference claim is made.
+
+### Staged / incomplete (not used for claims)
+
+- Water B/C corrected 2.5 ns full matrix.
+- Water independent training seed.
+- Quartz remaining six 1 ns states and B/C 15 ns pairs.
+- Long reference MD 2.5 ns / 15 ns.
+
+The shared GPU was saturated by external jobs; per-process throughput fell
+to `~2–3 step/s`, making these matrices infeasible in the available window.
+The partial directories and logs are preserved but are not presented as
+converged results.
+
+### RQ status
+
+- RQ1: supported for B vs A (Water transport/RDF; Quartz RDF on both seeds).
+- RQ2: not established as a general advantage; C VAL0 failure retracted,
+  C VAL600 failure state-specific, Quartz B/C seed-dependent.
+- RQ3: partially supported (Quartz endpoint and B>A RDF), not for Water
+  independent training or the full corrected Water matrix.
