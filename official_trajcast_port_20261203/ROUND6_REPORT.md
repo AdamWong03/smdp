@@ -85,6 +85,17 @@ example of the same mechanism.
 | independent C VAL0 | 298.7 | 218.9 | 1.660 | 25.7→30.1 |
 | independent B VAL300 15 ns | 300.3 | 174.3 | 2.622 | 26.9→30.5 |
 
+Window-resolved synchronization for independent B VAL0:
+
+| window (ps) | T_int (K) | K_COM (eV) | Si–O peak g | VDOS O overlap |
+|---:|---:|---:|---:|---:|
+| 0–100 | 301.5 | 0.000 | 26.1 | 0.998 |
+| 100–200 | 297.2 | 0.000 | 26.2 | 0.983 |
+| 200–300 | 296.6 | 0.018 | 26.5 | 0.971 |
+| 300–400 | 209.0 | 1.799 | 27.7 | 0.961 |
+| 400–500 | 167.6 | 2.787 | 29.6 | 0.925 |
+| 500–600 | 168.2 | 2.673 | 30.7 | 0.936 |
+
 ## 3. Full-chain momentum audit
 
 `MOMENTUM_AUDIT_V2.md` records, for all six Quartz checkpoints,
