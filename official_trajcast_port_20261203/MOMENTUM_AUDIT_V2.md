@@ -62,3 +62,16 @@ Stage-by-stage mass-weighted total linear momentum `P` for the six Quartz checkp
   the network, adapter, normalization or PBC/neighbor rebuild. The corrected
   protocol removes it at the source by keeping `P=0` before every thermostat
   call.
+
+## Resume and dtype
+
+- The rollout checkpoint/resume path was tested in Round 5: saving coordinates,
+  velocities, RNG and thermostat state at step 5, resuming for 5 steps and
+  comparing with an uninterrupted 10-step run gives max position difference
+  `2.86e-6 Å` and max velocity difference `5.5e-7 Å/fs`. The mass-weighted
+  momentum difference is correspondingly bounded by the velocity error.
+- The model and adapter run in float32; the centering audit compares float32
+  against a float64 reference. The float32/float64 center difference is
+  `~6e-11 Å/fs`, far below the observed drifts.
+- No batch/interface conversion injects momentum: the stage table changes
+  only at the CSVR rescaling.
