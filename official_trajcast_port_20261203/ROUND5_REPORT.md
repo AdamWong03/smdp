@@ -1,3 +1,11 @@
+> **Round-6 correction (2026-12-14):** the formal Water traces used stored
+> initial velocities, not Gaussian draws, and the reused VAL0/seed42 trace
+> started at frame 269, not frame 0. The Water C VAL0 failure and the
+> independent Quartz B/C RDF degradation are largely CSVR–COM artifacts.
+> See `ROUND6_REPORT.md`, `WATER_PROTOCOL_AUDIT_V3.md` and
+> `COM_PROTOCOL_V2.md`. Round-5 numbers remain the original-protocol record;
+> do not mix them with corrected-protocol numbers.
+
 # DSRT-C v2 Round 5 report
 
 Date: 2026-12-13. Start: `2a9e66378544a50a4ed0bfcc6a8f7a9d6dc4afb8`.

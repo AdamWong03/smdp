@@ -8,6 +8,12 @@
 > structurally stable (8/8 each); the earlier A/B/C stability
 > separation is retracted.
 
+> **Round-6 note (2026-12-14):** the CSVR–COM feedback was identified and
+> removed. Corrected-protocol A/B/C comparisons are in
+> `ROUND6_QUARTZ_TABLE.md`; all corrected 1 ns runs are structurally
+> stable, and B/C differ only by seed-dependent RDF/endpoint accuracy.
+> Do not use the old A/B/C stability separation.
+
 # QUARTZ_RESULTS_V2
 
 ## Frozen v1 reference

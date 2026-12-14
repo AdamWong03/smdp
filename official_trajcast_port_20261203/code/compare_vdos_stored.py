@@ -15,6 +15,7 @@ SRC_TC = source_vdos("tc")
 
 TRACES = {
     "B_val0_s42": "results/dsrt_c_v2_water_B/nvt_2p5ns_val0",
+    "B_val0_s42_frame0": "results/water_B_formal/val0_seed42_frame0_2p5ns",
     "B_val0_s43": "results/water_B_formal/val0_seed43",
     "B_val300_s42": "results/water_B_formal/val300_seed42",
     "B_val300_s43": "results/water_B_formal/val300_seed43",
@@ -26,6 +27,12 @@ TRACES = {
     "v1_val300_s42": "results/water_v1_formal/val300_seed42",
     "v1_val600_s43": "results/long_6A_mass_val600_2p5ns",
     "v1_val900_s42": "results/water_v1_formal/val900_seed42",
+    "r6_A_val0": "results/round6_water_linear/A_val0_500ps",
+    "r6_A_val600": "results/round6_water_linear/A_val600_500ps",
+    "r6_B_val0": "results/round6_water_linear/B_val0_500ps",
+    "r6_B_val600": "results/round6_water_linear/B_val600_500ps",
+    "r6_C_val0": "results/round6_water_linear/C_val0_500ps",
+    "r6_C_val600": "results/round6_water_linear/C_val600_500ps",
 }
 
 

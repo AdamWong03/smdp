@@ -179,3 +179,35 @@
   completed (stable; COM `<1e-6 Å/fs`).
 - Independent-seed B/C 1 ns Si–O RDF RMSE `0.28–0.44` vs original B
   `0.05–0.14`: endpoint reproduces, long-time RDF does not.
+
+## Round 6 (2026-12-14)
+
+- No model/training change. Audited the full propagation chain and the
+  CSVR–COM coupling.
+- The DSRT model conserves input total linear momentum to `~1e-7` through
+  proposal, refinement, normalized target, adapter and Forecast write. NVE
+  preserves an injected COM exactly; NVT amplifies/damps it through the
+  CSVR scalar.
+- Mechanism: the thermostat uses total KE and rescales all velocities, so a
+  growing K_COM cools the internal modes (`K_int = K_target − K_COM`).
+  Independent Quartz B VAL0: `T_total 298.7 K`, `T_int 217.4 K`,
+  `K_COM 1.69 eV`, Si–O RDF peak `26.1→28.1`. Water C VAL0:
+  `T_int 243 K` at 400 ps, O–O peak `3.15→4.26`.
+- Unified protocol adopted: official `ZeroMomentum` linear removal every step
+  after the thermostat; Water angular every 100, Quartz none. All corrected
+  runs have `K_COM=0` and `T_int=T_total`.
+- Corrected Quartz: independent B Si–O RDF RMSE `0.379/0.374 → 0.100/0.077`
+  (VAL300/600); independent C `0.311/0.355 → 0.127/0.131`. All 12 A/B/C runs
+  structurally stable; A is genuinely worse (`0.21–0.23` vs `0.04–0.13`).
+  B vs C is seed-dependent; no consistent B > C structural advantage.
+- Corrected Water: old C VAL0 failure retracted; corrected C VAL0 stable
+  (`D 0.2015`, O–O RDF `0.0144`). C VAL600 still fails at 309.5 ps via an
+  H-transfer cascade; B VAL600 stable. A stable but wrong transport
+  (`D≈0.07`, internal KE `≈2.95`).
+- Water protocol audit: all eight B traces used stored initial velocities,
+  not Gaussian; reused VAL0/seed42 started at frame 269, not 0. The matrix is
+  not fully matched at VAL0. A matched VAL0/seed42 frame-0 2.5 ns trace is
+  running to repair the matrix.
+- Reference-MD potentials confirmed: Quartz BKS/truncated Coulomb, Water
+  flexible SPC (SPC/Fw family), both LAMMPS. No new long reference MD run.
+- 9 known-answer physics regression tests pass.

@@ -1,7 +1,9 @@
 {
   "summary": {
-    "b_total_exposure_ps": 19998.65,
+    "b_total_exposure_ps": 20000.0,
     "b_n_traces": 8,
+    "b_matched_exposure_ps": 20000.0,
+    "b_extra_val269_exposure_ps": 2498.65,
     "b_traces_with_event": 1,
     "b_first_event_times_ps": [
       null,
@@ -13,7 +15,7 @@
       null,
       null
     ],
-    "b_event_rate_per_ns": 0.05000337522782788,
+    "b_event_rate_per_ns": 0.05,
     "v1_n_traces": 4,
     "v1_traces_with_event": 0,
     "v1_first_event_times_ps": [
@@ -25,9 +27,9 @@
   },
   "traces": [
     {
-      "label": "B_val0_s42",
+      "label": "B_val269_s42",
       "model": "B",
-      "val": 0,
+      "val": 269,
       "seed": 42,
       "directory": "results/dsrt_c_v2_water_B/nvt_2p5ns_val0",
       "files_present": {
@@ -142,12 +144,129 @@
         "D_mean_A2_per_ps": 0.18827302102772037,
         "D_std_A2_per_ps": 0.036871318917533376
       },
+      "vdos_overlap_from_analysis": null
+    },
+    {
+      "label": "B_val0_s42_frame0",
+      "model": "B",
+      "val": 0,
+      "seed": 42,
+      "directory": "results/water_B_formal/val0_seed42_frame0_2p5ns",
+      "files_present": {
+        "events": true,
+        "analysis": true,
+        "vdos": true,
+        "topology": false
+      },
+      "duration_ps": 2500.0,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.186017452704827,
+      "final_exchange_count": 0,
+      "event_temperature_K": {
+        "mean": 299.1282182487412,
+        "std": 17.857311603274663
+      },
+      "max_abnormal_molecule_fraction": 0.0,
+      "max_broken_bonds": 0,
+      "n_transfer_events": 0,
+      "temperature_K": {
+        "production_mean": 300.5826092945498,
+        "production_std": 17.807356527034592,
+        "production_min": 221.72477081160318,
+        "production_max": 391.9962660126898
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 2.4353935147057104,
+        "rotation_eV": 2.449527972046561,
+        "internal_eV": 2.461097337408078,
+        "total_KE_eV": 7.346018824160347
+      },
+      "geometry": {
+        "bond_length_A": {
+          "mean": 1.0341003490736245,
+          "std": 0.026638405092118966
+        },
+        "angle_deg": {
+          "mean": 109.1338551411224,
+          "std": 4.514456569188626
+        }
+      },
+      "rdf_rmse": {
+        "O-O": 0.013262297784502683,
+        "O-H": 0.0075716844987918,
+        "H-H": 0.008753780513713616
+      },
+      "oxygen_D_fits": [
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 70001,
+          "slope_A2_per_ps": 1.159820939428894,
+          "D_A2_per_ps": 0.1933034899048157,
+          "intercept_A2": -3.0581538470568916,
+          "r2": 0.9998453220475431
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 60001,
+          "slope_A2_per_ps": 1.165741939838376,
+          "D_A2_per_ps": 0.19429032330639598,
+          "intercept_A2": -4.786272978696423,
+          "r2": 0.9998279036223436
+        },
+        {
+          "start_ps": 200.0,
+          "stop_ps": 2000.0,
+          "n": 360001,
+          "slope_A2_per_ps": 1.0585392357341223,
+          "D_A2_per_ps": 0.17642320595568706,
+          "intercept_A2": 66.51376273927059,
+          "r2": 0.9981511004393347
+        }
+      ],
+      "oxygen_D_blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 24,
+        "D_mean_A2_per_ps": 0.1845770737388496,
+        "D_std_A2_per_ps": 0.030549815423639017
+      },
+      "com_D_blocks": {
+        "D_mean_A2_per_ps": 0.1845643813174961,
+        "D_std_A2_per_ps": 0.030543495453593146
+      },
       "vdos_overlap_from_analysis": null,
       "vdos_overlap_H_vs_MD": {
-        "mean": 0.9905179680255354
+        "mean": 0.9871463896498017,
+        "std": 0.0023544001747248387,
+        "min": 0.9796928786395476,
+        "max": 0.9911739124431627
       },
       "vdos_overlap_O_vs_MD": {
-        "mean": 0.9939932322391813
+        "mean": 0.9904533856654266,
+        "std": 0.002149503884939956,
+        "min": 0.9846966936879434,
+        "max": 0.9932601180640847
+      },
+      "vdos_overlap_H_vs_TC": {
+        "mean": 0.9850654628505132,
+        "std": 0.005238067700152034,
+        "min": 0.9711498800252416,
+        "max": 0.9915332692450318
+      },
+      "vdos_overlap_O_vs_TC": {
+        "mean": 0.9853071713921716,
+        "std": 0.0039576678405043595,
+        "min": 0.9757083976654225,
+        "max": 0.9901136301958449
+      },
+      "vacf_integral_fs": {
+        "mean": 1.3260589100670592,
+        "std": 0.11358829840242739,
+        "min": 1.0470873403308263,
+        "max": 1.484810551222936
       }
     },
     {

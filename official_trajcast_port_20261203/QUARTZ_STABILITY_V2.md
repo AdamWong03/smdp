@@ -1,3 +1,9 @@
+> **Round-6 note:** these are original-protocol trajectories (no linear
+> momentum removal). The corrected-protocol 1 ns comparison is in
+> `ROUND6_QUARTZ_TABLE.md`; all corrected A/B/C runs have `K_COM=0`. The
+> original-protocol metrics remain the record of what the old protocol
+> produced, not the recommended protocol.
+
 # QUARTZ_STABILITY_V2
 
 Corrected audit (`code/analyze_quartz_stability_v2.py`): MIC tetrahedral rotation, COM-subtracted internal MSD, and the structure factor on strong allowed reflections with the correct reciprocal vectors.

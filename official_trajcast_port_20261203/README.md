@@ -31,6 +31,15 @@ Contents:
   `QUARTZ_STABILITY_V2.md` — generated Round-5 tables.
 - `QUARTZ_ANALYSIS_CORRECTION_V2.md` — reciprocal-vector / MIC-rotation
   correction and retraction of the old Quartz stability separation.
+- `ROUND6_REPORT.md` — COM–thermostat causality, full-chain momentum audit,
+  unified COM protocol, corrected Quartz/Water comparisons and retractions.
+- `MOMENTUM_AUDIT_V2.md`, `COM_PROTOCOL_V2.md`,
+  `ROUND6_QUARTZ_TABLE.md`, `ROUND6_WATER_TABLE.md`,
+  `ROUND6_WATER_COMPARISON.md` — Round-6 supporting results.
+- `WATER_PROTOCOL_AUDIT_V3.md` — stored-vs-Gaussian velocity audit and
+  VAL0/seed42 frame-269 correction.
+- `REFERENCE_MD_POTENTIAL.md` — BKS / flexible-SPC reference-MD provenance.
+- `PHYSICS_REGRESSION_TESTS.md` — 9 known-answer evaluation regressions.
 - `RELATIVE_MOTION_LOSS_V2.md`, `WATER_D0_D1_RESULTS_V2.md`,
   `WATER_LOCAL_TRANSITION_V2.md`, `PROTOCOL_AUDIT_V2.md` — Round-4
   supporting reports.

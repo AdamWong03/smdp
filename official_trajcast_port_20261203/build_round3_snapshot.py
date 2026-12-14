@@ -50,7 +50,12 @@ def main():
         "ROUND5_REPORT.md", "FORMAL_EXPERIMENTS.md",
         "QUARTZ_ANALYSIS_CORRECTION_V2.md", "WATER_FORMAL_MATRIX.md",
         "QUARTZ_STABILITY_V2.md", "WATER_VDOS_SUMMARY.md",
-        "QUARTZ_SCREEN_SUMMARY.md",
+        "QUARTZ_SCREEN_SUMMARY.md", "ROUND6_REPORT.md",
+        "MOMENTUM_AUDIT_V2.md", "COM_PROTOCOL_V2.md",
+        "ROUND6_QUARTZ_TABLE.md", "ROUND6_WATER_TABLE.md",
+        "ROUND6_WATER_COMPARISON.md", "WATER_PROTOCOL_AUDIT_V3.md",
+        "REFERENCE_MD_POTENTIAL.md", "PHYSICS_REGRESSION_TESTS.md",
+        "COM_COUPLING_SUMMARY.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -90,7 +95,10 @@ def main():
     for path in sorted((EXP / "results").glob("*.json")):
         copy(path, f"results/{path.name}")
     for name in ["WATER_FORMAL_MATRIX.json", "QUARTZ_STABILITY_V2.json",
-                 "WATER_VDOS_SUMMARY.json", "QUARTZ_SCREEN_SUMMARY.json"]:
+                 "WATER_VDOS_SUMMARY.json", "QUARTZ_SCREEN_SUMMARY.json",
+                 "MOMENTUM_AUDIT_V2.json", "COM_COUPLING_SUMMARY.json",
+                 "ROUND6_QUARTZ_TABLE.json", "ROUND6_WATER_TABLE.json",
+                 "WATER_PROTOCOL_AUDIT_V3.json"]:
         copy(EXP / name, name)
 
     subdirs = [
@@ -175,6 +183,28 @@ def main():
     ]
     for pattern in round5_patterns:
         for path in sorted((EXP / "results").glob(pattern)):
+            rel = str(path.relative_to(EXP / "results")).replace("/", "_")
+            copy(path, f"results/{rel}")
+
+    round6_patterns = [
+        "round6_quartz_linear/*/com_coupling.json",
+        "round6_quartz_linear/*/stability_v2.json",
+        "round6_quartz_linear/*/analysis.json",
+        "round6_quartz_linear/*/trajectory.protocol.json",
+        "round6_water_linear/*/com_coupling.json",
+        "round6_water_linear/*/analysis_v2.json",
+        "round6_water_linear/*/events.json",
+        "round6_water_linear/*/com_10ps.json",
+        "round6_water_linear/*/trajectory.protocol.json",
+        "round6_momentum_audit/*.json",
+        "round6_com_existing/*.json",
+        "water_B_formal/val0_seed42_frame0_2p5ns/analysis_v2.json",
+        "water_B_formal/val0_seed42_frame0_2p5ns/com_coupling.json",
+    ]
+    for pattern in round6_patterns:
+        for path in sorted((EXP / "results").glob(pattern)):
+            if path.suffix == ".json" and path.stat().st_size > 20_000_000:
+                continue
             rel = str(path.relative_to(EXP / "results")).replace("/", "_")
             copy(path, f"results/{rel}")
 
@@ -304,6 +334,15 @@ def main():
     for path in sorted((EXP / "results").glob(
             "quartz_independent_B_val*_15ns/trajectory.extxyz")):
         trajectories.append((f"quartz_independent_B_{path.parent.name}", path))
+    for path in sorted((EXP / "results").glob(
+            "round6_quartz_linear/*/trajectory.extxyz")):
+        trajectories.append((f"{path.parent.name}_linear", path))
+    for path in sorted((EXP / "results").glob(
+            "round6_water_linear/*/trajectory.extxyz")):
+        trajectories.append((f"{path.parent.name}_linear", path))
+    for path in sorted((EXP / "results").glob(
+            "water_B_formal/val0_seed42_frame0_2p5ns/trajectory.extxyz")):
+        trajectories.append(("water_B_val0_seed42_frame0_2p5ns", path))
 
     for name, path in trajectories:
         if path.exists():

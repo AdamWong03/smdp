@@ -121,3 +121,42 @@ B and C keep it below `~1e-6 Å/fs` over 15 ns. Original A and all
 independent-seed models develop `~2–4e-3 Å/fs` over 1 ns. Raw absolute-
 position MSD and raw tetrahedral rotation are not valid stability metrics for
 those runs; the corrected audit subtracts COM motion and uses MIC vectors.
+
+## Round 6 corrections (2026-12-14)
+
+### Water initial velocities
+
+All eight formal Water B traces have `init_velocities=false` in their
+protocol JSONs. They start from the **stored** velocities of the official VAL
+frame, not from a Gaussian 300 K draw. The initial temperatures are
+`289.1–318.3 K`. The `seed` field therefore controls the CSVR noise only.
+The Round-5 description “seed-dependent Gaussian initial velocities” is
+incorrect.
+
+### VAL0/seed42 frame identity
+
+The reused `B_val0_s42` trace has `initial_frame=269`, not 0, and duration
+`2498.7 ps`. It is a VAL269 trajectory and must be labelled as such. The other
+seven formal traces start at the nominal 0/300/600/900 frames. A matched
+VAL0/seed42 frame-0 2.5 ns trace is being generated in Round 6.
+
+### Unified COM protocol
+
+The original Water/Quartz production protocol removed no linear momentum
+(Water removed angular momentum every 100 steps only). The adopted Round-6
+protocol removes linear momentum every step via the official `ZeroMomentum`
+module, after the CSVR thermostat, and keeps the Water angular schedule.
+See `COM_PROTOCOL_V2.md`.
+
+### CSVR temperature definition
+
+The official thermostat computes `T` from the total kinetic energy and
+`3N−N_extra` DOF, then rescales all velocities. A nonzero COM velocity
+therefore cools the internal modes. All corrected analyses report both
+`T_total` and `T_internal`; the latter is the physical internal temperature.
+
+### Quartz reference potential
+
+The official Quartz reference is BKS with truncated Coulomb (LAMMPS, 1 fs
+MD, 100 ps NVE production); Water is flexible SPC (SPC/Fw family). See
+`REFERENCE_MD_POTENTIAL.md`.

@@ -11,7 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 B_TRACES = [
-    ("B_val0_s42", 0, 42, "results/dsrt_c_v2_water_B/nvt_2p5ns_val0"),
+    ("B_val269_s42", 269, 42, "results/dsrt_c_v2_water_B/nvt_2p5ns_val0"),
+    ("B_val0_s42_frame0", 0, 42,
+     "results/water_B_formal/val0_seed42_frame0_2p5ns"),
     ("B_val0_s43", 0, 43, "results/water_B_formal/val0_seed43"),
     ("B_val300_s42", 300, 42, "results/water_B_formal/val300_seed42"),
     ("B_val300_s43", 300, 43, "results/water_B_formal/val300_seed43"),
@@ -117,17 +119,23 @@ def main():
         directory = str(Path(files[0]).parent)
         traces.append(summarize(label, "v1", val, seed, directory))
 
-    exposed = sum(t.get("duration_ps", 0.0) for t in traces if t["model"] == "B")
-    b_with_event = [t for t in traces
-                    if t["model"] == "B" and t.get("first_sustained_exchange_ps")]
+    matched = [t for t in traces if t["model"] == "B"
+               and "val269" not in t["label"]]
+    exposed = sum(t.get("duration_ps", 0.0) for t in matched)
+    extra_exposed = sum(t.get("duration_ps", 0.0) for t in traces
+                        if t["model"] == "B" and "val269" in t["label"])
+    b_with_event = [t for t in matched
+                    if t.get("first_sustained_exchange_ps")]
     v1_with_event = [t for t in traces
                      if t["model"] == "v1" and t.get("first_sustained_exchange_ps")]
     summary = {
         "b_total_exposure_ps": exposed,
-        "b_n_traces": sum(1 for t in traces if t["model"] == "B"),
+        "b_n_traces": len(matched),
+        "b_matched_exposure_ps": exposed,
+        "b_extra_val269_exposure_ps": extra_exposed,
         "b_traces_with_event": len(b_with_event),
         "b_first_event_times_ps": [t.get("first_sustained_exchange_ps")
-                                   for t in traces if t["model"] == "B"],
+                                   for t in matched],
         "b_event_rate_per_ns": (len(b_with_event) /
                                 (exposed / 1000.0)) if exposed else None,
         "v1_n_traces": sum(1 for t in traces if t["model"] == "v1"),

@@ -118,10 +118,13 @@ against the initial crystal, not against a reference MD trajectory.
 | structure factor S_Si | 0.276 | 0.264–0.273 | 0.264–0.270 |
 | internal MSD at 1 ns (Å²) | 0 | 0.056–0.121 | 0.051–0.207 |
 
-No new classical MD was run: the official snapshot ensemble is the reference,
-and the exact interatomic potential used to generate it is not distributed
-with the release. The published TrajCast endpoint is quoted as the external
-accuracy reference; no external baseline rollout is added.
+No new classical MD was run. The paper documents the generating potentials
+and protocols (Quartz: BKS with truncated Coulomb; Water: flexible SPC /
+SPC-Fw family; LAMMPS, 300 K), so a matched long reference MD is in principle
+reproducible; see `REFERENCE_MD_POTENTIAL.md`. The official snapshot ensemble
+and published source curves remain the reference in this round. The published
+TrajCast endpoint is quoted as the external accuracy reference; no external
+baseline rollout is added.
 
 ## 6. Endpoint vs long-time synthesis
 
@@ -141,10 +144,12 @@ Key statements:
 
 - Endpoint accuracy and long-time fidelity are not monotone. A improves the
   endpoint but degrades Water transport; D1 improves the endpoint further but
-  fails the physical screen. C has the best Water endpoint but a runaway COM
-  momentum at ~250 ps.
-- B is the only Water model with both a replicated endpoint gain and a
-  transport/kinetic partition close to the source MD over 2.5 ns.
+  fails the physical screen. C has the best Water endpoint; its old VAL0
+  failure was a COM artifact (corrected VAL0 is stable), but C still fails
+  VAL600 at 309.5 ps via an H-transfer cascade.
+- B is the only Water model both stable and close to source-MD transport on
+  the two corrected states; it also has the replicated 2.5 ns original-
+  protocol matrix and the best overall VDOS.
 - Quartz B's endpoint gain replicates on the independent base seed
   (`2.0081e-3 / 1.3038e-4` vs A `2.0716e-3 / 1.3724e-4`).
 - **Quartz stability correction:** under the corrected audit
@@ -153,16 +158,16 @@ Key statements:
   A collapses and B/C uniquely stabilize Quartz is retracted as an analysis
   artifact. The remaining B evidence on Quartz is endpoint accuracy and RDF,
   not a stability separation.
-- Independent-seed Quartz B/C reproduce the endpoint but develop a COM
-  momentum drift (~4e-3 Å/fs at 1 ns) absent in the original B/C
-  (<1e-6 Å/fs). Internal structure remains intact after COM subtraction; the
-  drift is a real momentum-conservation difference and is reported as a
-  reproducibility limitation.
-- Independent-seed Quartz B/C also do **not** reproduce the original 1 ns
-  Si–O RDF: RMSE rises from `0.048–0.138` (original B) to `0.282–0.435`
-  (independent B), with C similar. The endpoint ordering reproduces, the
-  long-time RDF does not. This limits any claim that B's endpoint gain
-  transfers to long-time structure.
+- Independent-seed Quartz B/C reproduce the endpoint. Under the **original**
+  protocol they develop a COM momentum drift (~4e-3 Å/fs at 1 ns) absent in
+  the original B/C (<1e-6 Å/fs); the Round-6 unified protocol removes it and
+  gives `K_COM=0`. The drift was a CSVR–COM feedback, not a network defect.
+- Under the original protocol, independent-seed Quartz B/C over-structure the
+  1 ns Si–O RDF (`0.28–0.44` vs `0.05–0.14` original). Under the Round-6
+  unified protocol the degradation largely disappears: independent B
+  `0.077–0.100`, independent C `0.127–0.131`. A residual seed-dependent RDF
+  difference remains, but it is much smaller than the original-protocol
+  artifact.
 
 ## 7. Ablations
 
@@ -198,13 +203,15 @@ Key statements:
    90–115° rotations. Corrected metrics and retractions are in
    `QUARTZ_ANALYSIS_CORRECTION_V2.md`. All Quartz stability claims in this
    document use the corrected audit.
-4. **COM drift.** Original Quartz A and all independent Quartz models develop
-   a total linear momentum drift; raw absolute-position MSD is not a valid
-   structural metric for them. COM-subtracted internal MSD is stable.
-5. **Independent-seed long-time RDF.** Independent B/C reproduce the endpoint
-   but over-structure the Si–O first peak on 1 ns screens (`0.28–0.44` RMSE vs
-   `0.05–0.14` original B). The endpoint gain does not automatically transfer
-   to long-time structure; this is the main Quartz reproducibility caveat.
+4. **COM drift (original protocol).** Original Quartz A and all independent
+   Quartz models develop a total linear momentum drift under the original
+   protocol; raw absolute-position MSD is not a valid structural metric for
+   them. The Round-6 unified protocol removes it (`K_COM=0`).
+5. **Independent-seed long-time RDF.** Independent B/C reproduce the endpoint.
+   The original-protocol `0.28–0.44` Si–O RMSE was mostly the COM artifact;
+   corrected values are `0.077–0.131`. A residual seed-dependent difference
+   remains (`B 0.077–0.100` vs original `0.068–0.070`), which is the main
+   Quartz reproducibility caveat; it is much smaller than the old numbers.
 6. **Reference MD.** The official release contains independent snapshots, not
    a contiguous trajectory; VDOS/diffusion comparisons rely on published
    source curves. No new classical MD was run, and the generating potential
@@ -233,3 +240,72 @@ Key statements:
   `QUARTZ_ANALYSIS_CORRECTION_V2.md`, `PROTOCOL_AUDIT_V2.md`.
 - Raw trajectories and checkpoints are large artifacts listed in
   `LARGE_ARTIFACTS.json` and are not copied into Git.
+
+## 10. Round 6 (2026-12-14): COM–thermostat causality and protocol correction
+
+Round 6 adds no model, loss or training change. It audits the propagation
+chain and replaces the long-time protocol.
+
+### New formal registry
+
+| ID | system | experiment | states / seeds | length | status |
+|---|---|---|---|---|---|
+| R6-M1 | Quartz | stage-by-stage momentum audit | 6 checkpoints, NVE/NVT, injected COM | 200 steps | complete |
+| R6-M2 | Quartz | COM/internal-T coupling | existing original/independent A/B/C | 1–15 ns | complete |
+| R6-P1 | both | unified COM protocol | `ZeroMomentum` linear every step | — | adopted |
+| R6-Q1 | Quartz | corrected A/B/C comparison | original/independent × VAL300/600 | 1 ns | complete |
+| R6-W1 | Water | corrected A/B/C mechanism check | VAL0/600, seed 42 | 0.5 ns | complete |
+| R6-W2 | Water | original vs corrected C | VAL0, seed 42 | 0.5 ns | complete |
+| R6-A1 | Water | protocol JSON audit | all 8 B traces | — | complete |
+| R6-R1 | both | physics regression tests | 9 known-answer tests | — | pass |
+| R6-R2 | both | Reference-MD potential provenance | paper / dataset card | — | complete |
+
+### Causal result
+
+`K_total = K_COM + K_internal`. The official CSVR thermostat computes
+temperature from `K_total` and rescales all velocities by one scalar. With
+nonzero `P`, it drives `K_int = K_target − K_COM`, cooling internal modes, and
+multiplies `P` each step. The DSRT model itself conserves `P` to float32
+precision through proposal, refinement, target encode/decode, adapter and
+Forecast write; NVE preserves an injected `P` exactly. The drift is therefore
+a multi-step thermostat feedback, not a single-step numerical leak or an
+interface conversion error.
+
+### Protocol
+
+Adopted: official `ZeroMomentum` linear removal every step, after the
+thermostat; Water angular removal every 100 steps; Quartz no angular removal.
+With `P=0` at every thermostat call, `T_internal=T_total`, and the `3N−3`
+(Quartz) / `3N−6` (Water) DOF are correct. See `COM_PROTOCOL_V2.md`.
+
+### Corrected Quartz result
+
+`ROUND6_QUARTZ_TABLE.md`. All 12 corrected A/B/C runs are structurally stable
+with `K_COM=0`. Independent B Si–O RDF RMSE falls from `0.379/0.374` to
+`0.100/0.077` (VAL300/600); independent C from `0.311/0.355` to
+`0.127/0.131`. B is consistently better than A (`0.068–0.100` vs
+`0.122–0.228`). C is better than A on the original seed (`0.041–0.046`) but
+not on the independent seed (`0.127–0.131` vs `0.122–0.128`). B vs C is
+seed-dependent: C is better on the original seed, B on the independent seed.
+There is no consistent structural advantage of B over C, and the C > A gain
+does not reproduce.
+
+### Corrected Water result
+
+`ROUND6_WATER_COMPARISON.md`. The old C VAL0 failure is retracted: corrected
+C VAL0 is stable and reference-like. C VAL600 still fails at 309.5 ps via an
+H-transfer cascade, while B is stable on both states. A is stable but has the
+wrong transport (`D≈0.07`, internal KE `≈2.95`). B is the only model both
+stable and reference-like on the two states.
+
+### Protocol audit and retractions
+
+- All eight formal B traces used stored initial velocities, not Gaussian
+  draws; the reused VAL0/seed42 trace started at frame 269, not 0. The matrix
+  is not fully matched at VAL0.
+- The Round-5 “Gaussian” description is corrected.
+- The old “C fails at 250 ps” evidence for Future-vs-Current conditioning is
+  retracted. The remaining C VAL600 failure is a genuine state-specific
+  H-transfer event.
+- The old Quartz A “collapse” remains retracted; A is structurally stable but
+  structurally inaccurate.

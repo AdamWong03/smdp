@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ase.io  # noqa: E402
 
 from dsrt_forecast_adapter import DSRTForecastAdapter  # noqa: E402
+from trajcast.model.forecast_tools._momentum import ZeroMomentum  # noqa: E402
 from relational_transition import RelationalTransition  # noqa: E402
 from trajcast.model.forecast import Forecast  # noqa: E402
 
@@ -107,9 +108,10 @@ def main():
         zero_linear = args.zero_linear_every > 0
         zero_angular = args.zero_angular_every > 0
         if zero_linear or zero_angular:
+            # The official Forecast accepts one frequency.  When linear and
+            # angular schedules differ, install a mixed module after building
+            # the forecaster (linear every step, angular every N steps).
             freq = args.zero_linear_every if zero_linear else args.zero_angular_every
-            if zero_linear and zero_angular and args.zero_linear_every != args.zero_angular_every:
-                raise ValueError("linear and angular removal require the same frequency")
             protocol["zero_momentum"] = {
                 "every": freq, "linear": zero_linear, "angular": zero_angular}
     if args.init_velocities:
@@ -118,6 +120,29 @@ def main():
             "distribution": "gaussian"}
 
     forecaster = Forecast(protocol=protocol)
+    if (args.ensemble == "nvt" and args.zero_linear_every > 0
+            and args.zero_angular_every > 0
+            and args.zero_linear_every != args.zero_angular_every):
+        class _MixedMomentum(torch.nn.Module):
+            def __init__(self, linear, angular, angular_every):
+                super().__init__()
+                self.linear = linear
+                self.angular = angular
+                self.angular_every = angular_every
+                self.adjust_freq = 1
+                self._step = 0
+
+            def forward(self, graph):
+                self._step += 1
+                graph = self.linear(graph)
+                if self._step % self.angular_every == 0:
+                    graph = self.angular(graph)
+                return graph
+
+        linear = ZeroMomentum({"every": 1, "linear": True, "angular": False}).to(device)
+        angular = ZeroMomentum({"every": 1, "linear": False, "angular": True}).to(device)
+        forecaster.momentum = _MixedMomentum(
+            linear, angular, args.zero_angular_every).to(device)
     initial_temperature = float(forecaster.temp(forecaster.start_graph))
     masses = forecaster.start_graph.atomic_masses.reshape(-1)
     velocities = forecaster.start_graph.velocities

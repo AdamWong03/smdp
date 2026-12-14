@@ -483,3 +483,61 @@ endpoint accuracy and RDF; C remains a mechanism control.
 - Do not use the old Quartz rotation/structure-factor tables.
 - Reference MD: official snapshots plus published source curves; not a new
   contiguous MD trajectory.
+
+# Round 6 decision (2026-12-14): protocol correction
+
+## Adopted protocol
+
+All future simulations and paper comparisons use the unified COM protocol:
+official `ZeroMomentum` linear removal every step, after the thermostat;
+Water angular removal every 100 steps; Quartz no angular removal. This keeps
+`K_COM=0`, `T_internal=T_total`, and the `3N−3` / `3N−6` DOF correct. It is a
+simulation-protocol correction, not a network component.
+
+## Water
+
+- **B remains the Water candidate.** It is the only model stable and
+  reference-like on both pre-fixed states: VAL0 block D `0.178`, VAL600
+  `0.202`, O–O RDF `0.015–0.019`, internal KE `2.44–2.49`.
+- **C VAL0 failure is retracted.** Corrected C VAL0 is stable and essentially
+  tied with B (`D 0.2015`, O–O RDF `0.0144`). C VAL600 still fails at
+  309.5 ps via an H-transfer cascade; this is the remaining genuine C
+  failure.
+- **A is stable but physically wrong** under the corrected protocol
+  (`D≈0.07`, internal KE `≈2.95`, O–O RDF `≈0.09`).
+- The old “C fails because Future conditioning is required” argument is
+  withdrawn. B's advantage over C is state-specific (VAL600) and transport
+  on VAL0, not a universal stability separation.
+
+## Quartz
+
+- B remains the accuracy candidate; A is structurally worse on both seeds
+  (`Si–O RDF 0.21–0.23` vs B `0.07–0.10`). C is better than A on the
+  original seed but not on the independent seed; the C > A gain does not
+  reproduce.
+- Independent B/C RDF degradation was mostly the COM artifact and largely
+  disappears under the corrected protocol.
+- B vs C is seed-dependent: C better on the original seed, B better on the
+  independent seed. **No consistent B > C structural advantage is claimed.**
+- B's Quartz endpoint advantage (replicated on the independent seed) remains
+  the main B-specific evidence.
+
+## Retractions
+
+- “C fails at 250 ps on Water VAL0” is a COM–thermostat artifact.
+- “Independent Quartz B/C RDF degradation is a model defect” is mostly
+  protocol-induced.
+- “B uniquely stabilizes Quartz” is not supported; all A/B/C corrected 1 ns
+  runs are structurally stable.
+- “The eight Water traces use Gaussian initial velocities / VAL0 frame 0” is
+  corrected: stored velocities, and the reused VAL0/seed42 trace started at
+  frame 269. A matched frame-0 2.5 ns replacement is running.
+
+## Claim boundary
+
+- B Water: stable and reference-like on the tested states, with a rare
+  seed-dependent O–H event and a protocol-corrected matrix.
+- B/C Quartz: structural accuracy over A, no robust B/C stability
+  separation; endpoint B is slightly better.
+- All long-time claims must state whether the original or corrected COM
+  protocol was used. Mixing the two is not allowed.
