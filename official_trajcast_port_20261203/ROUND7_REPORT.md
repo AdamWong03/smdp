@@ -12,7 +12,9 @@ No new training, loss or architecture search.
 - Linear momentum removed **every step** with the official `ZeroMomentum`
   module, after the thermostat.
 - Angular momentum removed every 100 steps (mixed module).
-- Stored initial velocities from the official VAL frame; 6 removed DOF.
+- Stored initial velocities from the official VAL frame; 6 removed DOF
+  (neural protocol, angular removal). The Reference MD uses the official
+  `3N−3` DOF; this ~1% difference is documented in `COM_PROTOCOL_V2.md`.
 - Production analysis cut: first 20 ps (4,000 frames).
 - Unified protocol version: `round6-com-v1` (`COM_PROTOCOL_V2.md`).
 
@@ -37,38 +39,54 @@ No new training, loss or architecture search.
 - Order: model → decode/write positions and velocities → CSVR → linear/angular
   momentum removal → neighbor rebuild.
 
-## 2. Reference MD: confirmed parameters and validation
+## 2. Reference MD: corrected units and validation
 
-`REFERENCE_MD_POTENTIAL.md` and `reference_md/` document:
+`REFERENCE_MD_POTENTIAL.md` and `reference_md/` document the parameters.
 
-- Quartz: BKS `A(Si-O)=18003.7572 eV`, `rho=0.205205 Å`,
-  `C=133.5381 eV Å^6`; `A(O-O)=1388.7730`, `rho=0.362319`, `C=175.0`;
-  charges `+2.4/-1.2`; LAMMPS `buck/coul/long 10 Å`, PPPM, 1 fs, 300 K.
-- Water: flexible SPC/SPC-Fw family; `sigma=3.165 Å`, `epsilon=0.1553
-  kcal/mol`, `q_O=-0.82`, `q_H=0.41`, `r_OH=1.012 Å`, `theta=113.24°`,
-  `k_OH=529.581 kcal/mol/Å²` (LAMMPS no-1/2 form), `k_theta=37.95
-  kcal/mol/rad²`; LAMMPS `lj/cut/coul/long 9 Å`, PPPM, 0.5 fs, 300 K.
-- LAMMPS 22 Jul 2025 update 4 was used for short validation and energy reruns.
+### Water: unit-corrected matched reference
 
-Short validation (20 ps NVT):
+The previous Water inputs used `units real` with `timestep 0.0005`, which is
+0.0005 **fs**, not 0.5 fs; all old Water outputs are preserved under
+`reference_md/bad_units/` and are **not used**. Corrected protocol:
 
-| system | T (K) | bond/nearest (Å) | angle (deg) | first RDF peak | vs official |
-|---|---:|---|---|---|---|
-| Water | 301.1 | O–H `1.025 ± 0.013` | H–O–H `110.6 ± 3.2` | O–O `2.768`, g `3.47` | source MD `2.728`, g `3.18`; O–O RMSE `0.23` |
-| Quartz | 302.0 | Si–O `1.574 ± 0.020` | — | Si–O `1.575`, g `28.35` | official g `26.62`; Si–O RMSE `1.28` |
+- `units real`, `timestep 0.5` fs, CSVR/Nose–Hoover damping in fs.
+- 10 ps NVT equilibration (20,000 steps), then 50 ps NVE production
+  (100,000 steps), 300 K, DOF `3N−3`.
+- Flexible SPC/SPC-Fw parameters: `σ=3.165 Å`, `ε=0.1553 kcal/mol`,
+  `q=±0.82/0.41`, `r_OH=1.012 Å`, `θ=113.24°`,
+  `k_OH=529.581 kcal/mol/Å²`, `k_θ=37.95 kcal/mol/rad²`,
+  `lj/cut/coul/long 9 Å`, PPPM.
 
-The potentials and qualitative structure are correct, but the short trials do
-**not** reproduce the official RDF/angle within publication tolerance. The
-likely causes are the exact flexible-SPC variant (SPC/Fw vs flexible SPC),
-equilibration/density, and the fixed experimental Quartz cell versus the BKS
-NpT equilibrium volume (our 100 ps NpT trial expanded by 2.7%). Therefore:
+Validation over the 50 ps NVE production:
 
-- The new reference runs are labelled **independent reference systems**, not
-  exact copies of the official data.
-- They are used for energy reruns and relative comparisons only; no absolute
-  “matched Reference MD” claim is made.
-- Long Water 2.5 ns and Quartz 15 ns runs were started but are **not complete**
-  and are not used as converged references in this report.
+| quantity | corrected reference | official source |
+|---|---:|---:|
+| O–O first peak | `2.729 Å`, g `3.17` | `2.728 Å`, g `3.18` |
+| O–O RDF RMSE vs source | **0.034** | — |
+| O–H bond | `1.028 ± 0.024 Å` | `1.034 Å` |
+| H–O–H angle | `107.8 ± 5.3°` | `109.9°` |
+| T | `299.2 K` | ~300 K |
+| PE / KE | `-28.176 eV / 7.331 eV` | — |
+
+The O–O structure and energy match the source; the angle is `~2°` lower than
+the official average, which remains an unresolved force-field/definition
+difference. The Water reference is therefore usable as a **matched structural
+and energetic reference**, with the angle caveat stated.
+
+### Quartz: candidate BKS, not exact truncated Coulomb
+
+- BKS `Si-O 18003.7572/0.205205/133.5381`, `O-O 1388.7730/0.362319/175.0`,
+  charges `+2.4/-1.2`, 1 fs, DOF `3N−3`.
+- `buck/coul/long 10 Å` + PPPM gives Si–O peak `1.575 Å`, g `28.35` vs
+  official g `26.62`, RMSE `1.28`.
+- `buck/coul/cut 10 Å` (truncated Coulomb) gives a worse peak `1.625 Å`,
+  RMSE `2.48`; it is not the official truncation scheme.
+- The official “truncated Coulomb” implementation detail is not recoverable
+  from the paper alone. Quartz is therefore a **candidate reference**, not an
+  exact reproduction. Long Quartz reference MD is not claimed.
+
+Old Water short/100 ps/spc109/long assets are retained only as wrong-protocol
+records.
 
 ## 3. Water A/B/C under the unified protocol
 
@@ -91,9 +109,11 @@ table: `results/formal_round7/water_abc_05ns.md`.
   cascade. The old C VAL0 failure is a COM artifact and is retracted.
 - Full VDOS overlap with source MD: B `0.988–0.990 / 0.991–0.993` (H/O),
   C VAL0 `0.991/0.993`, C VAL600 `0.959/0.936`, A `0.922–0.926/0.955`.
-- **The full B/C 2.5 ns corrected matrix is not complete.** Round-7 seed42/43
-  extensions were launched but the shared GPU reached only `~10–11%` of each
-  trace. No long-time diffusion or event-rate claim is made from them.
+- **The full B/C 2.5 ns corrected matrix is not complete.** The restart under
+  the unified protocol reached `1.39 ns` for B/C VAL0 and `0.86 ns` for B/C
+  VAL600 before external GPU contention fell to `~8 step/s`; it was stopped.
+  The earlier `~0.9 ns` partial is preserved separately. No long-time
+  diffusion or event-rate claim is made from these partial traces.
 
 ## 4. Quartz A/B/C under the unified protocol
 
@@ -115,49 +135,65 @@ Matched 1 ns, VAL300/VAL600, Gaussian initial velocities, seed 42. Full table:
 | ind C | 300 | 298.6 | 0.127/0.068/0.195 | 13.9° | 0.267 | 0.162 |
 | ind C | 600 | 298.3 | 0.131/0.064/0.205 | 11.7° | 0.266 | 0.182 |
 
-- All 12 runs have `K_COM=0`, `T_int=T_total`, and are structurally stable.
+- All 12 VAL300/600 runs have `K_COM=0`, `T_int=T_total`, and are
+  structurally stable.
 - B is consistently better than A on both seeds (`0.068–0.100` vs
   `0.122–0.228`).
 - C is better than A on the original seed but not on the independent seed;
   the C > A gain does not reproduce.
-- B vs C flips with seed (C better original, B better independent); no
-  consistent B > C structural advantage.
-- The remaining six VAL states (0/150/450/750/900/1050) were launched in
-  Round 7 but are **partial** (`~20–25%` of 1 ns); they are not used for
-  conclusions. The VAL300/600 pair is the pre-fixed formal comparison.
+- Round 7 completed the **original-seed B/C eight-state 1 ns matrix**
+  (`ROUND7_QUARTZ_8STATE.md`): B Si–O `0.042–0.155`, rotation `6.9–12.2°`,
+  internal MSD `0.043–0.170 Å²`; C `0.035–0.188`, rotation `6.4–26.7°`,
+  MSD `0.035–0.377 Å²`. C has the lower typical RDF error, but **C VAL150 is
+  distorted** (`0.188/0.087/0.267`, rotation `26.7°`, MSD `0.377 Å²`) and
+  VAL750 is marginal. B is the more robust model across all eight states.
+- Independent-seed B/C are now also **complete on all eight states**:
+  B Si–O `0.077–0.129`, rotation `8.5–12.9°`, MSD `0.044–0.186 Å²`;
+  C `0.067–0.133`, rotation `8.3–13.9°`, MSD `0.051–0.182 Å²`. Neither shows
+  the original C VAL150 distortion; B/C are comparable on the independent
+  seed.
+- B vs C is therefore **seed/state-dependent**: C is often more accurate on
+  the original seed but has distorted VAL150/VAL750; B is the more robust
+  model and has fewer extreme failures. On the independent seed both are
+  stable and comparable. No uniform B > C accuracy advantage; B has a
+  robustness advantage on the original seed and the better endpoint.
 
-## 5. Energy physics
+## 5. Energy physics (unit-corrected)
 
 Full tables: `results/formal_round7/energy_nvt.md`,
 `results/formal_round7/energy_nve.md`.
 
 ### NVT potential-energy distribution (LAMMPS rerun)
 
-- Quartz neural PE means `-3138.7` to `-3139.4 eV`, vs short reference
-  `-3140.2 eV`; fluctuation width `0.46–0.63` vs `0.38 eV`. A/B/C are not
-  separated by energy.
-- Water B/C PE means `-647` to `-650 eV`, vs short reference `-640.9 eV`.
-  A is `-664 eV`, ~23 eV too low, consistent with its wrong structure.
-  C VAL600 is excluded from the distribution because its post-309.5 ps
-  collapse produces overlap configurations.
+Water kcal/mol is converted to eV (÷23.060548); Quartz is already eV.
 
-### NVE 10 ps drift (LAMMPS rerun)
+- Water reference: `PE = -28.176 ± 0.343 eV`, `KE = 7.331 eV`,
+  `Etot = -20.845 eV`, `T = 296.9 K`.
+  B VAL0/VAL600 `-28.165/-28.063 eV`; C VAL0 `-28.175 eV`: B/C match the
+  reference distribution to `<0.12 eV`. A is `-28.802 eV`, `0.63 eV` too low,
+  consistent with its wrong local structure. C VAL600 is excluded because its
+  post-309.5 ps collapse produces overlapping configurations.
+- Quartz short PPPM-BKS reference `PE = -3140.187 ± 0.382 eV`; neural means
+  `-3138.69` to `-3139.36 eV`, `0.8–1.5 eV` above, with similar width.
+  A/B/C are not separated by energy.
 
-| run | T mean | drift (eV/ps) | total drift (eV) |
-|---|---:|---:|---:|
-| original Quartz B | 319.2 | +0.176 | +1.41 |
-| original Quartz C | 300.8 | +0.110 | +0.13 |
-| independent Quartz B | 241.8 | −0.465 | −4.35 |
-| independent Quartz C | 244.0 | −0.470 | −4.84 |
-| Water B VAL0 | 322.1 | +4.88 | +47.8 |
-| Water B VAL600 | 321.7 | +2.68 | +38.8 |
-| Water C VAL0 | 265.1 | −8.16 | −88.2 |
-| Water C VAL600 | 265.6 | −9.63 | −81.6 |
+### NVE 10 ps drift (unit-corrected)
 
-NVE energy conservation is a genuine limitation. NVT distributions can be
-reasonable while NVE drifts by tens of eV in 10 ps. Independent Quartz B/C
-also lose ~4.5 eV and run cold (`~242 K`). These are reported as unresolved
-energy-accuracy failures, not hidden by the NVT thermostat.
+| run | T mean | drift (eV/ps) | total (eV) | total/atom (eV) |
+|---|---:|---:|---:|---:|
+| orig Quartz B | 319.2 | +0.176 | +1.41 | +0.0087 |
+| orig Quartz C | 300.8 | +0.110 | +0.13 | +0.0008 |
+| ind Quartz B | 241.8 | −0.465 | −4.35 | −0.0269 |
+| ind Quartz C | 244.0 | −0.470 | −4.84 | −0.0299 |
+| Water B VAL0 | 322.1 | +0.212 | +2.07 | +0.0108 |
+| Water B VAL600 | 321.7 | +0.116 | +1.68 | +0.0088 |
+| Water C VAL0 | 265.1 | −0.354 | −3.82 | −0.0199 |
+| Water C VAL600 | 265.6 | −0.418 | −3.54 | −0.0184 |
+
+NVE conservation remains a genuine limitation: 20–50% of the kinetic energy
+over 10 ps for Water, and independent Quartz loses `~0.03 eV/atom`. NVT
+distributions can match while NVE drifts. These diagnostics use the candidate
+reference potentials, not a fully matched Quartz truncation.
 
 ## 6. RQ answers
 
@@ -179,8 +215,10 @@ over current-state conditioning?
 - The old C VAL0 failure was a COM artifact; corrected C VAL0 ties B.
 - C VAL600 still fails at 309.5 ps, while B is stable, so B has a
   state-specific advantage.
-- Quartz B vs C flips with training seed; endpoint B is only marginally
-  better (`2.0165e-3/1.3032e-4` vs `2.0268e-3/1.3111e-4` original;
+- Quartz B vs C is state- and seed-dependent. C has lower typical RDF error
+  on the original seed but a distorted VAL150 state; B is robust across all
+  eight original-seed states. Endpoint B is only marginally better
+  (`2.0165e-3/1.3032e-4` vs `2.0268e-3/1.3111e-4` original;
   `2.0081e-3/1.3038e-4` vs `2.0101e-3/1.3094e-4` independent).
 - The current evidence supports “spectral collective context helps”, not
   “predicted-future is uniquely required”.
@@ -191,11 +229,15 @@ over current-state conditioning?
 
 - Quartz endpoint ordering reproduces on the independent training seed.
 - B > A structural gain reproduces on both Quartz seeds.
-- B vs C is not consistent across seeds; Water C has a state-specific
-  VAL600 failure.
-- Water independent training seed was **not completed**; the full corrected
-  B/C 2.5 ns matrix is also incomplete. No cross-seed Water long-time claim
-  is made.
+- B/C are complete on all eight Quartz states for both training seeds.
+  B is robust on all eight original-seed states; C has a distorted VAL150 and
+  marginal VAL750. On the independent seed both are stable and comparable.
+  The independent eight-state matrix is no longer a gap.
+- Water B/C corrected 2.5 ns is **incomplete** (the four runs reached
+  `~0.9 ns` before the shared GPU dropped to `4 step/s`); the 0.5 ns extra
+  states/seeds are also partial. Water independent training seed reached
+  epoch 107/400 and is incomplete. No cross-seed Water long-time claim is
+  made.
 
 ## 7. Efficiency
 
@@ -218,13 +260,17 @@ The per-step linear-momentum removal is O(N) and adds no model forward.
 
 Incomplete/staged, not used for claims:
 
-- Water B/C full corrected 2.5 ns matrix (only partial Round-7 traces).
-- Water independent training seed.
-- Quartz remaining six 1 ns states and B/C 15 ns pairs.
-- Long Water 2.5 ns / Quartz 15 ns reference MD.
+- Water B/C corrected 2.5 ns: restart reached `1.39 ns` (B/C VAL0) and
+  `0.86 ns` (B/C VAL600); stopped at external contention `~8 step/s`.
+  Partial trajectories preserved and not converged.
+- Water extra 0.5 ns states/seeds: partial (seed 43 and VAL300/900), not
+  converged.
+- Water independent training seed: stopped at epoch `218/400`; no A/B/C
+  continuation or validation rollout.
+- Independent Quartz B/C eight-state 1 ns matrix is complete; only the
+  independent-seed **15 ns** pairs remain.
+- Quartz B/C 15 ns pairs and long Water/Quartz reference MD: not complete.
 
-The shared GPU was saturated by external jobs throughout Round 7; absolute
-throughput dropped to `~2–3 step/s` per process, making the long matrices
-infeasible in the available window. The report distinguishes completed,
-partial and unstarted experiments rather than presenting partial trajectories
-as converged.
+Per-process throughput varied from `~2` to `~70 step/s` with external GPU
+load. Completed results and partial assets are reported separately; partial
+trajectories are not presented as converged.

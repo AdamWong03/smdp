@@ -118,30 +118,34 @@ def main():
 
     # Bond/angle geometry.
     geom = {}
+    sample_q = q[::max(1, len(q) // 200)]
     if args.system == "water":
         o = np.where(z == 1)[0]; h = np.where(z == 2)[0]
-        d = q[-1][h][:, None, :] - q[-1][o][None, :, :]
-        d = minimum_image(d.reshape(-1, 3), cell).reshape(d.shape)
-        dist = np.linalg.norm(d, axis=-1)
-        nearest = dist.argmin(1)
-        bonds = dist[np.arange(len(h)), nearest]
-        angles = []
-        for k, oi in enumerate(o):
-            hs = h[nearest == k]
-            if len(hs) == 2:
-                a = minimum_image(q[-1][hs[0]] - q[-1][oi], cell)
-                b = minimum_image(q[-1][hs[1]] - q[-1][oi], cell)
-                angles.append(np.degrees(np.arccos(
-                    np.dot(a, b) / np.linalg.norm(a) / np.linalg.norm(b))))
-        geom = {"bond_A": [float(bonds.mean()), float(bonds.std())],
+        bonds, angles = [], []
+        for frame in sample_q:
+            d = frame[h][:, None, :] - frame[o][None, :, :]
+            d = minimum_image(d.reshape(-1, 3), cell).reshape(d.shape)
+            dist = np.linalg.norm(d, axis=-1)
+            nearest = dist.argmin(1)
+            bonds.extend(dist[np.arange(len(h)), nearest].tolist())
+            for k, oi in enumerate(o):
+                hs = h[nearest == k]
+                if len(hs) == 2:
+                    a = minimum_image(frame[hs[0]] - frame[oi], cell)
+                    b = minimum_image(frame[hs[1]] - frame[oi], cell)
+                    angles.append(np.degrees(np.arccos(
+                        np.dot(a, b) / np.linalg.norm(a) / np.linalg.norm(b))))
+        geom = {"bond_A": [float(np.mean(bonds)), float(np.std(bonds))],
                 "angle_deg": [float(np.mean(angles)), float(np.std(angles))]}
     else:
         si = np.where(z == 1)[0]; ox = np.where(z == 2)[0]
-        d = q[-1][si][:, None, :] - q[-1][ox][None, :, :]
-        d = minimum_image(d.reshape(-1, 3), cell).reshape(d.shape)
-        dist = np.linalg.norm(d, axis=-1)
-        geom = {"Si_O_nearest_A": [float(dist.min(1).mean()),
-                                   float(dist.min(1).std())]}
+        near = []
+        for frame in sample_q:
+            d = frame[si][:, None, :] - frame[ox][None, :, :]
+            d = minimum_image(d.reshape(-1, 3), cell).reshape(d.shape)
+            dist = np.linalg.norm(d, axis=-1)
+            near.extend(dist.min(1).tolist())
+        geom = {"Si_O_nearest_A": [float(np.mean(near)), float(np.std(near))]}
 
     # VDOS from internal velocities, 20 ps window.
     v_int = v - vcom[:, None, :]

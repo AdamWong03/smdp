@@ -42,6 +42,8 @@ Contents:
 - `PHYSICS_REGRESSION_TESTS.md` — 9 known-answer evaluation regressions.
 - `ROUND7_REPORT.md` — formal protocol, Reference-MD validation, completed
   Water/Quartz comparisons, energy/NVE results, RQ answers and staged status.
+- `ROUND7_QUARTZ_8STATE.md` — original and independent B/C eight-state 1 ns
+  Quartz matrix.
 - `ENERGY_ANALYSIS_V2.md`, `NVE_ENERGY_DRIFT.md`,
   `EFFICIENCY_ROUND7.md` — Round-7 energy and efficiency results.
 - `reference_md/` — LAMMPS BKS/flexible-SPC inputs, short validation and

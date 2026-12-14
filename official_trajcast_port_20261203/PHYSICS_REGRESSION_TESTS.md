@@ -1,28 +1,35 @@
 # PHYSICS_REGRESSION_TESTS
 
-Known-answer tests for the Round-6 evaluation code. Run:
+Known-answer tests for the Round-6/7 evaluation code. Run:
 
 ```bash
 python code/test_physics_regressions.py
 ```
 
-Result: **9 tests, all passed** (`OK`).
+Result: **13 tests, all passed** (`OK`).
 
-| test | known answer | result |
-|---|---|---|
-| rigid translation changes neither RDF nor shape (non-orthogonal cell) | identical g(r) to 1e-12 | pass |
-| rigid translation leaves Si structure factor invariant | identical S_Si to 1e-12 | pass |
-| reciprocal vectors satisfy `g·a_j = 2π n_j` | integer dot products | pass |
-| PBC wrapping leaves tetrahedral Kabsch angle unchanged | 23.0° | pass |
-| adding a global velocity leaves internal KE/T unchanged | identical to 1e-14 | pass |
-| known crystal distortion is detected | S_Si drops below 0.8× initial | pass |
-| diffusion dimensions/units | random walk D = σ²/(2Δt), 6Dt fit | pass |
-| internal MSD invariant under rigid translation | identical MSD | pass |
-| orthogonal-cell RDF translation invariance | identical g(r) | pass |
+Core physics (9):
 
-The diffusion test uses a synthetic 3D Brownian walk with per-coordinate step
-standard deviation `σ = 0.01 Å` and `Δt = 0.005 ps`, so the known answer is
-`D = σ²/(2Δt) = 0.01 Å²/ps`; the fitted `MSD/(6t)` must match within 8%.
+| test | known answer |
+|---|---|
+| rigid translation changes neither RDF nor shape (non-orthogonal cell) | identical g(r) |
+| rigid translation leaves Si structure factor invariant | identical S_Si |
+| reciprocal vectors satisfy `g·a_j = 2π n_j` | integer dot products |
+| PBC wrapping leaves tetrahedral Kabsch angle unchanged | 23.0° |
+| global velocity leaves internal temperature unchanged | identical KE |
+| known crystal distortion is detected | S_Si drops >20% |
+| diffusion dimensions/units | D = σ²/(2Δt), 6Dt fit |
+| internal MSD invariant under rigid translation | identical MSD |
+| orthogonal-cell RDF translation invariance | identical g(r) |
 
-The crystal-distortion test applies Gaussian displacements of `σ = 0.45 Å` to
-the official Quartz frame and verifies that `S_Si` falls by more than 20%.
+Energy/unit regressions (4):
+
+| test | known answer |
+|---|---|
+| kcal/mol ↔ eV | 1/23.060548 = 0.0433641 |
+| LAMMPS Water KE vs Python `0.5 Σ m v²` | agrees within 2% |
+| equipartition at 300 K | target KE in `5–8 eV` for 192/162 atoms |
+| subsampled drift rate | invariant for stride 2/5/10 |
+
+Water LAMMPS `real` PE/KE is in kcal/mol and is converted by
+`1/23.060548`; Quartz `metal` eV is not converted.

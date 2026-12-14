@@ -44,10 +44,12 @@ def main():
     data = {}
     for path in sorted(glob.glob(str(REF / "out.rerun.*"))):
         name = Path(path).name.replace("out.rerun.", "")
+        if name.startswith("nve_"):
+            continue
         data[name] = {"kind": "neural-rerun",
                       "thermo": summary(parse_thermo(path))}
-    for name, path in [("reference_water_short", REF / "out.water.short2"),
-                       ("reference_quartz_short", REF / "out.quartz.short")]:
+    for name, path in [("reference_water_nve_50ps", REF / "out.water.ref_short"),
+                       ("reference_quartz_pppm_20ps", REF / "out.quartz.short")]:
         data[name] = {"kind": "reference-short",
                       "thermo": summary(parse_thermo(path))}
     (ROOT / "ENERGY_ANALYSIS_V2.json").write_text(
@@ -58,12 +60,18 @@ def main():
              "with the reference potentials. Production statistics use the "
              "last 80% of frames. NVT energy **distributions** are not NVE "
              "energy conservation.", "",
-             "| run | kind | PE mean | PE std | KE mean | Etot mean | T mean |",
+             "| run | kind | PE mean (eV) | PE std (eV) | KE mean (eV) | "
+             "Etot mean (eV) | T mean (K) |",
              "|---|---|---:|---:|---:|---:|---:|"]
     for name, d in data.items():
         t = d["thermo"]
         if not t:
             continue
+        # LAMMPS real units report kcal/mol; convert Water to eV.
+        factor = 1.0 / 23.060548 if "water" in name else 1.0
+        for key in ("PotEng", "KinEng", "TotEng"):
+            for stat in ("mean", "std", "min", "max"):
+                t[key][stat] *= factor
         lines.append(
             f"| {name} | {d['kind']} | {t['PotEng']['mean']:.3f} | "
             f"{t['PotEng']['std']:.3f} | {t['KinEng']['mean']:.3f} | "

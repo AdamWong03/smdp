@@ -160,3 +160,22 @@ therefore cools the internal modes. All corrected analyses report both
 The official Quartz reference is BKS with truncated Coulomb (LAMMPS, 1 fs
 MD, 100 ps NVE production); Water is flexible SPC (SPC/Fw family). See
 `REFERENCE_MD_POTENTIAL.md`.
+
+## Round-7 LAMMPS unit correction
+
+LAMMPS `units real` uses **fs** for time, kcal/mol for energy and Å/fs for
+velocity. The Round-7 Water inputs used `timestep 0.0005` and thermostat
+damping `0.05`, i.e. 0.0005 fs and 0.05 fs, not 0.5 fs and 50 fs. Those
+outputs are preserved in `reference_md/bad_units/` and are invalid.
+
+Corrected Water Reference MD:
+
+- `timestep 0.5` fs.
+- Equilibration `fix nvt ... 500.0` (0.5 ps) for 20,000 steps = 10 ps.
+- NVE production 100,000 steps = 50 ps.
+- NVT CSVR damping 50 fs for the 2.5 ns reference.
+- Dump stride 10 steps = 5 fs.
+
+Quartz uses `units metal`: `timestep 0.001` ps = 1 fs is correct and
+unchanged. Quartz energy is eV; Water energy is kcal/mol and must be divided
+by 23.060548 before comparison with eV.

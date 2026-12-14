@@ -559,3 +559,23 @@ simulation-protocol correction, not a network component.
 - No new training or architecture work. The next step, if compute allows, is
   to finish the staged Water 2.5 ns matrix, Water independent seed, and
   Quartz 15 ns pairs before extending to larger systems.
+
+# Round 7 continuation decision (2026-12-14)
+
+- Adopt the unit-corrected Water Reference protocol (0.5 fs, 10 ps NVT +
+  50 ps NVE, 3N−3 DOF). Old Water reference results are invalid and preserved
+  only as `bad_units` records.
+- Water B/C NVT potential-energy distributions match the corrected reference
+  to `<0.12 eV`; A is `0.63 eV` low. This is a genuine B/C energetic success.
+- NVE energy conservation remains a limitation for all models.
+- Quartz original-seed B/C eight-state 1 ns matrix is complete. B is more
+  robust across states; C has lower typical RDF error but a distorted VAL150.
+  Keep B as the Quartz candidate and report C as state-dependent.
+- RQ2 is downgraded from a general Future-vs-Current advantage to a
+  state-dependent robustness difference: on the original seed C is often more
+  accurate but B avoids the C VAL150/VAL750 distortions; on the independent
+  seed both are stable and comparable. RQ1 B>A remains supported.
+- Quartz eight-state 1 ns is complete for both training seeds. RQ3 is
+  supported for Quartz. No new training or method changes. The Water 2.5 ns
+  restart, independent Water seed and Quartz 15 ns remain staged, not reported
+  as converged.

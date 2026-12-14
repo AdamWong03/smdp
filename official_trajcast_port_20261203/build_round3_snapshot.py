@@ -57,7 +57,7 @@ def main():
         "REFERENCE_MD_POTENTIAL.md", "PHYSICS_REGRESSION_TESTS.md",
         "COM_COUPLING_SUMMARY.md", "ROUND7_REPORT.md",
         "ENERGY_ANALYSIS_V2.md", "NVE_ENERGY_DRIFT.md",
-        "EFFICIENCY_ROUND7.md",
+        "EFFICIENCY_ROUND7.md", "ROUND7_QUARTZ_8STATE.md",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -101,7 +101,7 @@ def main():
                  "MOMENTUM_AUDIT_V2.json", "COM_COUPLING_SUMMARY.json",
                  "ROUND6_QUARTZ_TABLE.json", "ROUND6_WATER_TABLE.json",
                  "WATER_PROTOCOL_AUDIT_V3.json", "ENERGY_ANALYSIS_V2.json",
-                 "NVE_ENERGY_DRIFT.json"]:
+                 "NVE_ENERGY_DRIFT.json", "ROUND7_QUARTZ_8STATE.json"]:
         copy(EXP / name, name)
 
     subdirs = [
@@ -207,7 +207,8 @@ def main():
     ]
     for pattern in ["reference_md/analysis.*.json", "reference_md/in.*",
                     "reference_md/data.*", "reference_md/out.*.short*",
-                    "reference_md/log.*.short*"]:
+                    "reference_md/log.*.short*", "reference_md/bad_units/in.*",
+                    "reference_md/bad_units/log.*", "reference_md/bad_units/out.*"]:
         for path in sorted((EXP / pattern).parent.glob(Path(pattern).name)):
             copy(path, f"reference_md/{path.name}")
     for pattern in round6_patterns:
@@ -352,6 +353,9 @@ def main():
     for path in sorted((EXP / "results").glob(
             "water_B_formal/val0_seed42_frame0_2p5ns/trajectory.extxyz")):
         trajectories.append(("water_B_val0_seed42_frame0_2p5ns", path))
+    for path in sorted((EXP / "reference_md").glob("traj.*")):
+        if path.is_file():
+            trajectories.append((f"reference_md_{path.name}", path))
 
     for name, path in trajectories:
         if path.exists():

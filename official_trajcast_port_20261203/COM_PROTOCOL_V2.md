@@ -74,3 +74,12 @@ short controlled runs.
 
 All three use the same initial state, velocities, thermostat seed, timestep,
 damping and DOF. No parameter search is performed.
+
+## Round-7 clarification: Water DOF
+
+The official TrajCast Water reference uses `3N−3` DOF and no angular
+momentum constraint. The neural Water protocol retains angular removal every
+100 steps for historical comparability and therefore uses `3N−6` in the
+thermostat. This `~1%` DOF difference is a protocol variant, not a
+temperature-unit error. The Reference-MD comparison reports its own
+`3N−3` temperature; neural tables state `3N−6`. Quartz uses `3N−3` in both.

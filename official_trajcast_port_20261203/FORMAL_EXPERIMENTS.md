@@ -332,34 +332,66 @@ stable and reference-like on the two states.
   structurally stable with `K_COM=0`; B is consistently better than A; C > A
   only on the original seed. Table:
   `results/formal_round7/quartz_abc_1ns.md`.
+- Quartz **eight-state 1 ns matrices complete for both training seeds**
+  (`ROUND7_QUARTZ_8STATE.md`). Original: B Si–O `0.042–0.155`, rotation
+  `6.9–12.2°`, MSD `0.043–0.170 Å²`; C `0.035–0.188`, rotation `6.4–26.7°`,
+  MSD `0.035–0.377 Å²`. Independent: B `0.077–0.129`, rotation `8.5–12.9°`;
+  C `0.067–0.133`, rotation `8.3–13.9°`. Original C VAL150/VAL750 are
+  distorted; B is the more robust model, C often more accurate on individual
+  states; on the independent seed both are stable and comparable.
 - Energy: NVT PE distributions and 10 ps NVE drift in
-  `results/formal_round7/energy_nvt.md`, `energy_nve.md`. NVE conservation is
-  poor for all Water models and for independent Quartz B/C.
+  `results/formal_round7/energy_nvt.md`, `energy_nve.md`.
 
-### Reference MD status
+### Reference MD status (unit-corrected)
 
-BKS and flexible-SPC parameters were confirmed, but 20 ps validation does
-not reproduce the official Water angle/RDF or the Quartz RDF within
-publication tolerance. The new simulations are therefore labelled
-**independent reference systems**. Long 2.5 ns/15 ns reference runs were
-started but not completed; no matched long reference claim is made.
+- The first Water Reference inputs used `units real` with `timestep 0.0005`
+  (0.0005 fs, not 0.5 fs); those outputs are preserved in
+  `reference_md/bad_units/` and retracted.
+- Corrected Water 10 ps NVT + 50 ps NVE: O–O peak `2.729 Å / g 3.17` vs
+  source `2.728 / 3.18`, RDF RMSE `0.034`; PE `-28.176 eV`, KE `7.331 eV`;
+  angle `107.8°` vs official `109.9°` (unresolved). Water is a usable
+  matched structural/energetic reference with the angle caveat.
+- Quartz `buck/coul/long + PPPM` is a candidate BKS approximation, not the
+  exact official truncated-Coulomb implementation; `buck/coul/cut` is worse
+  (`Si–O 1.625 Å`, RMSE `2.48`). No exact Quartz reference claim.
+- Long 2.5 ns NVT Water reference was stopped before completion (partial
+  trajectory preserved); 15 ns Quartz reference is not claimed.
+
+### Energy result (unit-corrected)
+
+- Water NVT reference `PE = -28.176 ± 0.343 eV`; B `-28.165/-28.063 eV`,
+  C VAL0 `-28.175 eV`: B/C match to `<0.12 eV`. A is `-28.802 eV`, `0.63 eV`
+  too low. C VAL600 is excluded because of its H-transfer collapse.
+- Quartz neural PE is `0.8–1.5 eV` above the short PPPM-BKS reference; A/B/C
+  are not separated by energy.
+- NVE drift is large: Water B `+0.21/+0.12 eV/ps`, C `−0.35/−0.42 eV/ps`;
+  original Quartz B/C `+0.18/+0.11 eV/ps`, independent Quartz B/C
+  `−0.46/−0.47 eV/ps`. NVE conservation remains unresolved and is not
+  presented as an NVT success.
 
 ### Staged / incomplete (not used for claims)
 
-- Water B/C corrected 2.5 ns full matrix.
-- Water independent training seed.
-- Quartz remaining six 1 ns states and B/C 15 ns pairs.
-- Long reference MD 2.5 ns / 15 ns.
+- Water B/C corrected 2.5 ns: restart reached `1.39 ns` (VAL0) / `0.86 ns`
+  (VAL600), then was stopped at `~8 step/s` external contention. Partial,
+  not converged.
+- Water extra 0.5 ns states/seeds (seed 43 and VAL300/900) were partial.
+- Independent Quartz B/C eight-state 1 ns matrix is complete.
+- Water independent training seed stopped at epoch 218/400; no A/B/C
+  continuation or rollout is available.
+- Quartz B/C 15 ns pairs and long Quartz reference MD were not completed.
 
-The shared GPU was saturated by external jobs; per-process throughput fell
-to `~2–3 step/s`, making these matrices infeasible in the available window.
-The partial directories and logs are preserved but are not presented as
-converged results.
+Absolute per-process throughput varied from `~2` to `~70 step/s` with
+external GPU load. The report preserves partial assets and logs but does not
+present them as converged experiments.
 
 ### RQ status
 
 - RQ1: supported for B vs A (Water transport/RDF; Quartz RDF on both seeds).
-- RQ2: not established as a general advantage; C VAL0 failure retracted,
-  C VAL600 failure state-specific, Quartz B/C seed-dependent.
-- RQ3: partially supported (Quartz endpoint and B>A RDF), not for Water
-  independent training or the full corrected Water matrix.
+- RQ2: no uniform B > C accuracy advantage. C VAL0 failure retracted; C
+  VAL600 and Quartz VAL150 are genuine state-specific C distortions. B is
+  more robust across the eight Quartz states and on Water VAL600; C is
+  sometimes more accurate. The predicted-future-specific contribution is
+  therefore **state-dependent, not a general long-time requirement**.
+- RQ3: supported for Quartz (endpoint and B>A RDF across both seeds and all
+  eight states, with C robustness caveat); not established for the independent
+  Water seed or the full corrected Water 2.5 ns matrix.

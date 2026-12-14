@@ -157,5 +157,58 @@ class PhysicsRegressions(unittest.TestCase):
         np.testing.assert_allclose(g0, g1, atol=1e-12)
 
 
+
+
+class EnergyUnitRegressions(unittest.TestCase):
+    def test_kcal_mol_to_ev(self):
+        factor = 1.0 / 23.060548
+        self.assertAlmostEqual(23.060548 * factor, 1.0, places=12)
+        # 1 kcal/mol = 0.0433641 eV
+        self.assertAlmostEqual(factor, 0.0433641, places=7)
+
+    def test_lammps_water_kinetic_energy_matches_python(self):
+        from analyze_reference_md import read_dump
+        dump = (ROOT / "reference_md/neural.nve_water_B_val0_10ps.dump")
+        log = (ROOT / "reference_md/out.rerun.nve_water_B_val0_10ps")
+        frames = read_dump(dump)
+        q = frames[0]
+        z = q["type"]
+        masses = np.where(z == 1, 15.9994, 1.008)
+        v = q["vel"]  # A/fs
+        ke_ev = 0.5 * 103.6427 * np.sum(masses[:, None] * v ** 2)
+        # LAMMPS real units report kcal/mol in the first thermo row.
+        import re
+        rows = []
+        names = None
+        for line in open(log):
+            s = line.strip()
+            if s.startswith("Step") and "PotEng" in s:
+                names = s.split(); continue
+            if names and re.match(r"^-?\d+\s", s):
+                vals = s.split()
+                if len(vals) == len(names):
+                    rows.append(dict(zip(names, map(float, vals))))
+        self.assertAlmostEqual(ke_ev * 23.060548, rows[0]["KinEng"],
+                               delta=0.02 * rows[0]["KinEng"])
+
+    def test_theoretical_equipartition_kinetic_energy(self):
+        # Water reference uses 3N-3 DOF; Quarts also 3N-3.
+        from physics.units import KB_EV_PER_K
+        for n_atoms, dof in [(192, 573), (162, 483)]:
+            ke_target = 0.5 * dof * KB_EV_PER_K * 300.0
+            self.assertGreater(ke_target, 5.0)
+            self.assertLess(ke_target, 8.0)
+
+    def test_subsampled_drift_rate_is_invariant(self):
+        # A linear synthetic Etot must give the same slope after striding.
+        dt = 0.005
+        t = np.arange(0, 10.0, dt)
+        e = 0.25 * t - 3.0
+        slope_full = np.polyfit(t, e, 1)[0]
+        for stride in (2, 5, 10):
+            slope = np.polyfit(t[::stride], e[::stride], 1)[0]
+            self.assertAlmostEqual(slope, slope_full, places=12)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

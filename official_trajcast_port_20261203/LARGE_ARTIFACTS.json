@@ -851,6 +851,31 @@
       "size_bytes": 19981428853,
       "sha256": null,
       "note": "SHA-256 omitted for a >8 GB Round-5 artifact; size is recorded and the path is preserved"
+    },
+    "reference_md_traj.quartz.cut_short": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/reference_md/traj.quartz.cut_short",
+      "size_bytes": 1869428,
+      "sha256": "750baf18c8ff2b4f7406efd1fcb3e91f4765e27678b2d153210ac8bc34ef56c3"
+    },
+    "reference_md_traj.quartz.long": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/reference_md/traj.quartz.long",
+      "size_bytes": 461308149,
+      "sha256": "bf356506bc92cf818daafa2aee467c4c6cd466901517109595f118f83646ef6f"
+    },
+    "reference_md_traj.quartz.short": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/reference_md/traj.quartz.short",
+      "size_bytes": 1867162,
+      "sha256": "303bdd14d5a738fc1890127d41999664dc0d24e0ab9f834cd6307f07c0aed89a"
+    },
+    "reference_md_traj.water.nvt_2p5ns": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/reference_md/traj.water.nvt_2p5ns",
+      "size_bytes": 6189988109,
+      "sha256": "1126f8608491228931cd51a2ad118356ec4379bf1e9889693c51376e54c4b3b5"
+    },
+    "reference_md_traj.water.ref_short": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/reference_md/traj.water.ref_short",
+      "size_bytes": 123829598,
+      "sha256": "397eeaf7cb70d76e607e6ce3472b4ad09d30d788f376803299a2661f64c23a95"
     }
   }
 }

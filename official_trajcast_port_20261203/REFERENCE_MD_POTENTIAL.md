@@ -52,3 +52,26 @@ simulations; the snapshots alone do not carry the potential name.
   its H–O–H angle is ~107.6–107.8° versus ~109.1° official.
 - No claim of “matched Reference MD” is made for a new trajectory in this
   round; the official source data remain the primary physical reference.
+
+## Round-7 unit correction and validation
+
+The first Water inputs used `units real` with `timestep 0.0005`, i.e.
+0.0005 fs, not 0.5 fs; those files are preserved in
+`reference_md/bad_units/` and are invalid. Corrected Water protocol uses
+`timestep 0.5` fs, 10 ps NVT equilibration (20,000 steps), 50 ps NVE
+production (100,000 steps), DOF `3N−3`.
+
+Corrected Water validation (50 ps NVE):
+
+- O–O first peak `2.729 Å`, g `3.17`; source MD `2.728 Å`, g `3.18`;
+  O–O RDF RMSE `0.034`.
+- O–H `1.028 ± 0.024 Å`; H–O–H `107.8 ± 5.3°` vs official `109.9°`.
+- T `299.2 K`; PE `-28.176 eV`, KE `7.331 eV`.
+
+The O–O structure and energy now match the source; the angle difference is
+an unresolved force-field/definition issue. The Water reference is usable
+with the angle caveat.
+
+Quartz `buck/coul/long + PPPM` is a candidate approximation, not the exact
+official truncated-Coulomb implementation; `buck/coul/cut` is worse
+(Si–O peak `1.625 Å`, RMSE `2.48`). No exact Quartz long reference claim.

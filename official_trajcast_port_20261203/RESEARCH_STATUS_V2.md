@@ -237,3 +237,30 @@
   training seed, Quartz remaining 1 ns states and B/C 15 ns, long reference
   MD. Shared GPU throughput fell to 2–3 step/s; partial assets preserved but
   not used for claims.
+
+## Round 7 continuation (2026-12-14)
+
+- **Critical unit correction:** old Water LAMMPS inputs used
+  `units real` with `timestep 0.0005` = 0.0005 fs; all old Water reference
+  outputs moved to `reference_md/bad_units/` and retracted. Corrected
+  Water: 0.5 fs timestep, 10 ps NVT (20k steps), 50 ps NVE (100k steps),
+  DOF 3N−3.
+- Corrected Water reference matches source O–O RDF (`2.729 Å/g 3.17` vs
+  `2.728/3.18`, RMSE `0.034`), PE `-28.176 eV`, KE `7.331 eV`; angle
+  `107.8°` vs official `109.9°` remains unresolved.
+- Energy unit correction: Water LAMMPS kcal/mol divided by `23.060548` to
+  eV. B/C NVT PE match the reference to `<0.12 eV`; A is `0.63 eV` low.
+  Quartz neural PE is `0.8–1.5 eV` above the PPPM-BKS candidate.
+- NVE drift corrected: Water B `+0.21/+0.12 eV/ps`, C `-0.35/-0.42`;
+  original Quartz B/C `+0.18/+0.11`, independent `-0.46/-0.47`. NVE
+  conservation remains unresolved.
+- Quartz original-seed B/C **eight-state 1 ns matrix complete**: B Si–O
+  `0.042–0.155`, rotation `6.9–12.2°`, MSD `0.043–0.170 Å²`; C
+  `0.035–0.188`, rotation `6.4–26.7°`, MSD `0.035–0.377 Å²`. C VAL150 is
+  distorted; B is more robust, C often more accurate.
+- Independent Quartz B/C **eight-state 1 ns matrix complete**: B Si–O
+  `0.077–0.129`, rotation `8.5–12.9°`; C `0.067–0.133`, rotation `8.3–13.9°`.
+  Both stable and comparable on the independent seed.
+- Water B/C corrected 2.5 ns reached `~0.9 ns` only; extra 0.5 ns states
+  partial. Water independent training reached epoch 107/400.
+- Quartz 15 ns pairs and long reference MD incomplete.
