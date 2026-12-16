@@ -387,3 +387,65 @@ Properties:
   no parameters; memory peak is dominated by local graph; mode count rises
   32→256 / 18→142. It is retained as a scale-consistency candidate/mechanism
   result, not an automatic replacement of frozen B/C (`SPECTRAL_SCALE_VALIDATION.md`).
+
+## 12. Round 10 collective-dynamics and scale-validation diagnostics
+
+**Supercell 500 ps matched test.** The 1536-atom Water supercell was
+equilibrated independently (500 ps Reference MD, Candidate flexible-SPC) and
+used with one fixed initial state, Water `round6-com-v1` protocol (5 fs,
+50 fs CSVR, linear momentum removal every step, angular every 100 steps,
+seed 42) and frozen `best.pt` checkpoints for A (collective off), orig_B
+(relative cutoff) and fixed_B (`spectral_fixed_physical`). No retraining or
+new layer was used. Diffusion uses the length-matched 1536-atom Reference MD
+(`D = 0.226 ± 0.016 Å²/ps`, five 100 ps blocks fitted over 10–90 ps), not the
+192-atom diffusion value. RDF, molecular translation/rotation/internal
+kinetic partition, oxygen MSD/block diffusion, molecular-COM VACF, topology
+exchange events, shared-k collective correlations, mode counts, residual
+strength, memory and timing are reported.
+
+**Collective correlation definitions.** For species density
+\(\rho_k(t)=\sum_j e^{ik\cdot r_j(t)}\) (Water O, Quartz Si), the connected
+intermediate scattering function is
+
+\[
+F_{\rm conn}(k,\tau)=\frac{\operatorname{Re}\langle \delta\rho_k(t+\tau)
+\delta\rho_k^*(t)\rangle}{\langle|\delta\rho_k|^2\rangle},
+\qquad \delta\rho_k=\rho_k-\langle\rho_k\rangle .
+\]
+
+The static connected structure factor, full structure factor and coherent
+static background fraction are saved per shell; Quartz uses the connected
+definition because the crystal static density background is explicitly
+reported. Velocity currents \(J_k(t)=\sum_j v_j e^{ik\cdot r_j}\) are split
+into longitudinal \(J_\parallel\) and transverse \(J_\perp\) components;
+`CL` and `CT` are their normalized correlations. Shell averages include all
+symmetry-related reciprocal directions, not one representative vector. The
+dynamic density spectrum is the normalized Hann-windowed FFT of
+\(\delta\rho_k(t)\) and is not interpreted as a phonon mode decomposition.
+Equal-length non-overlapping Reference MD windows provide natural finite-
+window fluctuation; within-trajectory time blocks provide block uncertainty
+and are not independent training or simulation replicates.
+
+**Training-seed sensitivity.** Original and independent Water B checkpoints
+at preselected stages (epochs 20/40/60, selected best from VAL, and last)
+were evaluated on the official VAL split for single-step errors, per-species
+errors, molecular translation/rotation/internal velocity decomposition,
+predicted kinetic-energy biases, proposal/refinement gains and spectral
+residual strength. Matched 50 ps NVT trajectories from VAL frame 0 were
+analysed for kinetic partition, RDF, MSD/block diffusion and molecular-COM
+VACF. No checkpoint was selected using TEST or formal long-run outcomes.
+
+**Local relation ablation.** The historical `predicted_future` vs
+`current_only` pair is parameter-matched (2,357,616) at 250k updates with
+identical data, loss, optimizer, seed and VAL-only selection, differing only
+in `relation_conditioning`; this is reused as the local relation-design
+ablation. Round-10 A/B/C test only the spectral collective module on top of
+that local design.
+
+**Cost accounting.** Fixed physical cutoff has explicit training-cell values
+(Water 1.012013 Å⁻¹, K_train 32; Quartz 0.774956 Å⁻¹, K_train 18). The
+reciprocal set for a target cell uses safe bounds
+`|n_i| <= cutoff ||a_i||/(2π)`; modes grow 32→256 (Water 2×2×2) and 18→142
+(Quartz). Phase and aggregation work scales as O(NK) / O(NKC), not linearly
+in N when the physical cutoff is fixed; constant parameter count or two-size
+timings are not presented as a linear-scaling proof.

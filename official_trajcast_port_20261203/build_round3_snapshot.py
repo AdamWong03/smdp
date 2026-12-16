@@ -66,7 +66,11 @@ def main():
         "QUARTZ_RDF_REFERENCE_AUDIT.md", "COLLECTIVE_WAVEVECTOR_RESULTS.md",
         "MEDIUM_ROLLOUT_RESULTS.md", "SPECTRAL_SCALE_VALIDATION.md",
         "WATER_TWO_SEED_SYNTHESIS.md", "ROUND9_REPORT.md",
-        "ROUND9_WATER_IND_2P5NS.md",
+        "ROUND9_WATER_IND_2P5NS.md", "ROUND10_REPORT.md",
+        "ROUND10_WATER_SUPER_500PS.md", "ROUND10_COLLECTIVE_DYNAMICS.md",
+        "ROUND10_TRAINING_SEED_REPORT.md",
+        "ROUND10_LOCAL_RELATION_ABLATION_AUDIT.md",
+        "ROUND10_QUARTZ_FINAL.md", "ROUND10_EFFICIENCY.md",
         "PHYSICS_REGRESSION_TESTS.log", "SPECTRAL_FIXED_PHYSICAL_TESTS.log",
         "SUPERCELL_LABEL_TESTS.log", "SPECTRAL_COLLECTIVE_TESTS.log",
     ]
@@ -127,7 +131,14 @@ def main():
                  "COLLECTIVE_WAVEVECTOR_RESULTS.json",
                  "MEDIUM_ROLLOUT_RESULTS.json",
                  "ROUND9_WATER_IND_2P5NS.json",
-                 "ROUND9_WATER_IND_BOUNDARIES.json"]:
+                 "ROUND9_WATER_IND_BOUNDARIES.json",
+                 "ROUND10_WATER_SUPER_500PS_ANALYSIS.json",
+                 "ROUND10_COLLECTIVE_DYNAMICS.json",
+                 "ROUND10_COLLECTIVE_DYNAMICS_SUMMARY.json",
+                 "ROUND10_TRAINING_SEED_SINGLE_STEP_original.json",
+                 "ROUND10_TRAINING_SEED_SINGLE_STEP_independent.json",
+                 "ROUND10_TRAINING_SEED_REPORT.json",
+                 "ROUND10_NVT_VACF.json"]:
         copy(EXP / name, name)
 
     subdirs = [
@@ -264,6 +275,18 @@ def main():
         "round9_water_ind_2p5ns/*/trajectory_part2.protocol.json",
         "round9_water_ind_2p5ns/*/state_250k.json",
         "round9_water_ind_2p5ns/*/state_500k.json",
+        "round10_training_seed_nvt/*/analysis_v2.json",
+        "round10_training_seed_nvt/*/com_coupling.json",
+        "round10_training_seed_nvt/*/events.json",
+        "round10_training_seed_nvt/*/trajectory.protocol.json",
+        "round10_water_super_500ps/*/trajectory.protocol.json",
+        "round10_water_super_500ps/*/diagnostics.csv",
+        "round10_water_formal_bc/*/analysis_v2.json",
+        "round10_water_formal_bc/*/com_coupling.json",
+        "round10_water_formal_bc/*/events.json",
+        "round10_water_formal_bc/*/vdos_windows.json",
+        "round10_water_formal_bc/*/trajectory.protocol.json",
+        "round10_water_super_extension/*/trajectory.protocol.json",
     ]
     for pattern in ["reference_md/analysis.*.json", "reference_md/in.*",
                     "reference_md/data.*", "reference_md/out.*.short*",

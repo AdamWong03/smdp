@@ -64,6 +64,14 @@ Contents:
   audit and fixed-operator decision.
 - `ROUND9_WATER_IND_2P5NS.md` — independent-seed Water B/C VAL0/VAL600
   matched 2.5 ns full/normal-state table and segment boundary QC.
+- `ROUND10_REPORT.md` — Round-10 synthesis: 500 ps Water supercell fixed_B
+  collapse/rescue result, collective dynamics, training-seed diagnostics,
+  local ablation audit, Quartz corrections, efficiency and final
+  operator recommendation.
+- `ROUND10_WATER_SUPER_500PS.md`, `ROUND10_COLLECTIVE_DYNAMICS.md`,
+  `ROUND10_TRAINING_SEED_REPORT.md`, `ROUND10_LOCAL_RELATION_ABLATION_AUDIT.md`,
+  `ROUND10_QUARTZ_FINAL.md`, `ROUND10_EFFICIENCY.md` — Round-10 supporting
+  reports.
 - `SPECTRAL_SCALE_VALIDATION.md` — training-free `spectral_fixed_physical`
   operator definition, mathematical/tiling verification, supercell single-step
   and short/medium rollouts, collective wavevector correlations and cost.

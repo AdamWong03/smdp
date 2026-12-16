@@ -311,10 +311,11 @@
 - **Quartz 15 ns matrix complete (8/8)**: orig/ind B/C × VAL300/VAL600,
   500,001 frames each, 15.000 ns; duplicate/segment QC and actual frame
   counts verified. All runs have min neighbor persistence 1.000. Summary in
-  `ROUND8_QUARTZ_15NS.md/.json`; paired B−C remains state/seed-dependent
-  (original C lower Si–O RDF; independent B lower mean Si–O than C but larger
-  VAL600 rotation/MSD). Original C is not structurally unstable in these
-  corrected-protocol 15 ns runs.
+  `ROUND8_QUARTZ_15NS.md/.json`. C has lower Si–O RDF error than B in all
+  four 15 ns pairings; B/C trade off rotation/internal MSD (independent B
+  lower mean internal MSD than C, but not therefore closer to Reference MD)
+  and all B/C preserve crystal nearest-neighbor structure. Original C is not
+  structurally unstable in these corrected-protocol 15 ns runs.
 - **Supercell evaluation fixed**: `update_velocities` is absolute `v(t+h)`;
   old wrong-label velocity RMSEs retracted. Corrected single-step Water
   `0.00773–0.00776 Å` / `0.00263–0.00264 Å/fs`; Quartz `0.02119–0.02135 Å` /
@@ -346,3 +347,40 @@
 - **Two-seed Water**: B>A/C relative gains reproduce; independent B block D
   `0.115–0.116` is ~37% below official `0.1845` (and ~39% below corrected
   NVT `0.1895±0.0291`), so absolute magnitude is NOT matched.
+
+
+## Round 10 (2026-12-16/17) status
+
+- **1536-atom Water supercell 500 ps matched runs complete (A/orig_B/fixed_B)**
+  (`ROUND10_WATER_SUPER_500PS.md/.json`). A and orig_B collapse
+  (A first event 43.0 ps, O–O RDF RMSE 0.578, T 420 K; orig_B first event
+  408.8 ps, RDF RMSE 0.091, T 316 K); fixed_B remains stable (T 300.1 K,
+  no events, RDF 0.033/0.021/0.107, KE 20.77/20.13/18.43 vs ref
+  19.91/19.88/19.63, block D 0.284±0.020 vs ref 0.226±0.016). Shared-k
+  collective F RMSE fixed_B 0.036 vs orig_B 0.083/A 0.104; fixed_B lower in
+  all four shells; Reference 50 ps natural window std 0.027.
+- **Extension running/not complete:** fixed_B 2.5 ns supercell and
+  independent initial state (Reference MD frame 250 ps, 500 ps) launched.
+- **Collective dynamics v2 complete** (`ROUND10_COLLECTIVE_DYNAMICS.md/.json`);
+  shell/direction averages, F_conn/CL/CT/spectrum, block and same-length
+  Reference window fluctuations; Quartz anisotropic shells/connected density
+  background reported.
+- **Training-seed stage diagnostics complete**
+  (`ROUND10_TRAINING_SEED_REPORT.md/.json`): late-stage VAL single-step nearly
+  identical; original higher refinement gain/spectral residual; 50 ps NVT
+  confirms independent best higher RDF/lower D directionally, early epoch20
+  unstable; one-step KE bias does not explain long-run partition gap.
+- **Local relation ablation audit complete** (`ROUND10_LOCAL_RELATION_ABLATION_AUDIT.md`):
+  historical Full vs Current-Only strictly matched at 250k; reused; no new
+  training branch.
+- **Quartz corrections complete** (`ROUND10_QUARTZ_FINAL.md`): C lower Si–O
+  RDF in all four 15 ns pairings; tradeoffs/MD caveat; all B/C retain
+  nearest-neighbor structure; snapshot vs candidate PPPM references distinct;
+  truncation ambiguity retained.
+- **Efficiency and controls:** `ROUND10_EFFICIENCY.md` documents mode growth
+  32→256 / 18→142 and O(NK) cost; Water B/C VAL300/VAL900 2.5 ns controls
+  running/partial, not merged into completed VAL0/VAL600 statistics.
+- **Final recommendation:** adopt fixed physical wavevector cutoff + K_train
+  normalization as final spectral operator definition, bounded to 500 ps
+  supercell evidence and residual D/internal-KE deviations; 2.5 ns extension
+  not yet claimed complete.

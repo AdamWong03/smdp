@@ -552,9 +552,11 @@ actual frame counts (`500001`), not just nominal duration.
 All runs remain structurally persistent (min neighbor persistence 1.000) and
 finite. Original-seed C is not structurally unstable on these corrected 15 ns
 runs; prior C long-time instability statements must be tied to their original
-protocol/state and are not reused. B-vs-C is not uniform: original C has lower
-mean Si–O RDF, while independent B has lower mean Si–O than independent C but
-larger rotation/MSD on VAL600. No general B>C long-time advantage is claimed.
+protocol/state and are not reused. **C has lower Si–O RDF error than B in all
+four 15 ns pairings** (orig/ind x VAL300/600). B/C trade off other metrics;
+independent B has lower mean internal MSD than C but is not therefore closer
+to Reference MD, and all B/C runs preserve crystal nearest-neighbor structure.
+No general B>C long-time advantage is claimed.
 
 ### 13.3 Supercell label and reference corrections
 
@@ -639,3 +641,95 @@ near-equipartition reference.
 - Retracted: old wrong-label supercell velocity RMSEs; candidate-PPPM label of
   the legacy Quartz RDF; any claim that fixed mode count or short stability
   alone proves scale generalization.
+
+
+## 14. Round 10 (2026-12-16): NMI core evidence补强 and final method check
+
+### 14.1 Registry
+
+| ID | system | experiment | design | status |
+|---|---|---|---|---|
+| R10-W1 | Water | 2×2×2 supercell 500 ps A/orig_B/fixed_B | 1536 atoms, fixed initial state, seed 42, `round6-com-v1` | complete (A, orig_B, fixed_B) |
+| R10-W2 | Water | fixed_B 2.5 ns + independent initial state 500 ps | 1536 atoms, extension after 500 ps benefit | running/not complete |
+| R10-C1 | Water/Quartz | collective dynamics v2 | shell/direction averages, F_conn, CL/CT, spectrum, block/window fluctuation | complete (updated with 500 ps supercell when A finishes) |
+| R10-T1 | Water | training-seed stage diagnostics | original vs independent B; VAL single-step + 50 ps NVT stages epoch20/40/60/best | complete |
+| R10-L1 | Water | local relation ablation audit | historical matched Full vs Current-Only (250k) | complete (reused; no new training) |
+| R10-Q1 | Quartz | final corrections | 15 ns pairing/reference/provenance audit | complete |
+| R10-F1 | Water | B/C VAL300/VAL900 2.5 ns controls | matched initial states, seed 42, `round6-com-v1` | running/partial (not mixed into completed stats) |
+| R10-E1 | both | fixed-operator efficiency accounting | modes, residual, forward/full-step timing, O(NK) complexity | complete |
+
+### 14.2 Training-seed sensitivity (task 3)
+
+`ROUND10_TRAINING_SEED_REPORT.md/.json`; official VAL only, no TEST
+selection. Selected VAL epoch 76 (original, 47,500 steps, loss 9.57e-5) and
+epoch 79 (independent, 49,375 steps, 9.20e-5). Late-stage single-step VAL
+errors are nearly identical (original best pos/vel 4.29e-4/1.52e-4;
+independent 4.24e-4/1.49e-4 Å, Å/fs), while original retains larger spectral
+relative residual (0.0183 vs 0.0072) and slightly higher refinement gain
+(0.767/0.773 vs 0.737/0.755). Molecular mode errors: translation ~2.3–2.5e-5,
+rotation ~1.11–1.13e-4, internal ~9.5–9.8e-5 Å/fs at best. One-step kinetic
+bias per mode is <0.003 eV; it does not explain the long-time internal-KE seed
+gap. Matched 50 ps NVT shows epoch20 not converged; best original block D
+0.194±0.045, O–O RDF 0.023, internal KE 2.55 eV; independent best block D
+0.135±0.088, O–O RDF 0.072, internal KE 2.76 eV, directionally consistent with
+the 2.5 ns seed difference but 50 ps errors are large. Stage correlations are
+descriptive (2 seeds × 4 stages, not independent seeds); no production
+checkpoint was selected/changed.
+
+### 14.3 Local relation ablation audit (task 4)
+
+`ROUND10_LOCAL_RELATION_ABLATION_AUDIT.md`. Historical Full vs Current-Only
+is parameter-matched (2,357,616), same data/seed/250k budget/loss/selection,
+config diff only `relation_conditioning`; it is strictly comparable to itself
+and to the frozen base from which final A/B/C were continued. Final A/B/C all
+use `predicted_future` local conditioning and test only spectral collective
+context. No new training was needed; a 50k-continuation current-only sibling
+would be the minimal extension if a reviewer demands continuation-level
+ablation.
+
+### 14.4 Quartz final corrections (task 5)
+
+`ROUND10_QUARTZ_FINAL.md`. C has lower Si–O RDF error than B in all four
+15 ns pairings; B/C trade off rotation/internal-MSD; independent B lower mean
+internal MSD than C is not evidence of closer Reference MD; all original and
+independent B/C retain crystal nearest-neighbor structure (persistence 1.000).
+Official TEST snapshot RDF and candidate PPPM-BKS MD control remain separate;
+truncated-Coulomb limitation is retained without arbitrary potential fitting.
+
+### 14.5 Efficiency and formal controls (task 6)
+
+`ROUND10_EFFICIENCY.md`: fixed operator modes Water 32→256 (8×), Quartz
+18→142 (7.89×); theoretical cost O(NK)/O(NKC), not linear because K grows
+with volume at fixed cutoff; forward benchmarks and full-step timings include
+shared-GPU contention. B/C VAL300/VAL900 2.5 ns initial-state controls are
+running; if incomplete they are labeled running/partial and are not merged
+into the completed VAL0/VAL600 statistics.
+
+### 14.6 Supercell 500 ps (task 1)
+
+`ROUND10_WATER_SUPER_500PS.md/.json`; all three configurations complete
+(500 ps = 100,000 steps, same initial state/seed/protocol):
+
+- **A** (collective off): T 420.45±61.87 K, first sustained exchange/overlap
+  event 43.0 ps (max 1019), bond 9.37 Å, O–O RDF RMSE 0.578, KE partition
+  55.80/14.44/13.64 eV, block D 4.666±1.620 Å²/ps — catastrophic collapse.
+- **orig_B** (relative cutoff): T 316.18±39.96 K, first event 408.8 ps
+  (max 832), bond 2.04 Å, O–O/O–H/H–H RDF RMSE 0.091/0.059/0.106, KE
+  26.28/20.10/16.07 eV, block D 1.018±1.357 Å²/ps — collapse.
+- **fixed_B** (`spectral_fixed_physical`): T 300.12±6.35 K, no events, bond
+  1.034 Å / angle 109.17°, RDF RMSE 0.033/0.021/0.107, KE
+  20.77/20.13/18.43 eV (reference 19.91/19.88/19.63), block D
+  0.284±0.020 Å²/ps (reference 0.226±0.016; 26% high), COM VACF integral
+  0.034 ps (reference 0.031).
+- 500 ps collective dynamics: fixed_B F RMSE 0.036 vs orig_B 0.083/A 0.104,
+  CL 0.014 vs 0.017/0.046, CT 0.011 vs 0.039/0.102, spectrum 0.005 vs
+  0.008/0.009; fixed_B lower in all four shells; Reference 50 ps natural
+  window std 0.027.
+- Efficiency: modes 32→256; benchmark forward 77.5 ms vs 97.3 ms (noisy),
+  peak ~1.12 GB unchanged; full-step log timing 0.108 s vs 0.120/0.141 s.
+  O(NK)/O(NKC) cost, not linear scaling because K grows with cell volume.
+- Extension (`fixed_B` 2.5 ns supercell and independent initial state
+  frame-250ps 500 ps) is running/not complete. Recommendation: adopt fixed
+  physical wavevector cutoff + K_train normalization as final operator
+  definition, with bounded 500 ps evidence and residual D/internal-KE gaps;
+  do not claim completed 2.5 ns supercell confirmation yet.

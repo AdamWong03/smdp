@@ -615,12 +615,13 @@ simulation-protocol correction, not a network component.
 
 - **Quartz 15 ns final:** the corrected-protocol 8/8 B/C matrix is complete.
   All runs remain structurally persistent (min neighbor persistence 1.000);
-  original C is stable on VAL300/600 at 15 ns. B-vs-C is state/seed-dependent
-  and not a basis for a general long-time ordering: original C has lower
-  Si–O RDF, independent B has lower mean Si–O than independent C but larger
-  VAL600 rotation/internal MSD. The prior general "C is not 15 ns stable"
-  statement is not reused for these runs; it belongs to the old
-  protocol/state and must be labeled as such.
+  original C is stable on VAL300/600 at 15 ns. **C has lower Si–O RDF error
+  than B in all four 15 ns pairings**; B/C trade off rotation/internal-MSD
+  and other metrics (independent B lower mean internal MSD than C, but not
+  therefore closer to Reference MD), and all B/C preserve crystal
+  neighboring structure. The prior general "C is not 15 ns stable" statement
+  is not reused for these runs; it belongs to the old protocol/state and must
+  be labeled as such.
 - **Two-seed Water:** B>A/C relative physics reproduces on the independent
   seed, but absolute independent B diffusion (`0.115–0.116 Å²/ps`) is ~37%
   below official source MD `0.1845` and ~39% below corrected NVT
@@ -647,3 +648,34 @@ simulation-protocol correction, not a network component.
   agreement. C's failure is transport/kinetic-partition collapse without
   topology exchange.
 - No new architecture/loss/hyperparameter search.
+
+# Round 10 decision (2026-12-16/17)
+
+- **Fixed physical operator confirmed in the 1536-atom Water supercell 500 ps
+  matched test:** A and orig_B catastrophically collapse (A first event 43 ps;
+  orig_B first event 408.8 ps), while fixed_B remains stable with no topology
+  events, normal bond/angle/T, much better kinetic partition and collective
+  density/velocity correlations; block D 0.284 vs Reference 0.226 and internal
+  KE 18.43 vs 19.63 eV remain quantitative gaps. Recommend including the
+  training-cell-fixed physical wavevector cutoff + K_train normalization as
+  the final spectral operator definition. The 2.5 ns supercell extension and
+  independent initial state are running and are not claimed complete.
+- **Collective dynamics mechanism:** fixed_B is lowest in F, CL, CT, spectrum
+  across shells/lags/windows; residual ~1.3× natural Reference-window
+  fluctuation. Water small-system trajectories show corresponding slow
+  dynamics for A/independent B/C; Quartz connected density/anisotropy reported
+  without phonon over-interpretation.
+- **Training-seed diagnosis:** original/independent B have nearly identical
+  late one-step accuracy and VAL minima; original retains larger spectral
+  residual/refinement gain; 50 ps NVT best directionally reproduces the 2.5 ns
+  seed diffusion gap. One-step kinetic bias does not explain long-time
+  internal-KE differences. No checkpoint was selected/changed.
+- **Local relation ablation:** historical Full vs Current-Only is strictly
+  matched and reused; final A/B/C isolate spectral context on the inherited
+  predicted-future local design. No new architecture/loss/training branch.
+- **Quartz:** corrected to C lower Si–O RDF in all four 15 ns pairings; B/C
+  tradeoffs and MD-reference caveat; all runs retain neighbor structure;
+  truncated-Coulomb limitation retained without fitting.
+- **Formal controls:** B/C VAL300/VAL900 2.5 ns controls launched and running/
+  partial; not mixed into completed VAL0/VAL600 stats. No linear-scaling
+  claim from constant params or two-size timings.

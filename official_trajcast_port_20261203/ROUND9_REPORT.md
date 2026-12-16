@@ -109,12 +109,17 @@ started from fixed VAL initial states with saved RNG and frozen checkpoints.
 | ind_C | 300 | 298.15 | 0.060/0.030/0.061 | 23.6° | 0.363 | 1.000 |
 | ind_C | 600 | 298.41 | 0.073/0.025/0.052 | 28.3° | 0.297 | 1.000 |
 
-All runs are finite and structurally persistent. Original-seed C is not
+All runs are finite and structurally persistent (min neighbor persistence
+1.000), including original and independent B/C. Original-seed C is not
 structurally unstable on these corrected 15 ns runs; earlier C long-time
 instability statements must be tied to their original protocol/state and are
-not reused. B-vs-C is not uniform: original C has lower Si–O RDF, while
-independent B has lower mean Si–O than independent C but larger VAL600
-rotation/MSD. No general B>C long-time advantage is claimed.
+not reused. **C has lower Si–O RDF error than B in all four 15 ns pairings**
+(orig VAL300/600 and ind VAL300/600). B/C trade off other structural and
+dynamical metrics: independent B has lower mean internal MSD than C
+(`0.222` vs `0.330 Å²`), but this cannot be read as B being closer to
+Reference MD because there is no matched 15 ns/state Reference MD for that
+comparison. All original and independent B/C preserve the crystal
+nearest-neighbor structure. No general B>C long-time advantage is claimed.
 
 ### 2.4 Corrected Water Reference MD
 

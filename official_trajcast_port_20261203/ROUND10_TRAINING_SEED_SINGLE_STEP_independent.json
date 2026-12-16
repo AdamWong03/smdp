@@ -1,0 +1,417 @@
+{
+  "epoch_0020": {
+    "run": "independent",
+    "stage": "epoch_0020",
+    "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_B_50k/checkpoints/epoch_0020.pt",
+    "epoch": 20,
+    "optimizer_steps_hint": 12500,
+    "samples": 1250.0,
+    "position_RMSE_A": 0.0005693107772904155,
+    "velocity_RMSE_A_fs": 0.00016751202906403805,
+    "mass_weighted_position_RMSE": 0.0006057612284018078,
+    "mass_weighted_velocity_RMSE": 0.00018508730743965092,
+    "normalized_position_MSE": 9.788621576486837e-05,
+    "normalized_velocity_MSE": 0.00016492611056123755,
+    "selection_loss_unweighted": 0.00013140616316305296,
+    "mass_weighted_selection_loss": 0.00010392612639081323,
+    "per_species": {
+      "H": {
+        "position_RMSE_A": 0.0006943672138515829,
+        "velocity_RMSE_A_fs": 0.00020369783100680907
+      },
+      "O": {
+        "position_RMSE_A": 8.973643670790281e-05,
+        "velocity_RMSE_A_fs": 3.457205417235537e-05
+      }
+    },
+    "proposal": {
+      "position_RMSE_A": 0.0018551369708865416,
+      "velocity_RMSE_A_fs": 0.000654575622925654,
+      "rms_displacement_A": 0.05728374240605578,
+      "rms_velocity_A_fs": 0.012999082368135274
+    },
+    "refinement": {
+      "correction_position_RMSE_A": 0.0017476439260500542,
+      "correction_velocity_RMSE_A_fs": 0.0006325199080458645,
+      "correction_rms_displacement_A": 0.0017469048119038025,
+      "correction_rms_velocity_A_fs": 0.0006324758051157221,
+      "position_gain_fraction": 0.6931165804871268,
+      "velocity_gain_fraction": 0.7440906394965706
+    },
+    "molecular_mode_velocity_RMSE_A_fs": {
+      "translation": 2.7254342446366667e-05,
+      "rotation": 0.00011963321626628778,
+      "internal": 0.00011386516674501082
+    },
+    "molecular_mode_mass_weighted_velocity_RMSE": {
+      "translation": 6.678704213336111e-05,
+      "rotation": 0.00012516948448592253,
+      "internal": 0.0001192405792234347
+    },
+    "kinetic_partition_eV": {
+      "translation": {
+        "pred_mean": 2.4382096703435483,
+        "ref_mean": 2.4354514556317004,
+        "bias_pred_minus_ref": 0.002758214711847895,
+        "rmse_across_graphs": 0.0038406328738279302
+      },
+      "rotation": {
+        "pred_mean": 2.1442082972736447,
+        "ref_mean": 2.1501079476443383,
+        "bias_pred_minus_ref": -0.005899650370693621,
+        "rmse_across_graphs": 0.007646664333679955
+      },
+      "internal": {
+        "pred_mean": 2.7990293386196936,
+        "ref_mean": 2.813514047233857,
+        "bias_pred_minus_ref": -0.014484708614163289,
+        "rmse_across_graphs": 0.015314280155764118
+      },
+      "total": {
+        "pred_mean": 7.3814473063008075,
+        "ref_mean": 7.399073450910299,
+        "bias_pred_minus_ref": -0.017626144609491412,
+        "rmse_across_graphs": 0.01920300580564869
+      }
+    },
+    "spectral_residual": {
+      "state_scalar_RMS": 0.0014330594059000872,
+      "state_vector_RMS": 0.00015251283667195057,
+      "relative_scalar_residual": 0.001415141372191421,
+      "relative_vector_residual": 0.0001464026318397086
+    },
+    "wall_seconds": 467.68572425842285
+  },
+  "epoch_0040": {
+    "run": "independent",
+    "stage": "epoch_0040",
+    "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_B_50k/checkpoints/epoch_0040.pt",
+    "epoch": 40,
+    "optimizer_steps_hint": 25000,
+    "samples": 1250.0,
+    "position_RMSE_A": 0.0004430894425914235,
+    "velocity_RMSE_A_fs": 0.00015389065441111875,
+    "mass_weighted_position_RMSE": 0.00048349723955327516,
+    "mass_weighted_velocity_RMSE": 0.0001700141965119523,
+    "normalized_position_MSE": 5.929328790073683e-05,
+    "normalized_velocity_MSE": 0.00013919444753222995,
+    "selection_loss_unweighted": 9.92438677164834e-05,
+    "mass_weighted_selection_loss": 8.04166873844956e-05,
+    "per_species": {
+      "H": {
+        "position_RMSE_A": 0.0005393543898393273,
+        "velocity_RMSE_A_fs": 0.00018713603247446704
+      },
+      "O": {
+        "position_RMSE_A": 8.472571469175559e-05,
+        "velocity_RMSE_A_fs": 3.173659157309695e-05
+      }
+    },
+    "proposal": {
+      "position_RMSE_A": 0.0016860965493738786,
+      "velocity_RMSE_A_fs": 0.0006228183651817551,
+      "rms_displacement_A": 0.05738850261937434,
+      "rms_velocity_A_fs": 0.013012730063520788
+    },
+    "refinement": {
+      "correction_position_RMSE_A": 0.0016243340370272626,
+      "correction_velocity_RMSE_A_fs": 0.0006008826045094619,
+      "correction_rms_displacement_A": 0.0016237451885600517,
+      "correction_rms_velocity_A_fs": 0.0006008426710908217,
+      "position_gain_fraction": 0.7372099226726003,
+      "velocity_gain_fraction": 0.7529124653120829
+    },
+    "molecular_mode_velocity_RMSE_A_fs": {
+      "translation": 2.49743432406683e-05,
+      "rotation": 0.00011458318978522861,
+      "internal": 9.920098412963363e-05
+    },
+    "molecular_mode_mass_weighted_velocity_RMSE": {
+      "translation": 6.119988099327254e-05,
+      "rotation": 0.00011992465465424303,
+      "internal": 0.00010449702280136912
+    },
+    "kinetic_partition_eV": {
+      "translation": {
+        "pred_mean": 2.430445383674981,
+        "ref_mean": 2.4354514556317004,
+        "bias_pred_minus_ref": -0.005006071956719538,
+        "rmse_across_graphs": 0.005585214730603512
+      },
+      "rotation": {
+        "pred_mean": 2.1515318680388047,
+        "ref_mean": 2.1501079476443383,
+        "bias_pred_minus_ref": 0.0014239203944663714,
+        "rmse_across_graphs": 0.004891922298755297
+      },
+      "internal": {
+        "pred_mean": 2.8103193829416355,
+        "ref_mean": 2.813514047233857,
+        "bias_pred_minus_ref": -0.003194664292221372,
+        "rmse_across_graphs": 0.0053163410548426665
+      },
+      "total": {
+        "pred_mean": 7.392296633985731,
+        "ref_mean": 7.399073450910299,
+        "bias_pred_minus_ref": -0.00677681692456833,
+        "rmse_across_graphs": 0.009698431294512382
+      }
+    },
+    "spectral_residual": {
+      "state_scalar_RMS": 0.0038406758617456392,
+      "state_vector_RMS": 0.0003367083468050815,
+      "relative_scalar_residual": 0.0037916408081809234,
+      "relative_vector_residual": 0.00032369322589072226
+    },
+    "wall_seconds": 604.8858063220978
+  },
+  "epoch_0060": {
+    "run": "independent",
+    "stage": "epoch_0060",
+    "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_B_50k/checkpoints/epoch_0060.pt",
+    "epoch": 60,
+    "optimizer_steps_hint": 37500,
+    "samples": 1250.0,
+    "position_RMSE_A": 0.00042954581965246415,
+    "velocity_RMSE_A_fs": 0.00014988476011814733,
+    "mass_weighted_position_RMSE": 0.00046747762852283333,
+    "mass_weighted_velocity_RMSE": 0.00016495683675492006,
+    "normalized_position_MSE": 5.5723927991664905e-05,
+    "normalized_velocity_MSE": 0.0001320420848946978,
+    "selection_loss_unweighted": 9.388300644318135e-05,
+    "mass_weighted_selection_loss": 7.55565717312385e-05,
+    "per_species": {
+      "H": {
+        "position_RMSE_A": 0.0005229794434948751,
+        "velocity_RMSE_A_fs": 0.00018232204634243117
+      },
+      "O": {
+        "position_RMSE_A": 8.070834471294368e-05,
+        "velocity_RMSE_A_fs": 3.0226921478054656e-05
+      }
+    },
+    "proposal": {
+      "position_RMSE_A": 0.0016271505839699225,
+      "velocity_RMSE_A_fs": 0.000610883900344152,
+      "rms_displacement_A": 0.05734415161323562,
+      "rms_velocity_A_fs": 0.01300373606940375
+    },
+    "refinement": {
+      "correction_position_RMSE_A": 0.001568346924575966,
+      "correction_velocity_RMSE_A_fs": 0.0005912767200495577,
+      "correction_rms_displacement_A": 0.001567730526348391,
+      "correction_rms_velocity_A_fs": 0.0005912459982074521,
+      "position_gain_fraction": 0.7360134803230945,
+      "velocity_gain_fraction": 0.7546428052307367
+    },
+    "molecular_mode_velocity_RMSE_A_fs": {
+      "translation": 2.333887899374693e-05,
+      "rotation": 0.00011227134735544094,
+      "internal": 9.612622186359776e-05
+    },
+    "molecular_mode_mass_weighted_velocity_RMSE": {
+      "translation": 5.719215929601678e-05,
+      "rotation": 0.00011751667947984337,
+      "internal": 0.0001012725839441997
+    },
+    "kinetic_partition_eV": {
+      "translation": {
+        "pred_mean": 2.436280415302842,
+        "ref_mean": 2.4354514556317004,
+        "bias_pred_minus_ref": 0.0008289596711414937,
+        "rmse_across_graphs": 0.0024300360994739794
+      },
+      "rotation": {
+        "pred_mean": 2.145892049544895,
+        "ref_mean": 2.1501079476443383,
+        "bias_pred_minus_ref": -0.004215898099443116,
+        "rmse_across_graphs": 0.006186464596790175
+      },
+      "internal": {
+        "pred_mean": 2.8135781213486806,
+        "ref_mean": 2.813514047233857,
+        "bias_pred_minus_ref": 6.407411482367564e-05,
+        "rmse_across_graphs": 0.004213561526102607
+      },
+      "total": {
+        "pred_mean": 7.395750585741601,
+        "ref_mean": 7.399073450910299,
+        "bias_pred_minus_ref": -0.0033228651686982857,
+        "rmse_across_graphs": 0.00749398748097428
+      }
+    },
+    "spectral_residual": {
+      "state_scalar_RMS": 0.006248131857669115,
+      "state_vector_RMS": 0.0005540917897016471,
+      "relative_scalar_residual": 0.0061674443912164475,
+      "relative_vector_residual": 0.00053264083437103
+    },
+    "wall_seconds": 577.6858637332916
+  },
+  "best": {
+    "run": "independent",
+    "stage": "best",
+    "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_B_50k/best.pt",
+    "epoch": null,
+    "optimizer_steps_hint": null,
+    "samples": 1250.0,
+    "position_RMSE_A": 0.00042400307921118156,
+    "velocity_RMSE_A_fs": 0.0001486089844610207,
+    "mass_weighted_position_RMSE": 0.00046142577277460397,
+    "mass_weighted_velocity_RMSE": 0.0001635900615270426,
+    "normalized_position_MSE": 5.4295114058014384e-05,
+    "normalized_velocity_MSE": 0.00012980384329059038,
+    "selection_loss_unweighted": 9.204947867430238e-05,
+    "mass_weighted_selection_loss": 7.411647988549847e-05,
+    "per_species": {
+      "H": {
+        "position_RMSE_A": 0.0005162328192264103,
+        "velocity_RMSE_A_fs": 0.00018076679766553032
+      },
+      "O": {
+        "position_RMSE_A": 7.964412250000202e-05,
+        "velocity_RMSE_A_fs": 3.001034006981781e-05
+      }
+    },
+    "proposal": {
+      "position_RMSE_A": 0.0016121552763474797,
+      "velocity_RMSE_A_fs": 0.000607126615623019,
+      "rms_displacement_A": 0.057365566287803975,
+      "rms_velocity_A_fs": 0.01301018862808309
+    },
+    "refinement": {
+      "correction_position_RMSE_A": 0.0015564458766983648,
+      "correction_velocity_RMSE_A_fs": 0.0005886925748541207,
+      "correction_rms_displacement_A": 0.001555826497637671,
+      "correction_rms_velocity_A_fs": 0.0005886577528258228,
+      "position_gain_fraction": 0.7369961284549411,
+      "velocity_gain_fraction": 0.7552257129947735
+    },
+    "molecular_mode_velocity_RMSE_A_fs": {
+      "translation": 2.3144863530044048e-05,
+      "rotation": 0.00011128697511239428,
+      "internal": 9.539863825091896e-05
+    },
+    "molecular_mode_mass_weighted_velocity_RMSE": {
+      "translation": 5.671672243767586e-05,
+      "rotation": 0.00011649823979695792,
+      "internal": 0.00010050109733646664
+    },
+    "kinetic_partition_eV": {
+      "translation": {
+        "pred_mean": 2.43618505639194,
+        "ref_mean": 2.4354514556317004,
+        "bias_pred_minus_ref": 0.0007336007602396499,
+        "rmse_across_graphs": 0.002392051631047266
+      },
+      "rotation": {
+        "pred_mean": 2.151135696055095,
+        "ref_mean": 2.1501079476443383,
+        "bias_pred_minus_ref": 0.0010277484107565904,
+        "rmse_across_graphs": 0.004633884386298696
+      },
+      "internal": {
+        "pred_mean": 2.8140038030629335,
+        "ref_mean": 2.813514047233857,
+        "bias_pred_minus_ref": 0.0004897558290766213,
+        "rmse_across_graphs": 0.004156145819832628
+      },
+      "total": {
+        "pred_mean": 7.4013245545386654,
+        "ref_mean": 7.399073450910299,
+        "bias_pred_minus_ref": 0.0022511036283665575,
+        "rmse_across_graphs": 0.007009757322274713
+      }
+    },
+    "spectral_residual": {
+      "state_scalar_RMS": 0.007328163958105873,
+      "state_vector_RMS": 0.0006666403692198278,
+      "relative_scalar_residual": 0.00723314599160018,
+      "relative_vector_residual": 0.0006408083464169017
+    },
+    "wall_seconds": 571.5029766559601
+  },
+  "last": {
+    "run": "independent",
+    "stage": "last",
+    "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_B_50k/last.pt",
+    "epoch": 80,
+    "optimizer_steps_hint": 50000,
+    "samples": 1250.0,
+    "position_RMSE_A": 0.00042393671892028856,
+    "velocity_RMSE_A_fs": 0.00014900107323229526,
+    "mass_weighted_position_RMSE": 0.00046126082025465875,
+    "mass_weighted_velocity_RMSE": 0.00016391142142321865,
+    "normalized_position_MSE": 5.427812004176509e-05,
+    "normalized_velocity_MSE": 0.0001304896937403673,
+    "selection_loss_unweighted": 9.23839068910662e-05,
+    "mass_weighted_selection_loss": 7.431308580647143e-05,
+    "per_species": {
+      "H": {
+        "position_RMSE_A": 0.0005161603172081594,
+        "velocity_RMSE_A_fs": 0.00018125371154239107
+      },
+      "O": {
+        "position_RMSE_A": 7.952407701975394e-05,
+        "velocity_RMSE_A_fs": 2.9969043650787287e-05
+      }
+    },
+    "proposal": {
+      "position_RMSE_A": 0.001613937696095726,
+      "velocity_RMSE_A_fs": 0.0006070340765436433,
+      "rms_displacement_A": 0.05734887979871328,
+      "rms_velocity_A_fs": 0.013010320569046633
+    },
+    "refinement": {
+      "correction_position_RMSE_A": 0.0015568525978638212,
+      "correction_velocity_RMSE_A_fs": 0.0005880572769186063,
+      "correction_rms_displacement_A": 0.0015562525065805075,
+      "correction_rms_velocity_A_fs": 0.0005880180951465777,
+      "position_gain_fraction": 0.7373277048142359,
+      "velocity_gain_fraction": 0.7545424894749171
+    },
+    "molecular_mode_velocity_RMSE_A_fs": {
+      "translation": 2.3118921302586878e-05,
+      "rotation": 0.00011151631453780374,
+      "internal": 9.565581407867638e-05
+    },
+    "molecular_mode_mass_weighted_velocity_RMSE": {
+      "translation": 5.665315074660957e-05,
+      "rotation": 0.00011673507402044975,
+      "internal": 0.00010077716564700692
+    },
+    "kinetic_partition_eV": {
+      "translation": {
+        "pred_mean": 2.4358802627864313,
+        "ref_mean": 2.4354514556317004,
+        "bias_pred_minus_ref": 0.0004288071547309258,
+        "rmse_across_graphs": 0.002305082713877789
+      },
+      "rotation": {
+        "pred_mean": 2.148209439451707,
+        "ref_mean": 2.1501079476443383,
+        "bias_pred_minus_ref": -0.0018985081926312652,
+        "rmse_across_graphs": 0.0049158419041012225
+      },
+      "internal": {
+        "pred_mean": 2.8164687096909744,
+        "ref_mean": 2.813514047233857,
+        "bias_pred_minus_ref": 0.0029546624571175073,
+        "rmse_across_graphs": 0.005122958734036826
+      },
+      "total": {
+        "pred_mean": 7.400558412492342,
+        "ref_mean": 7.399073450910299,
+        "bias_pred_minus_ref": 0.0014849615820429207,
+        "rmse_across_graphs": 0.006844166811313501
+      }
+    },
+    "spectral_residual": {
+      "state_scalar_RMS": 0.007367244561696692,
+      "state_vector_RMS": 0.0006716479917534279,
+      "relative_scalar_residual": 0.0072717055431490785,
+      "relative_vector_residual": 0.0006457270860403821
+    },
+    "wall_seconds": 450.89559412002563
+  }
+}

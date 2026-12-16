@@ -1,0 +1,570 @@
+{
+  "reference": {
+    "name": "reference",
+    "frames_sampled": 5001,
+    "dt_ps": 0.1,
+    "duration_ps": 500.0,
+    "atoms": 1536,
+    "T_K": {
+      "mean": 300.204117747148,
+      "std": 6.24468147402826,
+      "min": 277.5474899311294,
+      "max": 324.6052433601611
+    },
+    "velocity_distribution": {
+      "O": {
+        "std_A_fs": 0.003952649421989918,
+        "expected_maxwell_std_A_fs": 0.003949835316179226,
+        "ratio": 1.0007123947143555
+      },
+      "H": {
+        "std_A_fs": 0.015715032815933228,
+        "expected_maxwell_std_A_fs": 0.01573602879957056,
+        "ratio": 0.9986657500267029
+      }
+    },
+    "kinetic_partition_eV": {
+      "translation_eV": 19.91022599497559,
+      "rotation_eV": 19.878081873607655,
+      "internal_eV": 19.63347986090287,
+      "total_KE_eV": 59.42178772948611
+    },
+    "kinetic_partition_std_eV": {
+      "translation_eV": 0.7050845433943532,
+      "rotation_eV": 0.7719097242623321,
+      "internal_eV": 0.7197257749639447,
+      "total_KE_eV": 1.393184023026042
+    },
+    "bond_length_A": 1.0310812930493092,
+    "angle_deg": 107.67498190451718,
+    "RDF_RMSE_vs_reference": {
+      "O-O": 0.010879126723909628,
+      "O-H": 0.006590981665393055,
+      "H-H": 0.00654625648499887
+    },
+    "RDF_peaks": {
+      "O-O": {
+        "r_peak_A": 2.74,
+        "g_peak": 3.1829144672472207
+      },
+      "O-H": {
+        "r_peak_A": 1.02,
+        "g_peak": 30.462116504848918
+      },
+      "H-H": {
+        "r_peak_A": 1.6600000000000001,
+        "g_peak": 2.78008885949642
+      }
+    },
+    "RMSD_end_A": null,
+    "oxygen_msd": {
+      "msd_1ps_A2": 2.059146205234148,
+      "msd_10ps_A2": 14.531702477538483,
+      "msd_100ps_A2": 137.15560068702888,
+      "msd_end_A2": 677.3176592865159,
+      "fits": [
+        {
+          "start_ps": 10.0,
+          "stop_ps": 100.0,
+          "n": 901,
+          "slope_A2_per_ps": 1.360181851358307,
+          "D_A2_per_ps": 0.22669697522638452,
+          "intercept_A2": 1.1448230462382156,
+          "r2": 0.9999926469586238
+        },
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 3501,
+          "slope_A2_per_ps": 1.4067580420244727,
+          "D_A2_per_ps": 0.23445967367074547,
+          "intercept_A2": -2.4003539472340396,
+          "r2": 0.9999311006499003
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 3001,
+          "slope_A2_per_ps": 1.407238046226195,
+          "D_A2_per_ps": 0.2345396743710325,
+          "intercept_A2": -2.530589979142106,
+          "r2": 0.9998972316888965
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 500.0,
+          "n": 4001,
+          "slope_A2_per_ps": 1.371742195784895,
+          "D_A2_per_ps": 0.2286236992974825,
+          "intercept_A2": 5.197598462901548,
+          "r2": 0.9993331560950612
+        }
+      ],
+      "blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 5,
+        "D_mean_A2_per_ps": 0.2259082492196914,
+        "D_std_A2_per_ps": 0.01638301637085669,
+        "D_values_A2_per_ps": [
+          0.24950621625023842,
+          0.23003842974470848,
+          0.23169172294352658,
+          0.21845648982645263,
+          0.19984838733353086
+        ]
+      }
+    },
+    "molecular_com_VACF": {
+      "integral_0_1ps_ps": 0.0312766985348362,
+      "first_zero_ps": 0.2,
+      "values": {
+        "0.0": 1.0,
+        "0.1": 0.05207186279081344,
+        "0.2": -0.06529760510744748,
+        "0.5": -0.01807401244907174,
+        "1.0": -0.001997352522556191,
+        "2.0": -3.071979987036707e-05,
+        "5.0": -0.0005472634933712301
+      }
+    },
+    "topology_events": {
+      "first_sustained_exchange_ps": null,
+      "max_exchange_count": 0,
+      "final_exchange_count": 0,
+      "max_assigned_OH_A": 1.1578059496246267
+    },
+    "timing": null,
+    "reference_D_A2_per_ps": 0.2249,
+    "reference_D_std_A2_per_ps": 0.0163
+  },
+  "models": {
+    "A": {
+      "name": "A",
+      "frames_sampled": 5001,
+      "dt_ps": 0.1,
+      "duration_ps": 500.0,
+      "atoms": 1536,
+      "T_K": {
+        "mean": 420.45225006165464,
+        "std": 61.86937717461674,
+        "min": 284.4353366387974,
+        "max": 612.7566706943534
+      },
+      "velocity_distribution": {
+        "O": {
+          "std_A_fs": 0.006880234461277723,
+          "expected_maxwell_std_A_fs": 0.004674433724502059,
+          "ratio": 1.471886157989502
+        },
+        "H": {
+          "std_A_fs": 0.011994329281151295,
+          "expected_maxwell_std_A_fs": 0.018622807743185053,
+          "ratio": 0.6440666317939758
+        }
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 55.79694013629292,
+        "rotation_eV": 14.44329498111052,
+        "internal_eV": 13.63855438885926,
+        "total_KE_eV": 83.87878950626269
+      },
+      "kinetic_partition_std_eV": {
+        "translation_eV": 14.657480522284246,
+        "rotation_eV": 2.3624284085972813,
+        "internal_eV": 3.2676462786280145,
+        "total_KE_eV": 12.361490920085846
+      },
+      "bond_length_A": 9.369601393145386,
+      "angle_deg": 91.73872976909716,
+      "RDF_RMSE_vs_reference": {
+        "O-O": 0.5779927978279219,
+        "O-H": 0.26593924487240106,
+        "H-H": 0.7225674107697212
+      },
+      "RDF_peaks": {
+        "O-O": {
+          "r_peak_A": 0.02,
+          "g_peak": 532.4505515154442
+        },
+        "O-H": {
+          "r_peak_A": 1.06,
+          "g_peak": 52.36901205656165
+        },
+        "H-H": {
+          "r_peak_A": 0.06,
+          "g_peak": 394.3533867062552
+        }
+      },
+      "RMSD_end_A": null,
+      "oxygen_msd": {
+        "msd_1ps_A2": 20.91561197255502,
+        "msd_10ps_A2": 268.3051320262248,
+        "msd_100ps_A2": 2903.0150026663127,
+        "msd_end_A2": 13318.642296559035,
+        "fits": [
+          {
+            "start_ps": 10.0,
+            "stop_ps": 100.0,
+            "n": 901,
+            "slope_A2_per_ps": 29.28950300446843,
+            "D_A2_per_ps": 4.8815838340780715,
+            "intercept_A2": -34.33586512554742,
+            "r2": 0.9999661358521021
+          },
+          {
+            "start_ps": 50.0,
+            "stop_ps": 400.0,
+            "n": 3501,
+            "slope_A2_per_ps": 28.19103259317043,
+            "D_A2_per_ps": 4.698505432195072,
+            "intercept_A2": 157.7663403703092,
+            "r2": 0.9989571593771507
+          },
+          {
+            "start_ps": 100.0,
+            "stop_ps": 400.0,
+            "n": 3001,
+            "slope_A2_per_ps": 27.754864571198496,
+            "D_A2_per_ps": 4.625810761866416,
+            "intercept_A2": 285.22844066970197,
+            "r2": 0.9989610171345098
+          },
+          {
+            "start_ps": 100.0,
+            "stop_ps": 500.0,
+            "n": 4001,
+            "slope_A2_per_ps": 26.45657608676907,
+            "D_A2_per_ps": 4.409429347794845,
+            "intercept_A2": 568.2667545085978,
+            "r2": 0.997293119561226
+          }
+        ],
+        "blocks": {
+          "block_ps": 100.0,
+          "fit_start_ps": 10.0,
+          "fit_stop_ps": 90.0,
+          "n_blocks": 5,
+          "D_mean_A2_per_ps": 4.666247830607974,
+          "D_std_A2_per_ps": 1.6199201862647323,
+          "D_values_A2_per_ps": [
+            1.7143427983598665,
+            4.200404259759663,
+            5.764340045228457,
+            5.442837127212434,
+            6.209314922479449
+          ]
+        }
+      },
+      "molecular_com_VACF": {
+        "integral_0_1ps_ps": 0.09281877414292533,
+        "first_zero_ps": 4.3,
+        "values": {
+          "0.0": 1.0,
+          "0.1": 0.21890674511297403,
+          "0.2": 0.0706065010165234,
+          "0.5": 0.020539055873858385,
+          "1.0": 0.008871627680568303,
+          "2.0": 0.004134597494820644,
+          "5.0": 8.082110733608688e-05
+        }
+      },
+      "topology_events": {
+        "first_sustained_exchange_ps": 43.0,
+        "max_exchange_count": 1019,
+        "final_exchange_count": 1019,
+        "max_assigned_OH_A": 21.425988836016803
+      },
+      "timing": {
+        "log": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/logs/round10_water_super_A_500ps.log",
+        "progress_elapsed_seconds": 14135,
+        "seconds_per_step": 0.14135
+      }
+    },
+    "orig_B": {
+      "name": "orig_B",
+      "frames_sampled": 5001,
+      "dt_ps": 0.1,
+      "duration_ps": 500.0,
+      "atoms": 1536,
+      "T_K": {
+        "mean": 316.18029426296357,
+        "std": 39.962088384007394,
+        "min": 274.7366726749755,
+        "max": 506.749976060648
+      },
+      "velocity_distribution": {
+        "O": {
+          "std_A_fs": 0.004543795716017485,
+          "expected_maxwell_std_A_fs": 0.0040535736275269935,
+          "ratio": 1.1209357976913452
+        },
+        "H": {
+          "std_A_fs": 0.015061330050230026,
+          "expected_maxwell_std_A_fs": 0.016149319208996128,
+          "ratio": 0.932629406452179
+        }
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 26.279781109178085,
+        "rotation_eV": 20.102930106993483,
+        "internal_eV": 16.07307569530354,
+        "total_KE_eV": 62.4557869114751
+      },
+      "kinetic_partition_std_eV": {
+        "translation_eV": 10.455046345602467,
+        "rotation_eV": 1.4308406790789492,
+        "internal_eV": 2.485905930144839,
+        "total_KE_eV": 7.738477581829485
+      },
+      "bond_length_A": 2.039082192940482,
+      "angle_deg": 106.66581340450013,
+      "RDF_RMSE_vs_reference": {
+        "O-O": 0.09104660409936287,
+        "O-H": 0.05901121908412276,
+        "H-H": 0.10590877066043718
+      },
+      "RDF_peaks": {
+        "O-O": {
+          "r_peak_A": 0.02,
+          "g_peak": 15.660310338689536
+        },
+        "O-H": {
+          "r_peak_A": 1.02,
+          "g_peak": 33.90846279679867
+        },
+        "H-H": {
+          "r_peak_A": 0.06,
+          "g_peak": 3.538750478944671
+        }
+      },
+      "RMSD_end_A": null,
+      "oxygen_msd": {
+        "msd_1ps_A2": 5.921740588753619,
+        "msd_10ps_A2": 58.976435036120705,
+        "msd_100ps_A2": 402.950667423867,
+        "msd_end_A2": 2945.491054454529,
+        "fits": [
+          {
+            "start_ps": 10.0,
+            "stop_ps": 100.0,
+            "n": 901,
+            "slope_A2_per_ps": 3.784051059817354,
+            "D_A2_per_ps": 0.6306751766362256,
+            "intercept_A2": 49.1808637683093,
+            "r2": 0.9852448326147852
+          },
+          {
+            "start_ps": 50.0,
+            "stop_ps": 400.0,
+            "n": 3501,
+            "slope_A2_per_ps": 3.4136741405236593,
+            "D_A2_per_ps": 0.5689456900872766,
+            "intercept_A2": 25.76485141056896,
+            "r2": 0.9763922844468333
+          },
+          {
+            "start_ps": 100.0,
+            "stop_ps": 400.0,
+            "n": 3001,
+            "slope_A2_per_ps": 3.6194834648857577,
+            "D_A2_per_ps": 0.6032472441476263,
+            "intercept_A2": -34.429277696370725,
+            "r2": 0.975237537992192
+          },
+          {
+            "start_ps": 100.0,
+            "stop_ps": 500.0,
+            "n": 4001,
+            "slope_A2_per_ps": 5.499605007539633,
+            "D_A2_per_ps": 0.9166008345899388,
+            "intercept_A2": -444.8617490030242,
+            "r2": 0.8986025251172566
+          }
+        ],
+        "blocks": {
+          "block_ps": 100.0,
+          "fit_start_ps": 10.0,
+          "fit_stop_ps": 90.0,
+          "n_blocks": 5,
+          "D_mean_A2_per_ps": 1.0184496575045177,
+          "D_std_A2_per_ps": 1.3573320664290793,
+          "D_values_A2_per_ps": [
+            0.3546884336201492,
+            0.3248470306173683,
+            0.3434775298875996,
+            0.3361910234912165,
+            3.7330442699062547
+          ]
+        }
+      },
+      "molecular_com_VACF": {
+        "integral_0_1ps_ps": 0.060473040172908554,
+        "first_zero_ps": 0.30000000000000004,
+        "values": {
+          "0.0": 1.0,
+          "0.1": 0.14329347883958762,
+          "0.2": 0.009547940677079437,
+          "0.5": -0.004898804656322765,
+          "1.0": 0.0010106291319815946,
+          "2.0": 0.00016969576777362276,
+          "5.0": 0.0005922774711221205
+        }
+      },
+      "topology_events": {
+        "first_sustained_exchange_ps": 408.8,
+        "max_exchange_count": 832,
+        "final_exchange_count": 831,
+        "max_assigned_OH_A": 21.30183407516956
+      },
+      "timing": {
+        "log": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/logs/round10_water_super_orig_B_500ps.log",
+        "progress_elapsed_seconds": 11966,
+        "seconds_per_step": 0.11966
+      }
+    },
+    "fixed_B": {
+      "name": "fixed_B",
+      "frames_sampled": 5001,
+      "dt_ps": 0.1,
+      "duration_ps": 500.0,
+      "atoms": 1536,
+      "T_K": {
+        "mean": 300.1239919653236,
+        "std": 6.351782456683212,
+        "min": 278.3648891476382,
+        "max": 324.15498163639097
+      },
+      "velocity_distribution": {
+        "O": {
+          "std_A_fs": 0.004027997143566608,
+          "expected_maxwell_std_A_fs": 0.003949308166908765,
+          "ratio": 1.0199247598648071
+        },
+        "H": {
+          "std_A_fs": 0.015559284947812557,
+          "expected_maxwell_std_A_fs": 0.015733928652238424,
+          "ratio": 0.9889001250267029
+        }
+      },
+      "kinetic_partition_eV": {
+        "translation_eV": 20.774311957231543,
+        "rotation_eV": 20.12698884068798,
+        "internal_eV": 18.428479573091163,
+        "total_KE_eV": 59.329780371010685
+      },
+      "kinetic_partition_std_eV": {
+        "translation_eV": 0.7809021534804207,
+        "rotation_eV": 0.7535031698732374,
+        "internal_eV": 0.8080449498217686,
+        "total_KE_eV": 1.3082371310925076
+      },
+      "bond_length_A": 1.0335311373571439,
+      "angle_deg": 109.1722814270396,
+      "RDF_RMSE_vs_reference": {
+        "O-O": 0.03266804401617024,
+        "O-H": 0.020753323442431915,
+        "H-H": 0.10731785938222173
+      },
+      "RDF_peaks": {
+        "O-O": {
+          "r_peak_A": 2.74,
+          "g_peak": 3.0326068042386507
+        },
+        "O-H": {
+          "r_peak_A": 1.02,
+          "g_peak": 30.248486897582605
+        },
+        "H-H": {
+          "r_peak_A": 1.7,
+          "g_peak": 2.9054293622886473
+        }
+      },
+      "RMSD_end_A": null,
+      "oxygen_msd": {
+        "msd_1ps_A2": 2.3584142885926407,
+        "msd_10ps_A2": 17.89656024919354,
+        "msd_100ps_A2": 167.49951267040674,
+        "msd_end_A2": 837.5997110999447,
+        "fits": [
+          {
+            "start_ps": 10.0,
+            "stop_ps": 100.0,
+            "n": 901,
+            "slope_A2_per_ps": 1.6624801669596954,
+            "D_A2_per_ps": 0.2770800278266159,
+            "intercept_A2": 2.067617644979785,
+            "r2": 0.9999369291896819
+          },
+          {
+            "start_ps": 50.0,
+            "stop_ps": 400.0,
+            "n": 3501,
+            "slope_A2_per_ps": 1.620699444147313,
+            "D_A2_per_ps": 0.2701165740245522,
+            "intercept_A2": 4.415776524977944,
+            "r2": 0.9999652079403295
+          },
+          {
+            "start_ps": 100.0,
+            "stop_ps": 400.0,
+            "n": 3001,
+            "slope_A2_per_ps": 1.6239202113155986,
+            "D_A2_per_ps": 0.27065336855259975,
+            "intercept_A2": 3.4689562594040164,
+            "r2": 0.9999568190563148
+          },
+          {
+            "start_ps": 100.0,
+            "stop_ps": 500.0,
+            "n": 4001,
+            "slope_A2_per_ps": 1.6784346453686005,
+            "D_A2_per_ps": 0.27973910756143344,
+            "intercept_A2": -8.400669031198053,
+            "r2": 0.9989831467155325
+          }
+        ],
+        "blocks": {
+          "block_ps": 100.0,
+          "fit_start_ps": 10.0,
+          "fit_stop_ps": 90.0,
+          "n_blocks": 5,
+          "D_mean_A2_per_ps": 0.2837795604501018,
+          "D_std_A2_per_ps": 0.01949410417154309,
+          "D_values_A2_per_ps": [
+            0.30736378888152344,
+            0.2638374290494078,
+            0.2986746339855398,
+            0.25788991187640503,
+            0.2911320384576325
+          ]
+        }
+      },
+      "molecular_com_VACF": {
+        "integral_0_1ps_ps": 0.03398198944472812,
+        "first_zero_ps": 0.2,
+        "values": {
+          "0.0": 1.0,
+          "0.1": 0.05958603136968798,
+          "0.2": -0.05659514481617764,
+          "0.5": -0.019117198625402915,
+          "1.0": -0.0028395280873441445,
+          "2.0": -0.0009085833369679066,
+          "5.0": 9.138011417555005e-05
+        }
+      },
+      "topology_events": {
+        "first_sustained_exchange_ps": null,
+        "max_exchange_count": 0,
+        "final_exchange_count": 0,
+        "max_assigned_OH_A": 1.1791268314864092
+      },
+      "timing": {
+        "log": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/logs/round10_water_super_fixed_B_500ps.log",
+        "progress_elapsed_seconds": 10824,
+        "seconds_per_step": 0.10824
+      }
+    }
+  }
+}

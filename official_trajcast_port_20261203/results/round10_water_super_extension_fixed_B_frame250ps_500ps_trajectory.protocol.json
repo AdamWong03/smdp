@@ -1,0 +1,53 @@
+{
+  "ensemble": "nvt",
+  "steps": 100000,
+  "timestep_fs": 5.0,
+  "duration_ps": 500.0,
+  "initial_frame": 0,
+  "initial_file": "size_generalization/water_super_initial_frame250ps.extxyz",
+  "initial_temperature_K": 295.0838623046875,
+  "target_temperature_K": 300.0,
+  "tdamp_fs": 50.0,
+  "extra_dof": 6,
+  "seed": 42,
+  "zero_momentum": "every 1, linear=True, angular=True",
+  "init_velocities": false,
+  "output": "results/round10_water_super_extension/fixed_B_frame250ps_500ps/trajectory.extxyz",
+  "device": "cuda",
+  "device_name": "NVIDIA L40S",
+  "selected_epoch": 76,
+  "selected_optimizer_steps": 47500,
+  "checkpoint": "runs/dsrt_c_v2_water_B_50k/best.pt",
+  "set_momenta": "omitted; DSRT mass-centers velocities internally",
+  "initial_com_speed": 2.2505393104665927e-09,
+  "spectral_candidate": {
+    "name": "spectral_fixed_physical",
+    "system": "water",
+    "phase": "future",
+    "physical_cutoff_Ainv": 1.0120132247494744,
+    "training_mode_count_K_train": 32,
+    "training_cell_A": [
+      [
+        12.4172,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        12.4172,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        12.4172
+      ]
+    ],
+    "units": "A^-1",
+    "config_file": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/configs/spectral_fixed_physical.json",
+    "learned_weights": "original checkpoint, unchanged"
+  },
+  "spectral_operator": "spectral_fixed_physical",
+  "spectral_physical_cutoff_Ainv": 1.0120132247494744,
+  "spectral_normalization_mode_count": 32
+}
