@@ -4,30 +4,30 @@
   "checkpoint": "runs/dsrt_c_v2_quartz_C_50k/best.pt",
   "atoms": 1296,
   "frames_evaluated": 50,
-  "position_RMSE_A": 0.02133291285790418,
-  "position_MAE_A": 0.017592350838115677,
-  "velocity_RMSE_A_fs": 0.003832570873722784,
-  "velocity_MAE_A_fs": 0.00303522709956385,
-  "pred_disp_RMS_A": 0.07526942115363047,
+  "position_RMSE_A": 0.02133291282915909,
+  "position_MAE_A": 0.017592350995099103,
+  "velocity_RMSE_A_fs": 0.001204562846789028,
+  "velocity_MAE_A_fs": 0.0010174731254087063,
+  "pred_disp_RMS_A": 0.07526942167503553,
   "ref_disp_RMS_A": 0.07194614523763748,
-  "pred_vel_RMS_A_fs": 0.003842548587469489,
-  "ref_vel_RMS_A_fs": 0.005069556075366515,
+  "pred_vel_RMS_A_fs": 0.0038425485999371363,
+  "ref_vel_RMS_A_fs": 0.0036487350719510677,
   "per_species": {
     "Si": {
-      "position_RMSE_A": 0.023756761505533717,
-      "position_MAE_A": 0.01805198033650716,
-      "velocity_RMSE_A_fs": 0.0031238251353311666,
-      "velocity_MAE_A_fs": 0.0024921518527431254
+      "position_RMSE_A": 0.023756761699125918,
+      "position_MAE_A": 0.018051980483679123,
+      "velocity_RMSE_A_fs": 0.0011710608600756566,
+      "velocity_MAE_A_fs": 0.0009159259166982438
     },
     "O": {
-      "position_RMSE_A": 0.0200111944293218,
-      "position_MAE_A": 0.01736253614778872,
-      "velocity_RMSE_A_fs": 0.0041417094745257454,
-      "velocity_MAE_A_fs": 0.0033067647248138615
+      "position_RMSE_A": 0.020011194314408023,
+      "position_MAE_A": 0.01736253626552629,
+      "velocity_RMSE_A_fs": 0.0012209691755567609,
+      "velocity_MAE_A_fs": 0.0010682467509199071
     }
   },
-  "wall_seconds": 1.9354767799377441,
-  "seconds_per_frame": 0.03870953559875488,
+  "wall_seconds": 9.256882905960083,
+  "seconds_per_frame": 0.18513765811920166,
   "selected_epoch": 77,
   "selected_optimizer_steps": 48125
 }

@@ -1,6 +1,6 @@
 # FORMAL_EXPERIMENTS
 
-Status: Round 5, 2026-12-13. Frozen DSRT-C v2 Spectrum-Future architecture.
+Status: Round 9, 2026-12-15. Frozen DSRT-C v2 Spectrum-Future architecture.
 Starting commit: `2a9e66378544a50a4ed0bfcc6a8f7a9d6dc4afb8`.
 
 This document separates **formal experiments** (pre-fixed states, seeds,
@@ -53,12 +53,14 @@ initialization and schedule.
 | W-F3 | Water | native 5 fs first-anomaly audit | VAL600 seed43 | 1.5 ps window | complete |
 | W-F4 | Water | rollout label audit | VAL600 / VAL0 | — | complete |
 | W-F5 | Water | resumable state save/resume | VAL0 | 10+5 steps | complete |
+| W-F6 | Water | independent B/C matched long extension | VAL0/600 | 2.5 ns (two 1.25 ns segments) | complete |
 | Q-F1 | Quartz | independent base seed | seed 20261213 | 250k | complete |
 | Q-F2 | Quartz | independent A/B/C | seed 20261213 | 50k each | complete |
 | Q-F3 | Quartz | independent 1 ns screens | 8 VAL × A/B/C | 1 ns | complete |
 | Q-F4 | Quartz | independent B long-time | VAL300/600 | 15 ns | complete |
 | Q-F5 | Quartz | original-seed B long-time | VAL0/300/600/900 | 15 ns | complete |
 | Q-F6 | Quartz | corrected stability audit | all screens/long runs | — | complete |
+| Q-F7 | Quartz | B/C paired long-time | VAL300/600 × original/independent seeds | 15 ns | complete |
 | X-F1 | both | endpoint vs long-time synthesis | v1/A/B/C/D0/D1 | — | complete |
 
 ## 4. Independent seeds and independent states
@@ -376,15 +378,17 @@ stable and reference-like on the two states.
   not converged.
 - Water extra 0.5 ns states/seeds (seed 43 and VAL300/900) were partial.
 - Independent Quartz B/C eight-state 1 ns matrix is complete.
-- Water independent training seed stopped at epoch 218/400; no A/B/C
-  continuation or rollout is available.
+- Water independent training seed **completed 400/400** (selected epoch 398,
+  248,750 optimizer steps). TEST pos RMSE `4.539e-4 Å`, vel RMSE
+  `1.606e-4 Å/fs`. A/B/C 50k continuations and the 0.5 ns matrix are still
+  pending; do not start a second writer on the same run directory.
 - Quartz B/C 15 ns pairs and long Quartz reference MD were not completed.
 
 Absolute per-process throughput varied from `~2` to `~70 step/s` with
 external GPU load. The report preserves partial assets and logs but does not
 present them as converged experiments.
 
-### RQ status
+### RQ status (legacy numbering; paper RQ1–RQ4 ledger: `PAPER_EVIDENCE.md`)
 
 - RQ1: supported for B vs A (Water transport/RDF; Quartz RDF on both seeds).
 - RQ2: no uniform B > C accuracy advantage. C VAL0 failure retracted; C
@@ -415,18 +419,21 @@ staged/incomplete notes where they conflict.
   wrong partition/KE. B>A and B>C long-time advantages reproduce on the
   independent seed; B absolute D remains below reference magnitude.
 - **Quartz A remaining states:** all 12 remaining 1 ns runs (orig + ind,
-  VAL0/150/450/750/900/1050) completed; analysis running/complete per
-  `results/round7_quartz_1ns/` and `QUARTZ_ABC_8STATE.md`. B/C 8-state 1 ns
-  matrices were not rerun.
+  VAL0/150/450/750/900/1050) completed and analyzed; full A/B/C eight-state
+  table in `QUARTZ_ABC_8STATE.md/.json` (B/C 8-state 1 ns not rerun). B>A
+  Si–O 7/8 states both seeds; C>A Si–O 7/8 both seeds but C>A mean RDF mixed
+  on independent seed; A has largest mean Si–O error and an independent
+  VAL150 distortion (rotation 27.5°, MSD 0.407 Å²).
 - **Quartz B/C uniform statistics:** `QUARTZ_FORMAL_STATS.md/.json` generated
   (mean/median/std/max and paired B−C over 16 state pairs; no consistent
-  average B>C ordering; B worst-case robustness preliminary).
+  average B>C ordering; B was more robust on the original-seed matrix but
+  independent-seed 15 ns B/C are mixed, so robustness is not general).
 - **Reference-MD tooling:** `in.water_nvt_2p5ns` production now retains CSVR
   (removed erroneous `unfix 2`); separate `in.water_nve_2p5ns` added;
   `analyze_reference_md.py` now uses passed `extra_dof`, inverts restricted-
   triclinic bounds, derives time axis/VDOS dt from step/dump stride, splits
   equilibration/production thermo, streams long dumps. Added 3 reference
-  regression tests; total 16/16 pass.
+  regression tests; total 17/17 pass.
 - **Size generalization:** `SIZE_GENERALIZATION_AUDIT.md/.json` proves the
   relative reciprocal cutoff changes physical k coverage (`k_max` halves,
   mode count fixed 32/18) and batch/local-graph isolation is sound.
@@ -438,22 +445,50 @@ staged/incomplete notes where they conflict.
 - **Paper assets:** `PAPER_EVIDENCE.md` (RQ1–RQ4 ledger),
   `METHODS_NMI.md` (Methods-ready equations, symmetries, params, flow).
 
-### Running (not yet formal results)
+### Completed in Round 8 / early Round 9
 
-- Water B/C VAL0/VAL600 corrected 2.5 ns: resumed from verified 300k states
-  (`state_300k.extxyz` + `rng_300k.pt`, state/diagnostic T match) with 200k
-  steps remaining, diagnostics/save at 100k. Pre-resume part1 findings:
-  B stable through 1.5 ns; C VAL0 failed (first sustained exchange 865 ps,
-  O–O collapse, T spike 1074 K by 1.5 ns); C VAL600 separate 2.5 ns
-  realization exchange-free through 1.5 ns (contrast with 0.5 ns realization
-  failure at 309.5 ps; realization sensitivity reported).
-- Quartz B/C VAL300/VAL600 15 ns paired runs (8 runs: orig/ind B/C ×
-  VAL300/600) launched under bounded GPU assignment with 250k state/RNG
-  save; partial.
-- Corrected Water 2.5 ns NVT CSVR reference running on CPU (4 MPI, 0.5 fs,
-  5 fs dump); Quartz exact truncated-Coulomb still unresolved (candidate
-  PPPM-BKS only; no long Quartz absolute reference claim).
-
+- Water B/C VAL0/VAL600 corrected **2.5 ns matrix complete** (resumed from
+  verified 300k states; 500,001 frames; `ROUND8_WATER_2P5NS.md/.json`,
+  `results/formal_round7/water_bc_2p5ns.*`). B VAL0/VAL600 stable full
+  2.5 ns: no H exchange; O–O RDF `0.0136/0.0158`; block D `0.194±0.026 /
+  0.179±0.025 Å²/ps`; KE trans/rot/int ~`2.44/2.45/2.46 eV`; T ~300.6 K.
+  C VAL0 fails at `864.8 ps` (max 128 exchanges; full T mean 476 K, max
+  1856 K; full O–O RDF `0.233`, block D `4.36`), while its normal state
+  20–800 ps is reference-like (O–O RDF `0.0153`, block D `0.204±0.033`,
+  KE equal). C VAL600 is stable in this 2.5 ns realization (T 298.5 K,
+  O–O RDF `0.0128`, block D `0.189±0.029`); the separate 0.5 ns
+  realization failed at 309.5 ps (realization sensitivity reported, not
+  conflated).
+- **Quartz B/C VAL300/VAL600 15 ns paired runs complete (8/8)** under
+  `round6-com-v1`: every resumed trajectory has 500,001 frames / 15.000 ns;
+  duplicate/continuation boundaries QC'd; all start from the same
+  pre-fixed VAL initial states and saved RNG; same frozen checkpoints.
+  `ROUND8_QUARTZ_15NS.md/.json`. Summary (official snapshot RDF):
+  orig_B `Si–O 0.053/0.094`, orig_C `0.041/0.033`; ind_B `0.104/0.110`,
+  ind_C `0.060/0.073`; all runs have min neighbor persistence `1.000`.
+  Original C is structurally persistent at 15 ns on these corrected runs;
+  independent B/C show larger tetrahedral rotation (up to 25.5°/28.3°) and
+  internal MSD (0.13–0.36 Å²) than original seed. B-vs-C remains
+  state/seed-dependent, not a uniform ordering.
+- Corrected Water 2.5 ns NVT CSVR reference completed on CPU (4 MPI, 0.5 fs,
+  5 fs dump, 500,001 frames): T 299.9 K, PE -28.149 eV, KE 7.403 eV,
+  O-O peak 2.729 Å/g 3.16, RDF RMSE 0.030 vs source; oxygen diffusion
+  `D = 0.1895 ± 0.0291 Å²/ps` (25×100ps blocks), COM identical. Quartz exact
+  truncated-Coulomb still unresolved (candidate PPPM-BKS only; no long
+  Quartz absolute reference claim).
+- **Independent Water seed 20261214** 0.5 ns screens and endpoint matrix
+  complete (`WATER_TWO_SEED_SYNTHESIS.md/.json`). B>A/C relative gains
+  reproduce; independent B block D `0.115–0.116 Å²/ps` is ~37% below official
+  source MD `0.1845` and ~39% below corrected NVT `0.1895±0.0291`; do not call
+  it consistent. A/C collapse to low D and excess internal KE.
+- **Supercell evaluation corrections** (`SUPERCELL_EVALUATION_AUDIT.md`):
+  `update_velocities` verified as absolute endpoint velocity v(t+h), not an
+  increment; old velocity RMSEs retracted; corrected single-step values
+  Water pos `0.00773–0.00776 Å` / vel `0.00263–0.00264 Å/fs`, Quartz
+  `0.02119–0.02135 Å` / `0.00119–0.00121 Å/fs`. Original-size candidate
+  Reference MD controls show size effect only ~5.6% Water / ~0.6% Quartz;
+  Quartz MSD PBC continuity fixed; legacy Quartz RDF reference verified as
+  official TEST snapshot and candidate PPPM-BKS control separated.
 ### Retractions / claim updates
 
 - C VAL600 309.5 ps is a realization-specific failure in the 0.5 ns run,
@@ -466,3 +501,141 @@ staged/incomplete notes where they conflict.
   future-vs-current advantage (state/seed-dependent robustness only); RQ4
   unverified for long-time size transfer, short stability only, spectral
   module proved non-size-invariant.
+
+
+## 13. Round 9 (2026-12-15): closing core evidence and testing spectral scale consistency
+
+### 13.1 Completed formal experiments
+
+- Water B/C VAL0/VAL600 2.5 ns matrix, full + normal-state statistics
+  (`ROUND8_WATER_2P5NS.md/.json`; `results/round7_water_2p5ns/`).
+- Water independent training seed 20261214 A/B/C endpoints and 0.5 ns
+  VAL0/VAL600 screens (`WATER_TWO_SEED_SYNTHESIS.md/.json`;
+  `ROUND7_WATER_INDEPENDENT.md/.json`).
+- Corrected Water 2.5 ns NVT CSVR reference (`reference_md/analysis.water.nvt_2p5ns*.json`),
+  D `0.1895 ± 0.0291 Å²/ps`.
+- Quartz original/independent B/C VAL300/VAL600 15 ns paired matrix, 8/8
+  complete, 500,001 frames each, `ROUND8_QUARTZ_15NS.md/.json`.
+- 48 Quartz A/B/C 1 ns eight-state trajectories rescored against both the
+  official TEST snapshot RDF and the candidate PPPM-BKS MD RDF
+  (`QUARTZ_RDF_REFERENCE_AUDIT.md/.json`).
+- Corrected supercell single-step labels and six supercell results; original
+  size candidate-potential controls (`SUPERCELL_EVALUATION_AUDIT.md`).
+- Independent Water B/C VAL0/VAL600 matched 2.5 ns runs complete (4/4;
+  500,001 frames each; two 1.25 ns segments with boundary QC; no H-exchange
+  events). `ROUND9_WATER_IND_2P5NS.md/.json`.
+- Training-free `spectral_fixed_physical` candidate: explicit configs,
+  implementation, 7/7 mathematical tests, complete 1000-frame TEST
+  equivalence, supercell single-step, 1 ps/6 ps short and 50 ps/100 ps medium
+  rollouts, collective wavevector correlations, residual strength and cost
+  (`SPECTRAL_SCALE_VALIDATION.md/.json`).
+
+### 13.2 Quartz 15 ns final result
+
+All eight runs completed under `round6-com-v1` and use the same frozen
+checkpoints, initial VAL states, thermostat seed and saved RNG at segment
+boundaries. The three resumed trajectories were checked for duplicate
+boundaries (seg2→seg3 duplicate position/velocity difference `0.0`) and
+actual frame counts (`500001`), not just nominal duration.
+
+| model | VAL | T (K) | Si–O / O–O / Si–Si RDF RMSE | rotation | internal MSD (Å²) | persistence |
+|---|---:|---:|---|---:|---:|---:|
+| orig_B | 300 | 300.86 | 0.053 / 0.020 / 0.078 | 13.3° | 0.146 | 1.000 |
+| orig_B | 600 | 301.06 | 0.094 / 0.023 / 0.071 | 11.6° | 0.036 | 1.000 |
+| orig_C | 300 | 300.72 | 0.041 / 0.023 / 0.046 | 13.9° | 0.149 | 1.000 |
+| orig_C | 600 | 300.68 | 0.033 / 0.011 / 0.029 | 10.1° | 0.032 | 1.000 |
+| ind_B | 300 | 298.48 | 0.104 / 0.052 / 0.132 | 13.0° | 0.129 | 1.000 |
+| ind_B | 600 | 298.60 | 0.110 / 0.054 / 0.156 | 25.5° | 0.316 | 1.000 |
+| ind_C | 300 | 298.15 | 0.060 / 0.030 / 0.061 | 23.6° | 0.363 | 1.000 |
+| ind_C | 600 | 298.41 | 0.073 / 0.025 / 0.052 | 28.3° | 0.297 | 1.000 |
+
+All runs remain structurally persistent (min neighbor persistence 1.000) and
+finite. Original-seed C is not structurally unstable on these corrected 15 ns
+runs; prior C long-time instability statements must be tied to their original
+protocol/state and are not reused. B-vs-C is not uniform: original C has lower
+mean Si–O RDF, while independent B has lower mean Si–O than independent C but
+larger rotation/MSD on VAL600. No general B>C long-time advantage is claimed.
+
+### 13.3 Supercell label and reference corrections
+
+The verified target contract is `displacements = q(t+h) − q(t)` and
+`update_velocities = absolute v(t+h)`, not a velocity increment. The old
+supercell predictions/labels are preserved only in
+`size_generalization/legacy_wrong_velocity_labels/` and retracted. Corrected
+supercell single-step RMSEs are Water `0.00773–0.00776 Å /
+0.00263–0.00264 Å/fs` and Quartz `0.02119–0.02135 Å /
+0.00119–0.00121 Å/fs`.
+
+Potential-matched original-size candidate Reference MD samples give
+supercell/original position-error ratios `1.055–1.057` (Water) and
+`1.006–1.007` (Quartz): size expansion alone changes single-step error by only
+~5.6%/~0.6%; the earlier large gap against in-distribution endpoints is mostly
+candidate-potential mismatch. Quartz Si MSD now unwraps continuous PBC
+coordinates; the regression suite is 17/17. Legacy
+`results/quartz_reference_rdf.json` is verified to be the official Quartz TEST
+snapshot RDF, not a candidate PPPM-BKS MD RDF; both controls are now generated
+and all 48 trajectories rescored against each.
+
+### 13.4 `spectral_fixed_physical` candidate
+
+Explicit training-cell configuration (`configs/spectral_fixed_physical.json`):
+Water cutoff `1.012013 Å⁻¹`, `K_train=32`, 2×2×2 modes `256`; Quartz cutoff
+`0.774956 Å⁻¹`, `K_train=18`, modes `142`. Learned parameters are unchanged;
+no layers or retraining. Safe integer enumeration uses
+`|n_i| <= cutoff·||a_i||/(2π)` without a fixed max-index cap; mode-cache keys
+include operator and cutoff.
+
+Verification: training-cell module outputs agree `<1e-12`; complete official
+TEST (1000 frames × B/C × two systems) max position difference `2.4e-7 Å` and
+velocity difference `7.1e-8 Å/fs`; exact 2×2×2 tiling gives equal spectral
+residuals `<1e-8` and equal full-model outputs `<1e-5`; E(3), translation,
+periodicity and batch-isolation tests pass (`code/test_spectral_fixed_physical.py`,
+7/7).
+
+Supercell physics: single-step errors essentially unchanged. Water 50 ps:
+fixed_B improves O–O RDF `0.033` vs orig_B `0.056`, kinetic partition
+`20.89/20.17/18.59` vs `21.63/20.61/17.10 eV` (reference ~`19.91/19.88/19.63`),
+MSD(50 ps) `79.3` vs `112.1 Å²`, and shared-k density/velocity correlation
+error `0.026` vs `0.045`. Quartz 100 ps: fixed_B improves Si–O RDF
+`0.859` vs `1.009` but has worse shared-k correlation error `0.158` vs `0.027`
+and larger Si MSD `0.086` vs `0.059 Å²`; mixed. No long-time diffusion claim
+is based on 50 ps Water or 1/6 ps rollouts. The candidate is retained as a
+mathematically clean scale-consistency mechanism; it is not automatically
+substituted for frozen B/C.
+
+### 13.5 Independent Water matched long runs
+
+The independent-seed Water B/C VAL0/VAL600 2.5 ns matched extension is
+complete (4/4 runs; 500,001 frames each; `ROUND9_WATER_IND_2P5NS.md/.json`).
+Each run consists of two 1.25 ns segments with state+RNG saved at 250k; part1
+and part2 have 250,001 frames each, the duplicate boundary frame matches
+exactly (dpos/dvel 0.0), and `state_250k`/`state_500k` match segment endpoints.
+No H-exchange event was detected in any run (max exchange count 0).
+
+| run | T (K) | O–O/O–H/H–H RDF | block D (Å²/ps) | KE trans/rot/int (eV) | VDOS H/O |
+|---|---:|---|---:|---|---:|
+| independent B VAL0 | 302.0 | 0.0711/0.0398/0.0354 | 0.102 ± 0.032 | 2.207/2.403/2.771 | 0.949/0.966 |
+| independent B VAL600 | 301.9 | 0.0610/0.0339/0.0313 | 0.113 ± 0.028 | 2.228/2.408/2.750 | 0.953/0.969 |
+| independent C VAL0 | 303.9 | 0.1928/0.1067/0.0891 | 0.021 ± 0.013 | 1.854/2.362/3.227 | 0.883/0.903 |
+| independent C VAL600 | 304.4 | 0.2419/0.1336/0.1112 | 0.012 ± 0.009 | 1.759/2.361/3.333 | 0.858/0.873 |
+
+B>A/C relative gains persist through 2.5 ns on both states: B has far lower
+RDF error, higher diffusion and more balanced kinetic partition than C. C's
+failure is transport/kinetic-partition collapse without a topology exchange
+event. Absolute caveat remains: independent B block D `0.102–0.113 Å²/ps` is
+~39–45% below official source MD `0.1845` and ~40–46% below corrected NVT
+`0.1895 ± 0.0291`; B is NOT consistent with those reference magnitudes, and
+only the relative ranking and reference-like RDF/partition trend reproduce.
+B internal KE (`2.75–2.77 eV`) is also moderately above the ~2.44 eV
+near-equipartition reference.
+
+### 13.6 Claim boundary
+
+- Supported: training-cell equivalence and exact tiling consistency of the
+  fixed operator; Water medium-time improvement; no parameters/extra layers.
+- Mixed: Quartz medium-time and collective wavevector behavior.
+- Unverified: long-time diffusion and general size transfer from short or
+  independently equilibrated supercell runs.
+- Retracted: old wrong-label supercell velocity RMSEs; candidate-PPPM label of
+  the legacy Quartz RDF; any claim that fixed mode count or short stability
+  alone proves scale generalization.

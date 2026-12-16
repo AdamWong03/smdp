@@ -22,7 +22,21 @@
 | status.json | `state: training` (unclean stop; no pause marker) |
 | process | no active `train_official_dsrt` process at audit time |
 
-**Discrepancy resolved:** `FORMAL_EXPERIMENTS.md` says “stopped at epoch 218/400”; another report says 107/400. Both are stale. The actual checkpoint is **256/400, 160k/250k steps**.
+**Discrepancy resolved:** `FORMAL_EXPERIMENTS.md` says “stopped at epoch 218/400”; another report says 107/400. Both are stale. The actual checkpoint was **256/400, 160k/250k steps** at the time of the audit.
+
+## Post-audit completion (2026-12-15 02:02)
+
+The canonical run continued and completed **400/400 epochs, 250,000 steps**.
+- `best.pt`: epoch 397 (0-based) → selected **epoch 398**, step 248,750.
+- TEST: position RMSE `4.539e-4 Å`, velocity RMSE `1.606e-4 Å/fs`,
+  selection loss `1.0687e-4`.
+- `status.json`: `training_and_test_completed`; `history.jsonl` has 400 lines.
+- A duplicate `--resume` attempt at 22:34 was bound to an L40S (44.39 GiB)
+  already occupied by another process and hit OOM; it was a second writer
+  attempt and did **not** alter the canonical run. Do not launch a second
+  writer on the same run directory.
+- Remaining: A/B/C 50k matched continuations, then VAL0/VAL600 0.5 ns matrix.
+
 
 ## Checkpoint integrity
 

@@ -1,0 +1,36 @@
+{
+  "system": "quartz",
+  "model": "C",
+  "spectral_variant": "spectral_fixed_physical",
+  "spectral_phase": "current",
+  "pairs_file": "quartz_original_pairs_eval.extxyz",
+  "checkpoint": "runs/dsrt_c_v2_quartz_C_50k/best.pt",
+  "atoms": 162,
+  "frames_evaluated": 50,
+  "position_RMSE_A": 0.021183876725097327,
+  "position_MAE_A": 0.017484812010462883,
+  "velocity_RMSE_A_fs": 0.001182644347407983,
+  "velocity_MAE_A_fs": 0.0010025024929164368,
+  "pred_disp_RMS_A": 0.07491326549623742,
+  "ref_disp_RMS_A": 0.07157564896596434,
+  "pred_vel_RMS_A_fs": 0.0038207487607009676,
+  "ref_vel_RMS_A_fs": 0.0036231159929586455,
+  "per_species": {
+    "Si": {
+      "position_RMSE_A": 0.023542463873009147,
+      "position_MAE_A": 0.017902642826975127,
+      "velocity_RMSE_A_fs": 0.0011490990587646143,
+      "velocity_MAE_A_fs": 0.0008911967903007696
+    },
+    "O": {
+      "position_RMSE_A": 0.019900029086114292,
+      "position_MAE_A": 0.01727589648446919,
+      "velocity_RMSE_A_fs": 0.0011990651194354782,
+      "velocity_MAE_A_fs": 0.0010581553552621676
+    }
+  },
+  "wall_seconds": 5.740793943405151,
+  "seconds_per_frame": 0.11481587886810303,
+  "selected_epoch": 77,
+  "selected_optimizer_steps": 48125
+}

@@ -1,0 +1,49 @@
+{
+  "tag": "orig_C",
+  "state": 300,
+  "timestep_fs": 30.0,
+  "frames_total": 500001,
+  "steps_total": 500000,
+  "duration_ps": 15000.0,
+  "segments": {
+    "seg1": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns_partial/orig_C_val300_seed42_15ns_part1/trajectory_part1_trimmed_250k.extxyz",
+      "global_steps": "0..250000",
+      "frames": 250001,
+      "protocol": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns_partial/orig_C_val300_seed42_15ns_part1/trajectory.protocol.json",
+      "rng_end": "rng_250k.pt (end of seg1)"
+    },
+    "seg2": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns/orig_C_val300_seed42_15ns/trajectory_part2a_trimmed_125k.extxyz",
+      "global_steps": "250001..375000",
+      "frames": 125000,
+      "protocol": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns/orig_C_val300_seed42_15ns/trajectory_part2.protocol.json"
+    },
+    "seg3": {
+      "path": "/dev/shm/q15_orig_C_300_traj3.extxyz",
+      "global_steps": "375001..500000 (frame0 duplicate skipped)",
+      "frames": 125000,
+      "protocol": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns/orig_C_val300_seed42_15ns/trajectory_part3.protocol.json"
+    }
+  },
+  "checkpoints_and_rng": {
+    "state_250k": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns/orig_C_val300_seed42_15ns/state_250k_start.extxyz",
+    "rng_250k": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns/orig_C_val300_seed42_15ns/rng_250k_start.pt",
+    "state_375k": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns/orig_C_val300_seed42_15ns/state_375k.extxyz",
+    "rng_375k": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_quartz_15ns/orig_C_val300_seed42_15ns/rng_375k.pt",
+    "note": "same frozen checkpoint, protocol, timestep, thermostat seed; device cpu for seg3, weights unchanged"
+  },
+  "qc_duplicate_boundaries": {
+    "seg1_to_seg2_consecutive_pos_step_MIC_max_A": 0.25082468999999996,
+    "seg1_to_seg2_velocity_step_max_A_fs": 0.01668537,
+    "seg2_to_seg3_duplicate_pos_max_A": 0.0,
+    "seg2_to_seg3_duplicate_vel_max_A_fs": 0.0
+  },
+  "line_counts": {
+    "seg1": 41000164,
+    "seg2": 20500000,
+    "seg3": 20500164,
+    "combined": 82000164,
+    "expected": 82000164
+  }
+}

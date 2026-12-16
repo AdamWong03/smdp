@@ -1,0 +1,344 @@
+{
+  "rows": [
+    {
+      "tag": "B_val0",
+      "duration_ps": 2500.0,
+      "n_frames": 500001,
+      "initial_frame": 0,
+      "checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+      "T_full": 301.95719104866185,
+      "T_full_std": 17.94238065111567,
+      "T_min": 227.48956756385755,
+      "T_max": 398.42871599672407,
+      "K_com_mean": 1.98567757774724e-14,
+      "rdf_full": {
+        "O-O": 0.07111447889517554,
+        "O-H": 0.039810168089824995,
+        "H-H": 0.03537723627115656
+      },
+      "D_fits_full": [
+        [
+          50.0,
+          400.0,
+          0.09865212091123726
+        ],
+        [
+          100.0,
+          400.0,
+          0.09842209278201575
+        ],
+        [
+          200.0,
+          2000.0,
+          0.10348392066557159
+        ]
+      ],
+      "D_block_full": 0.10206962102090894,
+      "D_block_std_full": 0.0323743749581415,
+      "KE_full": {
+        "translation_eV": 2.207062789577919,
+        "rotation_eV": 2.4030311541205616,
+        "internal_eV": 2.771201061394638,
+        "total_KE_eV": 7.3812950050931185
+      },
+      "event_ps": null,
+      "max_assigned_OH_A": 1.1989546619987452,
+      "max_exchange_count": 0,
+      "vdos_H": 0.9492076570568013,
+      "vdos_O": 0.966168141502734,
+      "normal": null
+    },
+    {
+      "tag": "B_val600",
+      "duration_ps": 2500.0,
+      "n_frames": 500001,
+      "initial_frame": 600,
+      "checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+      "T_full": 301.94180223790806,
+      "T_full_std": 17.905397480079717,
+      "T_min": 228.61556464478454,
+      "T_max": 393.92853586337145,
+      "K_com_mean": 1.973700563226911e-14,
+      "rdf_full": {
+        "O-O": 0.0610210237235733,
+        "O-H": 0.033910758399254726,
+        "H-H": 0.03126942190576188
+      },
+      "D_fits_full": [
+        [
+          50.0,
+          400.0,
+          0.11557031289218887
+        ],
+        [
+          100.0,
+          400.0,
+          0.11599960008668829
+        ],
+        [
+          200.0,
+          2000.0,
+          0.09656264167429518
+        ]
+      ],
+      "D_block_full": 0.11303117490686665,
+      "D_block_std_full": 0.027999762290793335,
+      "KE_full": {
+        "translation_eV": 2.228151570207504,
+        "rotation_eV": 2.407544047721714,
+        "internal_eV": 2.7504461236496165,
+        "total_KE_eV": 7.386141741578835
+      },
+      "event_ps": null,
+      "max_assigned_OH_A": 1.1986523636411024,
+      "max_exchange_count": 0,
+      "vdos_H": 0.9533042256707214,
+      "vdos_O": 0.969197449838814,
+      "normal": null
+    },
+    {
+      "tag": "C_val0",
+      "duration_ps": 2500.0,
+      "n_frames": 500001,
+      "initial_frame": 0,
+      "checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+      "T_full": 303.8879229513982,
+      "T_full_std": 18.129286496923847,
+      "T_min": 231.16651603310558,
+      "T_max": 398.96948655843966,
+      "K_com_mean": 1.9499399906465554e-14,
+      "rdf_full": {
+        "O-O": 0.19281388350109854,
+        "O-H": 0.10671255935680964,
+        "H-H": 0.08908206110011084
+      },
+      "D_fits_full": [
+        [
+          50.0,
+          400.0,
+          0.022461295673750936
+        ],
+        [
+          100.0,
+          400.0,
+          0.02267373160832395
+        ],
+        [
+          200.0,
+          2000.0,
+          0.02297372561479821
+        ]
+      ],
+      "D_block_full": 0.021391707304712102,
+      "D_block_std_full": 0.012779878536384164,
+      "KE_full": {
+        "translation_eV": 1.854342526048862,
+        "rotation_eV": 2.361993516262953,
+        "internal_eV": 3.226766446060505,
+        "total_KE_eV": 7.443102488372318
+      },
+      "event_ps": null,
+      "max_assigned_OH_A": 1.199818477859638,
+      "max_exchange_count": 0,
+      "vdos_H": 0.8829709891358357,
+      "vdos_O": 0.9026037737318205,
+      "normal": null
+    },
+    {
+      "tag": "C_val600",
+      "duration_ps": 2500.0,
+      "n_frames": 500001,
+      "initial_frame": 600,
+      "checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+      "T_full": 304.425354533279,
+      "T_full_std": 18.16688046474008,
+      "T_min": 231.18645698799563,
+      "T_max": 396.8763417302527,
+      "K_com_mean": 1.9432840384254654e-14,
+      "rdf_full": {
+        "O-O": 0.24189737871101036,
+        "O-H": 0.13361462820677494,
+        "H-H": 0.11122293386355835
+      },
+      "D_fits_full": [
+        [
+          50.0,
+          400.0,
+          0.010586873734626433
+        ],
+        [
+          100.0,
+          400.0,
+          0.010306502131868957
+        ],
+        [
+          200.0,
+          2000.0,
+          0.010043291859310195
+        ]
+      ],
+      "D_block_full": 0.011688477631688413,
+      "D_block_std_full": 0.00905494243628435,
+      "KE_full": {
+        "translation_eV": 1.75904691462673,
+        "rotation_eV": 2.3614680409768583,
+        "internal_eV": 3.3325159278615435,
+        "total_KE_eV": 7.453030883465132
+      },
+      "event_ps": null,
+      "max_assigned_OH_A": 1.215071284795669,
+      "max_exchange_count": 0,
+      "vdos_H": 0.8582393139632675,
+      "vdos_O": 0.873534244911062,
+      "normal": null
+    }
+  ],
+  "reference_D_A2_per_ps": 0.1895,
+  "official_D_A2_per_ps": 0.1845,
+  "boundaries": {
+    "B_val0": {
+      "part1_frames": 250001,
+      "part2_frames": 250001,
+      "part1_lines": 48500194,
+      "part2_lines": 48500194,
+      "expected_lines_per_part": 48500194,
+      "combined_frames_after_duplicate_skip": 500001,
+      "part1_last_vs_part2_first": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "state250k_vs_part1_last": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "state500k_vs_part2_last": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "part1_initial_frame": 0,
+      "part1_initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+      "part1_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+      "part1_steps": 250000,
+      "part1_timestep_fs": 5.0,
+      "part1_tdamp_fs": 50.0,
+      "part1_extra_dof": 6,
+      "part1_seed": 42,
+      "part1_init_velocities": false,
+      "part2_initial_file": "results/round9_water_ind_2p5ns/B_val0_seed42_2p5ns/state_250k.extxyz",
+      "part2_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+      "part2_steps": 250000,
+      "part2_timestep_fs": 5.0,
+      "part2_seed": 42,
+      "part2_zero_momentum": "every 1, linear=True, angular=True",
+      "nominal_duration_ps": 2500.0
+    },
+    "B_val600": {
+      "part1_frames": 250001,
+      "part2_frames": 250001,
+      "part1_lines": 48500194,
+      "part2_lines": 48500194,
+      "expected_lines_per_part": 48500194,
+      "combined_frames_after_duplicate_skip": 500001,
+      "part1_last_vs_part2_first": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "state250k_vs_part1_last": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "state500k_vs_part2_last": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "part1_initial_frame": 600,
+      "part1_initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+      "part1_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+      "part1_steps": 250000,
+      "part1_timestep_fs": 5.0,
+      "part1_tdamp_fs": 50.0,
+      "part1_extra_dof": 6,
+      "part1_seed": 42,
+      "part1_init_velocities": false,
+      "part2_initial_file": "results/round9_water_ind_2p5ns/B_val600_seed42_2p5ns/state_250k.extxyz",
+      "part2_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+      "part2_steps": 250000,
+      "part2_timestep_fs": 5.0,
+      "part2_seed": 42,
+      "part2_zero_momentum": "every 1, linear=True, angular=True",
+      "nominal_duration_ps": 2500.0
+    },
+    "C_val0": {
+      "part1_frames": 250001,
+      "part2_frames": 250001,
+      "part1_lines": 48500194,
+      "part2_lines": 48500194,
+      "expected_lines_per_part": 48500194,
+      "combined_frames_after_duplicate_skip": 500001,
+      "part1_last_vs_part2_first": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "state250k_vs_part1_last": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "state500k_vs_part2_last": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "part1_initial_frame": 0,
+      "part1_initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+      "part1_checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+      "part1_steps": 250000,
+      "part1_timestep_fs": 5.0,
+      "part1_tdamp_fs": 50.0,
+      "part1_extra_dof": 6,
+      "part1_seed": 42,
+      "part1_init_velocities": false,
+      "part2_initial_file": "results/round9_water_ind_2p5ns/C_val0_seed42_2p5ns/state_250k.extxyz",
+      "part2_checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+      "part2_steps": 250000,
+      "part2_timestep_fs": 5.0,
+      "part2_seed": 42,
+      "part2_zero_momentum": "every 1, linear=True, angular=True",
+      "nominal_duration_ps": 2500.0
+    },
+    "C_val600": {
+      "part1_frames": 250001,
+      "part2_frames": 250001,
+      "part1_lines": 48500194,
+      "part2_lines": 48500194,
+      "expected_lines_per_part": 48500194,
+      "combined_frames_after_duplicate_skip": 500001,
+      "part1_last_vs_part2_first": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "state250k_vs_part1_last": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "state500k_vs_part2_last": {
+        "max_dpos_A": 0.0,
+        "max_dvel_A_fs": 0.0
+      },
+      "part1_initial_frame": 600,
+      "part1_initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+      "part1_checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+      "part1_steps": 250000,
+      "part1_timestep_fs": 5.0,
+      "part1_tdamp_fs": 50.0,
+      "part1_extra_dof": 6,
+      "part1_seed": 42,
+      "part1_init_velocities": false,
+      "part2_initial_file": "results/round9_water_ind_2p5ns/C_val600_seed42_2p5ns/state_250k.extxyz",
+      "part2_checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+      "part2_steps": 250000,
+      "part2_timestep_fs": 5.0,
+      "part2_seed": 42,
+      "part2_zero_momentum": "every 1, linear=True, angular=True",
+      "nominal_duration_ps": 2500.0
+    }
+  }
+}

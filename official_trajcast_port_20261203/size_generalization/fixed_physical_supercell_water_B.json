@@ -1,0 +1,36 @@
+{
+  "system": "water",
+  "model": "B",
+  "spectral_variant": "spectral_fixed_physical",
+  "spectral_phase": "future",
+  "pairs_file": "water_super_pairs_eval.extxyz",
+  "checkpoint": "runs/dsrt_c_v2_water_B_50k/best.pt",
+  "atoms": 1536,
+  "frames_evaluated": 50,
+  "position_RMSE_A": 0.007752101847822866,
+  "position_MAE_A": 0.004938784754938549,
+  "velocity_RMSE_A_fs": 0.002635648385617862,
+  "velocity_MAE_A_fs": 0.0016921846837633185,
+  "pred_disp_RMS_A": 0.05799391059394636,
+  "ref_disp_RMS_A": 0.05723198755391069,
+  "pred_vel_RMS_A_fs": 0.01337448826044342,
+  "ref_vel_RMS_A_fs": 0.013071416354621392,
+  "per_species": {
+    "O": {
+      "position_RMSE_A": 0.0006891004945091082,
+      "position_MAE_A": 0.0005160138864691059,
+      "velocity_RMSE_A_fs": 0.0003065549657084687,
+      "velocity_MAE_A_fs": 0.0002311199038134267
+    },
+    "H": {
+      "position_RMSE_A": 0.00948183499949168,
+      "position_MAE_A": 0.007150170157353084,
+      "velocity_RMSE_A_fs": 0.0032207104288559697,
+      "velocity_MAE_A_fs": 0.002422717083245516
+    }
+  },
+  "wall_seconds": 227.30473732948303,
+  "seconds_per_frame": 4.54609474658966,
+  "selected_epoch": 76,
+  "selected_optimizer_steps": 47500
+}

@@ -33,54 +33,121 @@ def mass_center(x: torch.Tensor, masses: torch.Tensor, batch: torch.Tensor):
 _MODE_CACHE = {}
 _BATCH_MODE_CACHE = {}
 
+SPECTRAL_OPERATORS = {"relative", "spectral_fixed_physical"}
 
-def _modes_for_cell_cpu(cell_cpu: torch.Tensor, max_index: int = 4) -> torch.Tensor:
-    """Complete +/- reciprocal set for one cell, sorted deterministically."""
+
+def _modes_for_cell_cpu(cell_cpu: torch.Tensor, max_index: int = 4,
+                        operator: str = "relative",
+                        physical_cutoff: float | None = None) -> torch.Tensor:
+    """Complete +/- reciprocal set for one cell, sorted deterministically.
+
+    ``operator='relative'`` preserves the frozen DSRT-C v2 definition
+    ``|k| <= 2*k_min(cell)`` enumerated on ``[-max_index, max_index]^3``.
+
+    ``operator='spectral_fixed_physical'`` uses the explicit physical cutoff
+    (units A^-1) defined once from the training cell.  The integer enumeration
+    range is derived safely from the target cell lattice vectors:
+    since ``n_i = k . a_i / (2*pi)``, ``|n_i| <= cutoff * ||a_i|| / (2*pi)``.
+    This enumerates every reciprocal lattice point inside the cutoff without a
+    fixed ``max_index`` cap.
+    """
     reciprocal = 2.0 * math.pi * torch.linalg.inv(cell_cpu).T
-    rng = torch.arange(-max_index, max_index + 1, dtype=torch.float64)
-    grid = torch.stack(torch.meshgrid(rng, rng, rng, indexing="ij"), dim=-1).reshape(-1, 3)
-    grid = grid[(grid != 0).any(dim=-1)]
-    vectors = grid @ reciprocal
-    magnitudes = torch.linalg.norm(vectors, dim=-1)
-    nonzero = magnitudes > 1e-12
-    kmin = magnitudes[nonzero].min()
-    selected = nonzero & (magnitudes <= 2.0 * kmin + 1e-9)
+    if operator == "relative":
+        if physical_cutoff is not None:
+            raise ValueError("physical_cutoff is only valid for fixed operator")
+        rng = torch.arange(-max_index, max_index + 1, dtype=torch.float64)
+        grid = torch.stack(
+            torch.meshgrid(rng, rng, rng, indexing="ij"), dim=-1).reshape(-1, 3)
+        grid = grid[(grid != 0).any(dim=-1)]
+        vectors = grid @ reciprocal
+        magnitudes = torch.linalg.norm(vectors, dim=-1)
+        nonzero = magnitudes > 1e-12
+        kmin = magnitudes[nonzero].min()
+        selected = nonzero & (magnitudes <= 2.0 * kmin + 1e-9)
+    elif operator == "spectral_fixed_physical":
+        if physical_cutoff is None or not (float(physical_cutoff) > 0):
+            raise ValueError(
+                "spectral_fixed_physical requires a positive physical_cutoff")
+        cutoff = float(physical_cutoff)
+        lattice = cell_cpu.double()
+        bounds = []
+        for i in range(3):
+            norm = float(torch.linalg.norm(lattice[i]))
+            bounds.append(int(math.ceil(cutoff * norm / (2.0 * math.pi) + 1e-9)))
+        ranges = [torch.arange(-b, b + 1, dtype=torch.float64)
+                  for b in bounds]
+        grid = torch.stack(
+            torch.meshgrid(*ranges, indexing="ij"), dim=-1).reshape(-1, 3)
+        grid = grid[(grid != 0).any(dim=-1)]
+        vectors = grid @ reciprocal
+        magnitudes = torch.linalg.norm(vectors, dim=-1)
+        nonzero = magnitudes > 1e-12
+        # FP32 graph cells (upcast to FP64 in reciprocal_modes) can perturb
+        # boundary-shell magnitudes by ~1e-7; include the intended boundary
+        # shell with a relative tolerance tied to the explicit cutoff.
+        tol = max(1e-9, 1e-6 * cutoff)
+        selected = nonzero & (magnitudes <= cutoff + tol)
+    else:
+        raise ValueError(f"unknown spectral operator: {operator}")
     vectors = vectors[selected]
     magnitudes = magnitudes[selected]
     order = sorted(
         range(len(magnitudes)),
-        key=lambda i: (round(float(magnitudes[i]), 8), tuple(grid[selected][i].tolist())),
+        key=lambda i: (round(float(magnitudes[i]), 8),
+                       tuple(grid[selected][i].tolist())),
     )
     return vectors[order]
 
 
-def reciprocal_modes(cell: torch.Tensor, max_index: int = 4):
+def _mode_key(cell_cpu, max_index, operator, physical_cutoff):
+    key = [operator,
+           tuple(torch.round(cell_cpu.reshape(-1), decimals=8).tolist())]
+    if operator == "relative":
+        key.append(int(max_index))
+    else:
+        key.append(round(float(physical_cutoff), 12))
+    return tuple(key)
+
+
+def reciprocal_modes(cell: torch.Tensor, max_index: int = 4,
+                     operator: str = "relative",
+                     physical_cutoff: float | None = None):
     """Complete positive/negative reciprocal-vector set for one cell.
 
-    The cutoff is twice the smallest nonzero reciprocal-vector magnitude, as
-    specified for DSRT-C v2.  ``cell`` has lattice vectors as rows.  The mode
-    set depends only on the fixed cell geometry and is cached; no GPU sync is
-    performed after the first lookup for a given cell.
+    ``cell`` has lattice vectors as rows.  The mode set depends on the cell
+    geometry and on all operator/cutoff configuration and is cached; no GPU
+    sync is performed after the first lookup for a given configuration.
     """
     cell_cpu = cell.detach().to(device="cpu", dtype=torch.float64)
-    key = tuple(torch.round(cell_cpu.reshape(-1), decimals=8).tolist())
+    key = _mode_key(cell_cpu, max_index, operator, physical_cutoff)
     cached = _MODE_CACHE.get(key)
     if cached is None:
-        cached = _modes_for_cell_cpu(cell_cpu, max_index)
+        cached = _modes_for_cell_cpu(
+            cell_cpu, max_index=max_index, operator=operator,
+            physical_cutoff=physical_cutoff)
         _MODE_CACHE[key] = cached
     return cached.to(device=cell.device, dtype=cell.dtype)
 
 
-def reciprocal_modes_batched(cell: torch.Tensor, max_index: int = 4):
+def reciprocal_modes_batched(cell: torch.Tensor, max_index: int = 4,
+                             operator: str = "relative",
+                             physical_cutoff: float | None = None):
     """Return [G,K,3] if all graphs share one mode count, else ``None``.
 
-    The whole cell stack is hashed in one host transfer, so a fixed-cell batch
-    costs one small copy rather than one per graph.
+    The whole cell stack plus operator/cutoff configuration is hashed in one
+    host transfer, so a fixed-cell batch costs one small copy.
     """
     cell_cpu = cell.detach().to(device="cpu", dtype=torch.float64)
-    key = tuple(torch.round(cell_cpu.reshape(-1), decimals=8).tolist())
+    if cell_cpu.ndim == 2:
+        cell_cpu = cell_cpu.unsqueeze(0)
+    key = (operator, int(max_index),
+           round(float(physical_cutoff), 12)
+           if physical_cutoff is not None else None,
+           tuple(torch.round(cell_cpu.reshape(-1), decimals=8).tolist()))
     if key not in _BATCH_MODE_CACHE:
-        modes = [_modes_for_cell_cpu(item, max_index) for item in cell_cpu]
+        modes = [_modes_for_cell_cpu(
+            item, max_index=max_index, operator=operator,
+            physical_cutoff=physical_cutoff) for item in cell_cpu]
         if len({tuple(item.shape) for item in modes}) == 1:
             _BATCH_MODE_CACHE[key] = torch.stack(modes)
         else:
@@ -95,11 +162,51 @@ class SpectralCollective(nn.Module):
     def __init__(self, scalar_channels: int, vector_channels: int,
                  collective_scalar_channels: int = 16,
                  collective_vector_channels: int = 8,
-                 mode: str = "spectral_future"):
+                 mode: str = "spectral_future",
+                 spectral_operator: str = "relative",
+                 physical_cutoff: float | None = None,
+                 normalization_mode_count: int | None = None,
+                 training_cell=None):
         super().__init__()
         if mode not in {"spectral_future", "spectral_current"}:
             raise ValueError("mode must be spectral_future or spectral_current")
+        if spectral_operator not in SPECTRAL_OPERATORS:
+            raise ValueError(f"unknown spectral_operator: {spectral_operator}")
         self.mode = mode
+        self.spectral_operator = spectral_operator
+        self.physical_cutoff = (None if physical_cutoff is None
+                                else float(physical_cutoff))
+        self.normalization_mode_count = (None if normalization_mode_count is None
+                                         else int(normalization_mode_count))
+        self.training_cell = None
+        if spectral_operator == "spectral_fixed_physical":
+            if self.physical_cutoff is None or not (self.physical_cutoff > 0):
+                raise ValueError("spectral_fixed_physical requires explicit "
+                                 "positive physical_cutoff")
+            if (self.normalization_mode_count is None
+                    or self.normalization_mode_count <= 0):
+                raise ValueError("spectral_fixed_physical requires explicit "
+                                 "positive normalization_mode_count (K_train)")
+            if training_cell is None:
+                raise ValueError("spectral_fixed_physical requires explicit "
+                                 "training_cell")
+            tc = torch.as_tensor(training_cell, dtype=torch.float64)
+            if tc.shape != (3, 3):
+                raise ValueError("training_cell must be 3x3")
+            train_modes = _modes_for_cell_cpu(
+                tc, operator="spectral_fixed_physical",
+                physical_cutoff=self.physical_cutoff)
+            if train_modes.shape[0] != self.normalization_mode_count:
+                raise ValueError(
+                    "normalization_mode_count does not match modes selected "
+                    f"on training_cell: {train_modes.shape[0]} vs "
+                    f"{self.normalization_mode_count}")
+            self.training_cell = tc.tolist()
+        else:
+            if (self.physical_cutoff is not None
+                    or self.normalization_mode_count is not None):
+                raise ValueError("relative operator must not set fixed-physical "
+                                 "cutoff/K_train fields")
         self.scalar_channels = int(scalar_channels)
         self.vector_channels = int(vector_channels)
         self.cs = int(collective_scalar_channels)
@@ -170,7 +277,9 @@ class SpectralCollective(nn.Module):
         if (ref is not None and cell is ref
                 and version == self._cell_version):
             return self._modes_value
-        kvec = reciprocal_modes_batched(cell)
+        kvec = reciprocal_modes_batched(
+            cell, operator=self.spectral_operator,
+            physical_cutoff=self.physical_cutoff)
         if kvec is not None:
             self._cell_ref = cell
             self._cell_version = version
@@ -178,6 +287,11 @@ class SpectralCollective(nn.Module):
             self._filter_modes = None
             self._filter_values = None
         return kvec
+
+    def _normalization(self, kvec):
+        if self.spectral_operator == "spectral_fixed_physical":
+            return float(self.normalization_mode_count)
+        return float(max(1, kvec.shape[-2]))
 
     def _filters(self, kvec):
         if (not self.training and self._filter_modes is kvec
@@ -241,9 +355,10 @@ class SpectralCollective(nn.Module):
         ], dim=-1)
         coefficients = coefficients * torch.cat([filter_all, filter_all], dim=1)
         reconstructed = torch.bmm(basis.transpose(1, 2), coefficients)
-        recon_s = reconstructed[..., :self.cs] / max(1, domain)
+        norm = self._normalization(kvec)
+        recon_s = reconstructed[..., :self.cs] / norm
         recon_v = reconstructed[..., self.cs:].reshape(
-            n_graph, n, self.cv, 3) / max(1, domain)
+            n_graph, n, self.cv, 3) / norm
         delta_s = self.s_out(recon_s).reshape(-1, self.scalar_channels)
         delta_v = self._mix_vector(self.v_out, recon_v).reshape(
             -1, self.vector_channels, 3)
@@ -253,7 +368,9 @@ class SpectralCollective(nn.Module):
         idx = torch.where(batch == graph)[0]
         if len(idx) == 0:
             return
-        kvec = reciprocal_modes(cell[graph]).to(qc.dtype)
+        kvec = reciprocal_modes(
+            cell[graph], operator=self.spectral_operator,
+            physical_cutoff=self.physical_cutoff).to(qc.dtype)
         phase = qc[idx] @ kvec.T
         cos = torch.cos(phase)
         sin = torch.sin(phase)
@@ -272,9 +389,9 @@ class SpectralCollective(nn.Module):
             torch.einsum("nk,kd,k->nd", sin, b_s, fs)
         recon_v = torch.einsum("nk,kcd,k->ncd", cos, a_v, fv) + \
             torch.einsum("nk,kcd,k->ncd", sin, b_v, fv)
-        domain = max(1, kvec.shape[0])
-        return idx, self.s_out(recon_s / domain), \
-            self._mix_vector(self.v_out, recon_v / domain)
+        norm = self._normalization(kvec)
+        return idx, self.s_out(recon_s / norm), \
+            self._mix_vector(self.v_out, recon_v / norm)
 
     def forward(self, scalar: torch.Tensor, vector: torch.Tensor,
                 q_pred: torch.Tensor, vel_pred: torch.Tensor,

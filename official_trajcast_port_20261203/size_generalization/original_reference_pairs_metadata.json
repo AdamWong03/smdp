@@ -1,0 +1,34 @@
+{
+  "water": {
+    "system": "water",
+    "dump": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/reference_md/traj.water.ref_short",
+    "n_pairs": 50,
+    "integration_fs": 0.5,
+    "step_diff": [
+      10
+    ],
+    "horizon_fs": 5.0,
+    "units": "A, fs",
+    "potential": "candidate flexible SPC + PPPM (corrected units)",
+    "label_contract": {
+      "displacements": "q(t+h)-q(t)",
+      "update_velocities": "absolute v(t+h)"
+    }
+  },
+  "quartz": {
+    "system": "quartz",
+    "dump": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/size_generalization/traj.quartz_original_candidate.short.dump",
+    "n_pairs": 50,
+    "integration_fs": 1.0,
+    "step_diff": [
+      30
+    ],
+    "horizon_fs": 30.0,
+    "units": "A, fs",
+    "potential": "candidate BKS buck/coul/long + PPPM",
+    "label_contract": {
+      "displacements": "q(t+h)-q(t)",
+      "update_velocities": "absolute v(t+h)"
+    }
+  }
+}

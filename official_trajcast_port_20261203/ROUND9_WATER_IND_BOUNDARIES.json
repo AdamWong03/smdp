@@ -1,0 +1,146 @@
+{
+  "B_val0": {
+    "part1_frames": 250001,
+    "part2_frames": 250001,
+    "part1_lines": 48500194,
+    "part2_lines": 48500194,
+    "expected_lines_per_part": 48500194,
+    "combined_frames_after_duplicate_skip": 500001,
+    "part1_last_vs_part2_first": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "state250k_vs_part1_last": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "state500k_vs_part2_last": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "part1_initial_frame": 0,
+    "part1_initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+    "part1_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+    "part1_steps": 250000,
+    "part1_timestep_fs": 5.0,
+    "part1_tdamp_fs": 50.0,
+    "part1_extra_dof": 6,
+    "part1_seed": 42,
+    "part1_init_velocities": false,
+    "part2_initial_file": "results/round9_water_ind_2p5ns/B_val0_seed42_2p5ns/state_250k.extxyz",
+    "part2_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+    "part2_steps": 250000,
+    "part2_timestep_fs": 5.0,
+    "part2_seed": 42,
+    "part2_zero_momentum": "every 1, linear=True, angular=True",
+    "nominal_duration_ps": 2500.0
+  },
+  "B_val600": {
+    "part1_frames": 250001,
+    "part2_frames": 250001,
+    "part1_lines": 48500194,
+    "part2_lines": 48500194,
+    "expected_lines_per_part": 48500194,
+    "combined_frames_after_duplicate_skip": 500001,
+    "part1_last_vs_part2_first": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "state250k_vs_part1_last": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "state500k_vs_part2_last": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "part1_initial_frame": 600,
+    "part1_initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+    "part1_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+    "part1_steps": 250000,
+    "part1_timestep_fs": 5.0,
+    "part1_tdamp_fs": 50.0,
+    "part1_extra_dof": 6,
+    "part1_seed": 42,
+    "part1_init_velocities": false,
+    "part2_initial_file": "results/round9_water_ind_2p5ns/B_val600_seed42_2p5ns/state_250k.extxyz",
+    "part2_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+    "part2_steps": 250000,
+    "part2_timestep_fs": 5.0,
+    "part2_seed": 42,
+    "part2_zero_momentum": "every 1, linear=True, angular=True",
+    "nominal_duration_ps": 2500.0
+  },
+  "C_val0": {
+    "part1_frames": 250001,
+    "part2_frames": 250001,
+    "part1_lines": 48500194,
+    "part2_lines": 48500194,
+    "expected_lines_per_part": 48500194,
+    "combined_frames_after_duplicate_skip": 500001,
+    "part1_last_vs_part2_first": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "state250k_vs_part1_last": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "state500k_vs_part2_last": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "part1_initial_frame": 0,
+    "part1_initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+    "part1_checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+    "part1_steps": 250000,
+    "part1_timestep_fs": 5.0,
+    "part1_tdamp_fs": 50.0,
+    "part1_extra_dof": 6,
+    "part1_seed": 42,
+    "part1_init_velocities": false,
+    "part2_initial_file": "results/round9_water_ind_2p5ns/C_val0_seed42_2p5ns/state_250k.extxyz",
+    "part2_checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+    "part2_steps": 250000,
+    "part2_timestep_fs": 5.0,
+    "part2_seed": 42,
+    "part2_zero_momentum": "every 1, linear=True, angular=True",
+    "nominal_duration_ps": 2500.0
+  },
+  "C_val600": {
+    "part1_frames": 250001,
+    "part2_frames": 250001,
+    "part1_lines": 48500194,
+    "part2_lines": 48500194,
+    "expected_lines_per_part": 48500194,
+    "combined_frames_after_duplicate_skip": 500001,
+    "part1_last_vs_part2_first": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "state250k_vs_part1_last": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "state500k_vs_part2_last": {
+      "max_dpos_A": 0.0,
+      "max_dvel_A_fs": 0.0
+    },
+    "part1_initial_frame": 600,
+    "part1_initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+    "part1_checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+    "part1_steps": 250000,
+    "part1_timestep_fs": 5.0,
+    "part1_tdamp_fs": 50.0,
+    "part1_extra_dof": 6,
+    "part1_seed": 42,
+    "part1_init_velocities": false,
+    "part2_initial_file": "results/round9_water_ind_2p5ns/C_val600_seed42_2p5ns/state_250k.extxyz",
+    "part2_checkpoint": "runs/dsrt_independent_water_C_50k/best.pt",
+    "part2_steps": 250000,
+    "part2_timestep_fs": 5.0,
+    "part2_seed": 42,
+    "part2_zero_momentum": "every 1, linear=True, angular=True",
+    "nominal_duration_ps": 2500.0
+  }
+}

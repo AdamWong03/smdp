@@ -324,5 +324,28 @@ class ReferenceMDRegressions(unittest.TestCase):
             self.assertAlmostEqual(float(freq[-1]), 2.5, places=6)
 
 
+class SupercellMSDRegressions(unittest.TestCase):
+    def test_supercell_msd_pbc_continuity_wrap_crossing(self):
+        from analysis_v2 import unwrap_trajectory, msd_3d
+        cell = np.array([[29.4804, 0.0, 0.0],
+                         [-9.8268, 17.020516, 0.0],
+                         [0.0, 0.0, 32.4312]])
+        # An atom drifting steadily across multiple periodic boundaries.
+        v = np.array([0.5, 0.45, -0.35])  # A per frame
+        n = 60
+        q_unwrapped = np.arange(n)[:, None] * v[None, :] + np.array([1.0, 2.0, 3.0])
+        frac = q_unwrapped @ np.linalg.inv(cell)
+        q_wrapped = (frac - np.floor(frac)) @ cell
+        assert np.max(np.abs(q_wrapped - q_unwrapped)) > 10.0
+        q_series = q_wrapped[:, None, :]  # [T,1,3]
+        rec = unwrap_trajectory(q_series, cell)
+        np.testing.assert_allclose(rec[:, 0, :] - rec[0, 0, :],
+                                   q_unwrapped - q_unwrapped[0], atol=1e-8)
+        msd = msd_3d(rec)
+        lag = np.arange(n)
+        expected = (lag[:, None] * v[None, :]).__pow__(2).sum(axis=1)
+        np.testing.assert_allclose(msd, expected, atol=1e-8)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

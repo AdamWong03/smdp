@@ -62,9 +62,11 @@ def main():
               "- B > A and B > C long-time advantages **reproduce on the "
               "independent Water training seed**, stronger than on the "
               "original seed where C VAL0 was initially competitive.",
-              "- B's absolute diffusion `0.115` is below the 192-atom source MD "
-              "`0.1845`; the B seed retains a magnitude deficit while ranking "
-              "far above A/C.",
+              "- Absolute-magnitude caveat: B's `0.115–0.116 Å²/ps` is "
+              "~37% below the official source MD `0.1845 Å²/ps` (and ~39% "
+              "below the corrected 192-atom NVT reference "
+              "`0.1895 ± 0.0291 Å²/ps`). It is NOT consistent with `0.1845`; "
+              "only the relative ranking B >> A/C reproduces across seeds.",
               "- Endpoint and long-time ranking agree on this seed: B is best "
               "on both; C is worst on both."]
     (ROOT / "ROUND7_WATER_INDEPENDENT.md").write_text("\n".join(lines) + "\n")

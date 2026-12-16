@@ -281,11 +281,68 @@
 - Quartz A remaining 12 states complete; full A/B/C 8-state table generated
   after analysis. B/C 8-state unchanged. B/C uniform statistics published.
 - Reference MD: Water NVT script CSVR bug fixed; separate NVE input added;
-  analyzer extra_dof/triclinic/time/VDOS/thermo/streaming fixed; 16/16
-  regression tests; corrected Water 2.5 ns NVT reference running on CPU.
+  analyzer extra_dof/triclinic/time/VDOS/thermo/streaming fixed; 17/17
+  regression tests (now 17/17); corrected Water 2.5 ns NVT reference complete.
 - Size generalization: audit complete (cutoff halves, K fixed, batch/graph
   sound); independent 1536 Water/1296 Quartz references built; Water
   size-matched D `0.2249±0.0163`; single-step and 1 ps/6 ps zero-shot A/B/C
   results complete (`SIZE_GENERALIZATION_RESULTS.md`).
 - Paper assets: `PAPER_EVIDENCE.md`, `METHODS_NMI.md`.
-- Quartz B/C 15 ns pairs (8 runs) running with 250k save.
+- Quartz B/C 15 ns pairs (8 runs) completed and analyzed in Round 9.
+
+## Round 8 Water 2.5 ns completion (2026-12-15)
+
+- Water B/C VAL0/VAL600 2.5 ns complete with full + normal-state statistics
+  (`ROUND8_WATER_2P5NS.md/.json`). B stable both states, block D
+  `0.194/0.179` (matched 192-atom NVT reference `0.1895±0.0291`). C VAL0
+  fails at `864.8 ps` (normal 20–800 ps reference-like; full T mean 476 K,
+  block D 4.36). C VAL600 stable in this realization (T 298.5 K, D 0.189);
+  old 0.5 ns realization failure at 309.5 ps noted as realization sensitivity.
+- Corrected Water 2.5 ns NVT reference complete: T 299.9 K, PE -28.149 eV,
+  KE 7.403 eV, O–O RMSE 0.030, oxygen D `0.1895 ± 0.0291 Å²/ps`.
+- Quartz 15 ns: all 8 B/C runs completed (see Round 9); original C is
+  structurally persistent on these corrected runs, independent B/C show
+  larger rotation/MSD; B-vs-C remains state/seed-dependent.
+- Final Quartz A/B/C 8-state 1 ns table (`QUARTZ_ABC_8STATE.md`) done.
+
+
+## Round 9 (2026-12-15) final status
+
+- **Quartz 15 ns matrix complete (8/8)**: orig/ind B/C × VAL300/VAL600,
+  500,001 frames each, 15.000 ns; duplicate/segment QC and actual frame
+  counts verified. All runs have min neighbor persistence 1.000. Summary in
+  `ROUND8_QUARTZ_15NS.md/.json`; paired B−C remains state/seed-dependent
+  (original C lower Si–O RDF; independent B lower mean Si–O than C but larger
+  VAL600 rotation/MSD). Original C is not structurally unstable in these
+  corrected-protocol 15 ns runs.
+- **Supercell evaluation fixed**: `update_velocities` is absolute `v(t+h)`;
+  old wrong-label velocity RMSEs retracted. Corrected single-step Water
+  `0.00773–0.00776 Å` / `0.00263–0.00264 Å/fs`; Quartz `0.02119–0.02135 Å` /
+  `0.00119–0.00121 Å/fs`. Original-size candidate-potential controls show
+  size effect only ~5.6% Water / ~0.6% Quartz.
+- **Quartz RDF provenance**: legacy `results/quartz_reference_rdf.json` is
+  the official TEST snapshot RDF (verified exact), not candidate PPPM-BKS MD;
+  both references/controls and 48-trajectory rescoring are in
+  `QUARTZ_RDF_REFERENCE_AUDIT.md/.json`.
+- **Quartz MSD PBC fixed** with multi-boundary wrap regression; physics suite
+  17/17.
+- **`spectral_fixed_physical` candidate**: explicit training-cell cutoff and
+  K_train; no new parameters/layers; training-cell module `<1e-12`, complete
+  TEST `max|Δpos| 2.4e-7 Å`, `max|Δvel| 7.1e-8 Å/fs`; exact tiling residual
+  `<1e-8` and full-model tiling consistency `<1e-5`; tests 7/7.
+  Supercell/medium results: Water 50 ps improves RDF/KE partition/MSD/shared-k
+  correlations over original B; Quartz 100 ps mixed (better Si–O RDF, worse
+  shared-k correlation and larger Si MSD). Retain as mechanism/candidate, not
+  automatic replacement; no long-diffusion claim from 50 ps.
+- **Independent Water matched 2.5 ns runs complete (4/4)**:
+  `ROUND9_WATER_IND_2P5NS.md/.json`; 500,001 frames each; boundary QC and
+  state/RNG checks exact (dpos/dvel 0.0); no H-exchange events. B block D
+  `0.102 ± 0.032` / `0.113 ± 0.028 Å²/ps` persists above C `0.021 ± 0.013` /
+  `0.012 ± 0.009`; B O–O RDF `0.061–0.071` vs C `0.193–0.242`; B internal KE
+  `2.75–2.77 eV` vs C `3.23–3.33 eV`; VDOS B `0.949–0.969` vs C `0.858–0.903`.
+  Relative B>A/C gains persist, but B absolute D remains ~39–45% below
+  official `0.1845` and ~40–46% below corrected NVT `0.1895±0.0291`; do not
+  call it consistent.
+- **Two-seed Water**: B>A/C relative gains reproduce; independent B block D
+  `0.115–0.116` is ~37% below official `0.1845` (and ~39% below corrected
+  NVT `0.1895±0.0291`), so absolute magnitude is NOT matched.

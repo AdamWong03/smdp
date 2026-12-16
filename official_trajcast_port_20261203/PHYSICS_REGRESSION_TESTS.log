@@ -1,0 +1,65 @@
+test_kcal_mol_to_ev (__main__.EnergyUnitRegressions.test_kcal_mol_to_ev) ... ok
+test_lammps_water_kinetic_energy_matches_python (__main__.EnergyUnitRegressions.test_lammps_water_kinetic_energy_matches_python) ... /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/test_physics_regressions.py:183: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/reference_md/out.rerun.nve_water_B_val0_10ps' mode='r' encoding='UTF-8'>
+  for line in open(log):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_subsampled_drift_rate_is_invariant (__main__.EnergyUnitRegressions.test_subsampled_drift_rate_is_invariant) ... ok
+test_theoretical_equipartition_kinetic_energy (__main__.EnergyUnitRegressions.test_theoretical_equipartition_kinetic_energy) ... ok
+test_diffusion_dimension_and_units (__main__.PhysicsRegressions.test_diffusion_dimension_and_units) ... ok
+test_global_velocity_leaves_internal_temperature_unchanged (__main__.PhysicsRegressions.test_global_velocity_leaves_internal_temperature_unchanged) ... ok
+test_internal_msd_translation_invariance (__main__.PhysicsRegressions.test_internal_msd_translation_invariance) ... ok
+test_known_crystal_distortion_is_detected (__main__.PhysicsRegressions.test_known_crystal_distortion_is_detected) ... ok
+test_orthogonal_cell_regression (__main__.PhysicsRegressions.test_orthogonal_cell_regression) ... ok
+test_pbc_wrap_invariance_of_tetrahedral_rotation (__main__.PhysicsRegressions.test_pbc_wrap_invariance_of_tetrahedral_rotation) ... ok
+test_rdf_translation_invariance_nonorthogonal (__main__.PhysicsRegressions.test_rdf_translation_invariance_nonorthogonal) ... ok
+test_reciprocal_vectors_satisfy_integer_dot_products (__main__.PhysicsRegressions.test_reciprocal_vectors_satisfy_integer_dot_products) ... ok
+test_structure_factor_translation_invariance (__main__.PhysicsRegressions.test_structure_factor_translation_invariance) ... ok
+test_dump_roundtrip_orthogonal_and_triclinic (__main__.ReferenceMDRegressions.test_dump_roundtrip_orthogonal_and_triclinic) ... ok
+test_extra_dof_time_axis_and_thermo_split (__main__.ReferenceMDRegressions.test_extra_dof_time_axis_and_thermo_split) ... ok
+test_restricted_triclinic_bounds_inversion (__main__.ReferenceMDRegressions.test_restricted_triclinic_bounds_inversion) ... ok
+test_supercell_msd_pbc_continuity_wrap_crossing (__main__.SupercellMSDRegressions.test_supercell_msd_pbc_continuity_wrap_crossing) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.230s
+
+OK
+{
+  "system": "water",
+  "duration_ps": 2.4000000000000004,
+  "dt_fs": 200.0,
+  "first_step": 0,
+  "last_step": 11,
+  "T_total_mean": 101.02878158827791,
+  "T_internal_mean": 99.89822648718679,
+  "K_com_mean": 0.0002922711023146864,
+  "geometry": {
+    "bond_A": [
+      0.96,
+      0.0
+    ],
+    "angle_deg": [
+      90.0,
+      0.0
+    ]
+  }
+}
+{
+  "system": "water",
+  "duration_ps": 2.4000000000000004,
+  "dt_fs": 200.0,
+  "first_step": 0,
+  "last_step": 11,
+  "T_total_mean": 202.05756317655582,
+  "T_internal_mean": 199.79645297437358,
+  "K_com_mean": 0.0002922711023146864,
+  "geometry": {
+    "bond_A": [
+      0.96,
+      0.0
+    ],
+    "angle_deg": [
+      90.0,
+      0.0
+    ]
+  }
+}

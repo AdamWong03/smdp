@@ -1,0 +1,70 @@
+[
+  {
+    "system": "water",
+    "model": "B",
+    "phase": "future",
+    "samples": 1000,
+    "max_abs_diff_displacements_A": 2.384185791015625e-07,
+    "max_abs_diff_velocities_A_fs": 5.797483026981354e-08,
+    "original": {
+      "position_RMSE_A": 0.00042592395967946457,
+      "velocity_RMSE_A_fs": 0.00015147286332316186
+    },
+    "fixed_physical": {
+      "position_RMSE_A": 0.0004259239499908184,
+      "velocity_RMSE_A_fs": 0.00015147286228959096
+    },
+    "wall_seconds": 36.89450764656067
+  },
+  {
+    "system": "water",
+    "model": "C",
+    "phase": "current",
+    "samples": 1000,
+    "max_abs_diff_displacements_A": 2.384185791015625e-07,
+    "max_abs_diff_velocities_A_fs": 7.078051567077637e-08,
+    "original": {
+      "position_RMSE_A": 0.0004230282649625666,
+      "velocity_RMSE_A_fs": 0.00015044211024386109
+    },
+    "fixed_physical": {
+      "position_RMSE_A": 0.0004230283136983706,
+      "velocity_RMSE_A_fs": 0.00015044212009586393
+    },
+    "wall_seconds": 36.84018683433533
+  },
+  {
+    "system": "quartz",
+    "model": "B",
+    "phase": "future",
+    "samples": 1000,
+    "max_abs_diff_displacements_A": 2.384185791015625e-07,
+    "max_abs_diff_velocities_A_fs": 2.130400389432907e-08,
+    "original": {
+      "position_RMSE_A": 0.0020165440069490666,
+      "velocity_RMSE_A_fs": 0.0001303212688952053
+    },
+    "fixed_physical": {
+      "position_RMSE_A": 0.0020165438545259764,
+      "velocity_RMSE_A_fs": 0.00013032126359986516
+    },
+    "wall_seconds": 14.57932162284851
+  },
+  {
+    "system": "quartz",
+    "model": "C",
+    "phase": "current",
+    "samples": 1000,
+    "max_abs_diff_displacements_A": 2.3469328880310059e-07,
+    "max_abs_diff_velocities_A_fs": 2.0023435354232788e-08,
+    "original": {
+      "position_RMSE_A": 0.0020268203663620205,
+      "velocity_RMSE_A_fs": 0.000131106950891986
+    },
+    "fixed_physical": {
+      "position_RMSE_A": 0.0020268203114264935,
+      "velocity_RMSE_A_fs": 0.00013110694399638177
+    },
+    "wall_seconds": 13.413843154907227
+  }
+]

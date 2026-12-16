@@ -4,30 +4,30 @@
   "checkpoint": "runs/dsrt_c_v2_water_C_50k/best.pt",
   "atoms": 1536,
   "frames_evaluated": 50,
-  "position_RMSE_A": 0.007735141653338287,
-  "position_MAE_A": 0.004926199879911211,
-  "velocity_RMSE_A_fs": 0.012902471227943583,
-  "velocity_MAE_A_fs": 0.009283014469676547,
-  "pred_disp_RMS_A": 0.05797533641783788,
+  "position_RMSE_A": 0.007735141745311647,
+  "position_MAE_A": 0.004926199855075942,
+  "velocity_RMSE_A_fs": 0.002633964136081185,
+  "velocity_MAE_A_fs": 0.0016906820154852337,
+  "pred_disp_RMS_A": 0.05797533631074376,
   "ref_disp_RMS_A": 0.057231987770880864,
-  "pred_vel_RMS_A_fs": 0.01336869081265735,
-  "ref_vel_RMS_A_fs": 0.016510465109941592,
+  "pred_vel_RMS_A_fs": 0.01336869082233297,
+  "ref_vel_RMS_A_fs": 0.013071416364517058,
   "per_species": {
     "O": {
-      "position_RMSE_A": 0.000683531701697983,
-      "position_MAE_A": 0.0005114609732603033,
-      "velocity_RMSE_A_fs": 0.0038915814469398717,
-      "velocity_MAE_A_fs": 0.003100199264784654
+      "position_RMSE_A": 0.0006835317205478886,
+      "position_MAE_A": 0.0005114609988716741,
+      "velocity_RMSE_A_fs": 0.0003052060843611887,
+      "velocity_MAE_A_fs": 0.00022986022445062795
     },
     "H": {
-      "position_RMSE_A": 0.009461237648955557,
-      "position_MAE_A": 0.0071335693076252935,
-      "velocity_RMSE_A_fs": 0.015560798310433055,
-      "velocity_MAE_A_fs": 0.012374422152837117
+      "position_RMSE_A": 0.009461237659209264,
+      "position_MAE_A": 0.00713356929520766,
+      "velocity_RMSE_A_fs": 0.003218707065797217,
+      "velocity_MAE_A_fs": 0.002421092912554741
     }
   },
-  "wall_seconds": 3.6019673347473145,
-  "seconds_per_frame": 0.07203934669494629,
+  "wall_seconds": 11.0823392868042,
+  "seconds_per_frame": 0.22164678573608398,
   "selected_epoch": 79,
   "selected_optimizer_steps": 49375
 }

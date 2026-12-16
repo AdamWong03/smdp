@@ -1,6 +1,6 @@
 # QUARTZ_FORMAL_STATS
 
-Uniform statistics over the eight pre-fixed VAL states (0,150,300,450,600,750,900,1050) for original and independent B/C seeds. Errors are against the candidate PPPM-BKS short reference RDF (`results/quartz_reference_rdf.json`); this is not the unresolved official truncated-Coulomb reference. Retracted crystal-collapse and structure-factor claims are not used.
+Uniform statistics over the eight pre-fixed VAL states (0,150,300,450,600,750,900,1050) for original and independent B/C seeds. Errors are against the official Quartz TEST snapshot RDF (`results/quartz_reference_rdf_official_snapshot.json`); candidate PPPM-BKS MD control is in `QUARTZ_RDF_REFERENCE_AUDIT.md`. Retracted crystal-collapse and structure-factor claims are not used.
 
 ## Per-model summary (mean / median / std / max)
 

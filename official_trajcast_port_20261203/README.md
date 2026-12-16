@@ -39,7 +39,7 @@ Contents:
 - `WATER_PROTOCOL_AUDIT_V3.md` — stored-vs-Gaussian velocity audit and
   VAL0/seed42 frame-269 correction.
 - `REFERENCE_MD_POTENTIAL.md` — BKS / flexible-SPC reference-MD provenance.
-- `PHYSICS_REGRESSION_TESTS.md` — 16 known-answer evaluation regressions
+- `PHYSICS_REGRESSION_TESTS.md` — 17 known-answer evaluation regressions
   (including reference-MD dump/time/thermo/VDOS fixes).
 - `ROUND7_REPORT.md` — formal protocol, Reference-MD validation, completed
   Water/Quartz comparisons, energy/NVE results, RQ answers and staged status.
@@ -49,8 +49,26 @@ Contents:
   A/B/C 50k continuations and matched 0.5 ns VAL0/VAL600 physics table.
 - `QUARTZ_FORMAL_STATS.md`, `QUARTZ_ABC_8STATE.md` — Quartz B/C uniform
   statistics/paired differences and full A/B/C eight-state results.
+- `ROUND8_WATER_2P5NS.md` — completed Water B/C VAL0/VAL600 2.5 ns full and
+  normal-state statistics; `ROUND8_QUARTZ_15NS.md` — 15 ns paired summary.
 - `PAPER_EVIDENCE.md` — RQ1–RQ4 evidence map and claim ledger.
 - `METHODS_NMI.md` — Methods-ready mathematical/implementation description.
+- `SUPERCELL_EVALUATION_AUDIT.md` — supercell label-semantics bug,
+  corrected single-step evaluation, original-size candidate-reference
+  controls, Quartz MSD PBC fix and Quartz RDF reference audit.
+- `QUARTZ_RDF_REFERENCE_AUDIT.md` — verification that legacy Quartz RDF
+  reference is the official snapshot RDF and regeneration of the candidate
+  PPPM-BKS MD control.
+- `ROUND9_REPORT.md` — Round-9 completion/scale-consistency synthesis,
+  Quartz 15 ns final matrix, independent Water 2.5 ns extension, supercell
+  audit and fixed-operator decision.
+- `ROUND9_WATER_IND_2P5NS.md` — independent-seed Water B/C VAL0/VAL600
+  matched 2.5 ns full/normal-state table and segment boundary QC.
+- `SPECTRAL_SCALE_VALIDATION.md` — training-free `spectral_fixed_physical`
+  operator definition, mathematical/tiling verification, supercell single-step
+  and short/medium rollouts, collective wavevector correlations and cost.
+- `WATER_TWO_SEED_SYNTHESIS.md`, `MEDIUM_ROLLOUT_RESULTS.md`,
+  `COLLECTIVE_WAVEVECTOR_RESULTS.md` — supporting Round-9 tables.
 - `SIZE_GENERALIZATION_AUDIT.md`, `SIZE_GENERALIZATION_RESULTS.md` —
   spectral-module size audit, independent 2×2×2 reference cells, zero-shot
   single-step and short-rollout results.

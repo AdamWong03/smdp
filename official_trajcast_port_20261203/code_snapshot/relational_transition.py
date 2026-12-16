@@ -36,6 +36,15 @@ class RelationalConfig:
     collective_context: str = 'off'
     collective_scalar_channels: int = 16
     collective_vector_channels: int = 8
+    # Spectral scale-consistency option. 'relative' is the frozen DSRT-C v2
+    # definition (cutoff=2*k_min(target cell), divide by target mode count K).
+    # 'spectral_fixed_physical' reuses the same learned parameters but fixes
+    # the reciprocal cutoff from the training cell and divides by K_train.
+    spectral_operator: str = 'relative'
+    spectral_physical_cutoff_Ainv: float | None = None
+    spectral_normalization_mode_count: int | None = None
+    spectral_training_cell_A: list | None = None
+    spectral_units: str = 'A^-1'
 
 
 def mass_mean(x, masses, batch):
@@ -433,10 +442,22 @@ class RelationalTransition(nn.Module):
         self.correction_head = EndpointHead(c)
         self.collective = None
         if c.collective_context != 'off':
+            fixed_alias = c.collective_context in {
+                'spectral_fixed_physical', 'spectral_fixed_physical_current'}
+            phase_mode = ('spectral_current'
+                          if c.collective_context in
+                          {'spectral_current', 'spectral_fixed_physical_current'}
+                          else 'spectral_future')
+            operator = ('spectral_fixed_physical' if fixed_alias
+                        else c.spectral_operator)
             self.collective = SpectralCollective(
                 c.scalar_channels, c.vector_channels,
                 c.collective_scalar_channels, c.collective_vector_channels,
-                mode=c.collective_context)
+                mode=phase_mode,
+                spectral_operator=operator,
+                physical_cutoff=c.spectral_physical_cutoff_Ainv,
+                normalization_mode_count=c.spectral_normalization_mode_count,
+                training_cell=c.spectral_training_cell_A)
 
     def set_diagnostics(self, enabled):
         for block in [*self.proposal_blocks, *self.refinement_blocks]:

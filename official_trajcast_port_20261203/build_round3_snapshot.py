@@ -61,7 +61,14 @@ def main():
         "ROUND7_WATER_INDEPENDENT.md", "QUARTZ_FORMAL_STATS.md",
         "QUARTZ_ABC_8STATE.md", "PAPER_EVIDENCE.md", "METHODS_NMI.md",
         "SIZE_GENERALIZATION_AUDIT.md", "SIZE_GENERALIZATION_RESULTS.md",
-        "WATER_RESUME_AUDIT_20261214.md",
+        "WATER_RESUME_AUDIT_20261214.md", "ROUND8_WATER_2P5NS.md",
+        "ROUND8_QUARTZ_15NS.md", "SUPERCELL_EVALUATION_AUDIT.md",
+        "QUARTZ_RDF_REFERENCE_AUDIT.md", "COLLECTIVE_WAVEVECTOR_RESULTS.md",
+        "MEDIUM_ROLLOUT_RESULTS.md", "SPECTRAL_SCALE_VALIDATION.md",
+        "WATER_TWO_SEED_SYNTHESIS.md", "ROUND9_REPORT.md",
+        "ROUND9_WATER_IND_2P5NS.md",
+        "PHYSICS_REGRESSION_TESTS.log", "SPECTRAL_FIXED_PHYSICAL_TESTS.log",
+        "SUPERCELL_LABEL_TESTS.log", "SPECTRAL_COLLECTIVE_TESTS.log",
     ]
     for name in docs:
         copy(EXP / name, name)
@@ -111,7 +118,16 @@ def main():
                  "WATER_PROTOCOL_AUDIT_V3.json", "ENERGY_ANALYSIS_V2.json",
                  "NVE_ENERGY_DRIFT.json", "ROUND7_QUARTZ_8STATE.json",
                  "ROUND7_WATER_INDEPENDENT.json", "QUARTZ_FORMAL_STATS.json",
-                 "QUARTZ_ABC_8STATE.json", "SIZE_GENERALIZATION_AUDIT.json"]:
+                 "QUARTZ_ABC_8STATE.json", "SIZE_GENERALIZATION_AUDIT.json",
+                 "ROUND8_WATER_2P5NS.json", "ROUND8_QUARTZ_15NS.json",
+                 "WATER_TWO_SEED_SYNTHESIS.json",
+                 "QUARTZ_RDF_REFERENCE_AUDIT.json",
+                 "FIXED_PHYSICAL_EQUIVALENCE.json",
+                 "SPECTRAL_SCALE_VALIDATION.json",
+                 "COLLECTIVE_WAVEVECTOR_RESULTS.json",
+                 "MEDIUM_ROLLOUT_RESULTS.json",
+                 "ROUND9_WATER_IND_2P5NS.json",
+                 "ROUND9_WATER_IND_BOUNDARIES.json"]:
         copy(EXP / name, name)
 
     subdirs = [
@@ -224,11 +240,38 @@ def main():
         "round7_quartz_1ns/*/analysis.json",
         "round7_quartz_1ns/*/trajectory.protocol.json",
         "round7_water_2p5ns_partial_analysis/*.json",
+        "round7_water_2p5ns/*/com_coupling.json",
+        "round7_water_2p5ns/*/analysis_v2.json",
+        "round7_water_2p5ns/*/events.json",
+        "round7_water_2p5ns/*/vdos_windows.json",
+        "round7_water_2p5ns/*/normal_state/analysis_v2.json",
+        "round7_quartz_15ns/*/com_coupling.json",
+        "round7_quartz_15ns/*/stability_v2.json",
+        "round7_quartz_15ns/*/analysis.json",
+        "round7_quartz_15ns/*/trajectory.protocol.json",
+        "round7_quartz_15ns/*/trajectory_part2.protocol.json",
+        "round7_quartz_15ns/*/continuation.json",
+        "round7_quartz_15ns_partial/*/com_coupling.json",
+        "round7_water_2p5ns/*/state_300k.json",
+        "round7_quartz_15ns/*/state_250k.json",
+        "round7_quartz_15ns/*/state_375k.json",
+        "round9_water_ind_2p5ns/*/com_coupling.json",
+        "round9_water_ind_2p5ns/*/analysis_v2.json",
+        "round9_water_ind_2p5ns/*/events.json",
+        "round9_water_ind_2p5ns/*/vdos_windows.json",
+        "round9_water_ind_2p5ns/*/normal_state/analysis_v2.json",
+        "round9_water_ind_2p5ns/*/trajectory_part1.protocol.json",
+        "round9_water_ind_2p5ns/*/trajectory_part2.protocol.json",
+        "round9_water_ind_2p5ns/*/state_250k.json",
+        "round9_water_ind_2p5ns/*/state_500k.json",
     ]
     for pattern in ["reference_md/analysis.*.json", "reference_md/in.*",
                     "reference_md/data.*", "reference_md/out.*.short*",
                     "reference_md/log.*.short*", "reference_md/bad_units/in.*",
-                    "reference_md/bad_units/log.*", "reference_md/bad_units/out.*"]:
+                    "reference_md/bad_units/log.*", "reference_md/bad_units/out.*",
+                    "reference_md/out.water.nvt_2p5ns_fixed",
+                    "reference_md/log.water.nvt_2p5ns_fixed",
+                    "reference_md/analysis.water.nvt_2p5ns_msd.json"]:
         for path in sorted((EXP / pattern).parent.glob(Path(pattern).name)):
             copy(path, f"reference_md/{path.name}")
     for pattern in round6_patterns:
@@ -240,12 +283,15 @@ def main():
 
     # Round 8: compact size-generalization assets and in-progress summaries.
     sg = EXP / "size_generalization"
-    for pattern in ["*.json", "*.tsv", "in.*_super_eq", "data.water_super",
-                    "data.super.*.eq", "*_super_initial.extxyz"]:
+    for pattern in ["*.json", "*.tsv", "legacy_wrong_velocity_labels/*.json",
+                    "in.*_super_eq", "in.quartz_original_short",
+                    "data.water_super", "data.super.*.eq",
+                    "*_super_initial.extxyz"]:
         for path in sorted(sg.glob(pattern)):
             if path.stat().st_size > 20_000_000:
                 continue
-            copy(path, f"size_generalization/{path.name}")
+            rel = path.relative_to(sg)
+            copy(path, f"size_generalization/{rel}")
 
     large = json.loads((SNAP / "LARGE_ARTIFACTS.json").read_text())
     large["created"] = "2026-12-12T00:00:00+00:00"
@@ -395,6 +441,11 @@ def main():
             size = path.stat().st_size
             old = large["trajectories"].get(name)
             if old and old.get("size_bytes") == size and old.get("sha256"):
+                continue
+            if "badunfix" in name:
+                large["trajectories"][name] = {
+                    "path": str(path), "size_bytes": size, "sha256": None,
+                    "note": "invalid old unfixed-thermostat partial; metadata only"}
                 continue
             if size > 8_000_000_000:
                 large["trajectories"][name] = {

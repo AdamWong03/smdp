@@ -37,11 +37,42 @@ from relational_transition import RelationalTransition  # noqa: E402
 from trajcast.model.forecast import Forecast  # noqa: E402
 
 
-def load_dsrt(path, device):
+def load_dsrt(path, device, spectral_fixed_physical=False,
+              spectral_system=None, spectral_phase=None,
+              spectral_config_path=None):
     payload = torch.load(path, map_location="cpu", weights_only=False)
     config = payload["config"]
+    model_config = config["model"]
+    if spectral_fixed_physical:
+        from spectral_fixed_physical_utils import (
+            DEFAULT_CONFIG, fixed_physical_model_config, load_spectral_spec)
+        if spectral_system not in {"water", "quartz"}:
+            raise ValueError("--spectral-fixed-physical requires "
+                             "--spectral-system water|quartz")
+        cfg_path = (Path(spectral_config_path)
+                    if spectral_config_path is not None else DEFAULT_CONFIG)
+        if spectral_phase is None:
+            spectral_phase = ("current"
+                              if model_config.get("collective_context")
+                              == "spectral_current" else "future")
+        spec = load_spectral_spec(spectral_system, cfg_path)
+        model_config = fixed_physical_model_config(
+            model_config, spectral_system, phase=spectral_phase,
+            config_path=cfg_path)
+        payload["spectral_candidate"] = {
+            "name": "spectral_fixed_physical",
+            "system": spectral_system,
+            "phase": spectral_phase,
+            "physical_cutoff_Ainv": spec["physical_cutoff_Ainv"],
+            "training_mode_count_K_train":
+                spec["training_mode_count_K_train"],
+            "training_cell_A": spec["training_cell_A"],
+            "units": "A^-1",
+            "config_file": str(cfg_path),
+            "learned_weights": "original checkpoint, unchanged",
+        }
     rms = config["normalization"]["rms_targets"]
-    model = RelationalTransition(config["model"], rms_targets=rms)
+    model = RelationalTransition(model_config, rms_targets=rms)
     model.load_state_dict(payload["model"])
     model.to(device).eval()
     return DSRTForecastAdapter(model), payload
@@ -82,11 +113,27 @@ def main():
                         help="output path for the saved simulation state")
     parser.add_argument("--load-rng", type=Path, default=None,
                         help="restore CPU/CUDA RNG state before the rollout")
+    parser.add_argument("--spectral-fixed-physical", action="store_true",
+                        help="use the fixed-physical spectral operator "
+                             "candidate with original checkpoint weights")
+    parser.add_argument("--spectral-system", choices=["water", "quartz"],
+                        default=None)
+    parser.add_argument("--spectral-phase", choices=["future", "current"],
+                        default=None,
+                        help="override candidate phase; default follows "
+                             "checkpoint collective_context")
+    parser.add_argument("--spectral-config", type=Path, default=None,
+                        help="explicit spectral_fixed_physical.json config")
     args = parser.parse_args()
 
     torch.set_default_dtype(torch.float32)
     device = torch.device(args.device if torch.cuda.is_available() else "cpu")
-    adapter, payload = load_dsrt(args.checkpoint, device)
+    adapter, payload = load_dsrt(
+        args.checkpoint, device,
+        spectral_fixed_physical=args.spectral_fixed_physical,
+        spectral_system=args.spectral_system,
+        spectral_phase=args.spectral_phase,
+        spectral_config_path=args.spectral_config)
 
     atoms = ase.io.read(str(args.initial), index=args.frame, format="extxyz")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -174,6 +221,13 @@ def main():
         "set_momenta": "omitted; DSRT mass-centers velocities internally",
         "initial_com_speed": initial_com_speed,
     }
+    if "spectral_candidate" in payload:
+        metadata["spectral_candidate"] = payload["spectral_candidate"]
+        metadata["spectral_operator"] = "spectral_fixed_physical"
+        metadata["spectral_physical_cutoff_Ainv"] = payload[
+            "spectral_candidate"]["physical_cutoff_Ainv"]
+        metadata["spectral_normalization_mode_count"] = payload[
+            "spectral_candidate"]["training_mode_count_K_train"]
     (args.output.with_suffix(".protocol.json")).write_text(
         json.dumps(metadata, indent=2) + "\n"
     )

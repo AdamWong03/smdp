@@ -52,8 +52,11 @@ def prepare(system, short_name):
         q1 = b["pos_unwrapped"]
         v0 = a["vel"] * VEL_SCALE[system]
         v1 = b["vel"] * VEL_SCALE[system]
+        # TrajCast target semantics (verified from official cache/audit):
+        # displacements = q(t+h)-q(t); update_velocities = absolute v(t+h),
+        # NOT the velocity increment v(t+h)-v(t).
         at.arrays["displacements"] = q1 - q0
-        at.arrays["update_velocities"] = v1 - v0
+        at.arrays["update_velocities"] = v1
         pairs.append(at)
     ase.io.write(str(SG / f"{system}_super_pairs.extxyz"), pairs,
                  format="extxyz")

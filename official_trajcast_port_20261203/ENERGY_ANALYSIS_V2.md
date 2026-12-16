@@ -33,6 +33,11 @@ Potential energies from LAMMPS reruns of sampled neural frames with the referenc
 | reference_water_nve_50ps | reference-short | -28.176 | 0.343 | 7.331 | -20.845 | 296.94 |
 | reference_quartz_pppm_20ps | reference-short | -3140.187 | 0.382 | 6.283 | -3133.904 | 301.92 |
 
+Long corrected Water 2.5 ns NVT CSVR reference (thermo production block,
+`reference_md/out.water.nvt_2p5ns_fixed`): PE `-28.149 eV`, KE `7.403 eV`,
+Etot `-20.746 eV`, T `299.86 K` (DOF `3N−3`). This is an NVT distribution,
+not NVE conservation.
+
 ## Interpretation (unit-corrected)
 
 - **Water:** the 50 ps NVE reference has `PE = -28.176 ± 0.343 eV`,

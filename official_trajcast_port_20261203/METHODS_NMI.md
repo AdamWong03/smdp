@@ -308,8 +308,8 @@ future local-relation mechanism.
   `units real`; corrected `timestep 0.5 fs` (old `0.0005` inputs are in
   `reference_md/bad_units/`, invalid). Corrected 10 ps NVT + 50 ps NVE
   reference matches the official O–O RDF (peak `2.729 Å/g 3.17` vs
-  `2.728/3.18`, RMSE `0.034`), PE `-28.176 eV`, KE `7.331 eV`; H–O–H angle
-  `107.8 ± 5.3°` vs official `109.9°` remains unresolved. Water reference is
+  `2.728/3.18`, RMSE `0.028`), PE `-28.176 eV`, KE `7.331 eV`; H–O–H angle
+  `107.7 ± 5.3°` vs official `109.9°` remains unresolved. Water reference is
   a matched candidate with the angle caveat.
 - **Quartz**: `buck/coul/long 10 Å + PPPM` candidate BKS matches short Si–O
   structure reasonably (`1.575 Å`, RMSE `1.28`), but is **not** the exact
@@ -325,8 +325,15 @@ future local-relation mechanism.
   diffusion claims. The audit shows the relative reciprocal cutoff halves
   under cell doubling and mode count stays fixed; a size-matched 1536-atom
   Water reference gives `D = 0.225 ± 0.016 Å²/ps`, different from the
-  192-atom reference (`~0.1845 Å²/ps`), so 192-atom diffusion must not be
+  corrected 192-atom reference (`0.1895 ± 0.0291 Å²/ps`), so 192-atom diffusion must not be
   compared directly to supercell dynamics.
+- **Label contract (verified Round 9):** `displacements = q(t+h)-q(t)`;
+  `update_velocities = absolute v(t+h)` (not a velocity increment); the
+  model output `velocities` is the absolute endpoint velocity. See
+  `SUPERCELL_EVALUATION_AUDIT.md` and `code/test_supercell_labels.py`.
+- **Quartz RDF reference:** legacy `results/quartz_reference_rdf.json` is the
+  official Quartz TEST snapshot ensemble RDF (verified exact); candidate
+  PPPM-BKS MD control is separate (`results/quartz_reference_rdf_candidate_pppm.json`).
 - **Determinism caveat**: repeated Water C VAL600 runs from the same
   initial state/seed/protocol show early floating-point differences
   (`~1e-4 Å` by 0.5 ps) and can diverge in long-time outcome (one 0.5 ns run
@@ -335,3 +342,48 @@ future local-relation mechanism.
   outcomes should be reported per realization, not as a single deterministic
   event. This is a property of long chaotic rollouts under GPU FP32
   non-associativity and does not alter short-time protocol definitions.
+
+## 11. Round 9: training-cell-fixed spectral operator (`spectral_fixed_physical`)
+
+Frozen DSRT-C v2 uses a cutoff relative to the **current** cell,
+`|k| <= 2 k_min(cell)`, and divides reconstruction by the current mode count
+`K`. Under cell expansion this halves physical `k_max` and keeps `K` fixed
+(Water 32, Quartz 18), violating periodic tiling consistency.
+
+The independent candidate **`spectral_fixed_physical`** keeps all learned
+parameters/layers from B/C and changes only the operator configuration:
+
+\[
+k_{m cut} = 2\,k_{\min}(	ext{training cell}),\quad
+\hat s_i = rac{1}{K_{m train}}\sum_{k:|k|\le k_{m cut}} f_s(|k|) ig(A_k^s \cos(k\cdot r_i) + B_k^s \sin(k\cdot r_i)ig),
+\]
+and analogously for vectors. Mass-weighted Fourier aggregation is unchanged.
+Explicit values written in `configs/spectral_fixed_physical.json`:
+
+| | training cell (Å) | `k_min_train` (Å⁻¹) | `k_cut` (Å⁻¹) | `K_train` | 2×2×2 modes |
+|---|---:|---:|---:|---:|---:|
+| Water | 12.4172 cubic | 0.506007 | 1.012013 | 32 | 256 |
+| Quartz | 14.7402 / 8.510258 / 16.2156, xy=-4.9134 | 0.387478 | 0.774956 | 18 | 142 |
+
+Enumeration uses the safe target-cell integer bound
+`|n_i| <= k_cut ||a_i|| / (2π)` (no fixed `max_index`; includes all reciprocal
+vectors within the cutoff). Mode cache keys include operator and cutoff.
+
+Properties:
+- On the training cell, old/new operator outputs agree to `<1e-12` and the
+  complete model endpoints on all 1000 official TEST frames are unchanged to
+  `max |Δ| ~2e-7` (metrics identical to 6 significant digits).
+- Under exact 2×2×2 periodic tiling, every training-cell reciprocal vector maps
+  to an even supercell index (present in candidate), extra non-even modes have
+  coefficients cancelling under tiling, and per-atom spectral residuals and
+  full-model outputs match the primitive cell (`<1e-8` / `<1e-5` tests).
+- The candidate preserves E(3) equivariance, translation invariance,
+  periodicity, permutation equivariance and batch isolation.
+- On independent equilibrated 2×2×2 cells: single-step RMSE is essentially
+  unchanged; short rollouts remain stable; Water 50 ps shows improved RDF,
+  kinetic partition, MSD magnitude and shared-k density/velocity correlations
+  relative to original B; Quartz 100 ps is mixed (better Si–O RDF than B, but
+  worse collective wavevector correlation and larger Si MSD). Candidate adds
+  no parameters; memory peak is dominated by local graph; mode count rises
+  32→256 / 18→142. It is retained as a scale-consistency candidate/mechanism
+  result, not an automatic replacement of frozen B/C (`SPECTRAL_SCALE_VALIDATION.md`).

@@ -1,0 +1,176 @@
+{
+  "water": {
+    "A": {
+      "system": "water",
+      "variant": "A",
+      "operator": "off",
+      "n_parameters": 2357616,
+      "spectral_parameters": 0,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 1117.82912,
+      "forward_ms_median": 61.443672981113195,
+      "forward_ms_all": [
+        61.00683397380635,
+        61.04666501050815,
+        61.443672981113195,
+        61.45861803088337,
+        61.51739100459963
+      ]
+    },
+    "orig_B": {
+      "system": "water",
+      "variant": "orig_B",
+      "operator": "relative",
+      "n_parameters": 2365642,
+      "spectral_parameters": 8026,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 1119.386624,
+      "forward_ms_median": 97.2752959933132,
+      "forward_ms_all": [
+        62.54279299173504,
+        63.17736103665084,
+        97.2752959933132,
+        156.30093298386782,
+        159.11318000871688
+      ]
+    },
+    "fixed_B": {
+      "system": "water",
+      "variant": "fixed_B",
+      "operator": "spectral_fixed_physical",
+      "n_parameters": 2365642,
+      "spectral_parameters": 8026,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 1119.390208,
+      "forward_ms_median": 77.50349497655407,
+      "forward_ms_all": [
+        62.27349198888987,
+        62.32968904078007,
+        77.50349497655407,
+        109.37846900196746,
+        125.29153499053791
+      ]
+    },
+    "orig_C": {
+      "system": "water",
+      "variant": "orig_C",
+      "operator": "relative",
+      "n_parameters": 2365642,
+      "spectral_parameters": 8026,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 1119.386624,
+      "forward_ms_median": 62.18681996688247,
+      "forward_ms_all": [
+        61.9117749738507,
+        62.0845319936052,
+        62.18681996688247,
+        62.33598000835627,
+        64.96090698055923
+      ]
+    },
+    "fixed_C": {
+      "system": "water",
+      "variant": "fixed_C",
+      "operator": "spectral_fixed_physical",
+      "n_parameters": 2365642,
+      "spectral_parameters": 8026,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 1119.390208,
+      "forward_ms_median": 156.21177898719907,
+      "forward_ms_all": [
+        114.1945410054177,
+        156.0425930074416,
+        156.21177898719907,
+        158.9098470285535,
+        158.93992903875187
+      ]
+    }
+  },
+  "quartz": {
+    "A": {
+      "system": "quartz",
+      "variant": "A",
+      "operator": "off",
+      "n_parameters": 2357616,
+      "spectral_parameters": 0,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 341.016576,
+      "forward_ms_median": 15.527843032032251,
+      "forward_ms_all": [
+        15.348319022450596,
+        15.457289991900325,
+        15.527843032032251,
+        15.554109995719045,
+        16.00246300222352
+      ]
+    },
+    "orig_B": {
+      "system": "quartz",
+      "variant": "orig_B",
+      "operator": "relative",
+      "n_parameters": 2365642,
+      "spectral_parameters": 8026,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 342.797312,
+      "forward_ms_median": 16.75737596815452,
+      "forward_ms_all": [
+        16.62188395857811,
+        16.725194989703596,
+        16.75737596815452,
+        16.80011401185766,
+        16.853208013344556
+      ]
+    },
+    "fixed_B": {
+      "system": "quartz",
+      "variant": "fixed_B",
+      "operator": "spectral_fixed_physical",
+      "n_parameters": 2365642,
+      "spectral_parameters": 8026,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 342.799872,
+      "forward_ms_median": 16.6918930481188,
+      "forward_ms_all": [
+        16.664844995830208,
+        16.69165800558403,
+        16.6918930481188,
+        16.78183802869171,
+        16.85071602696553
+      ]
+    },
+    "orig_C": {
+      "system": "quartz",
+      "variant": "orig_C",
+      "operator": "relative",
+      "n_parameters": 2365642,
+      "spectral_parameters": 8026,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 342.797312,
+      "forward_ms_median": 16.677028965204954,
+      "forward_ms_all": [
+        16.64081000490114,
+        16.659142973367125,
+        16.677028965204954,
+        16.69603999471292,
+        16.74705505138263
+      ]
+    },
+    "fixed_C": {
+      "system": "quartz",
+      "variant": "fixed_C",
+      "operator": "spectral_fixed_physical",
+      "n_parameters": 2365642,
+      "spectral_parameters": 8026,
+      "device": "cuda",
+      "cuda_peak_allocated_MB": 342.799872,
+      "forward_ms_median": 60.07777602644637,
+      "forward_ms_all": [
+        59.67314599547535,
+        59.73057297524065,
+        60.07777602644637,
+        60.29748998116702,
+        60.51164696691558
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "system": "quartz",
+  "model": "A",
+  "checkpoint": "runs/dsrt_c_v2_quartz_A_50k/best.pt",
+  "atoms": 162,
+  "frames_evaluated": 50,
+  "position_RMSE_A": 0.021057447551983476,
+  "position_MAE_A": 0.017395810963195046,
+  "velocity_RMSE_A_fs": 0.0011718448181167332,
+  "velocity_MAE_A_fs": 0.0009936543281186265,
+  "pred_disp_RMS_A": 0.07476489693980201,
+  "ref_disp_RMS_A": 0.07157564896596434,
+  "pred_vel_RMS_A_fs": 0.0038158849102875735,
+  "ref_vel_RMS_A_fs": 0.0036231159929586455,
+  "per_species": {
+    "Si": {
+      "position_RMSE_A": 0.02335363412494327,
+      "position_MAE_A": 0.017772237018302633,
+      "velocity_RMSE_A_fs": 0.0011362630826816805,
+      "velocity_MAE_A_fs": 0.0008817674918675129
+    },
+    "O": {
+      "position_RMSE_A": 0.01980979628887299,
+      "position_MAE_A": 0.017207597891489665,
+      "velocity_RMSE_A_fs": 0.0011892365365434169,
+      "velocity_MAE_A_fs": 0.001049597747164008
+    }
+  },
+  "wall_seconds": 31.291172981262207,
+  "seconds_per_frame": 0.6258234596252441,
+  "selected_epoch": 78,
+  "selected_optimizer_steps": 48750
+}

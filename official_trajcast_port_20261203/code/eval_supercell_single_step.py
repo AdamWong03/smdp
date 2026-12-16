@@ -41,6 +41,12 @@ def main():
     ap.add_argument("--batch-size", type=int, default=1)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--cache-name", default=None)
+    ap.add_argument("--fixed-physical", action="store_true",
+                    help="use spectral_fixed_physical operator with original "
+                         "checkpoint weights")
+    ap.add_argument("--spectral-phase", choices=["future", "current"],
+                    default="future")
+    ap.add_argument("--spectral-config", type=Path, default=None)
     args = ap.parse_args()
 
     torch.set_default_dtype(torch.float32)
@@ -49,8 +55,17 @@ def main():
     payload = torch.load(args.checkpoint, map_location="cpu",
                          weights_only=False)
     config = payload["config"]
+    if args.fixed_physical:
+        from spectral_fixed_physical_utils import (
+            DEFAULT_CONFIG, fixed_physical_model_config)
+        cfg_path = args.spectral_config or DEFAULT_CONFIG
+        model_cfg = fixed_physical_model_config(
+            config["model"], args.system, phase=args.spectral_phase,
+            config_path=cfg_path)
+    else:
+        model_cfg = config["model"]
     model = RelationalTransition(
-        config["model"], rms_targets=config["normalization"]["rms_targets"])
+        model_cfg, rms_targets=config["normalization"]["rms_targets"])
     model.load_state_dict(payload["model"])
     model.to(device).eval()
 
@@ -113,6 +128,10 @@ def main():
     nvals = counts["all"]
     result = {
         "system": args.system, "model": args.model,
+        "spectral_variant": ("spectral_fixed_physical"
+                             if args.fixed_physical else "original_relative"),
+        "spectral_phase": args.spectral_phase if args.fixed_physical else None,
+        "pairs_file": pairs_file,
         "checkpoint": str(args.checkpoint),
         "atoms": int(graphs[0].num_nodes), "frames_evaluated": n,
         "position_RMSE_A": (sums["disp_sq"] / nvals) ** 0.5,

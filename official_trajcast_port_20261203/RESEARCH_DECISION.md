@@ -589,12 +589,61 @@ simulation-protocol correction, not a network component.
   both seeds, bounded by candidate references, absolute-D magnitude caveat
   and unresolved NVE drift.
 - RQ3 remains not established as general future-over-current advantage;
-  B/C state/seed-dependent, preliminary B worst-case robustness from 16
-  Quartz pairs. Long-time realization sensitivity observed for C VAL runs.
+  B/C state/seed-dependent. B was more robust in the original-seed 1 ns
+  eight-state matrix, but independent-seed 15 ns B/C are mixed; no general
+  B robustness claim. Long-time realization sensitivity observed for C VAL
+  runs.
 - RQ4: frozen spectral module is not mathematically size-invariant (relative
   k cutoff halves, K fixed). Short 2×2×2 zero-shot tests stable; long-time
   size generalization unverified. Use size-matched Water reference
   (`D 0.225 Å²/ps` at 1536) rather than 192-atom diffusion.
 - All reference-MD analysis bugs fixed; Water NVT reference corrected;
   Quartz truncated-Coulomb ambiguity remains.
+- No new architecture/loss/hyperparameter search.
+
+# Round 8 Water 2.5 ns decision
+
+- Water B is the robust long-time model: full 2.5 ns stable on VAL0/VAL600,
+  D consistent with corrected 192-atom Reference MD (`0.1895 ± 0.0291`).
+- C has a genuine VAL0 long-time failure at 864.8 ps despite reference-like
+  normal-state 20–800 ps behavior; its VAL600 stability is realization-
+  sensitive (0.5 ns realization failed at 309.5 ps, 2.5 ns realization
+  stable). RQ3 future-vs-current advantage remains state/state-realization
+  dependent, not general; report normal-state vs full trajectory separately.
+
+# Round 9 decision (2026-12-15)
+
+- **Quartz 15 ns final:** the corrected-protocol 8/8 B/C matrix is complete.
+  All runs remain structurally persistent (min neighbor persistence 1.000);
+  original C is stable on VAL300/600 at 15 ns. B-vs-C is state/seed-dependent
+  and not a basis for a general long-time ordering: original C has lower
+  Si–O RDF, independent B has lower mean Si–O than independent C but larger
+  VAL600 rotation/internal MSD. The prior general "C is not 15 ns stable"
+  statement is not reused for these runs; it belongs to the old
+  protocol/state and must be labeled as such.
+- **Two-seed Water:** B>A/C relative physics reproduces on the independent
+  seed, but absolute independent B diffusion (`0.115–0.116 Å²/ps`) is ~37%
+  below official source MD `0.1845` and ~39% below corrected NVT
+  `0.1895±0.0291`. Do not describe it as consistent; report relative
+  replication plus absolute magnitude deficit.
+- **Supercell evaluation:** verified labels are `displacements=q(t+h)-q(t)`
+  and `update_velocities=absolute v(t+h)`; old velocity RMSEs are retracted.
+  Matched original-size candidate controls show only ~5.6% Water / ~0.6%
+  Quartz size effect, so the large gap vs in-distribution endpoints is mostly
+  potential mismatch. Quartz MSD PBC and RDF reference provenance are fixed.
+- **`spectral_fixed_physical`:** mathematically clean training-cell
+  compatibility and exact tiling consistency are supported; Water 50 ps
+  medium physics improves, Quartz 100 ps is mixed (collective wavevector
+  correlation worse, Si MSD larger). Keep as scale-consistency
+  candidate/mechanism result; do not replace frozen B/C or claim general
+  long-time size transfer.
+- **Independent Water 2.5 ns matched runs complete (B/C VAL0/VAL600, 4/4):**
+  B>A/C relative gains persist at full 2.5 ns (B block D `0.102–0.113` vs C
+  `0.012–0.021 Å²/ps`; B O–O RDF `0.061–0.071` vs C `0.193–0.242`; B internal
+  KE `2.75–2.77` vs C `3.23–3.33 eV`; no H events). B remains absolutely
+  below reference diffusion (`0.102–0.113` is ~39–45% below official `0.1845`
+  and ~40–46% below corrected NVT `0.1895±0.0291`); only the relative ranking
+  and reference-like RDF/partition trend replicate. Do not claim absolute
+  agreement. C's failure is transport/kinetic-partition collapse without
+  topology exchange.
 - No new architecture/loss/hyperparameter search.

@@ -16,5 +16,5 @@ Independent Water training seed 20261214, matched 0.5 ns under the unified COM p
 - B is the only independent-seed model with reference-like transport and kinetic partition: block D `0.115–0.116`, O–O RDF `0.056–0.065`, internal KE `2.72–2.75 eV`.
 - A and C collapse to low diffusion and wrong partition: A block D `0.014–0.020`, O–O RDF `0.210–0.217`, internal KE `3.25`; C block D `0.019–0.031`, O–O RDF `0.174–0.218`, internal KE `3.19–3.27`.
 - B > A and B > C long-time advantages **reproduce on the independent Water training seed**, stronger than on the original seed where C VAL0 was initially competitive.
-- B's absolute diffusion `0.115` is below the 192-atom source MD `0.1845`; the B seed retains a magnitude deficit while ranking far above A/C.
+- Absolute-magnitude caveat: B's `0.115–0.116 Å²/ps` is ~37% below the official source MD `0.1845 Å²/ps` (and ~39% below the corrected 192-atom NVT reference `0.1895 ± 0.0291 Å²/ps`). It is NOT consistent with `0.1845`; only the relative ranking B >> A/C reproduces across seeds.
 - Endpoint and long-time ranking agree on this seed: B is best on both; C is worst on both.

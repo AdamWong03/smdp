@@ -73,9 +73,9 @@ def main():
              "for original and independent A/B/C seeds. A VAL300/600 and "
              "B/C VAL300/600 are the Round-6 corrected runs; the remaining "
              "states are Round-7 matched runs. RDF is RMSE against the "
-             "candidate PPPM-BKS snapshot RDF (not exact official truncated "
-             "Coulomb). Retracted crystal-collapse / structure-factor claims "
-             "are not used.", "",
+             "official Quartz TEST snapshot RDF; candidate PPPM-BKS MD "
+             "control is in `QUARTZ_RDF_REFERENCE_AUDIT.md`. Retracted "
+             "crystal-collapse / structure-factor claims are not used.", "",
              "## Per-state metrics", "",
              "| model | VAL | T (K) | Si–O/O–O/Si–Si RDF | rotation | "
              "internal MSD (Å²) |", "|---|---:|---:|---|---:|---:|"]

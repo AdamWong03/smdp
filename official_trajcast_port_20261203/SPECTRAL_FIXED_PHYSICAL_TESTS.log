@@ -1,0 +1,22 @@
+test_different_cell_shapes_and_cache_key (__main__.FixedPhysicalTests.test_different_cell_shapes_and_cache_key) ... ok
+test_exact_tiling_spectral_residual_equal (__main__.FixedPhysicalTests.test_exact_tiling_spectral_residual_equal) ... ok
+test_explicit_config_and_validation (__main__.FixedPhysicalTests.test_explicit_config_and_validation) ... ok
+test_full_model_and_neighbor_graph_tiling_consistency (__main__.FixedPhysicalTests.test_full_model_and_neighbor_graph_tiling_consistency) ... /data1/wyd/envs/mlip/lib/python3.12/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+  import torch_geometric.typing
+/data1/wyd/envs/mlip/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/data1/wyd/envs/mlip/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/data1/wyd/envs/mlip/lib/python3.12/site-packages/ase/geometry/cell.py:156: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  cell = np.array(cell, dtype=float)
+/data1/wyd/envs/mlip/lib/python3.12/site-packages/ase/neighborlist.py:458: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  cell_shift_vector_n.dot(cell)
+ok
+test_primitive_mode_mapping_and_odd_coefficient_cancel (__main__.FixedPhysicalTests.test_primitive_mode_mapping_and_odd_coefficient_cancel) ... ok
+test_rotation_translation_periodic_and_batch_isolation (__main__.FixedPhysicalTests.test_rotation_translation_periodic_and_batch_isolation) ... ok
+test_training_cell_old_new_outputs_agree (__main__.FixedPhysicalTests.test_training_cell_old_new_outputs_agree) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.027s
+
+OK

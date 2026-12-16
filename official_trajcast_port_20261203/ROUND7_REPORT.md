@@ -73,6 +73,13 @@ the official average, which remains an unresolved force-field/definition
 difference. The Water reference is therefore usable as a **matched structural
 and energetic reference**, with the angle caveat stated.
 
+Round-8 long corrected NVT Water reference (CSVR retained, 2.5 ns, 500,001
+frames): T `299.9 K`, PE `-28.149 eV`, KE `7.403 eV`, O–O peak `2.729 Å/g
+3.16`, RDF RMSE `0.030`; oxygen/COM diffusion `D = 0.1895 ± 0.0291 Å²/ps`
+(25 × 100 ps blocks). This is an NVT reference, distinct from the 50 ps NVE
+short reference and from the 1536-atom supercell reference
+(`D = 0.2249 ± 0.0163 Å²/ps`).
+
 ### Quartz: candidate BKS, not exact truncated Coulomb
 
 - BKS `Si-O 18003.7572/0.205205/133.5381`, `O-O 1388.7730/0.362319/175.0`,
@@ -109,11 +116,15 @@ table: `results/formal_round7/water_abc_05ns.md`.
   cascade. The old C VAL0 failure is a COM artifact and is retracted.
 - Full VDOS overlap with source MD: B `0.988–0.990 / 0.991–0.993` (H/O),
   C VAL0 `0.991/0.993`, C VAL600 `0.959/0.936`, A `0.922–0.926/0.955`.
-- **The full B/C 2.5 ns corrected matrix is not complete.** The restart under
-  the unified protocol reached `1.39 ns` for B/C VAL0 and `0.86 ns` for B/C
-  VAL600 before external GPU contention fell to `~8 step/s`; it was stopped.
-  The earlier `~0.9 ns` partial is preserved separately. No long-time
-  diffusion or event-rate claim is made from these partial traces.
+- **B/C 2.5 ns corrected matrix (Round 8 update).** The current 2.5 ns runs
+  were resumed from verified 300k-step states (`state_300k.extxyz` +
+  `rng_300k.pt`, state/diagnostic temperature match) with 200k steps
+  remaining. Pre-resume part1 through 1.5 ns: B VAL0/VAL600 stable; C VAL0
+  failed (865 ps first sustained exchange, O–O collapse, T spike 1074 K);
+  C VAL600 of this realization is exchange-free through 1.5 ns (the old
+  0.5 ns realization had a 309.5 ps cascade; realization sensitivity is
+  documented in `PAPER_EVIDENCE.md`). Full results are reported in Round 8
+  files after completion; no premature long-time claim is made here.
 
 ## 4. Quartz A/B/C under the unified protocol
 
@@ -139,8 +150,10 @@ Matched 1 ns, VAL300/VAL600, Gaussian initial velocities, seed 42. Full table:
   structurally stable.
 - B is consistently better than A on both seeds (`0.068–0.100` vs
   `0.122–0.228`).
-- C is better than A on the original seed but not on the independent seed;
-  the C > A gain does not reproduce.
+- Full eight-state Quartz A/B/C (`QUARTZ_ABC_8STATE.md`): B lowers Si–O RDF
+  vs A on 7/8 states both seeds; C also lowers Si–O vs A on 7/8 both seeds,
+  but C>A mean RDF is mixed on the independent seed (O–O/Si–Si trade-off).
+  A has the largest mean Si–O error and an independent VAL150 distortion.
 - Round 7 completed the **original-seed B/C eight-state 1 ns matrix**
   (`ROUND7_QUARTZ_8STATE.md`): B Si–O `0.042–0.155`, rotation `6.9–12.2°`,
   internal MSD `0.043–0.170 Å²`; C `0.035–0.188`, rotation `6.4–26.7°`,
@@ -195,7 +208,7 @@ over 10 ps for Water, and independent Quartz loses `~0.03 eV/atom`. NVT
 distributions can match while NVE drifts. These diagnostics use the candidate
 reference potentials, not a fully matched Quartz truncation.
 
-## 6. RQ answers
+## 6. RQ answers (legacy numbering; paper RQ1–RQ4 ledger: `PAPER_EVIDENCE.md`)
 
 ### RQ1: Does the spectral collective relation improve long-time fidelity?
 
@@ -233,11 +246,14 @@ over current-state conditioning?
   B is robust on all eight original-seed states; C has a distorted VAL150 and
   marginal VAL750. On the independent seed both are stable and comparable.
   The independent eight-state matrix is no longer a gap.
-- Water B/C corrected 2.5 ns is **incomplete** (the four runs reached
-  `~0.9 ns` before the shared GPU dropped to `4 step/s`); the 0.5 ns extra
-  states/seeds are also partial. Water independent training seed reached
-  epoch 107/400 and is incomplete. No cross-seed Water long-time claim is
-  made.
+- Water independent training seed 20261214 is **complete** (base 400 epochs,
+  A/B/C 50k, matched 0.5 ns VAL0/VAL600 + VDOS; `ROUND7_WATER_INDEPENDENT.md`):
+  B endpoint best and long-time B>A/B>C gains reproduce; C collapses to low D
+  and wrong partition on both states.
+- Water B/C corrected 2.5 ns is running from verified 300k states; pre-resume
+  part1 already shows a real C VAL0 failure at 865 ps and stable B. Extra
+  0.5 ns states/seeds remain staged/partial. No converged 2.5 ns matrix claim
+  is made until the resumed runs finish.
 
 ## 7. Efficiency
 
@@ -265,11 +281,13 @@ Incomplete/staged, not used for claims:
   Partial trajectories preserved and not converged.
 - Water extra 0.5 ns states/seeds: partial (seed 43 and VAL300/900), not
   converged.
-- Water independent training seed: stopped at epoch `218/400`; no A/B/C
-  continuation or validation rollout.
-- Independent Quartz B/C eight-state 1 ns matrix is complete; only the
-  independent-seed **15 ns** pairs remain.
-- Quartz B/C 15 ns pairs and long Water/Quartz reference MD: not complete.
+- Water independent training seed and A/B/C 0.5 ns: **complete** (Round 8).
+- Quartz A remaining 12 one-ns states: **complete and analyzed**
+  (`QUARTZ_ABC_8STATE.md`); B/C 8-state not rerun.
+- Quartz B/C 15 ns pairs: launched for all 8 runs (orig/ind B/C ×
+  VAL300/600) with bounded GPU assignment and 250k state/RNG save; running.
+- Long reference MD: corrected Water 2.5 ns NVT CSVR reference running on
+  CPU; Quartz long reference still not claimed (truncated Coulomb unresolved).
 
 Per-process throughput varied from `~2` to `~70 step/s` with external GPU
 load. Completed results and partial assets are reported separately; partial

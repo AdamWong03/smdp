@@ -1,0 +1,354 @@
+{
+  "water": {
+    "A": {
+      "system": "water",
+      "variant": "A",
+      "frames": 10001,
+      "atoms": 1536,
+      "duration_ps": 50.0,
+      "T_K": {
+        "mean": 301.41666047860866,
+        "std": 6.249095011889561,
+        "min": 277.33534973388294,
+        "max": 323.8019110674867
+      },
+      "KE_eV": {
+        "mean": 59.76635380159597,
+        "std": 1.23910079432018
+      },
+      "max_com_speed_A_fs": 6.187662089900623e-09,
+      "kinetic_partition_eV": {
+        "translation_eV": 18.709144381763885,
+        "rotation_eV": 18.77530923191495,
+        "internal_eV": 22.377126969935276,
+        "total_KE_eV": 59.86158058361413
+      },
+      "geometry": {
+        "bond_A": 1.035148533527292,
+        "angle_deg": 109.1022656550705
+      },
+      "extra": {
+        "msd_1ps_A2": 1.5363590490779306,
+        "msd_10ps_A2": 9.091625719970235,
+        "msd_end_A2": 42.25024598953692,
+        "naive_D_fits_A2_per_ps": [
+          {
+            "start_ps": 5.0,
+            "stop_ps": 20.0,
+            "n": 3001,
+            "slope_A2_per_ps": 0.8136819090726107,
+            "D_A2_per_ps": 0.13561365151210178,
+            "intercept_A2": 0.9443725991597749,
+            "r2": 0.9999667637363958
+          },
+          {
+            "start_ps": 10.0,
+            "stop_ps": 25.0,
+            "n": 3001,
+            "slope_A2_per_ps": 0.8282462795537537,
+            "D_A2_per_ps": 0.1380410465922923,
+            "intercept_A2": 0.7334189606219313,
+            "r2": 0.9998991843311547
+          }
+        ],
+        "note": "50 ps trajectory; naive finite-time D estimate only, not a converged long-time diffusion claim"
+      },
+      "RDF_RMSE_vs_supercell_reference": {
+        "O-O": 0.049359613730789086,
+        "O-H": 0.03647943975849743,
+        "H-H": 0.10972727999731406
+      },
+      "velocity_distribution": {
+        "O": {
+          "std_A_fs": 0.0038531304443275086,
+          "std_ratio_to_expected": 0.9735647654747331
+        },
+        "H": {
+          "std_A_fs": 0.015956901434357535,
+          "std_ratio_to_expected": 1.0119944162142211
+        }
+      }
+    },
+    "orig_B": {
+      "system": "water",
+      "variant": "orig_B",
+      "frames": 10001,
+      "atoms": 1536,
+      "duration_ps": 50.0,
+      "T_K": {
+        "mean": 298.83150017462276,
+        "std": 6.351202191852315,
+        "min": 275.35235119454603,
+        "max": 320.64691542027805
+      },
+      "KE_eV": {
+        "mean": 59.253755708589004,
+        "std": 1.2593470999943495
+      },
+      "max_com_speed_A_fs": 6.464996869469773e-09,
+      "kinetic_partition_eV": {
+        "translation_eV": 21.634138784441504,
+        "rotation_eV": 20.608999465589303,
+        "internal_eV": 17.09638471241964,
+        "total_KE_eV": 59.339522962450445
+      },
+      "geometry": {
+        "bond_A": 1.0329011711710827,
+        "angle_deg": 109.16458870856188
+      },
+      "extra": {
+        "msd_1ps_A2": 2.728729304606723,
+        "msd_10ps_A2": 22.39428736651931,
+        "msd_end_A2": 112.08485296760182,
+        "naive_D_fits_A2_per_ps": [
+          {
+            "start_ps": 5.0,
+            "stop_ps": 20.0,
+            "n": 3001,
+            "slope_A2_per_ps": 2.1980756412781073,
+            "D_A2_per_ps": 0.36634594021301786,
+            "intercept_A2": 0.45284849663194765,
+            "r2": 0.9999360426196743
+          },
+          {
+            "start_ps": 10.0,
+            "stop_ps": 25.0,
+            "n": 3001,
+            "slope_A2_per_ps": 2.226209998160963,
+            "D_A2_per_ps": 0.37103499969349385,
+            "intercept_A2": 0.009091591954613646,
+            "r2": 0.9999861055488865
+          }
+        ],
+        "note": "50 ps trajectory; naive finite-time D estimate only, not a converged long-time diffusion claim"
+      },
+      "RDF_RMSE_vs_supercell_reference": {
+        "O-O": 0.0560575691718422,
+        "O-H": 0.03230202045342978,
+        "H-H": 0.11176140628273157
+      },
+      "velocity_distribution": {
+        "O": {
+          "std_A_fs": 0.004085446020524878,
+          "std_ratio_to_expected": 1.0367189858302626
+        },
+        "H": {
+          "std_A_fs": 0.015388044984858237,
+          "std_ratio_to_expected": 0.9801294540304749
+        }
+      }
+    },
+    "fixed_B": {
+      "system": "water",
+      "variant": "fixed_B",
+      "frames": 10001,
+      "atoms": 1536,
+      "duration_ps": 50.0,
+      "T_K": {
+        "mean": 300.106255551943,
+        "std": 6.25806918757591,
+        "min": 280.40331471779325,
+        "max": 326.04625578009916
+      },
+      "KE_eV": {
+        "mean": 59.506520372527724,
+        "std": 1.2408802372955499
+      },
+      "max_com_speed_A_fs": 6.596970940392469e-09,
+      "kinetic_partition_eV": {
+        "translation_eV": 20.887113157200943,
+        "rotation_eV": 20.17405432966233,
+        "internal_eV": 18.593255320716935,
+        "total_KE_eV": 59.654422807580204
+      },
+      "geometry": {
+        "bond_A": 1.0334861478229078,
+        "angle_deg": 109.14625655211645
+      },
+      "extra": {
+        "msd_1ps_A2": 2.334702252364443,
+        "msd_10ps_A2": 17.54258695304423,
+        "msd_end_A2": 79.28448480162271,
+        "naive_D_fits_A2_per_ps": [
+          {
+            "start_ps": 5.0,
+            "stop_ps": 20.0,
+            "n": 3001,
+            "slope_A2_per_ps": 1.573283936367855,
+            "D_A2_per_ps": 0.2622139893946425,
+            "intercept_A2": 1.6231839448674168,
+            "r2": 0.9993314198518881
+          },
+          {
+            "start_ps": 10.0,
+            "stop_ps": 25.0,
+            "n": 3001,
+            "slope_A2_per_ps": 1.4839627891484355,
+            "D_A2_per_ps": 0.24732713152473926,
+            "intercept_A2": 2.974552840551802,
+            "r2": 0.9997046394184632
+          }
+        ],
+        "note": "50 ps trajectory; naive finite-time D estimate only, not a converged long-time diffusion claim"
+      },
+      "RDF_RMSE_vs_supercell_reference": {
+        "O-O": 0.03262190832531457,
+        "O-H": 0.021706582866890298,
+        "H-H": 0.10865047202538905
+      },
+      "velocity_distribution": {
+        "O": {
+          "std_A_fs": 0.004025327009554316,
+          "std_ratio_to_expected": 1.0192915082548262
+        },
+        "H": {
+          "std_A_fs": 0.015563960976093949,
+          "std_ratio_to_expected": 0.9892266090578523
+        }
+      }
+    }
+  },
+  "quartz": {
+    "A": {
+      "system": "quartz",
+      "variant": "A",
+      "frames": 3334,
+      "atoms": 1296,
+      "duration_ps": 99.99,
+      "T_K": {
+        "mean": 306.24740365344394,
+        "std": 9.417860213311032,
+        "min": 274.0094923610879,
+        "max": 346.3299304050275
+      },
+      "KE_eV": {
+        "mean": 51.26327309378448,
+        "std": 1.5764716184186385
+      },
+      "max_com_speed_A_fs": 1.932763201641229e-09,
+      "kinetic_partition_eV": {
+        "total_KE_eV": 51.26327309378448
+      },
+      "geometry": {
+        "Si_O_nearest_A": [
+          1.5628457313375685,
+          0.018278719787883927
+        ]
+      },
+      "extra": {
+        "silicon_msd_end_A2": 0.0648621225777976,
+        "min_SiO_A": 1.460004240827301,
+        "silicon_msd_curve_end_A2": 0.06486212257779764
+      },
+      "RDF_RMSE_vs_supercell_reference": {
+        "Si-O": 0.7470198196330095,
+        "O-O": 0.21002392493051797,
+        "Si-Si": 0.3271604880300794
+      },
+      "velocity_distribution": {
+        "Si": {
+          "std_A_fs": 0.002906024649317426,
+          "std_ratio_to_expected": 0.965132811729869
+        },
+        "O": {
+          "std_A_fs": 0.004054305266129279,
+          "std_ratio_to_expected": 1.0162837948369945
+        }
+      }
+    },
+    "orig_B": {
+      "system": "quartz",
+      "variant": "orig_B",
+      "frames": 3334,
+      "atoms": 1296,
+      "duration_ps": 99.99,
+      "T_K": {
+        "mean": 307.4082424049491,
+        "std": 8.247096619138071,
+        "min": 276.49107548456453,
+        "max": 336.4220969185685
+      },
+      "KE_eV": {
+        "mean": 51.457587864216286,
+        "std": 1.3804955117141848
+      },
+      "max_com_speed_A_fs": 1.5862718345743576e-09,
+      "kinetic_partition_eV": {
+        "total_KE_eV": 51.457587864216286
+      },
+      "geometry": {
+        "Si_O_nearest_A": [
+          1.568526593729469,
+          0.015077486288156717
+        ]
+      },
+      "extra": {
+        "silicon_msd_end_A2": 0.05924391570733039,
+        "min_SiO_A": 1.4944824238147143,
+        "silicon_msd_curve_end_A2": 0.05924391570733039
+      },
+      "RDF_RMSE_vs_supercell_reference": {
+        "Si-O": 1.0086564957859154,
+        "O-O": 0.20339354221220593,
+        "Si-Si": 0.21194459441205254
+      },
+      "velocity_distribution": {
+        "Si": {
+          "std_A_fs": 0.0030300549138693356,
+          "std_ratio_to_expected": 1.0044232106480904
+        },
+        "O": {
+          "std_A_fs": 0.003985292636969518,
+          "std_ratio_to_expected": 0.9970965778377462
+        }
+      }
+    },
+    "fixed_B": {
+      "system": "quartz",
+      "variant": "fixed_B",
+      "frames": 3334,
+      "atoms": 1296,
+      "duration_ps": 99.99,
+      "T_K": {
+        "mean": 302.5915979231168,
+        "std": 6.950314457106686,
+        "min": 277.4422866534065,
+        "max": 330.9720556670645
+      },
+      "KE_eV": {
+        "mean": 50.65132156278093,
+        "std": 1.163424942878962
+      },
+      "max_com_speed_A_fs": 1.923711772693821e-09,
+      "kinetic_partition_eV": {
+        "total_KE_eV": 50.65132156278093
+      },
+      "geometry": {
+        "Si_O_nearest_A": [
+          1.5619785385411358,
+          0.01800034187108859
+        ]
+      },
+      "extra": {
+        "silicon_msd_end_A2": 0.08574690646261436,
+        "min_SiO_A": 1.476986563198591,
+        "silicon_msd_curve_end_A2": 0.08574690646261443
+      },
+      "RDF_RMSE_vs_supercell_reference": {
+        "Si-O": 0.8594409482967286,
+        "O-O": 0.21733570201141303,
+        "Si-Si": 0.38519799844987057
+      },
+      "velocity_distribution": {
+        "Si": {
+          "std_A_fs": 0.0029421258298251898,
+          "std_ratio_to_expected": 0.9830074405464135
+        },
+        "O": {
+          "std_A_fs": 0.003996372260501218,
+          "std_ratio_to_expected": 1.0077951552178332
+        }
+      }
+    }
+  }
+}

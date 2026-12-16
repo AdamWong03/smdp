@@ -64,13 +64,22 @@ def molecule_com(
 
 
 def unwrap_trajectory(positions: np.ndarray, cell: np.ndarray) -> np.ndarray:
-    """Unwrap [T,N,3] or [T,3] coordinates by minimum-image time steps."""
+    """Unwrap [T,N,3] or [T,3] coordinates by minimum-image time steps.
+
+    Vectorized cumulative minimum-image increments (mathematically identical
+    to the loop over frames, much faster for long trajectories).
+    """
     q = np.asarray(positions, dtype=np.float64)
+    if len(q) <= 1:
+        return q.copy()
+    inv_cell = np.linalg.inv(np.asarray(cell, dtype=np.float64))
+    step = q[1:] - q[:-1]
+    frac = step @ inv_cell
+    frac -= np.rint(frac)
+    step_mic = frac @ np.asarray(cell, dtype=np.float64)
     out = np.empty_like(q)
     out[0] = q[0]
-    for t in range(1, len(q)):
-        step = minimum_image(q[t] - q[t - 1], cell)
-        out[t] = out[t - 1] + step
+    out[1:] = q[0] + np.cumsum(step_mic, axis=0)
     return out
 
 

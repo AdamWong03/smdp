@@ -4,30 +4,30 @@
   "checkpoint": "runs/dsrt_c_v2_quartz_A_50k/best.pt",
   "atoms": 1296,
   "frames_evaluated": 50,
-  "position_RMSE_A": 0.021193735148401577,
-  "position_MAE_A": 0.017493949937231745,
-  "velocity_RMSE_A_fs": 0.0038256231452362044,
-  "velocity_MAE_A_fs": 0.0030300552413296796,
+  "position_RMSE_A": 0.02119373500373229,
+  "position_MAE_A": 0.017493949819494176,
+  "velocity_RMSE_A_fs": 0.0011858496096908983,
+  "velocity_MAE_A_fs": 0.0010042093172976019,
   "pred_disp_RMS_A": 0.0750738858586518,
   "ref_disp_RMS_A": 0.07194614523763748,
-  "pred_vel_RMS_A_fs": 0.0038387053585004684,
-  "ref_vel_RMS_A_fs": 0.005069556075366515,
+  "pred_vel_RMS_A_fs": 0.003838705343524313,
+  "ref_vel_RMS_A_fs": 0.0036487350719510677,
   "per_species": {
     "Si": {
-      "position_RMSE_A": 0.0235367836298457,
-      "position_MAE_A": 0.01788777557420142,
-      "velocity_RMSE_A_fs": 0.003120350920802884,
-      "velocity_MAE_A_fs": 0.0024893841441766713
+      "position_RMSE_A": 0.023536783532144927,
+      "position_MAE_A": 0.017887775456463847,
+      "velocity_RMSE_A_fs": 0.0011523711247199923,
+      "velocity_MAE_A_fs": 0.0008982607409541989
     },
     "O": {
-      "position_RMSE_A": 0.01991912434504318,
-      "position_MAE_A": 0.017297037177615694,
-      "velocity_RMSE_A_fs": 0.004133375617854423,
-      "velocity_MAE_A_fs": 0.0033003907586321417
+      "position_RMSE_A": 0.019919124321954196,
+      "position_MAE_A": 0.017297037148181302,
+      "velocity_RMSE_A_fs": 0.0012022393010831115,
+      "velocity_MAE_A_fs": 0.001057183606389128
     }
   },
-  "wall_seconds": 1.6495227813720703,
-  "seconds_per_frame": 0.032990455627441406,
+  "wall_seconds": 8.269944667816162,
+  "seconds_per_frame": 0.16539889335632324,
   "selected_epoch": 78,
   "selected_optimizer_steps": 48750
 }

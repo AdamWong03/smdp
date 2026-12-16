@@ -6,7 +6,7 @@ Known-answer tests for the Round-6/7 evaluation code. Run:
 python code/test_physics_regressions.py
 ```
 
-Result: **16 tests, all passed** (`OK`).
+Result: **17 tests, all passed** (`OK`).
 
 Core physics (9):
 
@@ -44,3 +44,16 @@ Energy/unit regressions (4):
 
 Water LAMMPS `real` PE/KE is in kcal/mol and is converted by
 `1/23.060548`; Quartz `metal` eV is not converted.
+
+Round-9 additions (17 total):
+
+- `code/test_supercell_labels.py` (2/2): continuous Reference MD raw-frame
+  labels equal generated pair labels; `AtomicGraphDataset` preserves the
+  absolute-velocity contract; model velocity output matches absolute target
+  better than velocity increment.
+- `code/test_physics_regressions.py` (17/17): adds supercell Quartz MSD
+  multi-boundary PBC continuity test (`unwrap_trajectory` + `msd_3d`).
+- `code/test_spectral_fixed_physical.py` (7/7): training-cell equivalence,
+  primitive→supercell mode mapping/odd-mode cancellation, exact tiling
+  residual equality, full-model tiling consistency, symmetry/batch/cache
+  tests.
