@@ -1,0 +1,17 @@
+{
+  "branch": "research/official-trajcast-port-20261203",
+  "snapshot_repo": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127",
+  "previous_commit": "7d17627",
+  "round11_main_commit": "3eb3398689c75811628f6111919985648ab40fa7",
+  "round11_main_commit_short": "3eb3398",
+  "round11_main_commit_message": "Round 11: third-seed launch, matched official protocol, D/E mechanism audit and frozen diagnostics, S1/S2/S3 replication audit, supercell controls, efficiency, plot data and final reports",
+  "pushed_to_origin": true,
+  "push_target": "origin/research/official-trajcast-port-20261203",
+  "recorded_at": "2026-12-18T18:03:54+0800",
+  "note": "Main Round-11 commit contains all code/configs/reports/small structured results/plot data. This follow-up COMMIT_INFO record and the final-report hash update are committed after the main commit; raw trajectories/checkpoints remain outside Git and are listed in trajectory_manifest.csv/LARGE_ARTIFACTS_EXTERNAL.json.",
+  "snapshot_main_commit_payload_counts": {
+    "files_changed": 272,
+    "insertions": 559287,
+    "deletions": 21
+  }
+}

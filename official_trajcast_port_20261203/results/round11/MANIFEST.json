@@ -101,8 +101,16 @@
       "n_files": null,
       "size_bytes": 4454,
       "size_human": "8.0K"
+    },
+    "COMMIT_INFO.json": {
+      "exists": true,
+      "path": "results/round11/COMMIT_INFO.json",
+      "size_human": "see file"
     }
   },
   "large_artifacts_policy": "Checkpoints and raw trajectories remain under runs/, results/round*/, size_generalization/ outside Git; manifests record paths/sizes/statuses. Small code/config/reports/structured JSON/CSV/plot data are committed to snapshot repo.",
-  "running_or_incomplete_at_snapshot": "See SUMMARY.json and ROUND11_FINAL_REPORT.md; do not treat planned/running runs as completed results."
+  "running_or_incomplete_at_snapshot": "See SUMMARY.json and ROUND11_FINAL_REPORT.md; do not treat planned/running runs as completed results.",
+  "git_commit_main": "3eb3398689c75811628f6111919985648ab40fa7",
+  "git_commit_main_short": "3eb3398",
+  "git_branch": "research/official-trajcast-port-20261203"
 }

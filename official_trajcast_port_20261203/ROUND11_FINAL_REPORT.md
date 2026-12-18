@@ -144,7 +144,7 @@ Round-11 additions R11-01..R11-07 (plus 16 inherited audit entries retained with
 
 - Snapshot repo: `/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127`, branch `research/official-trajcast-port-20261203`, previous HEAD `7d17627`.
 - Round-11 files copied to snapshot under `official_trajcast_port_20261203/` (reports, `code/`, `code_snapshot/` core mirrors, `configs/`, filtered `results/round11/` with external large-artifact list).
-- **Round-11 commit:** see `results/round11/COMMIT_INFO.json` (written by commit step) and final assistant summary. Push target `origin/research/official-trajcast-port-20261203`.
+- **Round-11 main commit:** `3eb3398689c75811628f6111919985648ab40fa7` (short `3eb3398`, parent `7d17627`), message `Round 11: third-seed launch, matched official protocol, D/E mechanism audit and frozen diagnostics, S1/S2/S3 replication audit, supercell controls, efficiency, plot data and final reports`; committed 272 files (+559,287/−21) and pushed to `origin/research/official-trajcast-port-20261203`. A small follow-up commit records `results/round11/COMMIT_INFO.json` and this commit-hash update in the final report; final HEAD after follow-up is recorded in assistant summary/`COMMIT_INFO.json` commit log.
 
 ## 7. Remaining work after snapshot / honest handoff
 
