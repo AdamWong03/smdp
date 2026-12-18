@@ -1,0 +1,13 @@
+seed,model,val,trajectory,protocol_version,n_frames,stride,dt_ps,first_sustained_exchange_ps,max_exchange_count,final_exchange_count,max_assigned_OH_A
+original,A,0,results/round6_water_linear/A_val0_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1701230740852782
+original,A,600,results/round6_water_linear/A_val600_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.17452177548626
+original,B,0,results/round6_water_linear/B_val0_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1817344197090531
+original,B,600,results/round6_water_linear/B_val600_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1592150479144459
+original,C,0,results/round6_water_linear/C_val0_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.160629065102795
+original,C,600,results/round6_water_linear/C_val600_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,309.5,64,64,10.569423967520088
+independent,A,0,results/round7_water_ind05/A_val0_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1932936383932062
+independent,A,600,results/round7_water_ind05/A_val600_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1882584091458972
+independent,B,0,results/round7_water_ind05/B_val0_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1845303616757397
+independent,B,600,results/round7_water_ind05/B_val600_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1695659172572574
+independent,C,0,results/round7_water_ind05/C_val0_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1845963421237136
+independent,C,600,results/round7_water_ind05/C_val600_500ps/trajectory.extxyz,round6-com-v1,1001,100,0.5,,0,0,1.1816673376028553

@@ -1,0 +1,103 @@
+{
+  "name": "A_state0_20_40ps",
+  "frames_sampled": 201,
+  "dt_ps": 0.1,
+  "duration_ps": 20.0,
+  "atoms": 1536,
+  "T_K": {
+    "mean": 302.1704999538501,
+    "std": 6.471512146819921,
+    "min": 284.4353366387974,
+    "max": 319.81017748017734
+  },
+  "velocity_distribution": {
+    "O": {
+      "std_A_fs": 0.003847896121442318,
+      "expected_maxwell_std_A_fs": 0.003962750210317971,
+      "ratio": 0.9710165858268738
+    },
+    "H": {
+      "std_A_fs": 0.015996158123016357,
+      "expected_maxwell_std_A_fs": 0.01578748136147314,
+      "ratio": 1.013217806816101
+    }
+  },
+  "kinetic_partition_eV": {
+    "translation_eV": 18.565677770175945,
+    "rotation_eV": 18.565474740042525,
+    "internal_eV": 22.784674299430947,
+    "total_KE_eV": 59.91582680964942
+  },
+  "kinetic_partition_std_eV": {
+    "translation_eV": 0.7231739159331564,
+    "rotation_eV": 0.659237606137893,
+    "internal_eV": 0.7170783669056786,
+    "total_KE_eV": 1.283202702293121
+  },
+  "bond_length_A": 1.0351496284866477,
+  "angle_deg": 109.10319499354301,
+  "RDF_RMSE_vs_reference": {
+    "O-O": 0.05395326898688138,
+    "O-H": 0.038706689915821754,
+    "H-H": 0.10750552364470152
+  },
+  "RDF_peaks": {
+    "O-O": {
+      "r_peak_A": 2.74,
+      "g_peak": 3.375163003713005
+    },
+    "O-H": {
+      "r_peak_A": 1.02,
+      "g_peak": 27.127667227672774
+    },
+    "H-H": {
+      "r_peak_A": 1.7,
+      "g_peak": 2.778738463877471
+    }
+  },
+  "RMSD_end_A": null,
+  "oxygen_msd": {
+    "msd_1ps_A2": 1.502542022595001,
+    "msd_10ps_A2": 8.922112878252245,
+    "msd_100ps_A2": 17.643470798868297,
+    "msd_end_A2": 17.643470798868297,
+    "fits": [],
+    "blocks": {
+      "block_ps": 100.0,
+      "fit_start_ps": 10.0,
+      "fit_stop_ps": 90.0,
+      "n_blocks": 0,
+      "D_mean_A2_per_ps": null,
+      "D_std_A2_per_ps": null,
+      "D_values_A2_per_ps": [],
+      "formal_block_D_estimable": false,
+      "note": "window shorter than 100 ps formal block; any block-D/fit fields are not valid normal-state 100 ps block-D equivalents"
+    }
+  },
+  "molecular_com_VACF": {
+    "integral_0_1ps_ps": 0.022515526140515406,
+    "first_zero_ps": 0.2,
+    "values": {
+      "0.0": 1.0,
+      "0.1": 0.03941606672791703,
+      "0.2": -0.09040856055058817,
+      "0.5": -0.01991266810485797,
+      "1.0": -0.003434516989757556,
+      "2.0": -0.0005578502834276791,
+      "5.0": -0.0004414771440426347
+    }
+  },
+  "topology_events": {
+    "first_sustained_exchange_ps": null,
+    "max_exchange_count": 0,
+    "final_exchange_count": 0,
+    "max_assigned_OH_A": 1.1677642977612235
+  },
+  "timing": null,
+  "source_trajectory": "results/round10_water_super_500ps/A/trajectory.extxyz",
+  "source_cache_npz": "results/round10_super500_cache/A.npz",
+  "analysis_window_ps": [
+    20.0,
+    40.0
+  ]
+}

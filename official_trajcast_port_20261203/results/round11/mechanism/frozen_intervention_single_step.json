@@ -1,0 +1,431 @@
+{
+  "checkpoints": {
+    "seed20261204_B": {
+      "native_sources": [
+        "proposed",
+        "proposed"
+      ],
+      "native_equivalent_variant": "B",
+      "equivalence_max_diff": {
+        "displacements_A": 0.0,
+        "velocities_A_fs": 0.0
+      },
+      "proposal_identical_across_variants": true,
+      "variants": {
+        "C": {
+          "phase_abs_mean": 4.625598907470703,
+          "coeff_s_rms": 0.13685496151447296,
+          "coeff_v_rms": 0.0754757821559906
+        },
+        "D": {
+          "phase_abs_mean": 4.625653266906738,
+          "coeff_s_rms": 0.13676612079143524,
+          "coeff_v_rms": 0.07548192143440247
+        },
+        "E": {
+          "phase_abs_mean": 4.625598907470703,
+          "coeff_s_rms": 0.13685496151447296,
+          "coeff_v_rms": 0.07550808042287827
+        },
+        "B": {
+          "phase_abs_mean": 4.625653266906738,
+          "coeff_s_rms": 0.13676612079143524,
+          "coeff_v_rms": 0.07551421970129013
+        }
+      }
+    },
+    "seed20261204_C": {
+      "native_sources": [
+        "current",
+        "current"
+      ],
+      "native_equivalent_variant": "C",
+      "equivalence_max_diff": {
+        "displacements_A": 0.0,
+        "velocities_A_fs": 0.0
+      },
+      "proposal_identical_across_variants": true,
+      "variants": {
+        "C": {
+          "phase_abs_mean": 4.625598907470703,
+          "coeff_s_rms": 0.10929999500513077,
+          "coeff_v_rms": 0.07309595495462418
+        },
+        "D": {
+          "phase_abs_mean": 4.625652313232422,
+          "coeff_s_rms": 0.10921622812747955,
+          "coeff_v_rms": 0.07310132682323456
+        },
+        "E": {
+          "phase_abs_mean": 4.625598907470703,
+          "coeff_s_rms": 0.10929999500513077,
+          "coeff_v_rms": 0.07309762388467789
+        },
+        "B": {
+          "phase_abs_mean": 4.625652313232422,
+          "coeff_s_rms": 0.10921622812747955,
+          "coeff_v_rms": 0.07310302555561066
+        }
+      }
+    },
+    "seed20261214_B": {
+      "native_sources": [
+        "proposed",
+        "proposed"
+      ],
+      "native_equivalent_variant": "B",
+      "equivalence_max_diff": {
+        "displacements_A": 0.0,
+        "velocities_A_fs": 0.0
+      },
+      "proposal_identical_across_variants": true,
+      "variants": {
+        "C": {
+          "phase_abs_mean": 4.625598907470703,
+          "coeff_s_rms": 0.12466784566640854,
+          "coeff_v_rms": 0.055695101618766785
+        },
+        "D": {
+          "phase_abs_mean": 4.62564754486084,
+          "coeff_s_rms": 0.12457919120788574,
+          "coeff_v_rms": 0.05569356679916382
+        },
+        "E": {
+          "phase_abs_mean": 4.625598907470703,
+          "coeff_s_rms": 0.12466784566640854,
+          "coeff_v_rms": 0.055691394954919815
+        },
+        "B": {
+          "phase_abs_mean": 4.62564754486084,
+          "coeff_s_rms": 0.12457919120788574,
+          "coeff_v_rms": 0.05568987876176834
+        }
+      }
+    },
+    "seed20261214_C": {
+      "native_sources": [
+        "current",
+        "current"
+      ],
+      "native_equivalent_variant": "C",
+      "equivalence_max_diff": {
+        "displacements_A": 0.0,
+        "velocities_A_fs": 0.0
+      },
+      "proposal_identical_across_variants": true,
+      "variants": {
+        "C": {
+          "phase_abs_mean": 4.625598907470703,
+          "coeff_s_rms": 0.16947923600673676,
+          "coeff_v_rms": 0.05638924986124039
+        },
+        "D": {
+          "phase_abs_mean": 4.625649452209473,
+          "coeff_s_rms": 0.16936630010604858,
+          "coeff_v_rms": 0.05638715252280235
+        },
+        "E": {
+          "phase_abs_mean": 4.625598907470703,
+          "coeff_s_rms": 0.16947923600673676,
+          "coeff_v_rms": 0.05638270080089569
+        },
+        "B": {
+          "phase_abs_mean": 4.625649452209473,
+          "coeff_s_rms": 0.16936630010604858,
+          "coeff_v_rms": 0.05638062208890915
+        }
+      }
+    }
+  },
+  "summary_rows": [
+    {
+      "checkpoint": "seed20261204_B",
+      "variant": "C",
+      "position_source": "current",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 0.0,
+      "collective_scalar_residual_rms": 0.018450593575835228,
+      "collective_vector_residual_rms": 0.0007473212317563593,
+      "position_RMSE_vs_label_A": 0.0004225567377365134,
+      "velocity_RMSE_vs_label_A_fs": 0.00015045626014230403,
+      "proposal_position_RMSE_A": 0.0018325351914298162,
+      "proposal_velocity_RMSE_A_fs": 0.0006626860552830864
+    },
+    {
+      "checkpoint": "seed20261204_B",
+      "variant": "D",
+      "position_source": "proposed",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 1.0322010966517447e-05,
+      "delta_vel_rms_A_fs": 5.287248219146351e-06,
+      "delta_disp_max_A": 0.0001009330153465271,
+      "delta_vel_max_A_fs": 3.056228160858154e-05,
+      "delta_collective_scalar_rms": 0.001038949005305767,
+      "delta_collective_vector_rms": 3.4999513445654884e-05,
+      "collective_scalar_residual_rms": 0.01844048500061035,
+      "collective_vector_residual_rms": 0.0007476882310584188,
+      "position_RMSE_vs_label_A": 0.0004226662658628819,
+      "velocity_RMSE_vs_label_A_fs": 0.0001502006317528637,
+      "proposal_position_RMSE_A": 0.0018325351914298162,
+      "proposal_velocity_RMSE_A_fs": 0.0006626860552830864
+    },
+    {
+      "checkpoint": "seed20261204_B",
+      "variant": "E",
+      "position_source": "current",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 7.026267793023649e-07,
+      "delta_vel_rms_A_fs": 2.383267666801058e-07,
+      "delta_disp_max_A": 4.215165972709656e-06,
+      "delta_vel_max_A_fs": 1.4938414096832275e-06,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 6.084138931328198e-06,
+      "collective_scalar_residual_rms": 0.018450593575835228,
+      "collective_vector_residual_rms": 0.0007488692062906921,
+      "position_RMSE_vs_label_A": 0.0004225496086825519,
+      "velocity_RMSE_vs_label_A_fs": 0.00015045032627719376,
+      "proposal_position_RMSE_A": 0.0018325351914298162,
+      "proposal_velocity_RMSE_A_fs": 0.0006626860552830864
+    },
+    {
+      "checkpoint": "seed20261204_B",
+      "variant": "B",
+      "position_source": "proposed",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 1.0340183690993822e-05,
+      "delta_vel_rms_A_fs": 5.291510610092053e-06,
+      "delta_disp_max_A": 9.991973638534546e-05,
+      "delta_vel_max_A_fs": 3.08305025100708e-05,
+      "delta_collective_scalar_rms": 0.001038949005305767,
+      "delta_collective_vector_rms": 3.551819099811837e-05,
+      "collective_scalar_residual_rms": 0.01844048500061035,
+      "collective_vector_residual_rms": 0.0007492330623790622,
+      "position_RMSE_vs_label_A": 0.00042265934751240853,
+      "velocity_RMSE_vs_label_A_fs": 0.00015019460148754156,
+      "proposal_position_RMSE_A": 0.0018325351914298162,
+      "proposal_velocity_RMSE_A_fs": 0.0006626860552830864
+    },
+    {
+      "checkpoint": "seed20261204_C",
+      "variant": "C",
+      "position_source": "current",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 0.0,
+      "collective_scalar_residual_rms": 0.020069241523742676,
+      "collective_vector_residual_rms": 0.0009027658379636705,
+      "position_RMSE_vs_label_A": 0.0004182843513103465,
+      "velocity_RMSE_vs_label_A_fs": 0.000149149182729944,
+      "proposal_position_RMSE_A": 0.001813062489724755,
+      "proposal_velocity_RMSE_A_fs": 0.0006584237417446522
+    },
+    {
+      "checkpoint": "seed20261204_C",
+      "variant": "D",
+      "position_source": "proposed",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 1.1497237149633346e-05,
+      "delta_vel_rms_A_fs": 5.697741728767527e-06,
+      "delta_disp_max_A": 8.442997932434082e-05,
+      "delta_vel_max_A_fs": 3.238767385482788e-05,
+      "delta_collective_scalar_rms": 0.001498236320912838,
+      "delta_collective_vector_rms": 4.273333979654126e-05,
+      "collective_scalar_residual_rms": 0.020067231729626656,
+      "collective_vector_residual_rms": 0.0009032617672346532,
+      "position_RMSE_vs_label_A": 0.0004186776310185735,
+      "velocity_RMSE_vs_label_A_fs": 0.00014909650286477698,
+      "proposal_position_RMSE_A": 0.001813062489724755,
+      "proposal_velocity_RMSE_A_fs": 0.0006584237417446522
+    },
+    {
+      "checkpoint": "seed20261204_C",
+      "variant": "E",
+      "position_source": "current",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 4.800788188305379e-07,
+      "delta_vel_rms_A_fs": 1.6080140102576135e-07,
+      "delta_disp_max_A": 2.5741755962371826e-06,
+      "delta_vel_max_A_fs": 9.331852197647095e-07,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 4.517070465226425e-06,
+      "collective_scalar_residual_rms": 0.020069241523742676,
+      "collective_vector_residual_rms": 0.0009039180004037917,
+      "position_RMSE_vs_label_A": 0.00041828804203074776,
+      "velocity_RMSE_vs_label_A_fs": 0.00014914659164759825,
+      "proposal_position_RMSE_A": 0.001813062489724755,
+      "proposal_velocity_RMSE_A_fs": 0.0006584237417446522
+    },
+    {
+      "checkpoint": "seed20261204_C",
+      "variant": "B",
+      "position_source": "proposed",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 1.1502044973009242e-05,
+      "delta_vel_rms_A_fs": 5.699270106383643e-06,
+      "delta_disp_max_A": 8.406490087509155e-05,
+      "delta_vel_max_A_fs": 3.2701995223760605e-05,
+      "delta_collective_scalar_rms": 0.001498236320912838,
+      "delta_collective_vector_rms": 4.2965675675077364e-05,
+      "collective_scalar_residual_rms": 0.020067231729626656,
+      "collective_vector_residual_rms": 0.0009044121252372861,
+      "position_RMSE_vs_label_A": 0.0004186812143238309,
+      "velocity_RMSE_vs_label_A_fs": 0.00014909383980831975,
+      "proposal_position_RMSE_A": 0.001813062489724755,
+      "proposal_velocity_RMSE_A_fs": 0.0006584237417446522
+    },
+    {
+      "checkpoint": "seed20261214_B",
+      "variant": "C",
+      "position_source": "current",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 0.0,
+      "collective_scalar_residual_rms": 0.0072412933222949505,
+      "collective_vector_residual_rms": 0.0006697023054584861,
+      "position_RMSE_vs_label_A": 0.00041744017184277253,
+      "velocity_RMSE_vs_label_A_fs": 0.00014728099149669745,
+      "proposal_position_RMSE_A": 0.0015981104306697197,
+      "proposal_velocity_RMSE_A_fs": 0.0005990070992264562
+    },
+    {
+      "checkpoint": "seed20261214_B",
+      "variant": "D",
+      "position_source": "proposed",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 4.135757472865476e-06,
+      "delta_vel_rms_A_fs": 1.8878602556392044e-06,
+      "delta_disp_max_A": 3.6269426345825195e-05,
+      "delta_vel_max_A_fs": 1.342780888080597e-05,
+      "delta_collective_scalar_rms": 0.0005588115309365094,
+      "delta_collective_vector_rms": 3.485107663436793e-05,
+      "collective_scalar_residual_rms": 0.007242298685014248,
+      "collective_vector_residual_rms": 0.0006695997435599566,
+      "position_RMSE_vs_label_A": 0.0004174263733020235,
+      "velocity_RMSE_vs_label_A_fs": 0.0001472268992472988,
+      "proposal_position_RMSE_A": 0.0015981104306697197,
+      "proposal_velocity_RMSE_A_fs": 0.0005990070992264562
+    },
+    {
+      "checkpoint": "seed20261214_B",
+      "variant": "E",
+      "position_source": "current",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 1.2297549252709565e-06,
+      "delta_vel_rms_A_fs": 5.087988075853393e-07,
+      "delta_disp_max_A": 7.545575499534607e-06,
+      "delta_vel_max_A_fs": 3.1515955924987793e-06,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 1.0861407645279542e-05,
+      "collective_scalar_residual_rms": 0.0072412933222949505,
+      "collective_vector_residual_rms": 0.0006726436549797654,
+      "position_RMSE_vs_label_A": 0.00041744868278846233,
+      "velocity_RMSE_vs_label_A_fs": 0.0001472707738448929,
+      "proposal_position_RMSE_A": 0.0015981104306697197,
+      "proposal_velocity_RMSE_A_fs": 0.0005990070992264562
+    },
+    {
+      "checkpoint": "seed20261214_B",
+      "variant": "B",
+      "position_source": "proposed",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 4.32034892130411e-06,
+      "delta_vel_rms_A_fs": 1.9545647272142883e-06,
+      "delta_disp_max_A": 3.954768180847168e-05,
+      "delta_vel_max_A_fs": 1.3256445527076721e-05,
+      "delta_collective_scalar_rms": 0.0005588115309365094,
+      "delta_collective_vector_rms": 3.652157829492353e-05,
+      "collective_scalar_residual_rms": 0.007242298685014248,
+      "collective_vector_residual_rms": 0.0006725378916598856,
+      "position_RMSE_vs_label_A": 0.00041743545275232057,
+      "velocity_RMSE_vs_label_A_fs": 0.00014721669795284264,
+      "proposal_position_RMSE_A": 0.0015981104306697197,
+      "proposal_velocity_RMSE_A_fs": 0.0005990070992264562
+    },
+    {
+      "checkpoint": "seed20261214_C",
+      "variant": "C",
+      "position_source": "current",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 0.0,
+      "collective_scalar_residual_rms": 0.01190904714167118,
+      "collective_vector_residual_rms": 0.0005858880467712879,
+      "position_RMSE_vs_label_A": 0.00042950711230732705,
+      "velocity_RMSE_vs_label_A_fs": 0.00015136731371392508,
+      "proposal_position_RMSE_A": 0.0016744029476162957,
+      "proposal_velocity_RMSE_A_fs": 0.0006190749498641419
+    },
+    {
+      "checkpoint": "seed20261214_C",
+      "variant": "D",
+      "position_source": "proposed",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 4.3775900330247435e-06,
+      "delta_vel_rms_A_fs": 1.6844567513180143e-06,
+      "delta_disp_max_A": 4.9561262130737305e-05,
+      "delta_vel_max_A_fs": 1.3612210750579834e-05,
+      "delta_collective_scalar_rms": 0.0008259745663963258,
+      "delta_collective_vector_rms": 3.0463179427897558e-05,
+      "collective_scalar_residual_rms": 0.011908448301255703,
+      "collective_vector_residual_rms": 0.0005857908981852233,
+      "position_RMSE_vs_label_A": 0.00042949459635492724,
+      "velocity_RMSE_vs_label_A_fs": 0.00015137741144629306,
+      "proposal_position_RMSE_A": 0.0016744029476162957,
+      "proposal_velocity_RMSE_A_fs": 0.0006190749498641419
+    },
+    {
+      "checkpoint": "seed20261214_C",
+      "variant": "E",
+      "position_source": "current",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 2.2583666936044905e-07,
+      "delta_vel_rms_A_fs": 7.068038446245896e-08,
+      "delta_disp_max_A": 1.296401023864746e-06,
+      "delta_vel_max_A_fs": 4.414469003677368e-07,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 1.422086143065826e-06,
+      "collective_scalar_residual_rms": 0.01190904714167118,
+      "collective_vector_residual_rms": 0.0005861848476342857,
+      "position_RMSE_vs_label_A": 0.0004295058401202486,
+      "velocity_RMSE_vs_label_A_fs": 0.00015136630805157812,
+      "proposal_position_RMSE_A": 0.0016744029476162957,
+      "proposal_velocity_RMSE_A_fs": 0.0006190749498641419
+    },
+    {
+      "checkpoint": "seed20261214_C",
+      "variant": "B",
+      "position_source": "proposed",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 4.384225046020874e-06,
+      "delta_vel_rms_A_fs": 1.686199767637925e-06,
+      "delta_disp_max_A": 4.938244819641113e-05,
+      "delta_vel_max_A_fs": 1.3742595911026001e-05,
+      "delta_collective_scalar_rms": 0.0008259745663963258,
+      "delta_collective_vector_rms": 3.0496703402604908e-05,
+      "collective_scalar_residual_rms": 0.011908448301255703,
+      "collective_vector_residual_rms": 0.0005860870587639511,
+      "position_RMSE_vs_label_A": 0.00042949339526655877,
+      "velocity_RMSE_vs_label_A_fs": 0.00015137644258483737,
+      "proposal_position_RMSE_A": 0.0016744029476162957,
+      "proposal_velocity_RMSE_A_fs": 0.0006190749498641419
+    }
+  ],
+  "n_val_graphs": 64
+}

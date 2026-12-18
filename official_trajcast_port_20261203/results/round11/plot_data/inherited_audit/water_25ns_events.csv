@@ -1,0 +1,9 @@
+seed,model,val,run,trajectory,protocol_version,n_frames,stride,dt_ps,first_sustained_exchange_ps,max_exchange_count,final_exchange_count,max_assigned_OH_A
+original,B,0,B_val0_seed42_2p5ns,results/round7_water_2p5ns/B_val0_seed42_2p5ns,round6-com-v1,25001,20,0.1,,0,0,1.1927465365595038
+original,B,600,B_val600_seed42_2p5ns,results/round7_water_2p5ns/B_val600_seed42_2p5ns,round6-com-v1,25001,20,0.1,,0,0,1.1976958149575545
+original,C,0,C_val0_seed42_2p5ns,results/round7_water_2p5ns/C_val0_seed42_2p5ns,round6-com-v1,25001,20,0.1,864.8,128,124,10.714353040604633
+original,C,600,C_val600_seed42_2p5ns,results/round7_water_2p5ns/C_val600_seed42_2p5ns,round6-com-v1,25001,20,0.1,,0,0,1.1901517868845444
+independent,B,0,B_val0_seed42_2p5ns,results/round9_water_ind_2p5ns/B_val0_seed42_2p5ns,round6-com-v1,25001,20,0.1,,0,0,1.1989546619987452
+independent,B,600,B_val600_seed42_2p5ns,results/round9_water_ind_2p5ns/B_val600_seed42_2p5ns,round6-com-v1,25001,20,0.1,,0,0,1.1986523636411024
+independent,C,0,C_val0_seed42_2p5ns,results/round9_water_ind_2p5ns/C_val0_seed42_2p5ns,round6-com-v1,25001,20,0.1,,0,0,1.199818477859638
+independent,C,600,C_val600_seed42_2p5ns,results/round9_water_ind_2p5ns/C_val600_seed42_2p5ns,round6-com-v1,25001,20,0.1,,0,0,1.215071284795669

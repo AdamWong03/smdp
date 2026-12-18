@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-12-18T18:02:56+0800",
+  "protocol_version": "round6-com-v1",
+  "diffusion_references": {
+    "formal_192_block_D": {
+      "D_mean_A2_per_ps": 0.189463,
+      "D_std_temporal_blocks": 0.0291,
+      "definition": "corrected 192-atom NVT CSVR 2.5 ns, 25x100 ps blocks, 3D O MSD fit 10-90 ps, D=slope/6"
+    },
+    "external_source_short": {
+      "D_A2_per_ps": 0.1844823715954398,
+      "definition": "official fig4c source MD curve 1-10 ps fit; external short-time only; not mixed with block-D"
+    },
+    "supercell_1536_reference": {
+      "D_mean_A2_per_ps": 0.2259082492196914,
+      "D_std_temporal_blocks": 0.01638301637085669,
+      "definition": "1536-atom 500 ps Reference MD, 5x100 ps blocks, 10-90 ps fit"
+    }
+  },
+  "status_counts": {
+    "water_runs_entries": 25,
+    "water_runs_completed": 25,
+    "water_runs_running_or_incomplete": 0,
+    "short_rollouts_completed": 32,
+    "short_rollouts_planned": 32,
+    "short_rollout_analyzed_rows": 32,
+    "third_seed_base_epochs_done": 32,
+    "third_seed_base_epochs_target": 400,
+    "third_seed_base_test_metrics_present": false,
+    "DE_trainings_epochs_done": {
+      "D_seed20261204_50k": 33,
+      "E_seed20261204_50k": 33,
+      "D_seed20261214_50k": 35,
+      "E_seed20261214_50k": 31
+    }
+  },
+  "completed_evidence": {
+    "seed1_2_water_05ns_and_25ns": "completed and analyzed (see water_runs_summary.csv)",
+    "round10_val300_900_controls": "4/4 completed and fully analyzed (analysis_v2/com_coupling/events/vdos rc=0); events none (max exchange count 0, max assigned O-H 1.181-1.208 A); VDOS 24x100ps window mean H/O vs MD 0.9867-0.9902",
+    "mechanism_single_step": "4 checkpoints x 64 VAL graphs x 4 variants completed",
+    "spectral_replication_audit": "completed (Water+Quartz mode counts, cancellation, S2/S3 tiling, full-model tiling)",
+    "efficiency_model_only": "completed on shared L40S; shared-load caveat",
+    "efficiency_propagation": "completed",
+    "supercell_state0_500ps_and_frame250_fixedB_500ps": "completed; frame250 analyzed Round11",
+    "official_native_500ps_sanity": "completed historical native protocol; not matched",
+    "official_matched_500ps": "running at snapshot",
+    "thermostat_P2": "not executed / budget-deferred"
+  },
+  "running": {
+    "third_seed_base": "running; A/B/C continuations+rollouts queued",
+    "DE_mechanism_trainings": "4x50k running; 8x500ps rollouts queued",
+    "official_matched": "VAL0/VAL600 500 ps running",
+    "short_intervention_rollouts": "completed 32/32 at snapshot; analyzed rows 32; no remaining short rollouts if 32/32",
+    "supercell_window_reanalyses": "completed: state0 orig_B/fixed_B 20-400ps common windows and A 20-40ps short window (D not estimable for A 20-40ps)",
+    "native_official_reanalysis": "completed: formal block-D 0.20742 +/- 0.02596 A^2/ps (4x100ps 10-90ps), events none; still native protocol (not matched)"
+  },
+  "technical_incomplete_excluded": [
+    "Round-10 fixed_B 2.5 ns supercell partial ~473,558/500,000 steps (no COMPLETED/RNG/state) \u2014 not labeled completed",
+    "Historical official 500 ps native protocol trajectory is not matched; reported separately",
+    "Quartz 15 ns PE unavailable; 1 ns energy rerun not substituted"
+  ],
+  "paths": {
+    "water_three_seed": {
+      "exists": true,
+      "path": "results/round11/water_three_seed",
+      "n_files": 12,
+      "size_bytes": 408042,
+      "size_human": "436K"
+    },
+    "official_trajcast": {
+      "exists": true,
+      "path": "results/round11/official_trajcast",
+      "n_files": 10,
+      "size_bytes": 1685773345,
+      "size_human": "1.6G"
+    },
+    "mechanism": {
+      "exists": true,
+      "path": "results/round11/mechanism",
+      "n_files": 165,
+      "size_bytes": 5118092364,
+      "size_human": "4.8G"
+    },
+    "supercell": {
+      "exists": true,
+      "path": "results/round11/supercell",
+      "n_files": 7,
+      "size_bytes": 25510,
+      "size_human": "44K"
+    },
+    "efficiency": {
+      "exists": true,
+      "path": "results/round11/efficiency",
+      "n_files": 3,
+      "size_bytes": 41252,
+      "size_human": "48K"
+    },
+    "thermostat": {
+      "exists": true,
+      "path": "results/round11/thermostat",
+      "n_files": 1,
+      "size_bytes": 210,
+      "size_human": "8.0K"
+    },
+    "plot_data": {
+      "exists": true,
+      "path": "results/round11/plot_data",
+      "n_files": 45,
+      "size_bytes": 87712766,
+      "size_human": "84M"
+    },
+    "checkpoint_manifest.csv": {
+      "exists": true,
+      "path": "results/round11/checkpoint_manifest.csv",
+      "n_files": null,
+      "size_bytes": 10103,
+      "size_human": "12K"
+    },
+    "trajectory_manifest.csv": {
+      "exists": true,
+      "path": "results/round11/trajectory_manifest.csv",
+      "n_files": null,
+      "size_bytes": 19976,
+      "size_human": "20K"
+    },
+    "COMPUTE_LOG.json": {
+      "exists": true,
+      "path": "results/round11/COMPUTE_LOG.json",
+      "n_files": null,
+      "size_bytes": 7177,
+      "size_human": "8.0K"
+    },
+    "anomaly_register.csv": {
+      "exists": true,
+      "path": "results/round11/anomaly_register.csv",
+      "n_files": null,
+      "size_bytes": 14383,
+      "size_human": "16K"
+    },
+    "lineage_audit.json": {
+      "exists": true,
+      "path": "results/round11/lineage_audit.json",
+      "n_files": null,
+      "size_bytes": 4454,
+      "size_human": "8.0K"
+    }
+  }
+}

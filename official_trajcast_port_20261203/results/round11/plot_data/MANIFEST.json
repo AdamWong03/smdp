@@ -1,0 +1,331 @@
+{
+  "round": "Round 11",
+  "generated_by": "code/round11_build_plot_data.py",
+  "generated_at": "2026-12-18T18:02:39+0800",
+  "protocol_version": "round6-com-v1",
+  "diffusion_reference_formal_192_A2_per_ps": {
+    "mean": 0.189463,
+    "std": 0.0291
+  },
+  "diffusion_reference_external_short_A2_per_ps": 0.1844823715954398,
+  "supercell_reference_1536_A2_per_ps": {
+    "mean": 0.2259082492196914,
+    "std": 0.01638301637085669
+  },
+  "files": {
+    "water_runs_summary.csv": {
+      "description": "Per-trajectory Water summary: seed/model/VAL/regime, protocol, checkpoint, T, KE partition, RDF RMSE, D fits/block D, signed/absolute D error vs 0.189463, VDOS definition/scalars, event summary, COM diagnostics. Includes running/unavailable entries with status only (numeric fields blank).",
+      "source": "results/round6_water_linear, round7_water_ind05, round7_water_2p5ns, round9_water_ind_2p5ns, round10_water_formal_bc, round11/* analysis JSONs",
+      "rows": 25,
+      "status": "available",
+      "note": "Block D std is within-trajectory temporal block spread (not SE or across-seed)."
+    },
+    "water_msd_fits.csv": {
+      "description": "Oxygen MSD linear fits (interval, slope, D=slope/6, R2) per run from analysis_v2.oxygen_msd.fits.",
+      "source": "analysis_v2.json oxygen_msd.fits",
+      "rows": 75,
+      "status": "available",
+      "note": ""
+    },
+    "water_block_D_values.csv": {
+      "description": "Per-100ps temporal-block diffusion coefficients for each run; blocks are within-trajectory temporal blocks, not independent training replicates.",
+      "source": "analysis_v2.json oxygen_msd.blocks",
+      "rows": 343,
+      "status": "available",
+      "note": ""
+    },
+    "water_ke_blocks.csv": {
+      "description": "Per-block kinetic energy partition means (translation/rotation/internal/total), temperature, geometry per run from analysis_v2.blocks.",
+      "source": "analysis_v2.json blocks",
+      "rows": 368,
+      "status": "available",
+      "note": ""
+    },
+    "water_rdf_curves.csv": {
+      "description": "Production RDF curves g(r) by pair (O-O, O-H, H-H) per run from analysis_v2.rdf.production (reference = official Water TEST snapshot ensemble).",
+      "source": "analysis_v2.json rdf.production",
+      "rows": 11625,
+      "status": "available",
+      "note": ""
+    },
+    "water_vdos_windows.csv": {
+      "description": "VDOS window diagnostics: per-100ps window overlaps vs source MD/Tight-binding TC curves and VACF integrals, with pre_event flag; includes full-production estimator rows where stored. Different VDOS definitions kept separate via source/row semantics.",
+      "source": "vdos_windows.json and WATER_VDOS_SUMMARY.json",
+      "rows": 342,
+      "status": "available",
+      "note": ""
+    },
+    "water_vdos_spectra.csv": {
+      "description": "Raw and area-normalized VDOS spectra stored in analysis_v2.vdos (only available where full VACF/VDOS was computed; independent-seed 0.5 ns and 2.5 ns analysis_v2 have vdos=null -> marked unavailable in summary).",
+      "source": "analysis_v2.json vdos",
+      "rows": 4824,
+      "status": "available_partial",
+      "note": "Normalization = nonnegative intensity divided by trapezoid area over stored frequency grid. Missing spectra are not interpolated or substituted."
+    },
+    "water_events_summary.csv": {
+      "description": "Topology event summary per run using frozen detect_water_events definition (stride 20 frames=0.1 ps, assigned O-H>1.3 A and nearest alternative O<1.3 A, sustained two consecutive samples; first time t[i-1]).",
+      "source": "events.json",
+      "rows": 25,
+      "status": "available",
+      "note": ""
+    },
+    "water_topology_series.csv": {
+      "description": "Topology event count time series per run (same sampling as events.json).",
+      "source": "events.json",
+      "rows": 337025,
+      "status": "available",
+      "note": ""
+    },
+    "water_com_diagnostics.csv": {
+      "description": "COM/momentum coupling diagnostics summary per run from com_coupling.json (K_com mean/max/fraction, COM speed, P_norm, T_total/internal).",
+      "source": "com_coupling.json summary",
+      "rows": 25,
+      "status": "available",
+      "note": ""
+    },
+    "water_msd_arrays.npz": {
+      "description": "Oxygen and COM MSD arrays and time grids per run, decimated by exact frame stride (0.1 ps for <=500 ps, 0.5 ps for 2.5 ns; sampling interval stored per run key). No interpolation; full-resolution source arrays in analysis_v2.json.",
+      "source": "analysis_v2.json oxygen_msd/com_msd",
+      "rows": 100,
+      "status": "available",
+      "note": "Exact decimation; source full arrays preserved in analysis_v2.json."
+    },
+    "water_temperature_series.npz": {
+      "description": "Temperature series per run (exact decimation at 0.1 ps for <=500 ps runs and 0.5 ps for 2.5 ns runs; interval stored per key); full series in analysis_v2.json.",
+      "source": "analysis_v2.json temperature_K.series",
+      "rows": 75,
+      "status": "available",
+      "note": "Exact decimation, no interpolation; production-window filtering is applied downstream."
+    },
+    "endpoint_metrics.csv": {
+      "description": "Endpoint prediction errors for official published checkpoint and frozen DSRT Water checkpoints (TEST unless marked VAL stage), proposal/single-step fields where stored; new Round-11 checkpoints show training/not-available status until complete.",
+      "source": "endpoint_metrics*.json, runs/*/test_metrics.json, ROUND10_TRAINING_SEED_SINGLE_STEP_*.json",
+      "rows": 28,
+      "status": "available",
+      "note": ""
+    },
+    "collective_static_spectrum_summary.csv": {
+      "description": "Per-dataset/per-shell static structure and spectral peak/centroid summaries from existing Round-10 collective dynamics cache (connected density, background fraction, window std within trajectory windows).",
+      "source": "ROUND10_COLLECTIVE_DYNAMICS.json",
+      "rows": 116,
+      "status": "available",
+      "note": ""
+    },
+    "collective_coarse_spectra.npz": {
+      "description": "Coarse per-shell dynamic structure spectra mean and window std arrays from ROUND10_COLLECTIVE_DYNAMICS.json.",
+      "source": "ROUND10_COLLECTIVE_DYNAMICS.json",
+      "rows": 232,
+      "status": "available",
+      "note": ""
+    },
+    "collective_correlations.csv": {
+      "description": "Connected density F(k,tau), longitudinal CL and transverse CT current correlation curves per dataset/shell/lag, with within-trajectory window_std and block_std (temporal dispersion, not independent-seed error).",
+      "source": "ROUND10_COLLECTIVE_DYNAMICS.json",
+      "rows": 3828,
+      "status": "available",
+      "note": ""
+    },
+    "collective_shells.csv": {
+      "description": "Physical wavenumber shell metadata (shell index, |k|, multiplicity, reciprocal integer ns and k vectors) for Water and Quartz operators.",
+      "source": "ROUND10_COLLECTIVE_DYNAMICS.json shells",
+      "rows": 11,
+      "status": "available",
+      "note": ""
+    },
+    "supercell_summary.csv": {
+      "description": "Water 1536-atom supercell 500 ps results: Round-10 reference MD + A/orig_B(fixed-rel cutoff input label S1)/fixed_B(S2) state-0 500 ps, Round-10 frame250ps fixed_B 500 ps analysis, and any new Round-11 supercell analyses. Includes RDF RMSE, KE partition, block D relative to 1536-atom reference 0.225908 A^2/ps, topology events, COM VACF. Running/unanalyzed runs listed with status only.",
+      "source": "ROUND10_WATER_SUPER_500PS_ANALYSIS.json, results/round11/supercell/analysis/*.json",
+      "rows": 8,
+      "status": "available",
+      "note": "Round-10 orig_B 500 ps corresponds to relative cutoff S1; fixed_B = fixed physical cutoff + training-cell normalization S2. Reference block-D standard is 1536-atom 500 ps Reference MD 0.225908 +/- 0.016383 (5x100ps blocks, 10-90ps fit), not 192-atom 0.189463."
+    },
+    "supercell_reference_provenance.json": {
+      "description": "1536-atom Water supercell reference block-D provenance (0.225908 +/- 0.016383 A^2/ps) and reference summary metrics.",
+      "source": "ROUND10_WATER_SUPER_500PS_ANALYSIS.json reference",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "spectral_replication_audit.json": {
+      "description": "Exact replication tests: mode counts, shared/new reciprocal modes, non-mapped coefficient cancellation, S2 vs S3 tiling residual ratios, FP32/FP64 full-model tiled consistency for Water and Quartz.",
+      "source": "results/round11/supercell/spectral_replication_audit.json",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "spectral_replication_flat.csv": {
+      "description": "Long-format flattened replication audit metrics.",
+      "source": "results/round11/supercell/spectral_replication_audit.json",
+      "rows": 84,
+      "status": "available",
+      "note": ""
+    },
+    "efficiency_models.csv": {
+      "description": "Model-only single-forward latency, parameters, modes, collective branch timing and peak GPU memory for official TrajCast and DSRT variants (Water 192/1536, Quartz 162/1296), FP32 DSRT vs native FP64 official; shared-GPU latency caveat recorded. Network-only forward excludes neighbor rebuild, thermostat, momentum and I/O.",
+      "source": "results/round11/efficiency/efficiency_benchmark.json",
+      "rows": 17,
+      "status": "available",
+      "note": "Measured on shared NVIDIA L40S GPU2 at 2026-12-18 16:20 under concurrent cluster load; not clean exclusive hardware."
+    },
+    "efficiency_benchmark_metadata.json": {
+      "description": "GPU identity, timestamps and nvidia-smi shared-load snapshots for model-only efficiency benchmark.",
+      "source": "results/round11/efficiency/efficiency_benchmark.json",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "efficiency_propagation.csv": {
+      "description": "End-to-end short propagation timing through pinned Forecast engine (includes graph rebuild, thermostat, momentum, extxyz write to /dev/shm; excludes import/model load), plus neighbor-list timing in JSON.",
+      "source": "results/round11/efficiency/efficiency_propagation.json",
+      "rows": 19,
+      "status": "available",
+      "note": ""
+    },
+    "neighbor_list_timing.csv": {
+      "description": "CPU neighbor-list graph construction timing per system from propagation benchmark.",
+      "source": "results/round11/efficiency/efficiency_propagation.json neighbor_list",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "mechanism_single_step.csv": {
+      "description": "Frozen B/C checkpoint single-step intervention diagnostics on 64 official VAL graphs for variants C/D/E/B (output deltas, collective residual changes, label errors, proposal identity diagnostics).",
+      "source": "results/round11/mechanism/frozen_intervention_single_step.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "mechanism_per_k.csv": {
+      "description": "Per-wavenumber frozen intervention phase/coefficient differences relative to variant C for each B/C checkpoint.",
+      "source": "results/round11/mechanism/frozen_intervention_per_k.json",
+      "rows": 128,
+      "status": "available",
+      "note": ""
+    },
+    "mechanism_short_rollouts.csv": {
+      "description": "20 ps frozen intervention short-rollout metrics (T, KE partition, endpoint deviations vs C, COM, topology event status) for completed runs.",
+      "source": "results/round11/mechanism/short_rollout_summary.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "official_comparison.csv": {
+      "description": "Official TrajCast vs DSRT A/B/C common-window comparison rows: historical native-protocol angular-only 500 ps kept separate from Round-11 matched-protocol runs (linear every 1, angular every 100); matched runs listed as running/unavailable until analysis exists.",
+      "source": "results/long_published_val0_500ps, results/round11/official_trajcast, water run analyses",
+      "rows": 16,
+      "status": "available",
+      "note": "Official native FP64 vs DSRT FP32; pretrained published checkpoint comparison, not equal training-budget architecture ablation. Native-protocol official result must not be labeled matched."
+    },
+    "inherited_audit/quartz_15ns_summary.csv": {
+      "description": "Quartz 15 ns summary table from pre-Round-11 audit, retaining full-production and first-1ns-block RDF columns separately.",
+      "source": "results/paper_results_audit/quartz_15ns_summary.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/quartz_15ns_rdf.csv": {
+      "description": "Quartz 15 ns full-production RDF curves and reference/candidate arrays from audit.",
+      "source": "results/paper_results_audit/plot_data/quartz_15ns_rdf.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/quartz_15ns_vdos_spectra.csv": {
+      "description": "Quartz 15 ns VDOS spectra from audit.",
+      "source": "results/paper_results_audit/plot_data/quartz_15ns_vdos_spectra.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/quartz_15ns_vdos_overlap_vs_first_windows.csv": {
+      "description": "Quartz 15 ns VDOS window overlap relative to first window (temporal consistency, not external-reference accuracy).",
+      "source": "results/paper_results_audit/plot_data/quartz_15ns_vdos_overlap_vs_first_windows.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/quartz_15ns_com_time_series.npz": {
+      "description": "Quartz 15 ns COM/thermostat diagnostics time series.",
+      "source": "results/paper_results_audit/plot_data/quartz_15ns_com_time_series.npz",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/quartz_15ns_msd_absolute_unwrapped.npz": {
+      "description": "Quartz 15 ns MSD absolute unwrapped arrays from audit.",
+      "source": "results/paper_results_audit/plot_data/quartz_15ns_msd_absolute_unwrapped.npz",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/quartz_15ns_stability_metrics.csv": {
+      "description": "Quartz 15 ns stability metrics from audit.",
+      "source": "results/paper_results_audit/plot_data/quartz_15ns_stability_metrics.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/quartz_reference_rdf_official_snapshot.csv": {
+      "description": "Official Quartz snapshot reference RDF (kept separate from candidate PPPM-BKS reference).",
+      "source": "results/paper_results_audit/plot_data/quartz_reference_rdf_official_snapshot.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/quartz_reference_rdf_candidate_pppm_separate.csv": {
+      "description": "Candidate PPPM-BKS Quartz reference RDF, separate from official snapshot.",
+      "source": "results/paper_results_audit/plot_data/quartz_reference_rdf_candidate_pppm_separate.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/water_reference_nvt_2p5ns_rdf.csv": {
+      "description": "Corrected 192-atom NVT 2.5 ns reference MD RDF from audit.",
+      "source": "results/paper_results_audit/plot_data/water_reference_nvt_2p5ns_rdf.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/water_reference_nvt_2p5ns_vdos.csv": {
+      "description": "Corrected 192-atom NVT 2.5 ns reference MD VDOS from audit.",
+      "source": "results/paper_results_audit/plot_data/water_reference_nvt_2p5ns_vdos.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/water_05ns_events.csv": {
+      "description": "0.5 ns Water topology events summary from audit (kept for traceability; consolidated table also present).",
+      "source": "results/paper_results_audit/water_05ns_events.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "inherited_audit/water_25ns_events.csv": {
+      "description": "2.5 ns Water topology events summary from audit.",
+      "source": "results/paper_results_audit/water_25ns_events.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "reference_diffusion_provenance.csv": {
+      "description": "Diffusion reference provenance: 0.184482 (1-10 ps fig4c external source curve) vs formal 0.189463 +/- 0.029100 (corrected 192-atom NVT 2.5 ns, 25x100ps blocks, 10-90 ps fit).",
+      "source": "results/paper_results_audit/reference_diffusion_provenance.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "DATA_DICTIONARY.md": {
+      "description": "Field definitions, estimator semantics, decimation/normalization rules, reference provenance and caveats.",
+      "source": "generated",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    }
+  },
+  "missing_or_running_noted_in": [
+    "water_runs_summary.csv status column",
+    "official_comparison.csv status column",
+    "supercell_summary.csv status column",
+    "endpoint_metrics.csv status column"
+  ]
+}

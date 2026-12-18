@@ -1,0 +1,182 @@
+{
+  "note": "Files omitted from Git snapshot because large or raw trajectories/checkpoints; kept in full experiment directory results/round11/",
+  "experiment_root": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203",
+  "excluded": [
+    {
+      "path": "mechanism/rollouts/seed1_B_B_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_B_B_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_B_C_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_B_C_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_B_D_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_B_D_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_B_E_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_B_E_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_C_B_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_C_B_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_C_C_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_C_C_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_C_D_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_C_D_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_C_E_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed1_C_E_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_B_B_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_B_B_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_B_C_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_B_C_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_B_D_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_B_D_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_B_E_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_B_E_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_C_B_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_C_B_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_C_C_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_C_C_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_C_D_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_C_D_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_C_E_val0_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "mechanism/rollouts/seed2_C_E_val600_20ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 159882851
+    },
+    {
+      "path": "official_trajcast/traj_published_matched_val0_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 727160427
+    },
+    {
+      "path": "official_trajcast/traj_published_matched_val600_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 956433342
+    },
+    {
+      "path": "plot_data/inherited_audit/quartz_15ns_msd_absolute_unwrapped.npz",
+      "reason": "npz >26214400 bytes; kept in full experiment dir",
+      "size_bytes": 54615805,
+      "sha256": "62871a5ce73c4e928575d5d774b1ae81ee6254fc54008e40ce8ed9546e6f6f81"
+    }
+  ]
+}

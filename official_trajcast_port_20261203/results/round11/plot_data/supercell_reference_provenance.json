@@ -1,0 +1,146 @@
+{
+  "reference": {
+    "name": "reference",
+    "frames_sampled": 5001,
+    "dt_ps": 0.1,
+    "duration_ps": 500.0,
+    "atoms": 1536,
+    "T_K": {
+      "mean": 300.204117747148,
+      "std": 6.24468147402826,
+      "min": 277.5474899311294,
+      "max": 324.6052433601611
+    },
+    "velocity_distribution": {
+      "O": {
+        "std_A_fs": 0.003952649421989918,
+        "expected_maxwell_std_A_fs": 0.003949835316179226,
+        "ratio": 1.0007123947143555
+      },
+      "H": {
+        "std_A_fs": 0.015715032815933228,
+        "expected_maxwell_std_A_fs": 0.01573602879957056,
+        "ratio": 0.9986657500267029
+      }
+    },
+    "kinetic_partition_eV": {
+      "translation_eV": 19.91022599497559,
+      "rotation_eV": 19.878081873607655,
+      "internal_eV": 19.63347986090287,
+      "total_KE_eV": 59.42178772948611
+    },
+    "kinetic_partition_std_eV": {
+      "translation_eV": 0.7050845433943532,
+      "rotation_eV": 0.7719097242623321,
+      "internal_eV": 0.7197257749639447,
+      "total_KE_eV": 1.393184023026042
+    },
+    "bond_length_A": 1.0310812930493092,
+    "angle_deg": 107.67498190451718,
+    "RDF_RMSE_vs_reference": {
+      "O-O": 0.010879126723909628,
+      "O-H": 0.006590981665393055,
+      "H-H": 0.00654625648499887
+    },
+    "RDF_peaks": {
+      "O-O": {
+        "r_peak_A": 2.74,
+        "g_peak": 3.1829144672472207
+      },
+      "O-H": {
+        "r_peak_A": 1.02,
+        "g_peak": 30.462116504848918
+      },
+      "H-H": {
+        "r_peak_A": 1.6600000000000001,
+        "g_peak": 2.78008885949642
+      }
+    },
+    "RMSD_end_A": null,
+    "oxygen_msd": {
+      "msd_1ps_A2": 2.059146205234148,
+      "msd_10ps_A2": 14.531702477538483,
+      "msd_100ps_A2": 137.15560068702888,
+      "msd_end_A2": 677.3176592865159,
+      "fits": [
+        {
+          "start_ps": 10.0,
+          "stop_ps": 100.0,
+          "n": 901,
+          "slope_A2_per_ps": 1.360181851358307,
+          "D_A2_per_ps": 0.22669697522638452,
+          "intercept_A2": 1.1448230462382156,
+          "r2": 0.9999926469586238
+        },
+        {
+          "start_ps": 50.0,
+          "stop_ps": 400.0,
+          "n": 3501,
+          "slope_A2_per_ps": 1.4067580420244727,
+          "D_A2_per_ps": 0.23445967367074547,
+          "intercept_A2": -2.4003539472340396,
+          "r2": 0.9999311006499003
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 400.0,
+          "n": 3001,
+          "slope_A2_per_ps": 1.407238046226195,
+          "D_A2_per_ps": 0.2345396743710325,
+          "intercept_A2": -2.530589979142106,
+          "r2": 0.9998972316888965
+        },
+        {
+          "start_ps": 100.0,
+          "stop_ps": 500.0,
+          "n": 4001,
+          "slope_A2_per_ps": 1.371742195784895,
+          "D_A2_per_ps": 0.2286236992974825,
+          "intercept_A2": 5.197598462901548,
+          "r2": 0.9993331560950612
+        }
+      ],
+      "blocks": {
+        "block_ps": 100.0,
+        "fit_start_ps": 10.0,
+        "fit_stop_ps": 90.0,
+        "n_blocks": 5,
+        "D_mean_A2_per_ps": 0.2259082492196914,
+        "D_std_A2_per_ps": 0.01638301637085669,
+        "D_values_A2_per_ps": [
+          0.24950621625023842,
+          0.23003842974470848,
+          0.23169172294352658,
+          0.21845648982645263,
+          0.19984838733353086
+        ]
+      }
+    },
+    "molecular_com_VACF": {
+      "integral_0_1ps_ps": 0.0312766985348362,
+      "first_zero_ps": 0.2,
+      "values": {
+        "0.0": 1.0,
+        "0.1": 0.05207186279081344,
+        "0.2": -0.06529760510744748,
+        "0.5": -0.01807401244907174,
+        "1.0": -0.001997352522556191,
+        "2.0": -3.071979987036707e-05,
+        "5.0": -0.0005472634933712301
+      }
+    },
+    "topology_events": {
+      "first_sustained_exchange_ps": null,
+      "max_exchange_count": 0,
+      "final_exchange_count": 0,
+      "max_assigned_OH_A": 1.1578059496246267
+    },
+    "timing": null,
+    "reference_D_A2_per_ps": 0.2249,
+    "reference_D_std_A2_per_ps": 0.0163
+  },
+  "reference_D_mean_A2_per_ps": 0.2259082492196914,
+  "reference_D_std_A2_per_ps": 0.01638301637085669,
+  "source": "ROUND10_WATER_SUPER_500PS_ANALYSIS.json reference oxygen_msd.blocks",
+  "note": "512 O atoms (1536 atoms total) 500 ps Reference MD; 5x100ps blocks fit 10-90 ps; use size-matched 0.225908 for supercell comparisons, not 192-atom 0.189463."
+}

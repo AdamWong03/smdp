@@ -39,7 +39,10 @@ from trajcast.model.forecast import Forecast  # noqa: E402
 
 def load_dsrt(path, device, spectral_fixed_physical=False,
               spectral_system=None, spectral_phase=None,
-              spectral_config_path=None):
+              spectral_config_path=None,
+              spectral_normalization_mode="training_cell",
+              collective_position_source=None,
+              collective_velocity_source=None):
     payload = torch.load(path, map_location="cpu", weights_only=False)
     config = payload["config"]
     model_config = config["model"]
@@ -58,7 +61,8 @@ def load_dsrt(path, device, spectral_fixed_physical=False,
         spec = load_spectral_spec(spectral_system, cfg_path)
         model_config = fixed_physical_model_config(
             model_config, spectral_system, phase=spectral_phase,
-            config_path=cfg_path)
+            config_path=cfg_path,
+            normalization_mode=spectral_normalization_mode)
         payload["spectral_candidate"] = {
             "name": "spectral_fixed_physical",
             "system": spectral_system,
@@ -70,6 +74,27 @@ def load_dsrt(path, device, spectral_fixed_physical=False,
             "units": "A^-1",
             "config_file": str(cfg_path),
             "learned_weights": "original checkpoint, unchanged",
+            "normalization_mode": spectral_normalization_mode,
+        }
+    elif spectral_normalization_mode != "training_cell":
+        raise ValueError("current_cell normalization requires "
+                         "--spectral-fixed-physical")
+    if collective_position_source is not None or collective_velocity_source is not None:
+        if model_config.get("collective_context") == "off":
+            raise ValueError("collective source overrides require a model "
+                             "with collective context enabled")
+        model_config = dict(model_config)
+        if collective_position_source is not None:
+            model_config["collective_position_source"] = collective_position_source
+        if collective_velocity_source is not None:
+            model_config["collective_velocity_source"] = collective_velocity_source
+        payload["round11_intervention"] = {
+            "collective_position_source": collective_position_source,
+            "collective_velocity_source": collective_velocity_source,
+            "base_collective_context": config["model"].get("collective_context"),
+            "base_position_source": config["model"].get("collective_position_source"),
+            "base_velocity_source": config["model"].get("collective_velocity_source"),
+            "ground_truth_future_used": False,
         }
     rms = config["normalization"]["rms_targets"]
     model = RelationalTransition(model_config, rms_targets=rms)
@@ -124,6 +149,16 @@ def main():
                              "checkpoint collective_context")
     parser.add_argument("--spectral-config", type=Path, default=None,
                         help="explicit spectral_fixed_physical.json config")
+    parser.add_argument("--spectral-normalization-mode",
+                        choices=["training_cell", "current_cell"],
+                        default="training_cell",
+                        help="S2 training-cell K_train vs S3 current-cell K_current reconstruction normalization")
+    parser.add_argument("--collective-position-source",
+                        choices=["current", "proposed"], default=None,
+                        help="frozen checkpoint intervention override for Fourier phase position")
+    parser.add_argument("--collective-velocity-source",
+                        choices=["current", "proposed"], default=None,
+                        help="frozen checkpoint intervention override for collective aggregation velocity")
     args = parser.parse_args()
 
     torch.set_default_dtype(torch.float32)
@@ -133,7 +168,10 @@ def main():
         spectral_fixed_physical=args.spectral_fixed_physical,
         spectral_system=args.spectral_system,
         spectral_phase=args.spectral_phase,
-        spectral_config_path=args.spectral_config)
+        spectral_config_path=args.spectral_config,
+        spectral_normalization_mode=args.spectral_normalization_mode,
+        collective_position_source=args.collective_position_source,
+        collective_velocity_source=args.collective_velocity_source)
 
     atoms = ase.io.read(str(args.initial), index=args.frame, format="extxyz")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -228,6 +266,10 @@ def main():
             "spectral_candidate"]["physical_cutoff_Ainv"]
         metadata["spectral_normalization_mode_count"] = payload[
             "spectral_candidate"]["training_mode_count_K_train"]
+        metadata["spectral_normalization_mode"] = payload[
+            "spectral_candidate"].get("normalization_mode", "training_cell")
+    if "round11_intervention" in payload:
+        metadata["round11_intervention"] = payload["round11_intervention"]
     (args.output.with_suffix(".protocol.json")).write_text(
         json.dumps(metadata, indent=2) + "\n"
     )

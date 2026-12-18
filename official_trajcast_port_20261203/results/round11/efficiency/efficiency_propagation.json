@@ -1,0 +1,270 @@
+{
+  "note": "Shared cluster GPUs; timings are shared-load latency observations, not exclusive-hardware peaks. tqdm integer-second resolution; use model-only benchmark for operator latency precision.",
+  "started": "2026-12-18T17:01:03+0800",
+  "gpu_before": [
+    "0, 93 %, 87538 MiB, 97887 MiB",
+    "1, 94 %, 43780 MiB, 46068 MiB",
+    "2, 100 %, 35905 MiB, 46068 MiB",
+    "3, 53 %, 95442 MiB, 97887 MiB",
+    "4, 100 %, 45271 MiB, 46068 MiB",
+    "5, 87 %, 25763 MiB, 46068 MiB"
+  ],
+  "neighbor_list": {
+    "water192": {
+      "median_ms": 34.7527244957746,
+      "min_ms": 32.96533400134649,
+      "max_ms": 41.00443300558254,
+      "atoms": 192,
+      "edges": 17138,
+      "cutoff": 6.0,
+      "repeats": 10
+    },
+    "water1536": {
+      "median_ms": 262.1020570077235,
+      "min_ms": 224.0891859983094,
+      "max_ms": 382.34124099835753,
+      "atoms": 1536,
+      "edges": 137984,
+      "cutoff": 6.0,
+      "repeats": 10
+    },
+    "quartz162": {
+      "median_ms": 27.736627504054923,
+      "min_ms": 26.946883008349687,
+      "max_ms": 31.184360006591305,
+      "atoms": 162,
+      "edges": 5068,
+      "cutoff": 4.5,
+      "repeats": 10
+    },
+    "quartz1296": {
+      "median_ms": 92.43085449998034,
+      "min_ms": 91.1868900002446,
+      "max_ms": 96.19500000553671,
+      "atoms": 1296,
+      "edges": 40354,
+      "cutoff": 4.5,
+      "repeats": 10
+    }
+  },
+  "propagation": {
+    "water192_official": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 9.0,
+      "wall_seconds_including_import_load": 18.254459619522095,
+      "ms_per_step": 450.0,
+      "steps_per_s": 2.2222222222222223,
+      "ns_per_day": 960.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "official Forecast step: model forward + graph rebuild + CSVR thermostat + mixed momentum treatment + extxyz write to /dev/shm; excludes import/model load and disk I/O"
+    },
+    "water192_A": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 3.0,
+      "wall_seconds_including_import_load": 8.082133769989014,
+      "ms_per_step": 150.0,
+      "steps_per_s": 6.666666666666667,
+      "ns_per_day": 2880.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water192_orig_B": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 2.0,
+      "wall_seconds_including_import_load": 10.326116561889648,
+      "ms_per_step": 100.0,
+      "steps_per_s": 10.0,
+      "ns_per_day": 4320.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water192_orig_C": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 3.0,
+      "wall_seconds_including_import_load": 7.776631593704224,
+      "ms_per_step": 150.0,
+      "steps_per_s": 6.666666666666667,
+      "ns_per_day": 2880.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water192_fixed_B": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 1.0,
+      "wall_seconds_including_import_load": 5.854254722595215,
+      "ms_per_step": 50.0,
+      "steps_per_s": 20.0,
+      "ns_per_day": 8640.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water192_fixed_B_S3": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 1.0,
+      "wall_seconds_including_import_load": 5.7804107666015625,
+      "ms_per_step": 50.0,
+      "steps_per_s": 20.0,
+      "ns_per_day": 8640.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water192_fixed_C": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 3.0,
+      "wall_seconds_including_import_load": 8.55116605758667,
+      "ms_per_step": 150.0,
+      "steps_per_s": 6.666666666666667,
+      "ns_per_day": 2880.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water1536_A": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 8.0,
+      "wall_seconds_including_import_load": 13.059012174606323,
+      "ms_per_step": 400.0,
+      "steps_per_s": 2.5,
+      "ns_per_day": 1080.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water1536_orig_B": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 8.0,
+      "wall_seconds_including_import_load": 13.544517040252686,
+      "ms_per_step": 400.0,
+      "steps_per_s": 2.5,
+      "ns_per_day": 1080.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water1536_fixed_B": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 11.0,
+      "wall_seconds_including_import_load": 16.18433952331543,
+      "ms_per_step": 550.0,
+      "steps_per_s": 1.8181818181818181,
+      "ns_per_day": 785.4545454545454,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water1536_fixed_B_S3": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 11.0,
+      "wall_seconds_including_import_load": 17.302847146987915,
+      "ms_per_step": 550.0,
+      "steps_per_s": 1.8181818181818181,
+      "ns_per_day": 785.4545454545454,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "water1536_fixed_C": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 9.0,
+      "wall_seconds_including_import_load": 14.779551982879639,
+      "ms_per_step": 450.0,
+      "steps_per_s": 2.2222222222222223,
+      "ns_per_day": 960.0,
+      "simulated_timestep_fs": 5.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "quartz162_A": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 4.0,
+      "wall_seconds_including_import_load": 8.828362703323364,
+      "ms_per_step": 200.0,
+      "steps_per_s": 5.0,
+      "ns_per_day": 12960.0,
+      "simulated_timestep_fs": 30.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "quartz162_orig_B": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 3.0,
+      "wall_seconds_including_import_load": 8.467941761016846,
+      "ms_per_step": 150.0,
+      "steps_per_s": 6.666666666666667,
+      "ns_per_day": 17280.0,
+      "simulated_timestep_fs": 30.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "quartz162_orig_C": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 4.0,
+      "wall_seconds_including_import_load": 9.278787612915039,
+      "ms_per_step": 200.0,
+      "steps_per_s": 5.0,
+      "ns_per_day": 12960.0,
+      "simulated_timestep_fs": 30.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "quartz1296_A": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 8.0,
+      "wall_seconds_including_import_load": 13.095524072647095,
+      "ms_per_step": 400.0,
+      "steps_per_s": 2.5,
+      "ns_per_day": 6480.0,
+      "simulated_timestep_fs": 30.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "quartz1296_orig_B": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 11.0,
+      "wall_seconds_including_import_load": 16.885730028152466,
+      "ms_per_step": 550.0,
+      "steps_per_s": 1.8181818181818181,
+      "ns_per_day": 4712.727272727273,
+      "simulated_timestep_fs": 30.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "quartz1296_fixed_B": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 7.0,
+      "wall_seconds_including_import_load": 13.386163234710693,
+      "ms_per_step": 350.0,
+      "steps_per_s": 2.857142857142857,
+      "ns_per_day": 7405.714285714285,
+      "simulated_timestep_fs": 30.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    },
+    "quartz1296_fixed_C": {
+      "steps": 20,
+      "tqdm_elapsed_seconds": 5.0,
+      "wall_seconds_including_import_load": 10.83835220336914,
+      "ms_per_step": 250.0,
+      "steps_per_s": 4.0,
+      "ns_per_day": 10368.0,
+      "simulated_timestep_fs": 30.0,
+      "timer_resolution_seconds": 1,
+      "includes": "pinned Forecast step: model forward + graph rebuild + CSVR thermostat + momentum treatment + extxyz write to /dev/shm; excludes Python import/model load and disk I/O"
+    }
+  },
+  "finished": "2026-12-18T17:05:02+0800",
+  "gpu_after": [
+    "0, 98 %, 87538 MiB, 97887 MiB",
+    "1, 100 %, 41110 MiB, 46068 MiB",
+    "2, 100 %, 35901 MiB, 46068 MiB",
+    "3, 52 %, 95442 MiB, 97887 MiB",
+    "4, 93 %, 42057 MiB, 46068 MiB",
+    "5, 0 %, 25693 MiB, 46068 MiB"
+  ]
+}

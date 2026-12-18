@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-12-18T18:02:56+0800",
+  "note": "Round-11 added training budget cap 600,000 updates = third-seed base 250k + A/B/C continuations 3x50k (400k) + D/E mechanism 4x50k (200k). No extra retraining of official TrajCast, no third material, no new architecture/loss search.",
+  "training_update_budget_plan": {
+    "third_seed_total": 400000,
+    "mechanism_DE_total": 200000,
+    "total_cap": 600000
+  },
+  "jobs": [
+    {
+      "job": "third_seed_base_20261218",
+      "type": "training",
+      "run_dir": "runs/dsrt_round11_water_v1_seed20261218",
+      "gpu": "GPU2 shared L40S (trained concurrently)",
+      "status": "running",
+      "epochs_done": 32,
+      "epochs_target": 400,
+      "optimizer_updates_target": 250000,
+      "sum_epoch_seconds_recorded": 7004.86887645605,
+      "estimated_wall_hours_from_epoch_sum": 1.9457969101266805,
+      "test_metrics_present": false,
+      "note": "shared GPU contention; epoch_seconds are wall-clock per-epoch durations recorded by trainer, not exclusive GPU-hours"
+    },
+    {
+      "job": "D_seed20261204_50k",
+      "type": "training",
+      "run_dir": "runs/round11_water_D_seed20261204_50k",
+      "gpu": "GPU0 shared L40S concurrent",
+      "status": "running",
+      "epochs_done": 33,
+      "epochs_target": 80,
+      "optimizer_updates_target": 50000,
+      "sum_epoch_seconds_recorded": 7061.14121259602,
+      "estimated_wall_hours_from_epoch_sum": 1.9614281146100054,
+      "test_metrics_present": false,
+      "note": "shared GPU contention; epoch_seconds are wall-clock per-epoch durations recorded by trainer, not exclusive GPU-hours"
+    },
+    {
+      "job": "E_seed20261204_50k",
+      "type": "training",
+      "run_dir": "runs/round11_water_E_seed20261204_50k",
+      "gpu": "GPU0 shared L40S concurrent",
+      "status": "running",
+      "epochs_done": 33,
+      "epochs_target": 80,
+      "optimizer_updates_target": 50000,
+      "sum_epoch_seconds_recorded": 7084.903803961046,
+      "estimated_wall_hours_from_epoch_sum": 1.9680288344336239,
+      "test_metrics_present": false,
+      "note": "shared GPU contention; epoch_seconds are wall-clock per-epoch durations recorded by trainer, not exclusive GPU-hours"
+    },
+    {
+      "job": "D_seed20261214_50k",
+      "type": "training",
+      "run_dir": "runs/round11_water_D_seed20261214_50k",
+      "gpu": "GPU5 shared L40S concurrent",
+      "status": "running",
+      "epochs_done": 35,
+      "epochs_target": 80,
+      "optimizer_updates_target": 50000,
+      "sum_epoch_seconds_recorded": 6613.989971834002,
+      "estimated_wall_hours_from_epoch_sum": 1.837219436620556,
+      "test_metrics_present": false,
+      "note": "shared GPU contention; epoch_seconds are wall-clock per-epoch durations recorded by trainer, not exclusive GPU-hours"
+    },
+    {
+      "job": "E_seed20261214_50k",
+      "type": "training",
+      "run_dir": "runs/round11_water_E_seed20261214_50k",
+      "gpu": "GPU0 shared L40S concurrent",
+      "status": "running",
+      "epochs_done": 31,
+      "epochs_target": 80,
+      "optimizer_updates_target": 50000,
+      "sum_epoch_seconds_recorded": 6618.6797055940115,
+      "estimated_wall_hours_from_epoch_sum": 1.838522140442781,
+      "test_metrics_present": false,
+      "note": "shared GPU contention; epoch_seconds are wall-clock per-epoch durations recorded by trainer, not exclusive GPU-hours"
+    },
+    {
+      "job": "official_matched_val0_500ps",
+      "type": "rollout",
+      "gpu": "shared L40S GPU1 (VAL0) / GPU4 (VAL600)",
+      "status": "running",
+      "progress": {
+        "steps_done": 17260,
+        "steps_target": 100000,
+        "elapsed_clock": "2:10:29",
+        "last_reported_it_per_s": 3.22
+      },
+      "note": "Official Forecast FP64; matched momentum linear every 1/angular every 100; shared-cluster contention"
+    },
+    {
+      "job": "official_matched_val600_500ps",
+      "type": "rollout",
+      "gpu": "shared L40S GPU1 (VAL0) / GPU4 (VAL600)",
+      "status": "running",
+      "progress": {
+        "steps_done": 22997,
+        "steps_target": 100000,
+        "elapsed_clock": "2:17:25",
+        "last_reported_it_per_s": 3.21
+      },
+      "note": "Official Forecast FP64; matched momentum linear every 1/angular every 100; shared-cluster contention"
+    },
+    {
+      "job": "frozen_intervention_short_rollouts_20ps",
+      "type": "rollout",
+      "gpu": "GPU5/GPU0/GPU2/GPU4 shared L40S; low concurrency (3+2+2+1 workers)",
+      "status": "partially_completed_running",
+      "completed_runs": 32,
+      "dirs_present": 32,
+      "planned_runs": 32,
+      "note": "4000 steps each; full 32-run matrix planned; only COMPLETED dirs analyzed"
+    },
+    {
+      "job": "pending_cpu_analyses",
+      "type": "analysis",
+      "status": "running_or_completed",
+      "note": "Round10 VAL300/900 events+vdos, supercell pre-event windows, native official reanalysis, propagation benchmark; see logs/round11_*"
+    }
+  ],
+  "gpu_state_snapshot": [
+    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, NVIDIA RTX PRO 6000 Blackwell Server Edition, 95 %, 85708 MiB, 97887 MiB, 11543 MiB",
+    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, NVIDIA L40S, 96 %, 41096 MiB, 46068 MiB, 4363 MiB",
+    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, NVIDIA L40S, 100 %, 34470 MiB, 46068 MiB, 10989 MiB",
+    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, NVIDIA RTX PRO 6000 Blackwell Server Edition, 92 %, 95442 MiB, 97887 MiB, 1809 MiB",
+    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, NVIDIA L40S, 96 %, 41894 MiB, 46068 MiB, 3565 MiB",
+    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, NVIDIA L40S, 100 %, 42232 MiB, 46068 MiB, 3226 MiB"
+  ],
+  "gpu_compute_apps_snapshot": [
+    "GPU-f48b2c84-f983-64e3-000b-d669b9e64454, 41489, 19994 MiB",
+    "GPU-f48b2c84-f983-64e3-000b-d669b9e64454, 2115405, 42216 MiB",
+    "GPU-f48b2c84-f983-64e3-000b-d669b9e64454, 2549813, 7816 MiB",
+    "GPU-f48b2c84-f983-64e3-000b-d669b9e64454, 2549812, 7818 MiB",
+    "GPU-f48b2c84-f983-64e3-000b-d669b9e64454, 2559475, 7818 MiB",
+    "GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, 1966041, 37660 MiB",
+    "GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, 2558507, 3406 MiB",
+    "GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, 638205, 24744 MiB",
+    "GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, 2526961, 7628 MiB",
+    "GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, 2665074, 1987 MiB",
+    "GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, 466072, 43342 MiB",
+    "GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, 2117886, 52072 MiB",
+    "GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, 1966042, 38458 MiB",
+    "GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, 2540647, 3406 MiB",
+    "GPU-ed405bf3-4069-2d20-0432-9ecda26de366, 2044052, 16409 MiB",
+    "GPU-ed405bf3-4069-2d20-0432-9ecda26de366, 2558510, 7552 MiB",
+    "GPU-ed405bf3-4069-2d20-0432-9ecda26de366, 2875824, 18228 MiB"
+  ],
+  "host": {
+    "cpu_count": 64,
+    "platform": "Linux 6.8.0-155-generic"
+  },
+  "disk_data2": "/dev/sdc1        15T   12T  3.3T  78% /data2",
+  "result_dir_usage": "6.5G\t/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round11",
+  "anomalies_csv": "results/round11/anomaly_register.csv"
+}

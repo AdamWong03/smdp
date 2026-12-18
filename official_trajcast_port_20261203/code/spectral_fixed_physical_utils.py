@@ -34,10 +34,19 @@ def load_spectral_spec(system: str, config_path: Path = DEFAULT_CONFIG) -> dict:
 
 def fixed_physical_model_config(original_model_config: dict, system: str,
                                 phase: str = "future",
-                                config_path: Path = DEFAULT_CONFIG) -> dict:
-    """Return a copy of a frozen model config with fixed-physical fields."""
+                                config_path: Path = DEFAULT_CONFIG,
+                                normalization_mode: str = "training_cell") -> dict:
+    """Return a copy of a frozen model config with fixed-physical fields.
+
+    ``normalization_mode='training_cell'`` is the frozen S2 definition
+    (divide reconstructed coefficients by K_train).  ``'current_cell'`` is
+    the Round-11 S3 diagnostic (same fixed cutoff/model weights, divide by
+    the target cell's selected mode count K_current).
+    """
     if phase not in {"future", "current"}:
         raise ValueError("phase must be future or current")
+    if normalization_mode not in {"training_cell", "current_cell"}:
+        raise ValueError("normalization_mode must be training_cell or current_cell")
     spec = load_spectral_spec(system, config_path)
     cfg = copy.deepcopy(original_model_config)
     if cfg.get("collective_context") == "off":
@@ -50,6 +59,7 @@ def fixed_physical_model_config(original_model_config: dict, system: str,
     cfg["spectral_normalization_mode_count"] = spec["training_mode_count_K_train"]
     cfg["spectral_training_cell_A"] = spec["training_cell_A"]
     cfg["spectral_units"] = "A^-1"
+    cfg["spectral_normalization_mode"] = normalization_mode
     return cfg
 
 
@@ -57,7 +67,10 @@ def load_model_from_checkpoint(checkpoint_path: Path, system: str,
                                fixed_physical: bool = False,
                                phase: str = "future",
                                config_path: Path = DEFAULT_CONFIG,
-                               map_location="cpu"):
+                               map_location="cpu",
+                               normalization_mode: str = "training_cell",
+                               position_source: str | None = None,
+                               velocity_source: str | None = None):
     """Build a frozen RelationalTransition from a checkpoint.
 
     If ``fixed_physical`` is False this is exactly the original checkpoint
@@ -72,8 +85,21 @@ def load_model_from_checkpoint(checkpoint_path: Path, system: str,
                          weights_only=False)
     cfg = payload["config"]["model"]
     if fixed_physical:
-        cfg = fixed_physical_model_config(cfg, system, phase=phase,
-                                          config_path=config_path)
+        cfg = fixed_physical_model_config(
+            cfg, system, phase=phase, config_path=config_path,
+            normalization_mode=normalization_mode)
+    elif normalization_mode != "training_cell":
+        raise ValueError("current_cell normalization requires fixed_physical=True")
+    if position_source is not None:
+        if cfg.get("collective_context") == "off":
+            raise ValueError("position_source override requires collective module")
+        cfg = copy.deepcopy(cfg)
+        cfg["collective_position_source"] = position_source
+    if velocity_source is not None:
+        if cfg.get("collective_context") == "off":
+            raise ValueError("velocity_source override requires collective module")
+        cfg = copy.deepcopy(cfg)
+        cfg["collective_velocity_source"] = velocity_source
     model = RelationalTransition(
         cfg, rms_targets=payload["config"]["normalization"]["rms_targets"])
     model.load_state_dict(payload["model"], strict=True)

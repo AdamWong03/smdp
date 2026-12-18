@@ -1,0 +1,60 @@
+[
+  {
+    "seed": "original",
+    "model": "C",
+    "val": 0,
+    "condition": "normal_state_pre_event",
+    "source_dir": "results/round7_water_2p5ns/C_val0_seed42_2p5ns/normal_state",
+    "analysis_file": "results/round7_water_2p5ns/C_val0_seed42_2p5ns/normal_state/analysis_v2.json",
+    "protocol_version": "round6-com-v1",
+    "n_frames": 160000,
+    "duration_ps": 799.995,
+    "thermalization_frames": 4000,
+    "production_duration_ps": 779.995,
+    "T_prod_K": 298.629541793964,
+    "T_prod_std_K": 17.74434246733466,
+    "T_prod_min_K": 229.47913165884057,
+    "T_prod_max_K": 389.92546719232706,
+    "rdf_O-O": 0.015276555162294788,
+    "rdf_O-H": 0.009577003222491295,
+    "rdf_H-H": 0.009143961431255725,
+    "D_fit_50_400": 0.22380051463163242,
+    "D_fit_100_400": 0.22534799973966727,
+    "D_fit_last_200_700": 0.25039024211708466,
+    "D_fit_last_interval": [
+      200.0,
+      700.0
+    ],
+    "block_D_mean": 0.2037940529125997,
+    "block_D_std": 0.032505662945429434,
+    "block_n": 7,
+    "block_ps": 100.0,
+    "block_fit_start_ps": 10.0,
+    "block_fit_stop_ps": 90.0,
+    "block_D_values": [
+      0.20212885070932476,
+      0.247339931612137,
+      0.22312995875330743,
+      0.16013131635153136,
+      0.16473542579750186,
+      0.18752613239284519,
+      0.24156675477155024
+    ],
+    "KE_translation_eV": 2.4572523282053615,
+    "KE_rotation_eV": 2.4292125810947103,
+    "KE_internal_eV": 2.423161451991567,
+    "KE_total_eV": 7.309626361291639,
+    "geometry_bond_mean_A": 1.0340772259364723,
+    "geometry_angle_mean_deg": 109.11704855401216,
+    "vdos_H_vs_MD_pre_event_mean": 0.9839798429006559,
+    "vdos_O_vs_MD_pre_event_mean": 0.9886614307194748,
+    "vdos_n_windows_used": 8,
+    "vdos_window_range_ps": [
+      20.0,
+      820.0
+    ],
+    "event_first_sustained_ps": 864.8,
+    "event_max_assigned_OH_A": 10.714353040604633,
+    "event_max_exchange_count": 128
+  }
+]

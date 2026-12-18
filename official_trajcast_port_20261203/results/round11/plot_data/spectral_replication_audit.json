@@ -1,0 +1,174 @@
+{
+  "mode_counts": {
+    "water": {
+      "training_cell_modes_relative": 32,
+      "training_cell_modes_fixed": 32,
+      "supercell_modes_relative": 32,
+      "supercell_modes_fixed": 256,
+      "physical_cutoff_Ainv": 1.0120132247494744,
+      "K_train": 32,
+      "shared_training_cell_modes_in_supercell": 32,
+      "new_supercell_modes": 224,
+      "relative_kmax_primitive": 1.0120132247494744,
+      "relative_kmax_supercell": 0.5060066123747372,
+      "fixed_kmax_primitive": 1.0120132247494744,
+      "fixed_kmax_supercell": 1.0120132247494744
+    },
+    "quartz": {
+      "training_cell_modes_relative": 18,
+      "training_cell_modes_fixed": 18,
+      "supercell_modes_relative": 18,
+      "supercell_modes_fixed": 142,
+      "physical_cutoff_Ainv": 0.7749556361996579,
+      "K_train": 18,
+      "shared_training_cell_modes_in_supercell": 18,
+      "new_supercell_modes": 124,
+      "relative_kmax_primitive": 0.7749556361996579,
+      "relative_kmax_supercell": 0.38747781809982895,
+      "fixed_kmax_primitive": 0.7749556361996579,
+      "fixed_kmax_supercell": 0.7749556361996579
+    }
+  },
+  "nonmapped_cancellation": [
+    {
+      "fp64": {
+        "water": {
+          "n_unmapped_super_modes": 224,
+          "unmapped_coefficient_abs_max": 2.991778117671888e-14,
+          "mapped_coefficient_vs_8x_primitive_max_abs_diff": 2.1316282072803006e-14
+        },
+        "quartz": {
+          "n_unmapped_super_modes": 124,
+          "unmapped_coefficient_abs_max": 3.0042561195510444e-14,
+          "mapped_coefficient_vs_8x_primitive_max_abs_diff": 1.1102230246251565e-14
+        }
+      }
+    },
+    {
+      "fp32": {
+        "water": {
+          "n_unmapped_super_modes": 224,
+          "unmapped_coefficient_abs_max": 1.2820411939173937e-05,
+          "mapped_coefficient_vs_8x_primitive_max_abs_diff": 1.52587890625e-05
+        },
+        "quartz": {
+          "n_unmapped_super_modes": 124,
+          "unmapped_coefficient_abs_max": 9.678783499111887e-06,
+          "mapped_coefficient_vs_8x_primitive_max_abs_diff": 6.67572021484375e-06
+        }
+      }
+    }
+  ],
+  "spectral_tiling": [
+    {
+      "fp64": {
+        "water": {
+          "training_cell": {
+            "max_tiled_vs_primitive_scalar": 1.0842021724855044e-18,
+            "max_tiled_vs_primitive_vector": 1.7999450129153882e-21,
+            "primitive_residual_scalar_rms": 0.0002979385376296916,
+            "tiled_residual_scalar_rms": 0.0002979385376296916,
+            "ratio_tiled_over_primitive_scalar_rms": 1.0
+          },
+          "current_cell": {
+            "max_tiled_vs_primitive_scalar": 0.0008553454332842306,
+            "max_tiled_vs_primitive_vector": 1.2622000473017974e-06,
+            "primitive_residual_scalar_rms": 0.0002979385376296916,
+            "tiled_residual_scalar_rms": 3.724231720371145e-05,
+            "ratio_tiled_over_primitive_scalar_rms": 0.125
+          }
+        },
+        "quartz": {
+          "training_cell": {
+            "max_tiled_vs_primitive_scalar": 1.1316360175317453e-18,
+            "max_tiled_vs_primitive_vector": 1.5881867761018131e-21,
+            "primitive_residual_scalar_rms": 0.0002513243966188246,
+            "tiled_residual_scalar_rms": 0.0002513243966188246,
+            "ratio_tiled_over_primitive_scalar_rms": 1.0
+          },
+          "current_cell": {
+            "max_tiled_vs_primitive_scalar": 0.0007099489681834461,
+            "max_tiled_vs_primitive_vector": 1.2788656429126274e-06,
+            "primitive_residual_scalar_rms": 0.0002513243966188246,
+            "tiled_residual_scalar_rms": 3.185802210661157e-05,
+            "ratio_tiled_over_primitive_scalar_rms": 0.1267605633802817
+          }
+        }
+      }
+    },
+    {
+      "fp32": {
+        "water": {
+          "training_cell": {
+            "max_tiled_vs_primitive_scalar": 4.656612873077393e-10,
+            "max_tiled_vs_primitive_vector": 8.952838470577262e-13,
+            "primitive_residual_scalar_rms": 0.0002979385608341545,
+            "tiled_residual_scalar_rms": 0.0002979385608341545,
+            "ratio_tiled_over_primitive_scalar_rms": 1.0
+          },
+          "current_cell": {
+            "max_tiled_vs_primitive_scalar": 0.0008553454536013305,
+            "max_tiled_vs_primitive_vector": 1.262199930351926e-06,
+            "primitive_residual_scalar_rms": 0.0002979385608341545,
+            "tiled_residual_scalar_rms": 3.724232010426931e-05,
+            "ratio_tiled_over_primitive_scalar_rms": 0.125
+          }
+        },
+        "quartz": {
+          "training_cell": {
+            "max_tiled_vs_primitive_scalar": 6.239133654162288e-10,
+            "max_tiled_vs_primitive_vector": 1.0800249583553523e-12,
+            "primitive_residual_scalar_rms": 0.00025132441078312695,
+            "tiled_residual_scalar_rms": 0.00025132441078312695,
+            "ratio_tiled_over_primitive_scalar_rms": 1.0
+          },
+          "current_cell": {
+            "max_tiled_vs_primitive_scalar": 0.0007099491194821894,
+            "max_tiled_vs_primitive_vector": 1.2788656249540509e-06,
+            "primitive_residual_scalar_rms": 0.00025132441078312695,
+            "tiled_residual_scalar_rms": 3.18580205203034e-05,
+            "ratio_tiled_over_primitive_scalar_rms": 0.1267605572938919
+          }
+        }
+      }
+    }
+  ],
+  "full_model_tiling": [
+    {
+      "fp32": {
+        "water": {
+          "n_atoms_primitive": 192,
+          "n_atoms_tiled": 1536,
+          "max_pos_diff_first_tile": 3.986060619354248e-06,
+          "max_vel_diff_first_tile": 3.0547380447387695e-07,
+          "max_disp_rms": 0.057493798434734344
+        },
+        "quartz": {
+          "n_atoms_primitive": 162,
+          "n_atoms_tiled": 1296,
+          "max_pos_diff_first_tile": 1.1883676052093506e-06,
+          "max_vel_diff_first_tile": 8.66129994392395e-08,
+          "max_disp_rms": 0.07374221831560135
+        }
+      }
+    },
+    {
+      "fp64": {
+        "water": {
+          "n_atoms_primitive": 192,
+          "n_atoms_tiled": 1536,
+          "max_pos_diff_first_tile": 2.0891951211937654e-06,
+          "max_vel_diff_first_tile": 2.1298834115140997e-07,
+          "max_disp_rms": 0.05749379804480429
+        },
+        "quartz": {
+          "n_atoms_primitive": 162,
+          "n_atoms_tiled": 1296,
+          "max_pos_diff_first_tile": 1.0765058459996646e-06,
+          "max_vel_diff_first_tile": 6.723770872713031e-08,
+          "max_disp_rms": 0.07374222286525818
+        }
+      }
+    }
+  ]
+}

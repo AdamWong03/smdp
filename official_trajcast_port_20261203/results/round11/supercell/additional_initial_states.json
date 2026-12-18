@@ -1,0 +1,22 @@
+{
+  "100.0": {
+    "source_dump": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/size_generalization/traj.super.water.long.dump",
+    "frame_index": 1000,
+    "lammps_step": 200000,
+    "time_ps": 100.0,
+    "output": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/size_generalization/water_super_initial_frame100ps.extxyz",
+    "sha256": "5a0ff323a8077a41f1e471c37ff886502dd0b29a71ad23d29638b4fb50f4743e",
+    "temperature_K_3Nminus3": 292.72247255699006,
+    "n_atoms": 1536
+  },
+  "400.0": {
+    "source_dump": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/size_generalization/traj.super.water.long.dump",
+    "frame_index": 4000,
+    "lammps_step": 800000,
+    "time_ps": 400.0,
+    "output": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/size_generalization/water_super_initial_frame400ps.extxyz",
+    "sha256": "a2dde0ed2016c59824638959717f627e32fe9178b1362d24f22ef5d8ccd2ad13",
+    "temperature_K_3Nminus3": 300.19344516395034,
+    "n_atoms": 1536
+  }
+}

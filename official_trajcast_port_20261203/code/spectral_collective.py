@@ -166,13 +166,33 @@ class SpectralCollective(nn.Module):
                  spectral_operator: str = "relative",
                  physical_cutoff: float | None = None,
                  normalization_mode_count: int | None = None,
-                 training_cell=None):
+                 training_cell=None,
+                 position_source: str | None = None,
+                 velocity_source: str | None = None,
+                 normalization_mode: str = "training_cell"):
         super().__init__()
         if mode not in {"spectral_future", "spectral_current"}:
             raise ValueError("mode must be spectral_future or spectral_current")
         if spectral_operator not in SPECTRAL_OPERATORS:
             raise ValueError(f"unknown spectral_operator: {spectral_operator}")
+        if position_source is None:
+            position_source = "proposed" if mode == "spectral_future" else "current"
+        if velocity_source is None:
+            velocity_source = "proposed" if mode == "spectral_future" else "current"
+        if position_source not in {"current", "proposed"}:
+            raise ValueError("position_source must be current or proposed")
+        if velocity_source not in {"current", "proposed"}:
+            raise ValueError("velocity_source must be current or proposed")
+        if normalization_mode not in {"training_cell", "current_cell"}:
+            raise ValueError("normalization_mode must be training_cell or current_cell")
+        if (spectral_operator == "relative" and
+                normalization_mode != "training_cell"):
+            raise ValueError("current_cell normalization is only defined for "
+                             "spectral_fixed_physical")
         self.mode = mode
+        self.position_source = position_source
+        self.velocity_source = velocity_source
+        self.normalization_mode = normalization_mode
         self.spectral_operator = spectral_operator
         self.physical_cutoff = (None if physical_cutoff is None
                                 else float(physical_cutoff))
@@ -290,6 +310,8 @@ class SpectralCollective(nn.Module):
 
     def _normalization(self, kvec):
         if self.spectral_operator == "spectral_fixed_physical":
+            if self.normalization_mode == "current_cell":
+                return float(max(1, kvec.shape[-2]))
             return float(self.normalization_mode_count)
         return float(max(1, kvec.shape[-2]))
 
@@ -403,10 +425,8 @@ class SpectralCollective(nn.Module):
         scalar: [N,Ds]; vector: [N,Dv,3] (channels first); q/vel: [N,3];
         cell: [G,3,3].
         """
-        if self.mode == "spectral_future":
-            q_use, vel_use = q_pred, vel_pred
-        else:
-            q_use, vel_use = q_current, vel_current
+        q_use = q_pred if self.position_source == "proposed" else q_current
+        vel_use = vel_pred if self.velocity_source == "proposed" else vel_current
         n_graph = int(batch.max()) + 1
         cell = self._normalize_cell(cell, n_graph)
         s_feat = self.s_proj(scalar)

@@ -1,0 +1,108 @@
+{
+  "round": "Round 11",
+  "project": "frozen DSRT-C v2 Spectrum-Future / official_trajcast_port_20261203",
+  "protocol_version": "round6-com-v1",
+  "generated_at": "2026-12-18T18:02:56+0800",
+  "snapshot_repo_branch": "research/official-trajcast-port-20261203",
+  "previous_committed_snapshot": "7d17627",
+  "reports": {
+    "ROUND11_EXPERIMENT_INVENTORY.md": "Round-11 baseline inventory (Git/GPU/storage/assets/protocol risks/order)",
+    "ROUND11_PROTOCOL_AND_LINEAGE_AUDIT.md": "P0-A lineage/reference/protocol/asset audit",
+    "ROUND11_WATER_THREE_SEED_RESULTS.md": "P0-B water three-seed results (existing two seeds + completed controls; third seed status)",
+    "ROUND11_OFFICIAL_TRAJCAST_COMPARISON.md": "P0-C official TrajCast audit/native sanity/matched status/efficiency",
+    "ROUND11_FUTURE_CONDITIONING_MECHANISM.md": "P0-D code audit, frozen single-step/short sensitivity, D/E training status",
+    "ROUND11_SUPERCELL_MECHANISM_AND_TRANSFER.md": "P1-A replication/S1-S3/state-0+frame250/new states/Quartz status",
+    "ROUND11_EFFICIENCY_AND_SCALING.md": "P1-B efficiency/scaling benchmark and O(NK) discussion",
+    "ROUND11_THERMOSTAT_SENSITIVITY.md": "P2 status: budget-deferred; NVE audit caveats",
+    "ROUND11_PAPER_EVIDENCE_MATRIX.md": "Claim-by-claim evidence classification for NMI paper",
+    "ROUND11_FINAL_REPORT.md": "Final Round-11 report with completed/running/incomplete/deferred and commits"
+  },
+  "results_tree": {
+    "water_three_seed": {
+      "exists": true,
+      "path": "results/round11/water_three_seed",
+      "n_files": 12,
+      "size_bytes": 408042,
+      "size_human": "436K"
+    },
+    "official_trajcast": {
+      "exists": true,
+      "path": "results/round11/official_trajcast",
+      "n_files": 10,
+      "size_bytes": 1685773345,
+      "size_human": "1.6G"
+    },
+    "mechanism": {
+      "exists": true,
+      "path": "results/round11/mechanism",
+      "n_files": 165,
+      "size_bytes": 5118092364,
+      "size_human": "4.8G"
+    },
+    "supercell": {
+      "exists": true,
+      "path": "results/round11/supercell",
+      "n_files": 7,
+      "size_bytes": 25510,
+      "size_human": "44K"
+    },
+    "efficiency": {
+      "exists": true,
+      "path": "results/round11/efficiency",
+      "n_files": 3,
+      "size_bytes": 41252,
+      "size_human": "48K"
+    },
+    "thermostat": {
+      "exists": true,
+      "path": "results/round11/thermostat",
+      "n_files": 1,
+      "size_bytes": 210,
+      "size_human": "8.0K"
+    },
+    "plot_data": {
+      "exists": true,
+      "path": "results/round11/plot_data",
+      "n_files": 45,
+      "size_bytes": 87712766,
+      "size_human": "84M"
+    },
+    "checkpoint_manifest.csv": {
+      "exists": true,
+      "path": "results/round11/checkpoint_manifest.csv",
+      "n_files": null,
+      "size_bytes": 10103,
+      "size_human": "12K"
+    },
+    "trajectory_manifest.csv": {
+      "exists": true,
+      "path": "results/round11/trajectory_manifest.csv",
+      "n_files": null,
+      "size_bytes": 19976,
+      "size_human": "20K"
+    },
+    "COMPUTE_LOG.json": {
+      "exists": true,
+      "path": "results/round11/COMPUTE_LOG.json",
+      "n_files": null,
+      "size_bytes": 7177,
+      "size_human": "8.0K"
+    },
+    "anomaly_register.csv": {
+      "exists": true,
+      "path": "results/round11/anomaly_register.csv",
+      "n_files": null,
+      "size_bytes": 14383,
+      "size_human": "16K"
+    },
+    "lineage_audit.json": {
+      "exists": true,
+      "path": "results/round11/lineage_audit.json",
+      "n_files": null,
+      "size_bytes": 4454,
+      "size_human": "8.0K"
+    }
+  },
+  "large_artifacts_policy": "Checkpoints and raw trajectories remain under runs/, results/round*/, size_generalization/ outside Git; manifests record paths/sizes/statuses. Small code/config/reports/structured JSON/CSV/plot data are committed to snapshot repo.",
+  "running_or_incomplete_at_snapshot": "See SUMMARY.json and ROUND11_FINAL_REPORT.md; do not treat planned/running runs as completed results."
+}

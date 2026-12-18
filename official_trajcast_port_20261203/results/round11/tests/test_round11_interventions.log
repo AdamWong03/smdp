@@ -1,0 +1,9 @@
+B native vs explicit max diff disp/vel: 0.0 0.0
+C native vs explicit max diff disp/vel: 0.0 0.0
+D(Ckpt) vs C disp/vel max diff: 8.442997932434082e-05 3.1718460377305746e-05
+E(Ckpt) vs C disp/vel max diff: 2.0256265997886658e-06 7.227063179016113e-07
+B vs C disp/vel max diff: 0.0003483593463897705 9.917840361595154e-05
+state hashes B/C intact: True True
+No ground-truth future label dependence: PASS
+S2 vs S3 training-cell max diff: 0.0 0.0
+ALL ROUND11 INTERVENTION/EQUIVALENCE TESTS PASSED

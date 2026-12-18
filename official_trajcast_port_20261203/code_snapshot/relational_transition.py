@@ -45,6 +45,11 @@ class RelationalConfig:
     spectral_normalization_mode_count: int | None = None
     spectral_training_cell_A: list | None = None
     spectral_units: str = 'A^-1'
+    # Round-11 explicit mechanism intervention switches. None preserves the
+    # original B/C definition derived from collective_context/mode.
+    collective_position_source: str | None = None
+    collective_velocity_source: str | None = None
+    spectral_normalization_mode: str = 'training_cell'
 
 
 def mass_mean(x, masses, batch):
@@ -457,7 +462,10 @@ class RelationalTransition(nn.Module):
                 spectral_operator=operator,
                 physical_cutoff=c.spectral_physical_cutoff_Ainv,
                 normalization_mode_count=c.spectral_normalization_mode_count,
-                training_cell=c.spectral_training_cell_A)
+                training_cell=c.spectral_training_cell_A,
+                position_source=c.collective_position_source,
+                velocity_source=c.collective_velocity_source,
+                normalization_mode=c.spectral_normalization_mode)
 
     def set_diagnostics(self, enabled):
         for block in [*self.proposal_blocks, *self.refinement_blocks]:

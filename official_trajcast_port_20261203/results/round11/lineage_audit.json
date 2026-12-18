@@ -1,0 +1,126 @@
+[
+  {
+    "run": "dsrt_official_water_5fs_6A_mass",
+    "role": "seed1_base",
+    "seed": 20261204,
+    "config_seed": 20261204,
+    "base_expected": null,
+    "selected_epoch": 400,
+    "selected_steps": 250000,
+    "test_pos_RMSE_A": 0.00045063037238270246,
+    "test_vel_RMSE_A_fs": 0.00016022165042743272,
+    "best_sha256": "c13b90565396d30b07a5734fe90b067f04accb35452d4ca41ab7d4ab3859b7c6",
+    "metadata_initialized_from_pretrained": false,
+    "metadata_init_checkpoint": null
+  },
+  {
+    "run": "dsrt_c_v2_water_A_50k",
+    "role": "seed1_A",
+    "seed": 20261204,
+    "config_seed": 20261204,
+    "base_expected": "dsrt_official_water_5fs_6A_mass",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.0004447225722166622,
+    "test_vel_RMSE_A_fs": 0.00015798527863825407,
+    "best_sha256": "f089814706075bf2d219f2fae51f93a88f26bf12d74a2bd22df57a597f897141",
+    "metadata_initialized_from_pretrained": false,
+    "metadata_init_checkpoint": null
+  },
+  {
+    "run": "dsrt_c_v2_water_B_50k",
+    "role": "seed1_B",
+    "seed": 20261204,
+    "config_seed": 20261204,
+    "base_expected": "dsrt_official_water_5fs_6A_mass",
+    "selected_epoch": 76,
+    "selected_steps": 47500,
+    "test_pos_RMSE_A": 0.0004259239680380103,
+    "test_vel_RMSE_A_fs": 0.0001514728580933532,
+    "best_sha256": "cd42305b3970a0bc917f018dcf60197f6d7b0f68566579f56683cc8e5ee81a00",
+    "metadata_initialized_from_pretrained": false,
+    "metadata_init_checkpoint": null
+  },
+  {
+    "run": "dsrt_c_v2_water_C_50k",
+    "role": "seed1_C",
+    "seed": 20261204,
+    "config_seed": 20261204,
+    "base_expected": "dsrt_official_water_5fs_6A_mass",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.0004230282761199328,
+    "test_vel_RMSE_A_fs": 0.00015044210692970864,
+    "best_sha256": "41605af14904380bba05aa221fa821512db2aa9ba31914bd45cbbb67407258ab",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_official_water_5fs_6A_mass/best.pt",
+      "missing_collective_keys": 18
+    }
+  },
+  {
+    "run": "dsrt_independent_water_v1_seed20261214",
+    "role": "seed2_base",
+    "seed": 20261214,
+    "config_seed": 20261214,
+    "base_expected": null,
+    "selected_epoch": 398,
+    "selected_steps": 248750,
+    "test_pos_RMSE_A": 0.00045391590810403185,
+    "test_vel_RMSE_A_fs": 0.00016055909997920087,
+    "best_sha256": "3664fabd311d352382797627744e2c84329eebe91a2f7ec040d52dacf8e0e216",
+    "metadata_initialized_from_pretrained": false,
+    "metadata_init_checkpoint": null
+  },
+  {
+    "run": "dsrt_independent_water_A_50k",
+    "role": "seed2_A",
+    "seed": 20261214,
+    "config_seed": 20261214,
+    "base_expected": "dsrt_independent_water_v1_seed20261214",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.00042513663601667005,
+    "test_vel_RMSE_A_fs": 0.00015042346241240292,
+    "best_sha256": "ed5280c30801a2d002c290ed7ad902a41f935b44326b892688bbdf3e85576542",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_independent_water_v1_seed20261214/best.pt",
+      "missing_collective_keys": 0
+    }
+  },
+  {
+    "run": "dsrt_independent_water_B_50k",
+    "role": "seed2_B",
+    "seed": 20261214,
+    "config_seed": 20261214,
+    "base_expected": "dsrt_independent_water_v1_seed20261214",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.00041997832949569516,
+    "test_vel_RMSE_A_fs": 0.00014811039371049266,
+    "best_sha256": "24de31943837800c88648b4457a5d8921820d42a35f57af5bf53f4c4054ea80c",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_independent_water_v1_seed20261214/best.pt",
+      "missing_collective_keys": 18
+    }
+  },
+  {
+    "run": "dsrt_independent_water_C_50k",
+    "role": "seed2_C",
+    "seed": 20261214,
+    "config_seed": 20261214,
+    "base_expected": "dsrt_independent_water_v1_seed20261214",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.00043202859127032165,
+    "test_vel_RMSE_A_fs": 0.000152388970953256,
+    "best_sha256": "649b976f1180784bd50601adc7f776ce465b5bb3ae1ec670150e941c9dbdb205",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_independent_water_v1_seed20261214/best.pt",
+      "missing_collective_keys": 18
+    }
+  }
+]

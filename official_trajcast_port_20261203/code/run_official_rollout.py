@@ -31,6 +31,7 @@ sys.path.insert(0, "/data1/wyd/research/foundation_mlip_adaptation/upstream/traj
 import ase.io  # noqa: E402
 
 from trajcast.model.forecast import Forecast  # noqa: E402
+from trajcast.model.forecast_tools._momentum import ZeroMomentum  # noqa: E402
 from trajcast.model.models import EfficientTrajCastModel  # noqa: E402
 
 
@@ -47,6 +48,10 @@ def main():
     parser.add_argument("--write-every", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--zero-linear-every", type=int, default=0,
+                        help="Linear momentum removal cadence (0=off; native default off)")
+    parser.add_argument("--zero-angular-every", type=int, default=100,
+                        help="Angular momentum removal cadence (0=off; native default 100)")
     args = parser.parse_args()
 
     torch.set_default_dtype(torch.float64)
@@ -79,9 +84,40 @@ def main():
     }
     if args.ensemble == "nvt":
         protocol["thermostat"] = {"Tdamp": args.tdamp}
-        protocol["zero_momentum"] = {"every": 100, "linear": False, "angular": True}
+        zero_linear = args.zero_linear_every > 0
+        zero_angular = args.zero_angular_every > 0
+        if zero_linear or zero_angular:
+            # Official Forecast accepts one frequency.  When linear and
+            # angular schedules differ, install a mixed module after building
+            # the forecaster (linear every step, angular every N steps).
+            freq = args.zero_linear_every if zero_linear else args.zero_angular_every
+            protocol["zero_momentum"] = {
+                "every": freq, "linear": zero_linear, "angular": zero_angular}
 
     forecaster = Forecast(protocol=protocol)
+    if (args.ensemble == "nvt" and args.zero_linear_every > 0
+            and args.zero_angular_every > 0
+            and args.zero_linear_every != args.zero_angular_every):
+        class _MixedMomentum(torch.nn.Module):
+            def __init__(self, linear, angular, angular_every):
+                super().__init__()
+                self.linear = linear
+                self.angular = angular
+                self.angular_every = angular_every
+                self.adjust_freq = 1
+                self._step = 0
+
+            def forward(self, graph):
+                self._step += 1
+                graph = self.linear(graph)
+                if self._step % self.angular_every == 0:
+                    graph = self.angular(graph)
+                return graph
+
+        linear = ZeroMomentum({"every": 1, "linear": True, "angular": False}).to(device)
+        angular = ZeroMomentum({"every": 1, "linear": False, "angular": True}).to(device)
+        forecaster.momentum = _MixedMomentum(
+            linear, angular, args.zero_angular_every).to(device)
     initial_temperature = float(forecaster.temp(forecaster.start_graph))
     masses = forecaster.start_graph.atomic_masses.reshape(-1)
     velocities = forecaster.start_graph.velocities
@@ -98,7 +134,13 @@ def main():
         "tdamp_fs": args.tdamp if args.ensemble == "nvt" else None,
         "extra_dof": 6,
         "seed": args.seed,
-        "zero_momentum": "every 100, angular only" if args.ensemble == "nvt" else "none",
+        "zero_momentum": (
+            f"mixed: linear every {args.zero_linear_every}, angular every {args.zero_angular_every}"
+            if (args.ensemble == "nvt" and args.zero_linear_every > 0 and args.zero_angular_every > 0
+                and args.zero_linear_every != args.zero_angular_every)
+            else ("every 100, angular only" if args.ensemble == "nvt" else "none")),
+        "zero_linear_every": args.zero_linear_every,
+        "zero_angular_every": args.zero_angular_every,
         "output": str(args.output),
         "device": str(device),
         "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",

@@ -1,0 +1,23 @@
+{
+  "device_name": "NVIDIA L40S",
+  "torch_version": "2.13.0+cu130",
+  "benchmark_started": "2026-12-18T16:20:28+0800",
+  "benchmark_finished": "2026-12-18T16:21:15+0800",
+  "gpu_state_before": [
+    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, 94 %, 83529 MiB, 97887 MiB",
+    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, 100 %, 42825 MiB, 46068 MiB",
+    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, 100 %, 33888 MiB, 46068 MiB",
+    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, 95 %, 95442 MiB, 97887 MiB",
+    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, 93 %, 41296 MiB, 46068 MiB",
+    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, 100 %, 26513 MiB, 46068 MiB"
+  ],
+  "gpu_state_after": [
+    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, 95 %, 93712 MiB, 97887 MiB",
+    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, 100 %, 38133 MiB, 46068 MiB",
+    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, 100 %, 34423 MiB, 46068 MiB",
+    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, 85 %, 95442 MiB, 97887 MiB",
+    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, 100 %, 40306 MiB, 46068 MiB",
+    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, 100 %, 26513 MiB, 46068 MiB"
+  ],
+  "caveat": "Shared GPU load; timings are shared-load latencies, see report."
+}
