@@ -1,17 +1,44 @@
 {
   "branch": "research/official-trajcast-port-20261203",
   "snapshot_repo": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127",
-  "previous_commit": "7d17627",
-  "round11_main_commit": "3eb3398689c75811628f6111919985648ab40fa7",
-  "round11_main_commit_short": "3eb3398",
-  "round11_main_commit_message": "Round 11: third-seed launch, matched official protocol, D/E mechanism audit and frozen diagnostics, S1/S2/S3 replication audit, supercell controls, efficiency, plot data and final reports",
+  "previous_commit": "6df0f21a0fa3f4d2b17f6b4585f4118b09567630",
+  "previous_commit_short": "6df0f21",
+  "round11_sync_main_commit": "b0bc3105c471152ef30ec04a67698ec744130677",
+  "round11_sync_main_commit_short": "b0bc310",
+  "round11_sync_main_commit_message": "Round 11 completion sync: third seed, D/E factorial, matched Official 500 ps, raw-verified mechanism correction, regenerated reports/manifests/plot data",
   "pushed_to_origin": true,
   "push_target": "origin/research/official-trajcast-port-20261203",
-  "recorded_at": "2026-12-18T18:03:54+0800",
-  "note": "Main Round-11 commit contains all code/configs/reports/small structured results/plot data. This follow-up COMMIT_INFO record and the final-report hash update are committed after the main commit; raw trajectories/checkpoints remain outside Git and are listed in trajectory_manifest.csv/LARGE_ARTIFACTS_EXTERNAL.json.",
-  "snapshot_main_commit_payload_counts": {
-    "files_changed": 272,
-    "insertions": 559287,
-    "deletions": 21
+  "recorded_at": "2026-12-21T22:35:00+0800",
+  "note": "Main sync commit contains all updated Round-11 code/configs/reports/small structured results/plot data (third-seed completion, D/E factorial, matched Official 500 ps, raw-array mechanism verification/correction, regenerated manifests/SUMMARY/COMPUTE_LOG/plot_data/anomaly_register/lineage_audit). Per-run analysis_v2.json files >2 MB (20 files, ~268 MB raw; 2.5 ns arrays ~38 MB each, 500 ps ~7 MB each) are excluded from Git and listed in LARGE_ARTIFACTS_EXTERNAL.json; canonical summaries/tables/reports/plot data are in Git. This follow-up COMMIT_INFO record and final-report hash update are committed after the main sync commit; raw trajectories/checkpoints/raw mechanism npz remain outside Git and are listed in trajectory_manifest.csv/LARGE_ARTIFACTS_EXTERNAL.json. Follow-up HEAD hash is reported in the assistant final report.",
+  "sync_payload_counts": {
+    "files_changed_main_commit": 263,
+    "insertions": 1713713,
+    "deletions": 818,
+    "worktree_size_changed_files_MiB": 67.9,
+    "excluded_large_artifacts_count": 85,
+    "excluded_large_artifacts_GiB": 139.14,
+    "large_per_run_analysis_v2_excluded_count": 20
+  },
+  "completion_status": {
+    "third_seed": "base 400/250000 + A/B/C 3x50000 complete; A 2x500ps + B/C 4x2.5ns rollouts complete/analyzed; all event-free",
+    "DE_mechanism": "4x50000 trainings complete; 8x500ps rollouts complete/analyzed; all D/E event-free; factorial computed",
+    "official_matched": "VAL0/VAL600 500ps completed/analyzed (VAL0 GPU0 rc=137 restart on GPU1)",
+    "training_updates_total": 600000,
+    "selected_checkpoint_updates_total": 596250,
+    "remaining_deferred": [
+      "supercell new-state/S1-S2-S3/fixed_C GPU controls and second-seed transfer (states extracted+QC only; shared GPUs occupied by other users; R11-11)",
+      "optional P2 thermostat sensitivity 50 vs 100 fs (budget-deferred)",
+      "matched 2.5 ns Official/D-E extension (deferred)"
+    ],
+    "anomalies_added": [
+      "R11-08 Official VAL0 rc=137 restart",
+      "R11-09 mechanism single-step label-RMSE magnitude correction raw-verified",
+      "R11-10 stale postprocess watcher stopped",
+      "R11-11 supercell/P2 deferred"
+    ],
+    "mechanism_corrected_max_abs_label_change": {
+      "position_A": 3.9686301348440707e-07,
+      "velocity_A_fs": 2.6165865476247504e-07
+    }
   }
 }
