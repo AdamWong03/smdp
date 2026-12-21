@@ -3,6 +3,86 @@
   "experiment_root": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203",
   "excluded": [
     {
+      "path": "mechanism/rollouts/500ps/D_seed20261204_val0_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7269440
+    },
+    {
+      "path": "mechanism/rollouts/500ps/D_seed20261204_val0_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "mechanism/rollouts/500ps/D_seed20261204_val600_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7269283
+    },
+    {
+      "path": "mechanism/rollouts/500ps/D_seed20261204_val600_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "mechanism/rollouts/500ps/D_seed20261214_val0_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7252267
+    },
+    {
+      "path": "mechanism/rollouts/500ps/D_seed20261214_val0_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "mechanism/rollouts/500ps/D_seed20261214_val600_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7263501
+    },
+    {
+      "path": "mechanism/rollouts/500ps/D_seed20261214_val600_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "mechanism/rollouts/500ps/E_seed20261204_val0_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7265266
+    },
+    {
+      "path": "mechanism/rollouts/500ps/E_seed20261204_val0_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "mechanism/rollouts/500ps/E_seed20261204_val600_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7272250
+    },
+    {
+      "path": "mechanism/rollouts/500ps/E_seed20261204_val600_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "mechanism/rollouts/500ps/E_seed20261214_val0_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7270200
+    },
+    {
+      "path": "mechanism/rollouts/500ps/E_seed20261214_val0_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "mechanism/rollouts/500ps/E_seed20261214_val600_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7277373
+    },
+    {
+      "path": "mechanism/rollouts/500ps/E_seed20261214_val600_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
       "path": "mechanism/rollouts/seed1_B_B_val0_20ps/trajectory.extxyz",
       "reason": "large trajectory/checkpoint type",
       "size_bytes": 159882851
@@ -163,20 +243,190 @@
       "size_bytes": 159882851
     },
     {
+      "path": "official_trajcast/traj_published_matched_val0_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7258845
+    },
+    {
       "path": "official_trajcast/traj_published_matched_val0_500ps/trajectory.extxyz",
       "reason": "large trajectory/checkpoint type",
-      "size_bytes": 733748712
+      "size_bytes": 4028090858
+    },
+    {
+      "path": "official_trajcast/traj_published_matched_val600_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7240368
     },
     {
       "path": "official_trajcast/traj_published_matched_val600_500ps/trajectory.extxyz",
       "reason": "large trajectory/checkpoint type",
-      "size_bytes": 962981698
+      "size_bytes": 4028091455
     },
     {
       "path": "plot_data/inherited_audit/quartz_15ns_msd_absolute_unwrapped.npz",
       "reason": "npz >26214400 bytes; kept in full experiment dir",
       "size_bytes": 54615805,
       "sha256": "62871a5ce73c4e928575d5d774b1ae81ee6254fc54008e40ce8ed9546e6f6f81"
+    },
+    {
+      "path": "water_three_seed/rollouts/A_val0_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7264242
+    },
+    {
+      "path": "water_three_seed/rollouts/A_val0_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "water_three_seed/rollouts/A_val600_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7275731
+    },
+    {
+      "path": "water_three_seed/rollouts/A_val600_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val0_2p5ns/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 37817335
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val0_2p5ns/nested_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7271759
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val0_2p5ns/nested_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val0_2p5ns/rng_500ps.pt",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 6901
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val0_2p5ns/state_500ps.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 39950
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val0_2p5ns/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 19981428853
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val0_2p5ns/trajectory.log",
+      "reason": "large trajectory log",
+      "size_bytes": 7388922
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val600_2p5ns/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 37674318
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val600_2p5ns/nested_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7262612
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val600_2p5ns/nested_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val600_2p5ns/rng_500ps.pt",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 6901
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val600_2p5ns/state_500ps.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 39950
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val600_2p5ns/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 19981428853
+    },
+    {
+      "path": "water_three_seed/rollouts/B_val600_2p5ns/trajectory.log",
+      "reason": "large trajectory log",
+      "size_bytes": 7388922
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val0_2p5ns/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 37801914
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val0_2p5ns/nested_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7276752
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val0_2p5ns/nested_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val0_2p5ns/rng_500ps.pt",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 6901
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val0_2p5ns/state_500ps.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 39950
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val0_2p5ns/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 19981428853
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val0_2p5ns/trajectory.log",
+      "reason": "large trajectory log",
+      "size_bytes": 7388922
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val600_2p5ns/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 37796535
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val600_2p5ns/nested_500ps/analysis_v2.json",
+      "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+      "size_bytes": 7273956
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val600_2p5ns/nested_500ps/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 3996228853
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val600_2p5ns/rng_500ps.pt",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 6901
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val600_2p5ns/state_500ps.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 39950
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val600_2p5ns/trajectory.extxyz",
+      "reason": "large trajectory/checkpoint type",
+      "size_bytes": 19981428853
+    },
+    {
+      "path": "water_three_seed/rollouts/C_val600_2p5ns/trajectory.log",
+      "reason": "large trajectory log",
+      "size_bytes": 7388922
     }
   ]
 }

@@ -1,0 +1,75 @@
+{
+  "trajectory": "[PosixPath('results/round11/water_three_seed/rollouts/C_val0_2p5ns/nested_500ps/trajectory.extxyz')]",
+  "thermalization_frames": 4000,
+  "window_frames": 20000,
+  "stride_frames": 20000,
+  "n_windows": 4,
+  "windows": [
+    {
+      "start_ps": 20.0,
+      "stop_ps": 120.0,
+      "vacf_integral_fs": 0.6652038590876836,
+      "vdos_H_vs_md": 0.9358463642037618,
+      "vdos_H_vs_tc": 0.9279215617321248,
+      "vdos_O_vs_md": 0.9630241373994949,
+      "vdos_O_vs_tc": 0.9542018334267642
+    },
+    {
+      "start_ps": 120.0,
+      "stop_ps": 220.0,
+      "vacf_integral_fs": 0.6698250142250456,
+      "vdos_H_vs_md": 0.9372233832331012,
+      "vdos_H_vs_tc": 0.9295401686616849,
+      "vdos_O_vs_md": 0.9626955486875436,
+      "vdos_O_vs_tc": 0.9535089506408984
+    },
+    {
+      "start_ps": 220.0,
+      "stop_ps": 320.0,
+      "vacf_integral_fs": 0.565563911060883,
+      "vdos_H_vs_md": 0.9311793619438999,
+      "vdos_H_vs_tc": 0.9234999392990768,
+      "vdos_O_vs_md": 0.9573784382950756,
+      "vdos_O_vs_tc": 0.9482735014336717
+    },
+    {
+      "start_ps": 320.0,
+      "stop_ps": 420.0,
+      "vacf_integral_fs": 0.6520711231349159,
+      "vdos_H_vs_md": 0.9395082372663373,
+      "vdos_H_vs_tc": 0.9321089229106941,
+      "vdos_O_vs_md": 0.9637169191616055,
+      "vdos_O_vs_tc": 0.9546731446230623
+    }
+  ],
+  "vacf_integral_fs_summary": {
+    "mean": 0.638165976877132,
+    "std": 0.042419791293291285,
+    "min": 0.565563911060883,
+    "max": 0.6698250142250456
+  },
+  "vdos_H_vs_md_summary": {
+    "mean": 0.935939336661775,
+    "std": 0.0030435107324986582,
+    "min": 0.9311793619438999,
+    "max": 0.9395082372663373
+  },
+  "vdos_O_vs_md_summary": {
+    "mean": 0.9617037608859298,
+    "std": 0.002524294898525093,
+    "min": 0.9573784382950756,
+    "max": 0.9637169191616055
+  },
+  "vdos_H_vs_tc_summary": {
+    "mean": 0.9282676481508951,
+    "std": 0.003131514159939786,
+    "min": 0.9234999392990768,
+    "max": 0.9321089229106941
+  },
+  "vdos_O_vs_tc_summary": {
+    "mean": 0.9526643575310991,
+    "std": 0.0025686578450634864,
+    "min": 0.9482735014336717,
+    "max": 0.9546731446230623
+  }
+}

@@ -1,6 +1,6 @@
 # ROUND11_EFFICIENCY_AND_SCALING
 
-Snapshot time: **2026-12-18 ~18:02 CST**. Scope: frozen DSRT-C v2 Spectrum-Future and official TrajCast Water/Quartz; model-only, 20-step end-to-end propagation, and CPU neighbor-list benchmarks all completed under shared cluster load (results in `results/round11/efficiency/`, `results/round11/plot_data/efficiency_*.csv`/`neighbor_list_timing.csv`).
+Sync time: **2026-12-21 ~21:45 CST** (post-completion synchronization; benchmark values unchanged, all Round-11 training/rollout jobs completed afterward). Original benchmark snapshot: 2026-12-18 ~18:02 CST. Scope: frozen DSRT-C v2 Spectrum-Future and official TrajCast Water/Quartz; model-only, 20-step end-to-end propagation, and CPU neighbor-list benchmarks all completed under shared cluster load (results in `results/round11/efficiency/`, `results/round11/plot_data/efficiency_*.csv`/`neighbor_list_timing.csv`).
 
 ## 1. Measurement environment and caveat
 
@@ -46,7 +46,7 @@ Observations (with shared-load noise caveat):
 - The collective branch adds 0.34% parameters but a material per-step cost at fixed batch=1: Water192 orig_B median 50.1 ms vs A 28.8 ms (~1.7× forward), orig_C 88.0 ms (~3.1× A) on this shared measurement; Quartz162 orig_B 38.2 ms vs A 22.1 ms (~1.7×), orig_C 76.0 ms (~3.4×). B is faster than C consistently in this benchmark because B's mode/input path appears to avoid C's current-state phase/aggregation synchronization/caching? (Observed latency only; do not over-interpret under shared load.)
 - Water1536 fixed_B/S2 forward is 276 ms vs A 256 ms (~1.08× at high N), while orig_B 280 ms; fixed_B_S3/fixed_C measured 159/158 ms under shared load (lower than S2 despite same K=256; this likely reflects GPU contention/allocator state rather than a genuine S3 speedup, and must not be reported as S3 being faster without a clean dedicated-GPU repeat).
 - Official TrajCast Water192 FP64 native forward median 310 ms and 2.26 GB peak allocated vs DSRT A/B/C 29–88 ms and ~160 MB FP32 on shared GPU. Precision and shared-load differences prevent claiming an exact equal-precision speedup; it is an observed-cost comparison only. The 192-atom edge counts are identical (`17,138`) between Official and DSRT graphs.
-- Model-only latency is not end-to-end MD throughput: exposure includes neighbor-list rebuild, thermostat, momentum treatment, and output writing. End-to-end benchmark results are in §4 when available.
+- Model-only latency is not end-to-end MD throughput: exposure includes neighbor-list rebuild, thermostat, momentum treatment, and output writing. Completed end-to-end benchmark results are in §4.
 
 ## 4. End-to-end propagation and neighbor-list benchmark
 
@@ -88,7 +88,7 @@ End-to-end 20-step propagation (shared GPU5; tqdm elapsed seconds; includes mode
 Important interpretation:
 - The 20-step end-to-end timing is dominated by host/GPU contention and quantized to 50 ms/step; e.g., Water192 orig_B at 100 ms/step vs model-only 50 ms implies ≈50 ms graph rebuild/overhead, while Water1536 neighbor list alone is 262 ms median and end-to-end steps are 400–550 ms (fixed_B 550 ms ≈ 276 ms forward + 262 ms rebuild + overhead). Thus **neighbor-list rebuild is a major fraction of actual step latency at 1536 atoms** in this un-cached benchmark; do not present model-only forward ratios as end-to-end MD speedups. The propagation harness rebuilds the graph each step and writes every frame; production code may differ if neighbor lists are reused or write cadence changes, and this is explicitly not tested here.
 - Simulated ns/day values above are computed from the measured short-run tqdm rates under shared load and quantized timing; they are order-of-magnitude observations only (e.g., Water192 A 2.88 ns/day at ~0.15 s/step; Water1536 fixed_B 0.79 ns/day at ~0.55 s/step). Do not compare directly against long production logs on different shared-GPU load windows as if hardware-controlled.
-- Official Water192 FP64 end-to-end here is ~450 ms/step vs DSRT A ~150/ orig_B ~100/ orig_C ~150 ms/step (all with graph rebuild and extxyz write); precision (FP64 vs FP32) and shared load differ, so this is an observed-cost comparison, not an equal-precision speedup proof. Official matched full-run progress (~1.3–4.3 it/s in long runs at snapshot) is consistent with shared-GPU contention.
+- Official Water192 FP64 end-to-end here is ~450 ms/step vs DSRT A ~150/ orig_B ~100/ orig_C ~150 ms/step (all with graph rebuild and extxyz write); precision (FP64 vs FP32) and shared load differ, so this is an observed-cost comparison, not an equal-precision speedup proof. Official matched full 500 ps runs later completed on shared GPUs (VAL0 15:53→22:13 CST, VAL600 15:45→23:45 CST; ~6–8 h wall time per 100k steps) consistent with shared-GPU contention; no clean exclusive-hardware timing was possible.
 - S3/fixed_C lower latencies than S2 in some rows (e.g., Water1536 fixed_B_S3 550 ms same as S2; model-only 158.9 vs 276.5 ms) reflect shared-load/quantization/allocator noise across sequential runs, not evidence of intrinsic S3 speedup (S3 has same K=256 as S2, only normalization scalar differs); do not claim S3 faster without a clean dedicated repeat.
 
 ## 5. Complexity discussion (explicit reciprocal operator)
@@ -103,5 +103,5 @@ Important interpretation:
 ## 6. Files
 
 - Scripts: `code/round11_efficiency_benchmark.py`, `code/round11_propagation_benchmark.py`.
-- Raw/structured: `results/round11/efficiency/efficiency_benchmark.json`, `results/round11/efficiency/efficiency_propagation.json` (when available), `results/round11/plot_data/efficiency_models.csv`, `efficiency_benchmark_metadata.json`, `efficiency_propagation.csv`, `neighbor_list_timing.csv`.
+- Raw/structured: `results/round11/efficiency/efficiency_benchmark.json`, `results/round11/efficiency/efficiency_propagation.json`, `results/round11/efficiency/efficiency_propagation_5step_coarse_shared.json`, `results/round11/plot_data/efficiency_models.csv`, `efficiency_benchmark_metadata.json`, `efficiency_propagation.csv`, `neighbor_list_timing.csv`.
 - Modes/parameters provenance: `configs/spectral_fixed_physical.json`, `results/round11/supercell/spectral_replication_audit.json`, checkpoint hashes `results/round11/lineage_audit.json`.

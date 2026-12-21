@@ -2,49 +2,50 @@
   "round": "Round 11",
   "project": "frozen DSRT-C v2 Spectrum-Future / official_trajcast_port_20261203",
   "protocol_version": "round6-com-v1",
-  "generated_at": "2026-12-18T18:02:56+0800",
+  "generated_at": "2026-12-21T21:56:43+0800",
   "snapshot_repo_branch": "research/official-trajcast-port-20261203",
-  "previous_committed_snapshot": "7d17627",
+  "previous_committed_snapshot": "6df0f21",
+  "status": "post_completion_synchronization: all authorized Round-11 training and core rollouts completed; supercell new-state/S1-S3/fixed_C GPU controls and optional P2 thermostat sensitivity remain not launched/deferred; no project GPU process remains.",
   "reports": {
-    "ROUND11_EXPERIMENT_INVENTORY.md": "Round-11 baseline inventory (Git/GPU/storage/assets/protocol risks/order)",
-    "ROUND11_PROTOCOL_AND_LINEAGE_AUDIT.md": "P0-A lineage/reference/protocol/asset audit",
-    "ROUND11_WATER_THREE_SEED_RESULTS.md": "P0-B water three-seed results (existing two seeds + completed controls; third seed status)",
-    "ROUND11_OFFICIAL_TRAJCAST_COMPARISON.md": "P0-C official TrajCast audit/native sanity/matched status/efficiency",
-    "ROUND11_FUTURE_CONDITIONING_MECHANISM.md": "P0-D code audit, frozen single-step/short sensitivity, D/E training status",
-    "ROUND11_SUPERCELL_MECHANISM_AND_TRANSFER.md": "P1-A replication/S1-S3/state-0+frame250/new states/Quartz status",
+    "ROUND11_EXPERIMENT_INVENTORY.md": "Round-11 baseline inventory (historical pre-launch snapshot; see final report for completion status)",
+    "ROUND11_PROTOCOL_AND_LINEAGE_AUDIT.md": "P0-A lineage/reference/protocol/asset audit (historical + sync addendum)",
+    "ROUND11_WATER_THREE_SEED_RESULTS.md": "P0-B water three-seed results: seed1/seed2/seed3 endpoints, 500 ps and 2.5 ns rollouts, paired differences",
+    "ROUND11_OFFICIAL_TRAJCAST_COMPARISON.md": "P0-C official TrajCast audit/native sanity/completed matched-protocol results/efficiency",
+    "ROUND11_FUTURE_CONDITIONING_MECHANISM.md": "P0-D code audit, raw-array-verified single-step/short sensitivity, completed D/E trainings + 500 ps factorial",
+    "ROUND11_SUPERCELL_MECHANISM_AND_TRANSFER.md": "P1-A replication/S1-S3/state-0+frame250/new states extracted; supercell GPU controls deferred",
     "ROUND11_EFFICIENCY_AND_SCALING.md": "P1-B efficiency/scaling benchmark and O(NK) discussion",
     "ROUND11_THERMOSTAT_SENSITIVITY.md": "P2 status: budget-deferred; NVE audit caveats",
     "ROUND11_PAPER_EVIDENCE_MATRIX.md": "Claim-by-claim evidence classification for NMI paper",
-    "ROUND11_FINAL_REPORT.md": "Final Round-11 report with completed/running/incomplete/deferred and commits"
+    "ROUND11_FINAL_REPORT.md": "Final Round-11 report with true completion status, raw values, anomalies, remaining tasks and commit"
   },
   "results_tree": {
     "water_three_seed": {
       "exists": true,
       "path": "results/round11/water_three_seed",
-      "n_files": 12,
-      "size_bytes": 408042,
-      "size_human": "436K"
+      "n_files": 142,
+      "size_bytes": 104137596254,
+      "size_human": "97G"
     },
     "official_trajcast": {
       "exists": true,
       "path": "results/round11/official_trajcast",
-      "n_files": 10,
-      "size_bytes": 1685773345,
-      "size_human": "1.6G"
+      "n_files": 31,
+      "size_bytes": 8081343719,
+      "size_human": "7.6G"
     },
     "mechanism": {
       "exists": true,
       "path": "results/round11/mechanism",
-      "n_files": 165,
-      "size_bytes": 5118092364,
-      "size_human": "4.8G"
+      "n_files": 275,
+      "size_bytes": 37159426835,
+      "size_human": "35G"
     },
     "supercell": {
       "exists": true,
       "path": "results/round11/supercell",
-      "n_files": 7,
-      "size_bytes": 25510,
-      "size_human": "44K"
+      "n_files": 6,
+      "size_bytes": 21735,
+      "size_human": "36K"
     },
     "efficiency": {
       "exists": true,
@@ -63,54 +64,54 @@
     "plot_data": {
       "exists": true,
       "path": "results/round11/plot_data",
-      "n_files": 45,
-      "size_bytes": 87712766,
-      "size_human": "84M"
+      "n_files": 53,
+      "size_bytes": 102871354,
+      "size_human": "99M"
     },
     "checkpoint_manifest.csv": {
       "exists": true,
       "path": "results/round11/checkpoint_manifest.csv",
       "n_files": null,
-      "size_bytes": 10103,
+      "size_bytes": 11874,
       "size_human": "12K"
     },
     "trajectory_manifest.csv": {
       "exists": true,
       "path": "results/round11/trajectory_manifest.csv",
       "n_files": null,
-      "size_bytes": 19976,
-      "size_human": "20K"
+      "size_bytes": 20506,
+      "size_human": "24K"
     },
     "COMPUTE_LOG.json": {
       "exists": true,
       "path": "results/round11/COMPUTE_LOG.json",
       "n_files": null,
-      "size_bytes": 7177,
-      "size_human": "8.0K"
+      "size_bytes": 11411,
+      "size_human": "12K"
     },
     "anomaly_register.csv": {
       "exists": true,
       "path": "results/round11/anomaly_register.csv",
       "n_files": null,
-      "size_bytes": 14383,
-      "size_human": "16K"
+      "size_bytes": 17434,
+      "size_human": "20K"
     },
     "lineage_audit.json": {
       "exists": true,
       "path": "results/round11/lineage_audit.json",
       "n_files": null,
-      "size_bytes": 4454,
-      "size_human": "8.0K"
-    },
-    "COMMIT_INFO.json": {
-      "exists": true,
-      "path": "results/round11/COMMIT_INFO.json",
-      "size_human": "see file"
+      "size_bytes": 11380,
+      "size_human": "12K"
     }
   },
-  "large_artifacts_policy": "Checkpoints and raw trajectories remain under runs/, results/round*/, size_generalization/ outside Git; manifests record paths/sizes/statuses. Small code/config/reports/structured JSON/CSV/plot data are committed to snapshot repo.",
-  "running_or_incomplete_at_snapshot": "See SUMMARY.json and ROUND11_FINAL_REPORT.md; do not treat planned/running runs as completed results.",
-  "git_commit_main": "3eb3398689c75811628f6111919985648ab40fa7",
-  "git_commit_main_short": "3eb3398",
-  "git_branch": "research/official-trajcast-port-20261203"
+  "large_artifacts_policy": "Checkpoints and raw trajectories remain under runs/, results/round*/, size_generalization/ outside Git; manifests record paths/sizes/statuses. Raw mechanism output/residual arrays (273 MB) remain at runs/round11_mechanism_single_step_raw/ outside Git; summary recomputed from them. Small code/config/reports/structured JSON/CSV/plot data are committed to snapshot repo.",
+  "not_launched_or_deferred": [
+    "Supercell new-state/S1/S2/S3/fixed_C GPU controls on frame100ps/frame400ps (states extracted+QC): not launched; shared GPUs were occupied throughout and no safe queue was feasible within sync; diagnostic scope (50-100 ps short rollout, 500 ps, S3 >=1 precommitted 500 ps, second-seed B transfer) remains remaining work, no new large 2.5 ns supercell.",
+    "P2 thermostat tdamp 50 vs 100 fs sensitivity: optional, not executed/budget-deferred; no claim.",
+    "Matched 2.5 ns extension for Official/D/E: not executed; all matched Official/D/E evidence is 500 ps."
+  ],
+  "excluded_or_incomplete_assets": [
+    "Round-10 fixed_B 2.5 ns supercell partial ~473,558/500,000 steps (no COMPLETED/RNG/state) \u2014 excluded from completed 2.5 ns claims.",
+    "Historical official 500 ps native protocol trajectory is not matched; reported separately."
+  ]
 }

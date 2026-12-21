@@ -122,5 +122,153 @@
       "path": "runs/dsrt_independent_water_v1_seed20261214/best.pt",
       "missing_collective_keys": 18
     }
+  },
+  {
+    "run": "dsrt_round11_water_v1_seed20261218",
+    "role": "seed3_base",
+    "seed": 20261218,
+    "config_seed": 20261218,
+    "base_expected": null,
+    "selected_epoch": 398,
+    "selected_steps": 248750,
+    "test_pos_RMSE_A": 0.0004699907064196452,
+    "test_vel_RMSE_A_fs": 0.00016771505755731214,
+    "best_sha256": "e45f4026efc297585fd38a9278e31f02e638308063ed748b0dee5c8c93e2139a",
+    "metadata_initialized_from_pretrained": false,
+    "metadata_init_checkpoint": null,
+    "init_log_verified": "fresh base (no init_checkpoint); metadata false correct"
+  },
+  {
+    "run": "round11_water_A_seed20261218_50k",
+    "role": "seed3_A",
+    "seed": 20261218,
+    "config_seed": 20261218,
+    "base_expected": "dsrt_round11_water_v1_seed20261218",
+    "selected_epoch": 80,
+    "selected_steps": 50000,
+    "test_pos_RMSE_A": 0.0004229515383611436,
+    "test_vel_RMSE_A_fs": 0.00015010696509758242,
+    "best_sha256": "0db8baaf829757d1738e96c2fc2ca91238c4a1c2a6ecc28de23beaf8f31cd6d6",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_round11_water_v1_seed20261218/best.pt",
+      "missing_collective_keys": 0
+    },
+    "init_log_line1": "{\"event\": \"initialized_from_checkpoint\", \"path\": \"runs/dsrt_round11_water_v1_seed20261218/best.pt\", \"missing_collective_keys\": 0}",
+    "init_log_verified": "log line 1 initialized_from_checkpoint matches expected base; metadata init_checkpoint matches"
+  },
+  {
+    "run": "round11_water_B_seed20261218_50k",
+    "role": "seed3_B",
+    "seed": 20261218,
+    "config_seed": 20261218,
+    "base_expected": "dsrt_round11_water_v1_seed20261218",
+    "selected_epoch": 80,
+    "selected_steps": 50000,
+    "test_pos_RMSE_A": 0.0004193888251414135,
+    "test_vel_RMSE_A_fs": 0.00014881513431182648,
+    "best_sha256": "38da671bafa06d280802933bf1eaa5e88ba1986f65339e8d1e980a23404e0b5b",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_round11_water_v1_seed20261218/best.pt",
+      "missing_collective_keys": 18
+    },
+    "init_log_line1": "{\"event\": \"initialized_from_checkpoint\", \"path\": \"runs/dsrt_round11_water_v1_seed20261218/best.pt\", \"missing_collective_keys\": 18}",
+    "init_log_verified": "log line 1 initialized_from_checkpoint matches expected base; metadata init_checkpoint matches"
+  },
+  {
+    "run": "round11_water_C_seed20261218_50k",
+    "role": "seed3_C",
+    "seed": 20261218,
+    "config_seed": 20261218,
+    "base_expected": "dsrt_round11_water_v1_seed20261218",
+    "selected_epoch": 80,
+    "selected_steps": 50000,
+    "test_pos_RMSE_A": 0.0004194261914981645,
+    "test_vel_RMSE_A_fs": 0.0001487717474143511,
+    "best_sha256": "a1319d480bbf4510ab7656511da9fe06bebc4e4b298eb98ad712dac96ddb1348",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_round11_water_v1_seed20261218/best.pt",
+      "missing_collective_keys": 18
+    },
+    "init_log_line1": "{\"event\": \"initialized_from_checkpoint\", \"path\": \"runs/dsrt_round11_water_v1_seed20261218/best.pt\", \"missing_collective_keys\": 18}",
+    "init_log_verified": "log line 1 initialized_from_checkpoint matches expected base; metadata init_checkpoint matches"
+  },
+  {
+    "run": "round11_water_D_seed20261204_50k",
+    "role": "seed1_D",
+    "seed": 20261204,
+    "config_seed": 20261204,
+    "base_expected": "dsrt_official_water_5fs_6A_mass",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.0004316302434582358,
+    "test_vel_RMSE_A_fs": 0.0001538282285924396,
+    "best_sha256": "fa97f2562d0f0849c2522898cb9cbc28e3f88c7450a4c2e4e926bd65a0737d6b",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_official_water_5fs_6A_mass/best.pt",
+      "missing_collective_keys": 18
+    },
+    "init_log_line1": "{\"event\": \"initialized_from_checkpoint\", \"path\": \"runs/dsrt_official_water_5fs_6A_mass/best.pt\", \"missing_collective_keys\": 18}",
+    "init_log_verified": "log line 1 initialized_from_checkpoint matches expected base; metadata init_checkpoint matches"
+  },
+  {
+    "run": "round11_water_E_seed20261204_50k",
+    "role": "seed1_E",
+    "seed": 20261204,
+    "config_seed": 20261204,
+    "base_expected": "dsrt_official_water_5fs_6A_mass",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.00042794589676227544,
+    "test_vel_RMSE_A_fs": 0.00015200576882062257,
+    "best_sha256": "b60b7730fb3ac48a21c1d5c5397ed9cbed3a3b8934e71a0ced7eec51b25efe14",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_official_water_5fs_6A_mass/best.pt",
+      "missing_collective_keys": 18
+    },
+    "init_log_line1": "{\"event\": \"initialized_from_checkpoint\", \"path\": \"runs/dsrt_official_water_5fs_6A_mass/best.pt\", \"missing_collective_keys\": 18}",
+    "init_log_verified": "log line 1 initialized_from_checkpoint matches expected base; metadata init_checkpoint matches"
+  },
+  {
+    "run": "round11_water_D_seed20261214_50k",
+    "role": "seed2_D",
+    "seed": 20261214,
+    "config_seed": 20261214,
+    "base_expected": "dsrt_independent_water_v1_seed20261214",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.00042602548519826185,
+    "test_vel_RMSE_A_fs": 0.0001505338696349205,
+    "best_sha256": "345878004e1ad37d85a8baa7a7c0772c89c77a2d706ac6d0b597f52ce3bd5f50",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_independent_water_v1_seed20261214/best.pt",
+      "missing_collective_keys": 18
+    },
+    "init_log_line1": "{\"event\": \"initialized_from_checkpoint\", \"path\": \"runs/dsrt_independent_water_v1_seed20261214/best.pt\", \"missing_collective_keys\": 18}",
+    "init_log_verified": "log line 1 initialized_from_checkpoint matches expected base; metadata init_checkpoint matches"
+  },
+  {
+    "run": "round11_water_E_seed20261214_50k",
+    "role": "seed2_E",
+    "seed": 20261214,
+    "config_seed": 20261214,
+    "base_expected": "dsrt_independent_water_v1_seed20261214",
+    "selected_epoch": 79,
+    "selected_steps": 49375,
+    "test_pos_RMSE_A": 0.00042020092223828413,
+    "test_vel_RMSE_A_fs": 0.0001481429276885161,
+    "best_sha256": "f997429f1ebd8bdadd2cce7aa85c41c4ae10526034a73e2c2d1fc227964207ad",
+    "metadata_initialized_from_pretrained": true,
+    "metadata_init_checkpoint": {
+      "path": "runs/dsrt_independent_water_v1_seed20261214/best.pt",
+      "missing_collective_keys": 18
+    },
+    "init_log_line1": "{\"event\": \"initialized_from_checkpoint\", \"path\": \"runs/dsrt_independent_water_v1_seed20261214/best.pt\", \"missing_collective_keys\": 18}",
+    "init_log_verified": "log line 1 initialized_from_checkpoint matches expected base; metadata init_checkpoint matches"
   }
 ]

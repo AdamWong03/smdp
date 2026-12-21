@@ -74,8 +74,13 @@ interpolated or fabricated. Running/unavailable entries are marked in
   observations, not exclusive-hardware peaks.
 - `efficiency_propagation.csv`, `neighbor_list_timing.csv`: end-to-end
   propagation and neighbor-list timings when available.
-- `official_comparison.csv`: official native-protocol vs matched-protocol rows
-  and DSRT common-window rows; native historical protocol is kept separate.
+- `official_comparison.csv`: official native-protocol vs completed matched-protocol
+  rows and DSRT common-window rows; native historical protocol is kept separate.
+- `matched_unified_comparison.csv`: unified 500 ps table across Official native/
+  matched and all completed DSRT 500 ps rows (including nested third-seed B/C
+  first-500 ps window and D/E mechanism rollouts).
+- `de_*`, `three_seed_*`: post-snapshot trained D/E factorial and three-seed
+  paired comparison tables copied from their canonical result directories.
 
 ## Inherited audited Quartz/reference assets
 

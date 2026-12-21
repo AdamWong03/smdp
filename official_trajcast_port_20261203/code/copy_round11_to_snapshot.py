@@ -37,6 +37,16 @@ def copytree_filtered(src: Path, dst: Path, rel_base: Path):
             excluded.append({"path": str(rel), "reason": "large trajectory/checkpoint type",
                              "size_bytes": p.stat().st_size})
             continue
+        # Per-trajectory analysis_v2.json files are multi-MB raw analysis
+        # outputs (2.5 ns arrays alone are ~38 MB, 500 ps ~7 MB). Keep the
+        # lightweight canonical summary tables/JSONs/plot data in Git and
+        # leave these raw per-run outputs in the experiment directory.
+        if (p.name == "analysis_v2.json" and p.stat().st_size > 2_000_000
+                and ("/rollouts/" in str(rel) or "traj_published_matched_" in str(rel))):
+            excluded.append({"path": str(rel),
+                             "reason": "large per-run analysis_v2.json (>2 MB); canonical summaries in snapshot, full raw analysis in experiment dir",
+                             "size_bytes": p.stat().st_size})
+            continue
         if p.suffix == ".npz" and p.stat().st_size > MAX_BYTES:
             excluded.append({"path": str(rel), "reason": f"npz >{MAX_BYTES} bytes; kept in full experiment dir",
                              "size_bytes": p.stat().st_size, "sha256": sha(p)})

@@ -566,6 +566,9 @@ for name, kind, desc, path, run in endpoint_specs:
             row["proposal_position_RMSE_A"] = prop.get("position_RMSE_A")
             row["proposal_velocity_RMSE_A_fs"] = prop.get("velocity_RMSE_A_fs")
         row["checkpoint"] = d.get("checkpoint", run)
+        row["selected_epoch"] = d.get("selected_epoch")
+        row["selected_optimizer_steps"] = d.get("selected_optimizer_steps")
+        row["actual_training_seconds"] = d.get("actual_training_seconds")
     else:
         row["status"] = "unavailable"
     endpoint_rows.append(row)
@@ -593,6 +596,9 @@ for label, globpat in [
                   "proposal_normalized_velocity_MSE"):
             row[k] = d.get(k)
         row["checkpoint"] = globpat + "/best.pt"
+        row["selected_epoch"] = d.get("selected_epoch")
+        row["selected_optimizer_steps"] = d.get("selected_optimizer_steps")
+        row["actual_training_seconds"] = d.get("actual_training_seconds")
     endpoint_rows.append(row)
 # Round-10 single-step VAL stage diagnostics (long format
 for seed_label, fname in [("seed1_original", "ROUND10_TRAINING_SEED_SINGLE_STEP_original.json"),
@@ -624,7 +630,7 @@ for seed_label, fname in [("seed1_original", "ROUND10_TRAINING_SEED_SINGLE_STEP_
                 "proposal_normalized_velocity_MSE": rec.get("proposal_normalized_velocity_MSE"),
             })
 write_csv(OUT / "endpoint_metrics.csv", endpoint_rows)
-add_file("endpoint_metrics.csv", "Endpoint prediction errors for official published checkpoint and frozen DSRT Water checkpoints (TEST unless marked VAL stage), proposal/single-step fields where stored; new Round-11 checkpoints show training/not-available status until complete.",
+add_file("endpoint_metrics.csv", "Endpoint prediction errors for official published checkpoint and frozen DSRT Water checkpoints (TEST unless marked VAL stage), proposal/single-step fields, selected epoch/update and training seconds where stored; all Round-11 seed3/D/E checkpoints completed and available.",
          "endpoint_metrics*.json, runs/*/test_metrics.json, ROUND10_TRAINING_SEED_SINGLE_STEP_*.json", len(endpoint_rows))
 
 # ---------------------------------------------------------------------------
@@ -1011,9 +1017,9 @@ for val in (0, 600):
             row["status"] = "completed_unreadable"
             row["error"] = str(exc)
     official_rows.append(row)
-# add DSRT reference rows at 500 ps original/independent seeds (common window comparison)
+# add DSRT reference rows at 500 ps (existing two seeds, third seed A, nested 500 ps windows, D/E)
 for r in water_runs:
-    if r["regime"] == "500ps" and r["status"] == "completed":
+    if r["regime"] in ("500ps", "500ps_D/E", "2.5ns_nested500ps") and r["status"] == "completed":
         official_rows.append({
             "run_id": r["run_id"], "protocol_class": "round6_com_v1_linear_every_1_angular_every_100",
             "model": f"DSRT {r['seed']} {r['model']}", "val": r["val"],
@@ -1029,12 +1035,28 @@ for r in water_runs:
             "KE_internal_eV": r["KE_internal_eV"],
             "event_first_sustained_ps": r.get("event_first_sustained_exchange_ps"),
             "event_max_exchange_count": r.get("event_max_exchange_count"),
+            "regime": r["regime"],
             "source": r["analysis_json"], "status": "completed",
         })
 write_csv(OUT / "official_comparison.csv", official_rows)
-add_file("official_comparison.csv", "Official TrajCast vs DSRT A/B/C common-window comparison rows: historical native-protocol angular-only 500 ps kept separate from Round-11 matched-protocol runs (linear every 1, angular every 100); matched runs listed as running/unavailable until analysis exists.",
+add_file("official_comparison.csv", "Official TrajCast vs DSRT common-window 500 ps comparison rows: historical native-protocol angular-only 500 ps kept separate from completed Round-11 matched-protocol runs (linear every 1, angular every 100); includes seed1/2 A/B/C, seed3 A and nested first-500 ps B/C windows, and D/E 500 ps mechanism rollouts.",
          "results/long_published_val0_500ps, results/round11/official_trajcast, water run analyses", len(official_rows),
          note="Official native FP64 vs DSRT FP32; pretrained published checkpoint comparison, not equal training-budget architecture ablation. Native-protocol official result must not be labeled matched.")
+# copy unified matched comparison and post-snapshot completion tables into plot_data
+for fname, desc, src in [
+    ("matched_unified_comparison.csv", "Unified 500 ps matched-protocol comparison table: Official native/matched rows plus all completed DSRT 500 ps rows (seed1/2 A/B/C, seed3 A, nested B/C first 500 ps, D/E) with T/RDF/block-D/KE/event/VDOS metrics.", "results/round11/official_trajcast/matched_unified_comparison.csv"),
+    ("de_500ps_runs_summary.csv", "Trained D/E mechanism 500 ps run summaries plus existing B/C columns for the same seeds/initial states.", "results/round11/mechanism/de_500ps_runs_summary.csv"),
+    ("de_500ps_factorial_contrasts.csv", "Trained D/E factorial contrasts per seed/initial state (C/D/E/B values; position/velocity/interaction effects).", "results/round11/mechanism/de_500ps_factorial_contrasts.csv"),
+    ("de_training_endpoints.csv", "Trained B/C/D/E endpoint metrics, selection epoch/update and training seconds per seed.", "results/round11/mechanism/de_training_endpoints.csv"),
+    ("three_seed_endpoint_metrics.csv", "Endpoint metrics for all three Water training seeds (base + A/B/C) and official published checkpoint.", "results/round11/water_three_seed/three_seed_endpoint_metrics.csv"),
+    ("three_seed_rollout_summary.csv", "All third-seed and existing seeded rollout summaries including nested 500 ps windows and D/E entries.", "results/round11/water_three_seed/three_seed_rollout_summary.csv"),
+    ("three_seed_paired_differences_500ps.csv", "Paired 500 ps model differences within each seed/initial state, including seed3 B/C nested first-500 ps windows explicitly labeled.", "results/round11/water_three_seed/three_seed_paired_differences_500ps.csv"),
+    ("three_seed_paired_differences_2p5ns.csv", "Paired 2.5 ns B-C differences within each seed/initial state (event-contaminated C rows kept).", "results/round11/water_three_seed/three_seed_paired_differences_2p5ns.csv"),
+]:
+    srcp = ROOT / src
+    if srcp.exists():
+        (OUT / fname).write_text(srcp.read_text())
+        add_file(fname, desc, src)
 
 # ---------------------------------------------------------------------------
 # Quartz and reference/provenance copies (existing audited data)
@@ -1166,8 +1188,13 @@ interpolated or fabricated. Running/unavailable entries are marked in
   observations, not exclusive-hardware peaks.
 - `efficiency_propagation.csv`, `neighbor_list_timing.csv`: end-to-end
   propagation and neighbor-list timings when available.
-- `official_comparison.csv`: official native-protocol vs matched-protocol rows
-  and DSRT common-window rows; native historical protocol is kept separate.
+- `official_comparison.csv`: official native-protocol vs completed matched-protocol
+  rows and DSRT common-window rows; native historical protocol is kept separate.
+- `matched_unified_comparison.csv`: unified 500 ps table across Official native/
+  matched and all completed DSRT 500 ps rows (including nested third-seed B/C
+  first-500 ps window and D/E mechanism rollouts).
+- `de_*`, `three_seed_*`: post-snapshot trained D/E factorial and three-seed
+  paired comparison tables copied from their canonical result directories.
 
 ## Inherited audited Quartz/reference assets
 

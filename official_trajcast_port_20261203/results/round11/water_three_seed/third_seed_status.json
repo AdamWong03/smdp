@@ -1,39 +1,125 @@
 {
   "pre_registered_seed": 20261218,
-  "config": "configs/dsrt_round11_water_v1_seed20261218.json",
+  "status": "completed_all_base_continuations_rollouts_analyzed",
   "base_run": "runs/dsrt_round11_water_v1_seed20261218",
-  "base_status": "running_training",
-  "base_epochs_done": 32,
-  "base_epochs_target": 400,
-  "base_latest_epoch": 32,
-  "base_latest_optimizer_steps": 20000,
-  "base_latest_epoch_seconds": 261.0120446649962,
-  "base_test_metrics_present": false,
-  "continuation_configs": {
-    "A": "configs/round11_water_A_seed20261218_50k.json",
-    "B": "configs/round11_water_B_seed20261218_50k.json",
-    "C": "configs/round11_water_C_seed20261218_50k.json"
+  "base_test_metrics_present": true,
+  "base_selection": {
+    "selected_epoch": 398,
+    "selected_optimizer_steps": 248750,
+    "test_position_RMSE_A": 0.0004699907064196452,
+    "test_velocity_RMSE_A_fs": 0.00016771505755731214,
+    "test_position_MAE_A": 0.0003208126295357943,
+    "test_velocity_MAE_A_fs": 0.00011504775809589773,
+    "test_selection_loss": 0.00011601886473363265,
+    "test_proposal_loss": 0.0017929146792739629,
+    "actual_training_seconds": 85228.66986250877,
+    "sum_epoch_seconds_recorded": 84348.17406811094,
+    "test_samples": 1000
   },
-  "continuation_runs": {
-    "A": "runs/round11_water_A_seed20261218_50k",
-    "B": "runs/round11_water_B_seed20261218_50k",
-    "C": "runs/round11_water_C_seed20261218_50k"
+  "continuations": {
+    "A": {
+      "run": "runs/round11_water_A_seed20261218_50k",
+      "test_metrics_present": true,
+      "selected_epoch": 80,
+      "selected_optimizer_steps": 50000,
+      "test_position_RMSE_A": 0.0004229515383611436,
+      "test_velocity_RMSE_A_fs": 0.00015010696509758242,
+      "test_position_MAE_A": 0.0002884510597214103,
+      "test_velocity_MAE_A_fs": 0.00010284235316794366,
+      "test_selection_loss": 9.323001088341698e-05,
+      "test_proposal_loss": 0.001494638348929584,
+      "actual_training_seconds": 16627.78940963745,
+      "sum_epoch_seconds_recorded": 16554.03884577006,
+      "test_samples": 1000
+    },
+    "B": {
+      "run": "runs/round11_water_B_seed20261218_50k",
+      "test_metrics_present": true,
+      "selected_epoch": 80,
+      "selected_optimizer_steps": 50000,
+      "test_position_RMSE_A": 0.0004193888251414135,
+      "test_velocity_RMSE_A_fs": 0.00014881513431182648,
+      "test_position_MAE_A": 0.0002860007456038147,
+      "test_velocity_MAE_A_fs": 0.00010199124767677859,
+      "test_selection_loss": 9.164201043313369e-05,
+      "test_proposal_loss": 0.0014883751925081014,
+      "actual_training_seconds": 21667.652145385742,
+      "sum_epoch_seconds_recorded": 21608.735195765912,
+      "test_samples": 1000
+    },
+    "C": {
+      "run": "runs/round11_water_C_seed20261218_50k",
+      "test_metrics_present": true,
+      "selected_epoch": 80,
+      "selected_optimizer_steps": 50000,
+      "test_position_RMSE_A": 0.0004194261914981645,
+      "test_velocity_RMSE_A_fs": 0.0001487717474143511,
+      "test_position_MAE_A": 0.00028600549814291297,
+      "test_velocity_MAE_A_fs": 0.00010196221905061975,
+      "test_selection_loss": 9.16087991790846e-05,
+      "test_proposal_loss": 0.0014903939794749022,
+      "actual_training_seconds": 14107.956114530563,
+      "sum_epoch_seconds_recorded": 14031.215682877199,
+      "test_samples": 1000
+    }
   },
-  "planned_rollouts": {
-    "A": [
-      "VAL0 500 ps",
-      "VAL600 500 ps"
-    ],
-    "B": [
-      "VAL0 2.5 ns with nested 500 ps window/state/RNG at 500 ps",
-      "VAL600 2.5 ns with nested 500 ps window/state/RNG at 500 ps"
-    ],
-    "C": [
-      "VAL0 2.5 ns with nested 500 ps window/state/RNG at 500 ps",
-      "VAL600 2.5 ns with nested 500 ps window/state/RNG at 500 ps"
-    ]
+  "rollouts": {
+    "A_val0_500ps": {
+      "completed": true,
+      "analysis_v2": true,
+      "events": true,
+      "vdos_windows": true,
+      "nested_500ps_analysis": false,
+      "state_500ps": false,
+      "rng_500ps": false
+    },
+    "A_val600_500ps": {
+      "completed": true,
+      "analysis_v2": true,
+      "events": true,
+      "vdos_windows": true,
+      "nested_500ps_analysis": false,
+      "state_500ps": false,
+      "rng_500ps": false
+    },
+    "B_val0_2p5ns": {
+      "completed": true,
+      "analysis_v2": true,
+      "events": true,
+      "vdos_windows": true,
+      "nested_500ps_analysis": true,
+      "state_500ps": true,
+      "rng_500ps": true
+    },
+    "B_val600_2p5ns": {
+      "completed": true,
+      "analysis_v2": true,
+      "events": true,
+      "vdos_windows": true,
+      "nested_500ps_analysis": true,
+      "state_500ps": true,
+      "rng_500ps": true
+    },
+    "C_val0_2p5ns": {
+      "completed": true,
+      "analysis_v2": true,
+      "events": true,
+      "vdos_windows": true,
+      "nested_500ps_analysis": true,
+      "state_500ps": true,
+      "rng_500ps": true
+    },
+    "C_val600_2p5ns": {
+      "completed": true,
+      "analysis_v2": true,
+      "events": true,
+      "vdos_windows": true,
+      "nested_500ps_analysis": true,
+      "state_500ps": true,
+      "rng_500ps": true
+    }
   },
-  "watcher": "code/round11_watch_third_seed.sh",
-  "notes": "No third-seed scientific result exists yet at snapshot time; base training must finish and A/B/C continuations/rollouts are queued. Do not treat planned third-seed results as completed.",
-  "snapshot_time": "2026-12-18T18:02:39+0800"
+  "watcher_log": "logs/round11_third_seed_watcher.log",
+  "completed_at": "2026-12-20T13:25:21+0800 (rollouts complete); analyses through 2026-12-20T14:57:43+0800",
+  "notes": "All third-seed base/A/B/C trainings and A 500 ps + B/C 2.5 ns (with nested 500 ps) rollouts completed and analyzed; no third-seed run remains queued."
 }

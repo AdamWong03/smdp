@@ -1,8 +1,8 @@
 # ROUND11_THERMOSTAT_SENSITIVITY
 
-Status: **NOT EXECUTED / budget-deferred**.
+Status: **NOT EXECUTED / budget-deferred** (confirmed at post-completion sync 2026-12-21 ~21:45 CST).
 
-Round-11 P2 thermostat sensitivity was explicitly lower priority than P0 (third independent training seed, matched Official TrajCast comparison, frozen mechanism diagnostics/short rollouts, supercell cutoff/normalization controls, matched D/E training) and optional if GPU/time permitted. At the Round-11 snapshot all available GPU capacity and background slots were committed to those higher-priority long-running jobs and shared-GPU contention (third-seed base training, D/E 50k trainings, matched Official 500 ps VAL0/VAL600, frozen short rollouts, and remaining supercell/analysis work). No tdamp=50 fs vs 100 fs matched short run or two-seed thermostat sensitivity simulation was launched. **No thermostat-sensitivity conclusion is claimed, and this file must not be cited as completed evidence.**
+Round-11 P2 thermostat sensitivity was explicitly lower priority than P0 (third independent training seed, matched Official TrajCast comparison, frozen mechanism diagnostics/short rollouts, supercell cutoff/normalization controls, matched D/E training) and optional if GPU/time permitted. During Round-11 execution all available GPU capacity and background slots were committed to those higher-priority long-running jobs and shared-GPU contention (third-seed base training, D/E 50k trainings, matched Official 500 ps VAL0/VAL600, frozen short rollouts, and remaining supercell/analysis work); after those jobs completed, all shared GPUs remained occupied by other users' processes (free memory 1.6–47.6 GiB, utilization 35–100% at 2026-12-21 21:42 CST). No tdamp=50 fs vs 100 fs matched short run or two-seed thermostat sensitivity simulation was launched. **No thermostat-sensitivity conclusion is claimed, and this file must not be cited as completed evidence.**
 
 ## What would be needed to complete P2 (not started)
 

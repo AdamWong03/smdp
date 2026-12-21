@@ -1,0 +1,9 @@
+{
+  "step": 100000,
+  "time_ps": 500.0,
+  "state": "results/round11/water_three_seed/rollouts/B_val600_2p5ns/state_500ps.extxyz",
+  "rng": "results/round11/water_three_seed/rollouts/B_val600_2p5ns/rng_500ps.pt",
+  "tdamp_fs": 50.0,
+  "timestep_fs": 5.0,
+  "seed": 42
+}

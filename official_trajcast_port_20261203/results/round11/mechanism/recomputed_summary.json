@@ -1,0 +1,743 @@
+{
+  "source": "raw float64 arrays from runs/round11_mechanism_single_step_raw/raw_*.npz and raw per-k arrays in frozen_intervention_per_k.json",
+  "n_checkpoints": 4,
+  "n_variants": 4,
+  "n_val_graphs": 64,
+  "summary_rows": [
+    {
+      "checkpoint": "seed20261204_B",
+      "variant": "C",
+      "position_source": "current",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 0.0,
+      "collective_scalar_residual_rms": 0.018450593335486074,
+      "collective_vector_residual_rms": 0.0007473211989603056,
+      "position_RMSE_vs_label_A": 0.0004225567377365134,
+      "velocity_RMSE_vs_label_A_fs": 0.00015045626014230403,
+      "proposal_position_RMSE_A": 0.0018325351914298162,
+      "proposal_velocity_RMSE_A_fs": 0.0006626860552830864
+    },
+    {
+      "checkpoint": "seed20261204_B",
+      "variant": "D",
+      "position_source": "proposed",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 1.0322010966517447e-05,
+      "delta_vel_rms_A_fs": 5.287248219146351e-06,
+      "delta_disp_max_A": 0.0001009330153465271,
+      "delta_vel_max_A_fs": 3.056228160858154e-05,
+      "delta_collective_scalar_rms": 0.0010389489131452585,
+      "delta_collective_vector_rms": 3.499951562474509e-05,
+      "collective_scalar_residual_rms": 0.018440479252939544,
+      "collective_vector_residual_rms": 0.000747688290998008,
+      "position_RMSE_vs_label_A": 0.0004226662658628819,
+      "velocity_RMSE_vs_label_A_fs": 0.0001502006317528637,
+      "proposal_position_RMSE_A": 0.0018325351914298162,
+      "proposal_velocity_RMSE_A_fs": 0.0006626860552830864
+    },
+    {
+      "checkpoint": "seed20261204_B",
+      "variant": "E",
+      "position_source": "current",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 7.026267793023649e-07,
+      "delta_vel_rms_A_fs": 2.383267666801058e-07,
+      "delta_disp_max_A": 4.215165972709656e-06,
+      "delta_vel_max_A_fs": 1.4938414096832275e-06,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 6.084138063706411e-06,
+      "collective_scalar_residual_rms": 0.018450593335486074,
+      "collective_vector_residual_rms": 0.000748869077420683,
+      "position_RMSE_vs_label_A": 0.0004225496086825519,
+      "velocity_RMSE_vs_label_A_fs": 0.00015045032627719376,
+      "proposal_position_RMSE_A": 0.0018325351914298162,
+      "proposal_velocity_RMSE_A_fs": 0.0006626860552830864
+    },
+    {
+      "checkpoint": "seed20261204_B",
+      "variant": "B",
+      "position_source": "proposed",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 1.0340183690993822e-05,
+      "delta_vel_rms_A_fs": 5.291510610092053e-06,
+      "delta_disp_max_A": 9.991973638534546e-05,
+      "delta_vel_max_A_fs": 3.08305025100708e-05,
+      "delta_collective_scalar_rms": 0.0010389489131452585,
+      "delta_collective_vector_rms": 3.55181871566476e-05,
+      "collective_scalar_residual_rms": 0.018440479252939544,
+      "collective_vector_residual_rms": 0.000749233193179647,
+      "position_RMSE_vs_label_A": 0.00042265934751240853,
+      "velocity_RMSE_vs_label_A_fs": 0.00015019460148754156,
+      "proposal_position_RMSE_A": 0.0018325351914298162,
+      "proposal_velocity_RMSE_A_fs": 0.0006626860552830864
+    },
+    {
+      "checkpoint": "seed20261204_C",
+      "variant": "C",
+      "position_source": "current",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 0.0,
+      "collective_scalar_residual_rms": 0.020069243553193828,
+      "collective_vector_residual_rms": 0.0009027658335259668,
+      "position_RMSE_vs_label_A": 0.0004182843513103465,
+      "velocity_RMSE_vs_label_A_fs": 0.000149149182729944,
+      "proposal_position_RMSE_A": 0.001813062489724755,
+      "proposal_velocity_RMSE_A_fs": 0.0006584237417446522
+    },
+    {
+      "checkpoint": "seed20261204_C",
+      "variant": "D",
+      "position_source": "proposed",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 1.1497237149633346e-05,
+      "delta_vel_rms_A_fs": 5.697741728767527e-06,
+      "delta_disp_max_A": 8.442997932434082e-05,
+      "delta_vel_max_A_fs": 3.238767385482788e-05,
+      "delta_collective_scalar_rms": 0.0014982364673663865,
+      "delta_collective_vector_rms": 4.2733347293215926e-05,
+      "collective_scalar_residual_rms": 0.02006722841924046,
+      "collective_vector_residual_rms": 0.0009032617033162655,
+      "position_RMSE_vs_label_A": 0.0004186776310185735,
+      "velocity_RMSE_vs_label_A_fs": 0.00014909650286477698,
+      "proposal_position_RMSE_A": 0.001813062489724755,
+      "proposal_velocity_RMSE_A_fs": 0.0006584237417446522
+    },
+    {
+      "checkpoint": "seed20261204_C",
+      "variant": "E",
+      "position_source": "current",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 4.800788188305379e-07,
+      "delta_vel_rms_A_fs": 1.6080140102576135e-07,
+      "delta_disp_max_A": 2.5741755962371826e-06,
+      "delta_vel_max_A_fs": 9.331852197647095e-07,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 4.517071190341401e-06,
+      "collective_scalar_residual_rms": 0.020069243553193828,
+      "collective_vector_residual_rms": 0.0009039177171687351,
+      "position_RMSE_vs_label_A": 0.00041828804203074776,
+      "velocity_RMSE_vs_label_A_fs": 0.00014914659164759825,
+      "proposal_position_RMSE_A": 0.001813062489724755,
+      "proposal_velocity_RMSE_A_fs": 0.0006584237417446522
+    },
+    {
+      "checkpoint": "seed20261204_C",
+      "variant": "B",
+      "position_source": "proposed",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 1.1502044973009242e-05,
+      "delta_vel_rms_A_fs": 5.699270106383643e-06,
+      "delta_disp_max_A": 8.406490087509155e-05,
+      "delta_vel_max_A_fs": 3.2701995223760605e-05,
+      "delta_collective_scalar_rms": 0.0014982364673663865,
+      "delta_collective_vector_rms": 4.296567725109933e-05,
+      "collective_scalar_residual_rms": 0.02006722841924046,
+      "collective_vector_residual_rms": 0.0009044122166950665,
+      "position_RMSE_vs_label_A": 0.0004186812143238309,
+      "velocity_RMSE_vs_label_A_fs": 0.00014909383980831975,
+      "proposal_position_RMSE_A": 0.001813062489724755,
+      "proposal_velocity_RMSE_A_fs": 0.0006584237417446522
+    },
+    {
+      "checkpoint": "seed20261214_B",
+      "variant": "C",
+      "position_source": "current",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 0.0,
+      "collective_scalar_residual_rms": 0.007241293009647972,
+      "collective_vector_residual_rms": 0.0006697021592553935,
+      "position_RMSE_vs_label_A": 0.00041744017184277253,
+      "velocity_RMSE_vs_label_A_fs": 0.00014728099149669745,
+      "proposal_position_RMSE_A": 0.0015981104306697197,
+      "proposal_velocity_RMSE_A_fs": 0.0005990070992264562
+    },
+    {
+      "checkpoint": "seed20261214_B",
+      "variant": "D",
+      "position_source": "proposed",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 4.135757472865476e-06,
+      "delta_vel_rms_A_fs": 1.8878602556392044e-06,
+      "delta_disp_max_A": 3.6269426345825195e-05,
+      "delta_vel_max_A_fs": 1.342780888080597e-05,
+      "delta_collective_scalar_rms": 0.0005588116522857295,
+      "delta_collective_vector_rms": 3.485108051139233e-05,
+      "collective_scalar_residual_rms": 0.007242298408279849,
+      "collective_vector_residual_rms": 0.0006695996688804012,
+      "position_RMSE_vs_label_A": 0.0004174263733020235,
+      "velocity_RMSE_vs_label_A_fs": 0.0001472268992472988,
+      "proposal_position_RMSE_A": 0.0015981104306697197,
+      "proposal_velocity_RMSE_A_fs": 0.0005990070992264562
+    },
+    {
+      "checkpoint": "seed20261214_B",
+      "variant": "E",
+      "position_source": "current",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 1.2297549252709565e-06,
+      "delta_vel_rms_A_fs": 5.087988075853393e-07,
+      "delta_disp_max_A": 7.545575499534607e-06,
+      "delta_vel_max_A_fs": 3.1515955924987793e-06,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 1.0861408015394925e-05,
+      "collective_scalar_residual_rms": 0.007241293009647972,
+      "collective_vector_residual_rms": 0.0006726435694067756,
+      "position_RMSE_vs_label_A": 0.00041744868278846233,
+      "velocity_RMSE_vs_label_A_fs": 0.0001472707738448929,
+      "proposal_position_RMSE_A": 0.0015981104306697197,
+      "proposal_velocity_RMSE_A_fs": 0.0005990070992264562
+    },
+    {
+      "checkpoint": "seed20261214_B",
+      "variant": "B",
+      "position_source": "proposed",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 4.32034892130411e-06,
+      "delta_vel_rms_A_fs": 1.9545647272142883e-06,
+      "delta_disp_max_A": 3.954768180847168e-05,
+      "delta_vel_max_A_fs": 1.3256445527076721e-05,
+      "delta_collective_scalar_rms": 0.0005588116522857295,
+      "delta_collective_vector_rms": 3.652158115691337e-05,
+      "collective_scalar_residual_rms": 0.007242298408279849,
+      "collective_vector_residual_rms": 0.0006725378033915517,
+      "position_RMSE_vs_label_A": 0.00041743545275232057,
+      "velocity_RMSE_vs_label_A_fs": 0.00014721669795284264,
+      "proposal_position_RMSE_A": 0.0015981104306697197,
+      "proposal_velocity_RMSE_A_fs": 0.0005990070992264562
+    },
+    {
+      "checkpoint": "seed20261214_C",
+      "variant": "C",
+      "position_source": "current",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 0.0,
+      "collective_scalar_residual_rms": 0.011909045735430487,
+      "collective_vector_residual_rms": 0.0005858880678501883,
+      "position_RMSE_vs_label_A": 0.00042950711230732705,
+      "velocity_RMSE_vs_label_A_fs": 0.00015136731371392508,
+      "proposal_position_RMSE_A": 0.0016744029476162957,
+      "proposal_velocity_RMSE_A_fs": 0.0006190749498641419
+    },
+    {
+      "checkpoint": "seed20261214_C",
+      "variant": "D",
+      "position_source": "proposed",
+      "velocity_source": "current",
+      "delta_disp_rms_A": 4.3775900330247435e-06,
+      "delta_vel_rms_A_fs": 1.6844567513180143e-06,
+      "delta_disp_max_A": 4.9561262130737305e-05,
+      "delta_vel_max_A_fs": 1.3612210750579834e-05,
+      "delta_collective_scalar_rms": 0.0008259746608266458,
+      "delta_collective_vector_rms": 3.046317798661911e-05,
+      "collective_scalar_residual_rms": 0.011908447623539832,
+      "collective_vector_residual_rms": 0.0005857908907602555,
+      "position_RMSE_vs_label_A": 0.00042949459635492724,
+      "velocity_RMSE_vs_label_A_fs": 0.00015137741144629306,
+      "proposal_position_RMSE_A": 0.0016744029476162957,
+      "proposal_velocity_RMSE_A_fs": 0.0006190749498641419
+    },
+    {
+      "checkpoint": "seed20261214_C",
+      "variant": "E",
+      "position_source": "current",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 2.2583666936044905e-07,
+      "delta_vel_rms_A_fs": 7.068038446245896e-08,
+      "delta_disp_max_A": 1.296401023864746e-06,
+      "delta_vel_max_A_fs": 4.414469003677368e-07,
+      "delta_collective_scalar_rms": 0.0,
+      "delta_collective_vector_rms": 1.422086259836865e-06,
+      "collective_scalar_residual_rms": 0.011909045735430487,
+      "collective_vector_residual_rms": 0.0005861847583599812,
+      "position_RMSE_vs_label_A": 0.0004295058401202486,
+      "velocity_RMSE_vs_label_A_fs": 0.00015136630805157812,
+      "proposal_position_RMSE_A": 0.0016744029476162957,
+      "proposal_velocity_RMSE_A_fs": 0.0006190749498641419
+    },
+    {
+      "checkpoint": "seed20261214_C",
+      "variant": "B",
+      "position_source": "proposed",
+      "velocity_source": "proposed",
+      "delta_disp_rms_A": 4.384225046020874e-06,
+      "delta_vel_rms_A_fs": 1.686199767637925e-06,
+      "delta_disp_max_A": 4.938244819641113e-05,
+      "delta_vel_max_A_fs": 1.3742595911026001e-05,
+      "delta_collective_scalar_rms": 0.0008259746608266458,
+      "delta_collective_vector_rms": 3.049670818531486e-05,
+      "collective_scalar_residual_rms": 0.011908447623539832,
+      "collective_vector_residual_rms": 0.0005860870652882556,
+      "position_RMSE_vs_label_A": 0.00042949339526655877,
+      "velocity_RMSE_vs_label_A_fs": 0.00015137644258483737,
+      "proposal_position_RMSE_A": 0.0016744029476162957,
+      "proposal_velocity_RMSE_A_fs": 0.0006190749498641419
+    }
+  ],
+  "per_checkpoint_label_changes": {
+    "seed20261204_B": {
+      "proposal_identical_across_variants": true,
+      "label_pos_change_vs_C": {
+        "D": 1.095281263684654e-07,
+        "E": -7.129053961529505e-09,
+        "B": 1.0260977589512162e-07
+      },
+      "label_vel_change_vs_C": {
+        "D": -2.556283894403395e-07,
+        "E": -5.9338651102664765e-09,
+        "B": -2.6165865476247504e-07
+      }
+    },
+    "seed20261204_C": {
+      "proposal_identical_across_variants": true,
+      "label_pos_change_vs_C": {
+        "D": 3.9327970822701985e-07,
+        "E": 3.6907204012783315e-09,
+        "B": 3.9686301348440707e-07
+      },
+      "label_vel_change_vs_C": {
+        "D": -5.267986516701759e-08,
+        "E": -2.591082345752317e-09,
+        "B": -5.53429216242551e-08
+      }
+    },
+    "seed20261214_B": {
+      "proposal_identical_across_variants": true,
+      "label_pos_change_vs_C": {
+        "D": -1.3798540749029517e-08,
+        "E": 8.510945689800976e-09,
+        "B": -4.719090451960409e-09
+      },
+      "label_vel_change_vs_C": {
+        "D": -5.4092249398641004e-08,
+        "E": -1.0217651804560277e-08,
+        "B": -6.429354385480992e-08
+      }
+    },
+    "seed20261214_C": {
+      "proposal_identical_across_variants": true,
+      "label_pos_change_vs_C": {
+        "D": -1.2515952399808593e-08,
+        "E": -1.2721870784474301e-09,
+        "B": -1.3717040768274503e-08
+      },
+      "label_vel_change_vs_C": {
+        "D": 1.0097732367983243e-08,
+        "E": -1.0056623469634034e-09,
+        "B": 9.128870912292978e-09
+      }
+    }
+  },
+  "narrative_stats": {
+    "D": {
+      "mean_delta_disp_rms_A": 7.583148905510254e-06,
+      "mean_delta_vel_rms_A_fs": 3.6393267387177743e-06,
+      "mean_delta_collective_scalar_rms": 0.000980492923406005,
+      "mean_delta_collective_vector_rms": 3.576178035399311e-05,
+      "range_delta_collective_scalar_rms": [
+        0.0005588116522857295,
+        0.0014982364673663865
+      ],
+      "range_delta_collective_vector_rms": [
+        3.046317798661911e-05,
+        4.2733347293215926e-05
+      ]
+    },
+    "E": {
+      "mean_delta_disp_rms_A": 6.595742981910771e-07,
+      "mean_delta_vel_rms_A_fs": 2.446518399384163e-07,
+      "mean_delta_collective_scalar_rms": 0.0,
+      "mean_delta_collective_vector_rms": 5.7211758823199006e-06,
+      "range_delta_collective_scalar_rms": [
+        0.0,
+        0.0
+      ],
+      "range_delta_collective_vector_rms": [
+        1.422086259836865e-06,
+        1.0861408015394925e-05
+      ]
+    },
+    "B": {
+      "mean_delta_disp_rms_A": 7.636700657832012e-06,
+      "mean_delta_vel_rms_A_fs": 3.657886302831977e-06,
+      "mean_delta_collective_scalar_rms": 0.000980492923406005,
+      "mean_delta_collective_vector_rms": 3.637553843749379e-05,
+      "range_delta_collective_scalar_rms": [
+        0.0005588116522857295,
+        0.0014982364673663865
+      ],
+      "range_delta_collective_vector_rms": [
+        3.049670818531486e-05,
+        4.296567725109933e-05
+      ]
+    },
+    "label_change": {
+      "max_abs_pos_A": 3.9686301348440707e-07,
+      "max_abs_vel_A_fs": 2.6165865476247504e-07,
+      "min_pos_A": -1.3798540749029517e-08,
+      "max_pos_A": 3.9686301348440707e-07,
+      "min_vel_A_fs": -2.6165865476247504e-07,
+      "max_vel_A_fs": 1.0097732367983243e-08,
+      "all_pos_changes_A": [
+        1.095281263684654e-07,
+        -7.129053961529505e-09,
+        1.0260977589512162e-07,
+        3.9327970822701985e-07,
+        3.6907204012783315e-09,
+        3.9686301348440707e-07,
+        -1.3798540749029517e-08,
+        8.510945689800976e-09,
+        -4.719090451960409e-09,
+        -1.2515952399808593e-08,
+        -1.2721870784474301e-09,
+        -1.3717040768274503e-08
+      ],
+      "all_vel_changes_A_fs": [
+        -2.556283894403395e-07,
+        -5.9338651102664765e-09,
+        -2.6165865476247504e-07,
+        -5.267986516701759e-08,
+        -2.591082345752317e-09,
+        -5.53429216242551e-08,
+        -5.4092249398641004e-08,
+        -1.0217651804560277e-08,
+        -6.429354385480992e-08,
+        1.0097732367983243e-08,
+        -1.0056623469634034e-09,
+        9.128870912292978e-09
+      ],
+      "ratio_max_pos_to_test_RMSE": 0.0009449119368676359,
+      "ratio_max_vel_to_test_RMSE": 0.0017443910317498337
+    }
+  },
+  "per_k_checkpoint_stats": {
+    "seed20261204_B": {
+      "D": {
+        "n_modes": 32,
+        "phase_mean": 0.032150505678146146,
+        "phase_max": 0.0427192491479218,
+        "scalar_mean": 0.006171408424188968,
+        "scalar_max": 0.008529364257774515,
+        "scalar_rms": 0.00631558348668371,
+        "vector_mean": 0.001394694168756189,
+        "vector_max": 0.0018509660208118346,
+        "vector_rms": 0.0014269562696442026
+      },
+      "E": {
+        "n_modes": 32,
+        "phase_mean": 0.0,
+        "phase_max": 0.0,
+        "scalar_mean": 0.0,
+        "scalar_max": 0.0,
+        "scalar_rms": 0.0,
+        "vector_mean": 0.00022184333793935738,
+        "vector_max": 0.00024720066763592885,
+        "vector_rms": 0.00022214591463206532
+      },
+      "B": {
+        "n_modes": 32,
+        "phase_mean": 0.032150505678146146,
+        "phase_max": 0.0427192491479218,
+        "scalar_mean": 0.006171408424188968,
+        "scalar_max": 0.008529364257774515,
+        "scalar_rms": 0.00631558348668371,
+        "vector_mean": 0.001413281171841614,
+        "vector_max": 0.0018600235953814246,
+        "vector_rms": 0.0014438652211986027
+      }
+    },
+    "seed20261204_C": {
+      "D": {
+        "n_modes": 32,
+        "phase_mean": 0.03215013392036781,
+        "phase_max": 0.042719962541013956,
+        "scalar_mean": 0.005405962543647846,
+        "scalar_max": 0.00744798912756317,
+        "scalar_rms": 0.005532932858154178,
+        "vector_mean": 0.0013526033844718473,
+        "vector_max": 0.001793765903526946,
+        "vector_rms": 0.0013840554657716924
+      },
+      "E": {
+        "n_modes": 32,
+        "phase_mean": 0.0,
+        "phase_max": 0.0,
+        "scalar_mean": 0.0,
+        "scalar_max": 0.0,
+        "scalar_rms": 0.0,
+        "vector_mean": 0.00016287782054187145,
+        "vector_max": 0.0001803351782547294,
+        "vector_rms": 0.00016309240968449216
+      },
+      "B": {
+        "n_modes": 32,
+        "phase_mean": 0.03215013392036781,
+        "phase_max": 0.042719962541013956,
+        "scalar_mean": 0.005405962543647846,
+        "scalar_max": 0.00744798912756317,
+        "scalar_rms": 0.005532932858154178,
+        "vector_mean": 0.0013616054566962868,
+        "vector_max": 0.0018040890915417926,
+        "vector_rms": 0.001392381858253122
+      }
+    },
+    "seed20261214_B": {
+      "D": {
+        "n_modes": 32,
+        "phase_mean": 0.03215639991685748,
+        "phase_max": 0.042729515582323074,
+        "scalar_mean": 0.006331044855852663,
+        "scalar_max": 0.008756844934190681,
+        "scalar_rms": 0.006480292036607015,
+        "vector_mean": 0.0012126312991349811,
+        "vector_max": 0.0016076782901621712,
+        "vector_rms": 0.0012390279111253824
+      },
+      "E": {
+        "n_modes": 32,
+        "phase_mean": 0.0,
+        "phase_max": 0.0,
+        "scalar_mean": 0.0,
+        "scalar_max": 0.0,
+        "scalar_rms": 0.0,
+        "vector_mean": 0.0002583047590854573,
+        "vector_max": 0.0002896293312033717,
+        "vector_rms": 0.00025867870144695985
+      },
+      "B": {
+        "n_modes": 32,
+        "phase_mean": 0.03215639991685748,
+        "phase_max": 0.042729515582323074,
+        "scalar_mean": 0.006331044855852663,
+        "scalar_max": 0.008756844934190681,
+        "scalar_rms": 0.006480292036607015,
+        "vector_mean": 0.00124030738390445,
+        "vector_max": 0.0016242517766833953,
+        "vector_rms": 0.0012646173055719206
+      }
+    },
+    "seed20261214_C": {
+      "D": {
+        "n_modes": 32,
+        "phase_mean": 0.032166777178645134,
+        "phase_max": 0.04274201486259699,
+        "scalar_mean": 0.007910995541410202,
+        "scalar_max": 0.01089637253612049,
+        "scalar_rms": 0.008099493022860449,
+        "vector_mean": 0.0012253363032480136,
+        "vector_max": 0.0016232045046410556,
+        "vector_rms": 0.0012519426576804106
+      },
+      "E": {
+        "n_modes": 32,
+        "phase_mean": 0.0,
+        "phase_max": 0.0,
+        "scalar_mean": 0.0,
+        "scalar_max": 0.0,
+        "scalar_rms": 0.0,
+        "vector_mean": 0.0001501346583890883,
+        "vector_max": 0.0001647382724191727,
+        "vector_rms": 0.00015035512965041315
+      },
+      "B": {
+        "n_modes": 32,
+        "phase_mean": 0.032166777178645134,
+        "phase_max": 0.04274201486259699,
+        "scalar_mean": 0.007910995541410202,
+        "scalar_max": 0.01089637253612049,
+        "scalar_rms": 0.008099493022860449,
+        "vector_mean": 0.0012342144867140054,
+        "vector_max": 0.0016280767234147437,
+        "vector_rms": 0.0012601807465515073
+      }
+    }
+  },
+  "per_k_aggregate": {
+    "D": {
+      "phase_mean_range": [
+        0.03215013392036781,
+        0.032166777178645134
+      ],
+      "phase_max_range": [
+        0.0427192491479218,
+        0.04274201486259699
+      ],
+      "scalar_rms_range": [
+        0.005532932858154178,
+        0.008099493022860449
+      ],
+      "scalar_mean_range": [
+        0.005405962543647846,
+        0.007910995541410202
+      ],
+      "vector_rms_range": [
+        0.0012390279111253824,
+        0.0014269562696442026
+      ],
+      "vector_mean_range": [
+        0.0012126312991349811,
+        0.001394694168756189
+      ]
+    },
+    "E": {
+      "phase_mean_range": [
+        0.0,
+        0.0
+      ],
+      "phase_max_range": [
+        0.0,
+        0.0
+      ],
+      "scalar_rms_range": [
+        0.0,
+        0.0
+      ],
+      "scalar_mean_range": [
+        0.0,
+        0.0
+      ],
+      "vector_rms_range": [
+        0.00015035512965041315,
+        0.00025867870144695985
+      ],
+      "vector_mean_range": [
+        0.0001501346583890883,
+        0.0002583047590854573
+      ]
+    },
+    "B": {
+      "phase_mean_range": [
+        0.03215013392036781,
+        0.032166777178645134
+      ],
+      "phase_max_range": [
+        0.0427192491479218,
+        0.04274201486259699
+      ],
+      "scalar_rms_range": [
+        0.005532932858154178,
+        0.008099493022860449
+      ],
+      "scalar_mean_range": [
+        0.005405962543647846,
+        0.007910995541410202
+      ],
+      "vector_rms_range": [
+        0.0012601807465515073,
+        0.0014438652211986027
+      ],
+      "vector_mean_range": [
+        0.0012342144867140054,
+        0.001413281171841614
+      ]
+    }
+  },
+  "short_rollout_stats": {
+    "n_rows": 32,
+    "variants": {
+      "C": {
+        "n": 8,
+        "T_mean_K": 299.27017068441563,
+        "KE_internal_mean_eV": 2.7141101121595175,
+        "KE_total_mean_eV": 7.463072285880823,
+        "final_pos_rms_diff_vs_C_mean_A": 0.0,
+        "final_vel_rms_diff_vs_C_mean_A_fs": 0.0,
+        "events": 0
+      },
+      "D": {
+        "n": 8,
+        "T_mean_K": 299.019388337674,
+        "KE_internal_mean_eV": 2.6463334141198893,
+        "KE_total_mean_eV": 7.430740181606538,
+        "final_pos_rms_diff_vs_C_mean_A": 2.9958967839290107,
+        "final_vel_rms_diff_vs_C_mean_A_fs": 0.018389267833886537,
+        "events": 0,
+        "final_pos_diff_range_A": [
+          2.380184946071787,
+          3.518948387904413
+        ],
+        "final_vel_diff_range_A_fs": [
+          0.01716005663643917,
+          0.019121648752650374
+        ]
+      },
+      "E": {
+        "n": 8,
+        "T_mean_K": 299.4442281454772,
+        "KE_internal_mean_eV": 2.6610468629716104,
+        "KE_total_mean_eV": 7.431990905963479,
+        "final_pos_rms_diff_vs_C_mean_A": 2.8915449035236693,
+        "final_vel_rms_diff_vs_C_mean_A_fs": 0.018800893366328234,
+        "events": 0,
+        "final_pos_diff_range_A": [
+          2.193288600738939,
+          3.458521507750095
+        ],
+        "final_vel_diff_range_A_fs": [
+          0.017729762201414312,
+          0.01945722602838363
+        ]
+      },
+      "B": {
+        "n": 8,
+        "T_mean_K": 299.09265788005763,
+        "KE_internal_mean_eV": 2.6928140690071696,
+        "KE_total_mean_eV": 7.4514509075477555,
+        "final_pos_rms_diff_vs_C_mean_A": 2.855591950900103,
+        "final_vel_rms_diff_vs_C_mean_A_fs": 0.018723091616809587,
+        "events": 0,
+        "final_pos_diff_range_A": [
+          2.123787440558633,
+          3.295638159920015
+        ],
+        "final_vel_diff_range_A_fs": [
+          0.01795097235002542,
+          0.02024425402319498
+        ]
+      }
+    },
+    "max_assigned_OH_A": 1.185812496329984,
+    "max_exchange_count": 0,
+    "per_group_T_mean_range_K": [
+      295.9699664743467,
+      302.120373206129
+    ]
+  },
+  "verification_vs_pre_recompute": {
+    "max_abs_diff_by_field": {
+      "delta_disp_rms_A": 0.0,
+      "delta_vel_rms_A_fs": 0.0,
+      "delta_disp_max_A": 0.0,
+      "delta_vel_max_A_fs": 0.0,
+      "delta_collective_scalar_rms": 1.4645354850725822e-10,
+      "delta_collective_vector_rms": 7.496674667758357e-12,
+      "collective_scalar_residual_rms": 5.7476708080483885e-09,
+      "collective_vector_residual_rms": 2.832350566106881e-10,
+      "position_RMSE_vs_label_A": 0.0,
+      "velocity_RMSE_vs_label_A_fs": 0.0,
+      "proposal_position_RMSE_A": 0.0,
+      "proposal_velocity_RMSE_A_fs": 0.0
+    },
+    "max_overall_abs_diff": 5.7476708080483885e-09,
+    "proposal_identical_all_checkpoints": true
+  }
+}

@@ -204,6 +204,19 @@ def main():
         # ground-truth labels from graphs (not model input)
         ref_dq = np.concatenate([g.displacements.numpy() for g in graphs], axis=0)
         ref_dv = np.concatenate([g.update_velocities.numpy() for g in graphs], axis=0)
+        # Save raw arrays locally (outside Git snapshot) so every summary value can
+        # be recomputed from arrays rather than copied from printed tables.
+        raw_dir = EXP / "runs/round11_mechanism_single_step_raw"
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        raw = {"ref_displacements": np.asarray(ref_dq, dtype=np.float64),
+               "ref_update_velocities": np.asarray(ref_dv, dtype=np.float64)}
+        for vname, outs in variant_outs.items():
+            for key in ("displacements", "velocities",
+                        "proposal_displacements", "proposal_velocities"):
+                raw[f"{vname}_{key}"] = np.concatenate([o[key] for o in outs], axis=0)
+            raw[f"{vname}_ds"] = np.concatenate([c["ds"] for c in variant_caps[vname]], axis=0)
+            raw[f"{vname}_dv"] = np.concatenate([c["dv"] for c in variant_caps[vname]], axis=0)
+        np.savez(raw_dir / f"raw_{ck_name}.npz", **raw)
         for vname, rec in ck_res["variants"].items():
             diff_dq = rec["displacements"] - base["displacements"]
             diff_dv = rec["velocities"] - base["velocities"]

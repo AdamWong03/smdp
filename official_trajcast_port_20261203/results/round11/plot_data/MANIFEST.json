@@ -1,7 +1,7 @@
 {
   "round": "Round 11",
   "generated_by": "code/round11_build_plot_data.py",
-  "generated_at": "2026-12-18T18:02:39+0800",
+  "generated_at": "2026-12-21T21:56:42+0800",
   "protocol_version": "round6-com-v1",
   "diffusion_reference_formal_192_A2_per_ps": {
     "mean": 0.189463,
@@ -16,42 +16,42 @@
     "water_runs_summary.csv": {
       "description": "Per-trajectory Water summary: seed/model/VAL/regime, protocol, checkpoint, T, KE partition, RDF RMSE, D fits/block D, signed/absolute D error vs 0.189463, VDOS definition/scalars, event summary, COM diagnostics. Includes running/unavailable entries with status only (numeric fields blank).",
       "source": "results/round6_water_linear, round7_water_ind05, round7_water_2p5ns, round9_water_ind_2p5ns, round10_water_formal_bc, round11/* analysis JSONs",
-      "rows": 25,
+      "rows": 43,
       "status": "available",
       "note": "Block D std is within-trajectory temporal block spread (not SE or across-seed)."
     },
     "water_msd_fits.csv": {
       "description": "Oxygen MSD linear fits (interval, slope, D=slope/6, R2) per run from analysis_v2.oxygen_msd.fits.",
       "source": "analysis_v2.json oxygen_msd.fits",
-      "rows": 75,
+      "rows": 129,
       "status": "available",
       "note": ""
     },
     "water_block_D_values.csv": {
       "description": "Per-100ps temporal-block diffusion coefficients for each run; blocks are within-trajectory temporal blocks, not independent training replicates.",
       "source": "analysis_v2.json oxygen_msd.blocks",
-      "rows": 343,
+      "rows": 495,
       "status": "available",
       "note": ""
     },
     "water_ke_blocks.csv": {
       "description": "Per-block kinetic energy partition means (translation/rotation/internal/total), temperature, geometry per run from analysis_v2.blocks.",
       "source": "analysis_v2.json blocks",
-      "rows": 368,
+      "rows": 538,
       "status": "available",
       "note": ""
     },
     "water_rdf_curves.csv": {
       "description": "Production RDF curves g(r) by pair (O-O, O-H, H-H) per run from analysis_v2.rdf.production (reference = official Water TEST snapshot ensemble).",
       "source": "analysis_v2.json rdf.production",
-      "rows": 11625,
+      "rows": 19995,
       "status": "available",
       "note": ""
     },
     "water_vdos_windows.csv": {
       "description": "VDOS window diagnostics: per-100ps window overlaps vs source MD/Tight-binding TC curves and VACF integrals, with pre_event flag; includes full-production estimator rows where stored. Different VDOS definitions kept separate via source/row semantics.",
       "source": "vdos_windows.json and WATER_VDOS_SUMMARY.json",
-      "rows": 342,
+      "rows": 494,
       "status": "available",
       "note": ""
     },
@@ -65,40 +65,40 @@
     "water_events_summary.csv": {
       "description": "Topology event summary per run using frozen detect_water_events definition (stride 20 frames=0.1 ps, assigned O-H>1.3 A and nearest alternative O<1.3 A, sustained two consecutive samples; first time t[i-1]).",
       "source": "events.json",
-      "rows": 25,
+      "rows": 43,
       "status": "available",
       "note": ""
     },
     "water_topology_series.csv": {
       "description": "Topology event count time series per run (same sampling as events.json).",
       "source": "events.json",
-      "rows": 337025,
+      "rows": 507043,
       "status": "available",
       "note": ""
     },
     "water_com_diagnostics.csv": {
       "description": "COM/momentum coupling diagnostics summary per run from com_coupling.json (K_com mean/max/fraction, COM speed, P_norm, T_total/internal).",
       "source": "com_coupling.json summary",
-      "rows": 25,
+      "rows": 43,
       "status": "available",
       "note": ""
     },
     "water_msd_arrays.npz": {
       "description": "Oxygen and COM MSD arrays and time grids per run, decimated by exact frame stride (0.1 ps for <=500 ps, 0.5 ps for 2.5 ns; sampling interval stored per run key). No interpolation; full-resolution source arrays in analysis_v2.json.",
       "source": "analysis_v2.json oxygen_msd/com_msd",
-      "rows": 100,
+      "rows": 172,
       "status": "available",
       "note": "Exact decimation; source full arrays preserved in analysis_v2.json."
     },
     "water_temperature_series.npz": {
       "description": "Temperature series per run (exact decimation at 0.1 ps for <=500 ps runs and 0.5 ps for 2.5 ns runs; interval stored per key); full series in analysis_v2.json.",
       "source": "analysis_v2.json temperature_K.series",
-      "rows": 75,
+      "rows": 129,
       "status": "available",
       "note": "Exact decimation, no interpolation; production-window filtering is applied downstream."
     },
     "endpoint_metrics.csv": {
-      "description": "Endpoint prediction errors for official published checkpoint and frozen DSRT Water checkpoints (TEST unless marked VAL stage), proposal/single-step fields where stored; new Round-11 checkpoints show training/not-available status until complete.",
+      "description": "Endpoint prediction errors for official published checkpoint and frozen DSRT Water checkpoints (TEST unless marked VAL stage), proposal/single-step fields, selected epoch/update and training seconds where stored; all Round-11 seed3/D/E checkpoints completed and available.",
       "source": "endpoint_metrics*.json, runs/*/test_metrics.json, ROUND10_TRAINING_SEED_SINGLE_STEP_*.json",
       "rows": 28,
       "status": "available",
@@ -210,11 +210,67 @@
       "note": ""
     },
     "official_comparison.csv": {
-      "description": "Official TrajCast vs DSRT A/B/C common-window comparison rows: historical native-protocol angular-only 500 ps kept separate from Round-11 matched-protocol runs (linear every 1, angular every 100); matched runs listed as running/unavailable until analysis exists.",
+      "description": "Official TrajCast vs DSRT common-window 500 ps comparison rows: historical native-protocol angular-only 500 ps kept separate from completed Round-11 matched-protocol runs (linear every 1, angular every 100); includes seed1/2 A/B/C, seed3 A and nested first-500 ps B/C windows, and D/E 500 ps mechanism rollouts.",
       "source": "results/long_published_val0_500ps, results/round11/official_trajcast, water run analyses",
-      "rows": 16,
+      "rows": 30,
       "status": "available",
       "note": "Official native FP64 vs DSRT FP32; pretrained published checkpoint comparison, not equal training-budget architecture ablation. Native-protocol official result must not be labeled matched."
+    },
+    "matched_unified_comparison.csv": {
+      "description": "Unified 500 ps matched-protocol comparison table: Official native/matched rows plus all completed DSRT 500 ps rows (seed1/2 A/B/C, seed3 A, nested B/C first 500 ps, D/E) with T/RDF/block-D/KE/event/VDOS metrics.",
+      "source": "results/round11/official_trajcast/matched_unified_comparison.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "de_500ps_runs_summary.csv": {
+      "description": "Trained D/E mechanism 500 ps run summaries plus existing B/C columns for the same seeds/initial states.",
+      "source": "results/round11/mechanism/de_500ps_runs_summary.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "de_500ps_factorial_contrasts.csv": {
+      "description": "Trained D/E factorial contrasts per seed/initial state (C/D/E/B values; position/velocity/interaction effects).",
+      "source": "results/round11/mechanism/de_500ps_factorial_contrasts.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "de_training_endpoints.csv": {
+      "description": "Trained B/C/D/E endpoint metrics, selection epoch/update and training seconds per seed.",
+      "source": "results/round11/mechanism/de_training_endpoints.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "three_seed_endpoint_metrics.csv": {
+      "description": "Endpoint metrics for all three Water training seeds (base + A/B/C) and official published checkpoint.",
+      "source": "results/round11/water_three_seed/three_seed_endpoint_metrics.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "three_seed_rollout_summary.csv": {
+      "description": "All third-seed and existing seeded rollout summaries including nested 500 ps windows and D/E entries.",
+      "source": "results/round11/water_three_seed/three_seed_rollout_summary.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "three_seed_paired_differences_500ps.csv": {
+      "description": "Paired 500 ps model differences within each seed/initial state, including seed3 B/C nested first-500 ps windows explicitly labeled.",
+      "source": "results/round11/water_three_seed/three_seed_paired_differences_500ps.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
+    },
+    "three_seed_paired_differences_2p5ns.csv": {
+      "description": "Paired 2.5 ns B-C differences within each seed/initial state (event-contaminated C rows kept).",
+      "source": "results/round11/water_three_seed/three_seed_paired_differences_2p5ns.csv",
+      "rows": null,
+      "status": "available",
+      "note": ""
     },
     "inherited_audit/quartz_15ns_summary.csv": {
       "description": "Quartz 15 ns summary table from pre-Round-11 audit, retaining full-production and first-1ns-block RDF columns separately.",
