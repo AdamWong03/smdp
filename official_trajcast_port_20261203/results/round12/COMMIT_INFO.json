@@ -1,0 +1,46 @@
+{
+  "branch": "research/official-trajcast-port-20261203",
+  "snapshot_repo": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127",
+  "previous_commit": "5279780040d753a2b622dd2a6140177156946bd5",
+  "previous_commit_short": "5279780",
+  "p0_commit": "5279780040d753a2b622dd2a6140177156946bd5",
+  "p0_commit_short": "5279780",
+  "round12_sync_main_commit": "cec606e9bed339291df472c135367cbfa789a8fd",
+  "round12_sync_main_commit_short": "cec606e",
+  "round12_sync_main_commit_message": "Round 12 final: precision, representation, seed sensitivity, trajectory consistency, corrected molecular summary and evidence matrix",
+  "pushed_to_origin": true,
+  "push_target": "origin/research/official-trajcast-port-20261203",
+  "recorded_at": "2026-12-22T15:43:46+0800",
+  "note": "Main sync commit contains all Round-12 reports/code/config/small structured results/plots/manifests, including precision, representation, corrected molecular summary, intermediate checkpoints, short rollouts, trajectory consistency, and tests. This follow-up COMMIT_INFO record is committed after the main sync commit; final report already references COMMIT_INFO.json and its manifest hash was computed before this overlay (same pattern as Round 11). Large checkpoint/trajectory/raw arrays and internal work caches remain outside Git and are listed in LARGE_ARTIFACTS_EXTERNAL.json.",
+  "main_commit_stats": {
+    "files_changed": 49,
+    "insertions": 29794,
+    "deletions": 213,
+    "shortstat": "49 files changed, 29794 insertions(+), 213 deletions(-)"
+  },
+  "payload_counts": {
+    "reports": 8,
+    "structured_result_files_manifest": 143,
+    "anomalies": 6,
+    "snapshot_results_round12_files_before_commit_info": 59,
+    "excluded_large_artifacts": 33,
+    "excluded_total_GiB": 0.05510797444730997
+  },
+  "completion_status": {
+    "training_updates_executed": 0,
+    "optimizer_steps": 0,
+    "weights_modified": false,
+    "p0": "completed and pushed as 5279780: code audit, 13-checkpoint TEST endpoint reproduction, molecular decomposition, parameterization diagnostics",
+    "p1": "completed: precision cross-inference, representation C1-C4, intermediate checkpoints F1/F4, 640 fs short rollouts F2 (NVE all + NVT B controls)",
+    "p2": "completed: 20-500 ps trajectory stored/step velocity, MSD and Green-Kubo consistency F3",
+    "tests": "8/8 PASS (results/round12/tests/test_round12_diagnostics.log)",
+    "molecular_summary_correction": "Canonical global-RMS fields now in final molecular summary/report; mean-of-per-frame values preserved under mean_frame_* fields; per-sample rows unchanged."
+  },
+  "remaining_unresolved": [
+    "training-precision contribution (Official FP64-trained vs DSRT FP32-trained) cannot be isolated by inference casting",
+    "causal effect of ballistic residual scale vs direct/optimal parameterization requires controlled training",
+    "angular l=2 equivariant representation contribution requires controlled training",
+    "seed2-vs-seed3 long-time split mechanism and seed3 base long-time behavior (no base long trajectory) remain unresolved",
+    "three prioritized minimal controlled training experiments proposed only; none executed in Round 12"
+  ]
+}
