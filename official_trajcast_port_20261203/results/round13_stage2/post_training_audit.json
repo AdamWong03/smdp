@@ -1,0 +1,405 @@
+{
+  "generated_at": "2026-12-23T03:52:15+0800",
+  "pass": true,
+  "errors": [],
+  "n_lines": 4,
+  "total_stage2_added_steps": 300000,
+  "expected_total_stage2_added_steps": 300000,
+  "stage2_paused_lines_p1_p2_untouched": true,
+  "preflight_pass": true,
+  "runs": {
+    "P0_seed1": {
+      "errors": [],
+      "optimizer_steps": 100000,
+      "stage1_steps": 25000,
+      "stage2_added_steps": 75000,
+      "scheduler_last_epoch": 100000,
+      "final_lr": 1e-05,
+      "best_step": 100000,
+      "best_selection_loss": 0.00022150895772501825,
+      "snapshot_checks": {
+        "step_040000": {
+          "sha256": "51cfd1b0500fb886105b5cfd362729687c8a165b61d638eddc5060a1eaa417b9",
+          "size_bytes": 38100612,
+          "optimizer_steps": 40000,
+          "scheduler_last_epoch": 40000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_060000": {
+          "sha256": "a111fd4aa32e9a17206d158638a5479141dcba75ec8d4784cfe44b9a33a27e31",
+          "size_bytes": 38100612,
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_080000": {
+          "sha256": "7636041cce777717d20dab870199faf06cbcb21644c52d0f1011cd71e6d0373e",
+          "size_bytes": 38100612,
+          "optimizer_steps": 80000,
+          "scheduler_last_epoch": 80000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_090000": {
+          "sha256": "dc308749a63842b323fe271d27ed5e8c581a2062c57a03d5ad328f3c4992d1d4",
+          "size_bytes": 38100612,
+          "optimizer_steps": 90000,
+          "scheduler_last_epoch": 90000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_095000": {
+          "sha256": "ade98d040e9653562e28189d3e3a5ab2bb75c6ec646bef217d57ef2075bfd2fa",
+          "size_bytes": 38100612,
+          "optimizer_steps": 95000,
+          "scheduler_last_epoch": 95000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_100000": {
+          "sha256": "f7331bf4721a070cdcdaf0fdc6b4a8580609bc015173559d39322aa60ccb81a1",
+          "size_bytes": 38100612,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "stage2_best": {
+          "sha256": "972aed1195fc38bde22408285d215d03ed028bf53508ede7270e8cf4045f4702",
+          "size_bytes": 38100612,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0,
+          "expected_best_step": 100000
+        },
+        "stage2_final": {
+          "sha256": "80dbb0aea5d1da4391b71162508c1f8c808537e309ffbb9767a38b8067674487",
+          "size_bytes": 38101353,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0,
+          "expected_best_step": null
+        },
+        "last": {
+          "sha256": "05c370a8aa41868cc2908ee2b77f430ebf8c2fea03919fd008e3559b1794339f",
+          "size_bytes": 38094913,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        }
+      },
+      "final_model_restore_strict": true,
+      "final_lr_loaded": 1e-05,
+      "final_lr_expected": 1e-05
+    },
+    "P0_seed2": {
+      "errors": [],
+      "optimizer_steps": 100000,
+      "stage1_steps": 25000,
+      "stage2_added_steps": 75000,
+      "scheduler_last_epoch": 100000,
+      "final_lr": 1e-05,
+      "best_step": 100000,
+      "best_selection_loss": 0.00021176000931300224,
+      "snapshot_checks": {
+        "step_040000": {
+          "sha256": "51196ad74dcba9e40a244409a85de04974ab4dcb8770916c8e02924858e9dc90",
+          "size_bytes": 38100676,
+          "optimizer_steps": 40000,
+          "scheduler_last_epoch": 40000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_060000": {
+          "sha256": "42ca6543f97ef3b66cdf91bc4ae6760a9aa03d98acc6a8514825fe0d03894828",
+          "size_bytes": 38100676,
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_080000": {
+          "sha256": "b4e0a034c1b8f7c660dbaa5198248f2feb60067b130f21014b54ff6faa1bfc89",
+          "size_bytes": 38100676,
+          "optimizer_steps": 80000,
+          "scheduler_last_epoch": 80000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_090000": {
+          "sha256": "1eef789fd61fdf9313752248b7ade90d4461d54bad997eff4fad7cd52f237dc4",
+          "size_bytes": 38100676,
+          "optimizer_steps": 90000,
+          "scheduler_last_epoch": 90000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_095000": {
+          "sha256": "9fcc06c9f3f28b312d30e43e4873659b43214190b380f4d73deee250c4137dd7",
+          "size_bytes": 38100676,
+          "optimizer_steps": 95000,
+          "scheduler_last_epoch": 95000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "step_100000": {
+          "sha256": "b28da06aef9e84bf4a40ef9eb4e25917aa453399d63c8b651a19150a31d9271e",
+          "size_bytes": 38100676,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "stage2_best": {
+          "sha256": "94d58c83eccad1a319c907f424eb5665afec0807b618c5b9136c911140bc4f3f",
+          "size_bytes": 38100676,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0,
+          "expected_best_step": 100000
+        },
+        "stage2_final": {
+          "sha256": "8a96b722e7baf38c2f60f0c4486dcba7edc22316ab22baa3dcd84590ad87fa96",
+          "size_bytes": 38101417,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0,
+          "expected_best_step": null
+        },
+        "last": {
+          "sha256": "9c7b11883c3d1bca4d72b3b5d23f2f3c1a7f41f77f0f6d8359953d96b95cfeb4",
+          "size_bytes": 38094977,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 1.0,
+          "beta": 1.0
+        }
+      },
+      "final_model_restore_strict": true,
+      "final_lr_loaded": 1e-05,
+      "final_lr_expected": 1e-05
+    },
+    "P3_seed1": {
+      "errors": [],
+      "optimizer_steps": 100000,
+      "stage1_steps": 25000,
+      "stage2_added_steps": 75000,
+      "scheduler_last_epoch": 100000,
+      "final_lr": 1e-05,
+      "best_step": 100000,
+      "best_selection_loss": 0.00022941601732745767,
+      "snapshot_checks": {
+        "step_040000": {
+          "sha256": "74e9197f6970c56a2a26f0683d67f662dd2943c3c2c7de09ad4a14c8d49e5c78",
+          "size_bytes": 38100804,
+          "optimizer_steps": 40000,
+          "scheduler_last_epoch": 40000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_060000": {
+          "sha256": "bb5fb08d16f400e7b5695072a2b7e58e37cbaf347540ba7e4f8ecd9e4635b125",
+          "size_bytes": 38100804,
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_080000": {
+          "sha256": "bb0fce84f41c8de45fe74b1553a0be10e1708e1b7bab85baa68eaca68d699915",
+          "size_bytes": 38100804,
+          "optimizer_steps": 80000,
+          "scheduler_last_epoch": 80000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_090000": {
+          "sha256": "9a47d37cb1abb65f10a07a286584463a92d721bd46dce28c75c7cd1e51158397",
+          "size_bytes": 38100804,
+          "optimizer_steps": 90000,
+          "scheduler_last_epoch": 90000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_095000": {
+          "sha256": "015978d4b331ab7e38f5c8f444ac47269e8de73b0801cd311fe8f3eef55ad08f",
+          "size_bytes": 38100804,
+          "optimizer_steps": 95000,
+          "scheduler_last_epoch": 95000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_100000": {
+          "sha256": "53516c450f1f27a4f77503975f459794821815d33b8a0a91d52fa9f0263be68e",
+          "size_bytes": 38100804,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "stage2_best": {
+          "sha256": "c6065a674907ebb76ca0dbc8961fca0afce493018f0f6a7e2e54ddac56cb6fb0",
+          "size_bytes": 38100804,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126,
+          "expected_best_step": 100000
+        },
+        "stage2_final": {
+          "sha256": "f2907793fac956a407626f66f4d81a61d752ae2095839b132e261838629a691e",
+          "size_bytes": 38101545,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126,
+          "expected_best_step": null
+        },
+        "last": {
+          "sha256": "78b965a1e96d1f7c69ceb420e3b2c9542bacf9e4369be0558124d311247a6b52",
+          "size_bytes": 38095105,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        }
+      },
+      "final_model_restore_strict": true,
+      "final_lr_loaded": 1e-05,
+      "final_lr_expected": 1e-05
+    },
+    "P3_seed2": {
+      "errors": [],
+      "optimizer_steps": 100000,
+      "stage1_steps": 25000,
+      "stage2_added_steps": 75000,
+      "scheduler_last_epoch": 100000,
+      "final_lr": 1e-05,
+      "best_step": 100000,
+      "best_selection_loss": 0.00020737888175062836,
+      "snapshot_checks": {
+        "step_040000": {
+          "sha256": "f880006636a8826d13889cd244683cfbac0a1d50ca106d68f99273c28d4ec13b",
+          "size_bytes": 38100868,
+          "optimizer_steps": 40000,
+          "scheduler_last_epoch": 40000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_060000": {
+          "sha256": "d48080402fa8678b61e653419ede54da02f941e33a0436855da23750c6536813",
+          "size_bytes": 38100868,
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_080000": {
+          "sha256": "026ffe24e265e85e50d5d7752dc05a0cbae1c60121002a08fdd4be6f3e87759e",
+          "size_bytes": 38100868,
+          "optimizer_steps": 80000,
+          "scheduler_last_epoch": 80000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_090000": {
+          "sha256": "12a5c941a047519f282014c7c17453ebebd2bedba536d6168eb1278741512b5b",
+          "size_bytes": 38100868,
+          "optimizer_steps": 90000,
+          "scheduler_last_epoch": 90000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_095000": {
+          "sha256": "0a873a5ba7ca197dfef68b744d67027c4b26bbb1c697087eb011f11f6c76fdf3",
+          "size_bytes": 38100868,
+          "optimizer_steps": 95000,
+          "scheduler_last_epoch": 95000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "step_100000": {
+          "sha256": "d72c874484bba5edd7106acacdb15c0631ebfbb5df2d8f24888311c7e4485703",
+          "size_bytes": 38100868,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        },
+        "stage2_best": {
+          "sha256": "084a06d0a7e8c868cd0e328f167c0937cd8628982032c5829c6b0ddbe3f2dcf9",
+          "size_bytes": 38100868,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126,
+          "expected_best_step": 100000
+        },
+        "stage2_final": {
+          "sha256": "7c0873bebaab0686a31253a9025c5738963385a82c20243f9ca0177d94a563cf",
+          "size_bytes": 38101609,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126,
+          "expected_best_step": null
+        },
+        "last": {
+          "sha256": "17d5c34a8aefbccea2747c28fedb4661cc265b1bbbbf38e45324806558227b9e",
+          "size_bytes": 38095169,
+          "optimizer_steps": 100000,
+          "scheduler_last_epoch": 100000,
+          "full_state_keys": true,
+          "alpha": 0.611736306101146,
+          "beta": 0.1767698740047126
+        }
+      },
+      "final_model_restore_strict": true,
+      "final_lr_loaded": 1e-05,
+      "final_lr_expected": 1e-05
+    }
+  },
+  "note": "Read-only post-training audit; no optimizer.step/backward executed."
+}

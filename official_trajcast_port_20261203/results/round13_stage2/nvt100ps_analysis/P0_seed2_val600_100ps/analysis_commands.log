@@ -1,0 +1,133 @@
+
+[2026-12-23 03:48:06] CMD /data1/wyd/envs/mlip/bin/python code/analyze_rollout_v2.py --trajectory /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps/P0_seed2_val600_100ps/trajectory.extxyz --reference /data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water_test.extxyz --output /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps_analysis/P0_seed2_val600_100ps/analysis_v2.json --dt-fs 5 --extra-dof 6 --thermalization-frames 4000 --rdf-rmax 6.2 --rdf-bins 155 --rdf-stride 100 --motion-stride 100 --msd-max-ps 0 --fit-intervals 10-60,10-40,20-60 --block-ps 80 --block-fit 10-60 --skip-vacf --max-frames 20001
+{
+  "trajectory": "[PosixPath('/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps/P0_seed2_val600_100ps/trajectory.extxyz')]",
+  "duration_ps": 100.0,
+  "temperature": {
+    "production_mean": 302.8230233970293,
+    "production_std": 17.718493351116607
+  },
+  "kinetic_partition_eV": {
+    "translation_eV": 2.172985435102633,
+    "rotation_eV": 2.4742147252614464,
+    "internal_eV": 2.8030681660389134,
+    "total_KE_eV": 7.450268326402992
+  },
+  "rdf_rmse": {
+    "O-O": 0.07533243617455061,
+    "O-H": 0.04313299921675496,
+    "H-H": 0.04433839228236043
+  },
+  "oxygen_fits": [
+    {
+      "start_ps": 10.0,
+      "stop_ps": 60.0,
+      "n": 10001,
+      "slope_A2_per_ps": 0.568252282107034,
+      "D_A2_per_ps": 0.09470871368450567,
+      "intercept_A2": 1.329870776574947,
+      "r2": 0.99866626252468
+    },
+    {
+      "start_ps": 10.0,
+      "stop_ps": 40.0,
+      "n": 6001,
+      "slope_A2_per_ps": 0.5629707073757914,
+      "D_A2_per_ps": 0.09382845122929856,
+      "intercept_A2": 1.4886519475521023,
+      "r2": 0.9966502134829001
+    },
+    {
+      "start_ps": 20.0,
+      "stop_ps": 60.0,
+      "n": 8001,
+      "slope_A2_per_ps": 0.5632345118315009,
+      "D_A2_per_ps": 0.09387241863858348,
+      "intercept_A2": 1.5539551976944126,
+      "r2": 0.9975818608735741
+    }
+  ],
+  "com_fits": [
+    {
+      "start_ps": 10.0,
+      "stop_ps": 60.0,
+      "n": 10001,
+      "slope_A2_per_ps": 0.5689872406679788,
+      "D_A2_per_ps": 0.09483120677799646,
+      "intercept_A2": 1.2499489049428187,
+      "r2": 0.9987027923571056
+    },
+    {
+      "start_ps": 10.0,
+      "stop_ps": 40.0,
+      "n": 6001,
+      "slope_A2_per_ps": 0.5633895520667266,
+      "D_A2_per_ps": 0.09389825867778777,
+      "intercept_A2": 1.4154752267967952,
+      "r2": 0.9968030720816138
+    },
+    {
+      "start_ps": 20.0,
+      "stop_ps": 60.0,
+      "n": 8001,
+      "slope_A2_per_ps": 0.5642680700566193,
+      "D_A2_per_ps": 0.09404467834276987,
+      "intercept_A2": 1.4606989552465002,
+      "r2": 0.9976304789516597
+    }
+  ]
+}
+[2026-12-23 03:51:34] RC=0
+
+[2026-12-23 03:51:34] CMD /data1/wyd/envs/mlip/bin/python code/detect_water_events.py --trajectory /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps/P0_seed2_val600_100ps/trajectory.extxyz --output /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps_analysis/P0_seed2_val600_100ps/events.json --stride 20 --dt-fs 5 --limit-ps 100
+{
+  "duration_ps": 100.0,
+  "first_sustained_exchange_ps": null,
+  "max_assigned_OH_A": 1.18329790998821,
+  "max_exchange_count": 0,
+  "temperature_K": {
+    "mean": 303.0101995442008,
+    "std": 18.202544893050934
+  }
+}
+[2026-12-23 03:51:37] RC=0
+
+[2026-12-23 03:51:37] CMD /data1/wyd/envs/mlip/bin/python code/round13_stage2_traj_metrics.py --extxyz /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps/P0_seed2_val600_100ps/trajectory.extxyz --output /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps_analysis/P0_seed2_val600_100ps/traj_metrics.json --duration-ps 100 --thermalization-ps 20 --fit-lo 10 --fit-hi 60
+/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/round13_stage2_traj_metrics.py:92: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  rot_int = float(np.trapz(c_rot, rot_lags)) if len(c_rot) > 1 else None
+{
+  "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps/P0_seed2_val600_100ps/trajectory.extxyz",
+  "source_kind": "extxyz",
+  "n_total_frames": 20001,
+  "dt_sampling_ps": 0.1,
+  "duration_ps": 100.0,
+  "thermalization_ps": 20.0,
+  "production_frames": 801,
+  "production_duration_ps": 80.0,
+  "D_COM_fit_A2_ps": 0.09483651618565171,
+  "D_COM_fit_10_40_A2_ps": 0.09395070412140828,
+  "D_oxygen_fit_A2_ps": 0.0947160086305152,
+  "fit_interval_ps": [
+    10.0,
+    60.0
+  ],
+  "msd_com_10ps_A2": 6.698071868297944,
+  "msd_com_40ps_A2": 23.576196759542995,
+  "msd_com_60ps_A2": 35.481220023662246,
+  "max_original_OH_A": 1.18329790998821,
+  "n_frames_with_original_OH_gt1p3": 0,
+  "total_bond_frames_original_OH_gt1p3": 0,
+  "first_original_OH_gt1p3_ps": null,
+  "max_nearest_OH_A": 1.18329790998821,
+  "total_nearest_O_changed_events": 0,
+  "n_frames_with_nearest_O_changed": 0,
+  "max_nearest_O_changed_any_frame": 0,
+  "rot_corr_0p5ps": 0.8468591913174955,
+  "rot_corr_1ps": 0.7939854625011586,
+  "rot_corr_2ps": 0.7089973352507771,
+  "rot_corr_5ps": 0.5236129307369999,
+  "rot_corr_integral_0_20ps_ps": 7.500952125857699,
+  "rot_corr_e_fold_ps": 8.6,
+  "rot_corr_zero_crossing_ps": null
+}
+[2026-12-23 03:51:39] RC=0

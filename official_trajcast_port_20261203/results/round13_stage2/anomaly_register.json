@@ -1,0 +1,42 @@
+[
+  {
+    "id": "R13S2-01",
+    "stage": "training_early",
+    "topic": "Transient shared-GPU/filesystem stall during early Stage-2 continuation",
+    "early_record": "At 21:44\u201321:55 shared storage/GPU contention caused a ~10 min wall pause between progress steps 25500 and 25750; training processes temporarily showed D state; no error/crash.",
+    "corrected_record": "Training resumed automatically without error; all four lines completed exact 25,000\u2192100,000 optimizer steps (300,000 added), 0 NaN/Inf, full snapshots and post_audit PASS=True. No checkpoint/state corruption.",
+    "evidence_paths": "logs/round13_stage2_*_train.log; results/round13_stage2/post_training_audit.json",
+    "status": "TRANSIENT_CONTENTION_RECOVERED",
+    "excluded_assets": "none"
+  },
+  {
+    "id": "R13S2-02",
+    "stage": "nvt100ps_seed2",
+    "topic": "Seed2 VAL0 100 ps trajectories relaunched on idle GPU5 due slow shared GPU2",
+    "early_record": "Initial seed2 VAL0 NVT trajectories on shared GPU2 progressed at ~6\u20138 it/s (~40\u201350 min ETA); VAL600 trajectories on GPU4 progressed at ~12\u201317 it/s.",
+    "corrected_record": "Partial VAL0 trajectories were killed, archived under results/round13_stage2/_aborted_nvt/, and relaunched from frame 0 with identical checkpoint/protocol/seed42 on idle GPU5 (~31\u201370 it/s). All 8 NVT trajectories completed with COMPLETED markers; analyses used the completed trajectories only. No optimizer training steps or protocol parameters changed.",
+    "evidence_paths": "logs/round13_stage2_driver.log; results/round13_stage2/nvt100ps/*_seed2*/rollout.log; results/round13_stage2/nvt100ps/*/COMPLETED",
+    "status": "RESTARTED_AND_COMPLETED",
+    "excluded_assets": "results/round13_stage2/_aborted_nvt/ partial first attempts (not analyzed/not copied to Git)"
+  },
+  {
+    "id": "R13S2-03",
+    "stage": "reference_analysis",
+    "topic": "First background Official 100 ps reference analysis attempt produced no files",
+    "early_record": "An early nohup background invocation of round13_stage2_analyze_nvt100ps.py for Official references exited without writing analysis_v2.json or done logs.",
+    "corrected_record": "Official VAL0/VAL600 first-100-ps analyses were rerun successfully (analyze_rollout_v2.py + events.json + traj_metrics.json); all reference files verified and no final result depended on the failed attempt.",
+    "evidence_paths": "logs/round13_stage2_analyze_refs2.log; results/round13_stage2/nvt100ps_refs/official_val{0,600}_100ps/*",
+    "status": "RERUN_SUCCEEDED",
+    "excluded_assets": "failed empty background attempt"
+  },
+  {
+    "id": "R13S2-04",
+    "stage": "aggregation",
+    "topic": "First Stage-2 aggregation failed on wrong Stage-1 path for paired short-rollout reference",
+    "early_record": "Driver aggregation attempted to read results/round13/seed_sensitivity/short_rollout_config_summary.csv, which does not exist (paired Official reference is results/round12/seed_sensitivity/short_rollout_config_summary.csv).",
+    "corrected_record": "Aggregator path fixed to the Round-12 Official reference table; aggregation rerun succeeded (160 full-curve rows, 40 node endpoint rows, 20 short-rollout model rows, 11 NVT rows including Official/Reference) and outputs built. No data were fabricated or lost.",
+    "evidence_paths": "logs/round13_stage2_driver.log; logs/round13_stage2_aggregate.log; results/round13_stage2/aggregation_metadata.json",
+    "status": "FIXED_AND_RERUN",
+    "excluded_assets": "failed aggregation attempt produced no final tables used"
+  }
+]

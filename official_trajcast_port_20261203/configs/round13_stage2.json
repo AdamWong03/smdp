@@ -1,0 +1,235 @@
+{
+  "round": 13,
+  "stage": 2,
+  "frozen_at": "2026-12-22T21:40:08+0800",
+  "parent_stage1": "c63f2fb940c968d66da32ab85e02632272d4f483",
+  "parent_stage1_main": "f0748d4ee48c5495a53553ec21f62d348ab5663f",
+  "purpose": "P0 vs P3 lossless continuation 25k->100k and 100 ps matched dynamics validation",
+  "strict_boundaries": {
+    "only_lines": [
+      "P0_seed1",
+      "P0_seed2",
+      "P3_seed1",
+      "P3_seed2"
+    ],
+    "paused_not_touched": [
+      "P1",
+      "P2"
+    ],
+    "architecture_loss_precision_optimizer_data": "unchanged from Stage 1",
+    "stage1_artifacts": "protected read-only; Stage 2 outputs only under runs/round13_stage2_* and results/round13_stage2",
+    "stage2_steps_total": 300000,
+    "stop_at_step": 100000,
+    "no_stage3_no_round14": true
+  },
+  "variants": {
+    "P0": {
+      "alpha": 1.0,
+      "beta": 1.0,
+      "stage1_final": "runs/round13_P0_seed1/stage1_final.pt"
+    },
+    "P3": {
+      "alpha": 0.611736306101146,
+      "beta": 0.1767698740047126,
+      "stage1_final_pattern": "runs/round13_P3_{seed}/stage1_final.pt"
+    }
+  },
+  "seeds": {
+    "seed1": 20261204,
+    "seed2": 20261214
+  },
+  "stage1_final_paths": {
+    "P0_seed1": "runs/round13_P0_seed1/stage1_final.pt",
+    "P0_seed2": "runs/round13_P0_seed2/stage1_final.pt",
+    "P3_seed1": "runs/round13_P3_seed1/stage1_final.pt",
+    "P3_seed2": "runs/round13_P3_seed2/stage1_final.pt"
+  },
+  "stage2_run_dirs": {
+    "P0_seed1": "runs/round13_stage2_P0_seed1",
+    "P0_seed2": "runs/round13_stage2_P0_seed2",
+    "P3_seed1": "runs/round13_stage2_P3_seed1",
+    "P3_seed2": "runs/round13_stage2_P3_seed2"
+  },
+  "p3_frozen": {
+    "alpha": 0.611736306101146,
+    "beta": 0.1767698740047126,
+    "source": "results/round13/p3_coefficients.json"
+  },
+  "normalization": {
+    "rms_targets": [
+      0.05754248797893524,
+      0.013043714687228203
+    ],
+    "mass_weighted_rms_targets": [
+      0.07221529632806778,
+      0.015784917399287224
+    ],
+    "source": "existing production DSRT TRAIN-5000 statistics (identical across all variants and seeds)"
+  },
+  "model": {
+    "scalar_channels": 192,
+    "vector_channels": 48,
+    "edge_channels": 96,
+    "radial_channels": 16,
+    "cutoff_angstrom": 6.0,
+    "horizon_fs": 5.0,
+    "proposal_layers": 2,
+    "refinement_layers": 2,
+    "velocity_scale": 0.01,
+    "block_type": "geometry_gated",
+    "collective_context": "spectral_future"
+  },
+  "dataset": {
+    "cache": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0",
+    "dataset_name": "water",
+    "atom_type_mapper": {
+      "1": 0,
+      "8": 1
+    },
+    "split_counts": {
+      "train": 5000,
+      "val": 1250,
+      "test": 1000
+    }
+  },
+  "training": {
+    "resume_optimizer_step": 25000,
+    "stop_optimizer_step": 100000,
+    "stage2_added_steps_per_run": 75000,
+    "eval_every_steps": 2500,
+    "steps_per_epoch": 625,
+    "snapshot_steps": [
+      40000,
+      60000,
+      80000,
+      90000,
+      95000,
+      100000
+    ],
+    "scheduler": {
+      "type": "warmup_cosine",
+      "initial_lr": 1e-05,
+      "peak_lr": 0.0003,
+      "warmup_steps": 2500,
+      "minimum_lr": 1e-05,
+      "total_scheduler_steps": 100000
+    },
+    "expected_lr_at_25000": 0.00026353405848480966,
+    "expected_lr_at_100000": 1e-05,
+    "expected_lr_at_25000_reported": "0.000263534058",
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0003,
+      "weight_decay": 0.0,
+      "amsgrad": true
+    },
+    "batch_size": 8,
+    "precision": "fp32",
+    "gradient_clip": 10.0,
+    "proposal_weight": 0.02,
+    "loss_mode": "mass_weighted",
+    "selection_mode": "unweighted_endpoint_final_loss_VAL1250",
+    "tf32_allowed": false,
+    "amp_allowed": false,
+    "learning_rate": 0.0003
+  },
+  "diagnostics": {
+    "fixed_nodes": [
+      40000,
+      60000,
+      80000,
+      100000,
+      "stage2_best"
+    ],
+    "tail_mean_steps": [
+      90000,
+      95000,
+      100000
+    ],
+    "primary_rmse": "global sqrt(mean atom-component MSE)",
+    "valsplits": [
+      "val",
+      "test"
+    ],
+    "molecular_geometry": true,
+    "proposal_refinement": true,
+    "collective": true,
+    "short_rollout": {
+      "initial_configs": 16,
+      "frames": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750
+      ],
+      "K_steps": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "ensemble": "NVE",
+      "dt_fs": 5.0,
+      "protocol": "round6-com-v1"
+    },
+    "nvt100ps": {
+      "states": [
+        0,
+        600
+      ],
+      "steps": 20000,
+      "timestep_fs": 5.0,
+      "duration_ps": 100.0,
+      "thermalization_frames": 4000,
+      "production_window_ps": [
+        20.0,
+        100.0
+      ],
+      "protocol": {
+        "ensemble": "nvt",
+        "thermostat": "CSVR",
+        "Tdamp_fs": 50.0,
+        "temperature_K": 300.0,
+        "seed": 42,
+        "extra_dof": 6,
+        "zero_linear_every": 1,
+        "zero_angular_every": 100,
+        "write_every": 1
+      },
+      "D_fit_interval_ps": [
+        10.0,
+        80.0
+      ],
+      "formal_reference_D_A2_per_ps": 0.189463,
+      "formal_reference_D_std": 0.0291,
+      "reference_md_npz": "results/round10_collective_cache/water_prim_reference_2p5ns.npz",
+      "official_500ps_dirs": {
+        "0": "results/round11/official_trajcast/traj_published_matched_val0_500ps",
+        "600": "results/round11/official_trajcast/traj_published_matched_val600_500ps"
+      },
+      "reference_rdf_csv": "results/round11/plot_data/inherited_audit/water_reference_nvt_2p5ns_rdf.csv",
+      "official_snapshot_reference": "reference/trajcast_published_water/dataset/water_test.extxyz"
+    }
+  },
+  "outputs": {
+    "results": "results/round13_stage2",
+    "report": "ROUND13_STAGE2_REPORT.md"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-23T03:55:04+0800",
+  "round": 13,
+  "stage": 2,
+  "added_training_updates": 300000,
+  "training_updates_per_line": 75000,
+  "lines": [
+    "P0_seed1",
+    "P0_seed2",
+    "P3_seed1",
+    "P3_seed2"
+  ],
+  "paused_not_trained": [
+    "P1_seed1",
+    "P1_seed2",
+    "P2_seed1",
+    "P2_seed2"
+  ],
+  "stage1_protected_artifacts_unchanged": true,
+  "no_250k_training": true,
+  "no_round14": true,
+  "gpu_training_assignments": {
+    "P0_seed1": "RTX PRO 6000 GPU0",
+    "P3_seed1": "RTX PRO 6000 GPU0",
+    "P0_seed2": "RTX PRO 6000 GPU3",
+    "P3_seed2": "RTX PRO 6000 GPU3"
+  },
+  "run_timing": [
+    {
+      "run_id": "P0_seed1",
+      "optimizer_steps": "100000",
+      "stage2_added_steps": "75000",
+      "best_step": "100000",
+      "stage2_elapsed_seconds": "12725.630551576614"
+    },
+    {
+      "run_id": "P0_seed2",
+      "optimizer_steps": "100000",
+      "stage2_added_steps": "75000",
+      "best_step": "100000",
+      "stage2_elapsed_seconds": "19960.836288690567"
+    },
+    {
+      "run_id": "P3_seed1",
+      "optimizer_steps": "100000",
+      "stage2_added_steps": "75000",
+      "best_step": "100000",
+      "stage2_elapsed_seconds": "12725.733084917068"
+    },
+    {
+      "run_id": "P3_seed2",
+      "optimizer_steps": "100000",
+      "stage2_added_steps": "75000",
+      "best_step": "100000",
+      "stage2_elapsed_seconds": "19960.54273200035"
+    }
+  ],
+  "node_evaluations": "4 lines x 5 nodes (40k,60k,80k,100k,stage2_best) x VAL1250+TEST1000 + molecular geometry/proposal/collective",
+  "short_rollouts": "4 lines x 5 nodes x 16 fixed VAL configs x K=0..128 (640 fs) NVE",
+  "nvt100ps": "4 lines x 2 initial states (VAL0,VAL600) x 20,000 steps x 5 fs = 100 ps; Official matched 100 ps (first 100 ps of Round-11 matched 500 ps) and Reference MD same-protocol metrics",
+  "gpu_state_now": [
+    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, NVIDIA RTX PRO 6000 Blackwell Server Edition, 73882 MiB, 23369 MiB, 98 %",
+    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, NVIDIA L40S, 27312 MiB, 18146 MiB, 100 %",
+    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, NVIDIA L40S, 20298 MiB, 25161 MiB, 100 %",
+    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, NVIDIA RTX PRO 6000 Blackwell Server Edition, 78636 MiB, 18614 MiB, 0 %",
+    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, NVIDIA L40S, 28326 MiB, 17132 MiB, 100 %",
+    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, NVIDIA L40S, 19 MiB, 45439 MiB, 0 %"
+  ],
+  "notes": [
+    "All node/NVT diagnostics are inference-only; no parameter updates except the authorized 4 x 75,000 Stage-2 optimizer steps.",
+    "Stage 1 final/weights/results and P1/P2 lines were never modified."
+  ]
+}

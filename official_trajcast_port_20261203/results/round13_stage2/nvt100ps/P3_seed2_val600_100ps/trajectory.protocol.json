@@ -1,0 +1,28 @@
+{
+  "ensemble": "nvt",
+  "steps": 20000,
+  "timestep_fs": 5.0,
+  "duration_ps": 100.0,
+  "initial_frame": 600,
+  "initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+  "initial_temperature_K": 302.06146240234375,
+  "target_temperature_K": 300.0,
+  "tdamp_fs": 50.0,
+  "extra_dof": 6,
+  "seed": 42,
+  "zero_momentum": "every 1, linear=True, angular=True",
+  "init_velocities": false,
+  "output": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13_stage2/nvt100ps/P3_seed2_val600_100ps/trajectory.extxyz",
+  "device": "cuda",
+  "device_name": "NVIDIA L40S",
+  "selected_epoch": 160,
+  "selected_optimizer_steps": 100000,
+  "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P3_seed2/stage2_best.pt",
+  "set_momenta": "omitted; DSRT mass-centers velocities internally",
+  "initial_com_speed": 3.800063819170418e-09,
+  "round13_stage2_baseline": {
+    "variant": "P3",
+    "alpha": 0.611736306101146,
+    "beta": 0.1767698740047126
+  }
+}

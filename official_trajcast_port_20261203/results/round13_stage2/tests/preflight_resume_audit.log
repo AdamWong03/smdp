@@ -1,0 +1,6 @@
+[preflight] start 2026-12-22T21:40:57+0800
+[preflight] P0_seed1: sha_match=True alpha=1.0 beta=1.0 steps=25000 last_epoch=25000 lr=0.0002635340584848 pass=True
+[preflight] P0_seed2: sha_match=True alpha=1.0 beta=1.0 steps=25000 last_epoch=25000 lr=0.0002635340584848 pass=True
+[preflight] P3_seed1: sha_match=True alpha=0.611736306101146 beta=0.1767698740047126 steps=25000 last_epoch=25000 lr=0.0002635340584848 pass=True
+[preflight] P3_seed2: sha_match=True alpha=0.611736306101146 beta=0.1767698740047126 steps=25000 last_epoch=25000 lr=0.0002635340584848 pass=True
+PREFLIGHT_RESUME_AUDIT_PASS True errors=0

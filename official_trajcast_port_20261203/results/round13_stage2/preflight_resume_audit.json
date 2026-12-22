@@ -1,0 +1,238 @@
+{
+  "generated_at": "2026-12-22T21:41:06+0800",
+  "pass": true,
+  "errors": [],
+  "stage2_config": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/configs/round13_stage2.json",
+  "stage1_large_artifacts_index": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127/official_trajcast_port_20261203/results/round13/LARGE_ARTIFACTS_EXTERNAL.json",
+  "lines": {
+    "P0_seed1": {
+      "stage1_final_path": "runs/round13_P0_seed1/stage1_final.pt",
+      "size_bytes": 38099177,
+      "sha256": "253717ff1e18f1a444fb125f409e6f4a24a062412c8057e68c149639feee1f76",
+      "snapshot_large_sha256": "253717ff1e18f1a444fb125f409e6f4a24a062412c8057e68c149639feee1f76",
+      "snapshot_large_size_bytes": 38099177,
+      "sha_matches_large_artifacts": true,
+      "alpha": 1.0,
+      "beta": 1.0,
+      "alpha_matches": true,
+      "beta_matches": true,
+      "rms_targets": [
+        0.05754248797893524,
+        0.013043714687228203
+      ],
+      "mass_weighted_rms_targets": [
+        0.07221529632806778,
+        0.015784917399287224
+      ],
+      "rms_matches_stage1": true,
+      "mass_matches_stage1": true,
+      "model_restore_strict": true,
+      "parameter_count": 2365642,
+      "optimizer_steps": 25000,
+      "scheduler_last_epoch": 25000,
+      "scheduler_total_steps": 100000,
+      "lr_loaded": 0.00026353405848480966,
+      "lr_expected_exact": 0.00026353405848480966,
+      "lr_expected_reported_12dp": 0.000263534058,
+      "lr_rounded_12dp": 0.000263534058,
+      "lr_matches_exact": true,
+      "lr_rounded_matches_reported": true,
+      "full_state_keys_present": true
+    },
+    "P0_seed2": {
+      "stage1_final_path": "runs/round13_P0_seed2/stage1_final.pt",
+      "size_bytes": 38099241,
+      "sha256": "d7fbe89e0234b0bd0219c86358812c59805826dadf4cc7e1a570653fa9903c17",
+      "snapshot_large_sha256": "d7fbe89e0234b0bd0219c86358812c59805826dadf4cc7e1a570653fa9903c17",
+      "snapshot_large_size_bytes": 38099241,
+      "sha_matches_large_artifacts": true,
+      "alpha": 1.0,
+      "beta": 1.0,
+      "alpha_matches": true,
+      "beta_matches": true,
+      "rms_targets": [
+        0.05754248797893524,
+        0.013043714687228203
+      ],
+      "mass_weighted_rms_targets": [
+        0.07221529632806778,
+        0.015784917399287224
+      ],
+      "rms_matches_stage1": true,
+      "mass_matches_stage1": true,
+      "model_restore_strict": true,
+      "parameter_count": 2365642,
+      "optimizer_steps": 25000,
+      "scheduler_last_epoch": 25000,
+      "scheduler_total_steps": 100000,
+      "lr_loaded": 0.00026353405848480966,
+      "lr_expected_exact": 0.00026353405848480966,
+      "lr_expected_reported_12dp": 0.000263534058,
+      "lr_rounded_12dp": 0.000263534058,
+      "lr_matches_exact": true,
+      "lr_rounded_matches_reported": true,
+      "full_state_keys_present": true
+    },
+    "P3_seed1": {
+      "stage1_final_path": "runs/round13_P3_seed1/stage1_final.pt",
+      "size_bytes": 38101097,
+      "sha256": "ca621290b979a0317bf5c08f7187179cd4696fd4cec30751e48650897eae5b66",
+      "snapshot_large_sha256": "ca621290b979a0317bf5c08f7187179cd4696fd4cec30751e48650897eae5b66",
+      "snapshot_large_size_bytes": 38101097,
+      "sha_matches_large_artifacts": true,
+      "alpha": 0.611736306101146,
+      "beta": 0.1767698740047126,
+      "alpha_matches": true,
+      "beta_matches": true,
+      "rms_targets": [
+        0.05754248797893524,
+        0.013043714687228203
+      ],
+      "mass_weighted_rms_targets": [
+        0.07221529632806778,
+        0.015784917399287224
+      ],
+      "rms_matches_stage1": true,
+      "mass_matches_stage1": true,
+      "model_restore_strict": true,
+      "parameter_count": 2365642,
+      "optimizer_steps": 25000,
+      "scheduler_last_epoch": 25000,
+      "scheduler_total_steps": 100000,
+      "lr_loaded": 0.00026353405848480966,
+      "lr_expected_exact": 0.00026353405848480966,
+      "lr_expected_reported_12dp": 0.000263534058,
+      "lr_rounded_12dp": 0.000263534058,
+      "lr_matches_exact": true,
+      "lr_rounded_matches_reported": true,
+      "full_state_keys_present": true,
+      "p3_source_alpha": 0.611736306101146,
+      "p3_source_beta": 0.1767698740047126,
+      "p3_matches_source": true
+    },
+    "P3_seed2": {
+      "stage1_final_path": "runs/round13_P3_seed2/stage1_final.pt",
+      "size_bytes": 38101097,
+      "sha256": "6192c05ce4fa7568b7978daffc78ed8f3ac961dc43becb4f2cd0b4751f01f066",
+      "snapshot_large_sha256": "6192c05ce4fa7568b7978daffc78ed8f3ac961dc43becb4f2cd0b4751f01f066",
+      "snapshot_large_size_bytes": 38101097,
+      "sha_matches_large_artifacts": true,
+      "alpha": 0.611736306101146,
+      "beta": 0.1767698740047126,
+      "alpha_matches": true,
+      "beta_matches": true,
+      "rms_targets": [
+        0.05754248797893524,
+        0.013043714687228203
+      ],
+      "mass_weighted_rms_targets": [
+        0.07221529632806778,
+        0.015784917399287224
+      ],
+      "rms_matches_stage1": true,
+      "mass_matches_stage1": true,
+      "model_restore_strict": true,
+      "parameter_count": 2365642,
+      "optimizer_steps": 25000,
+      "scheduler_last_epoch": 25000,
+      "scheduler_total_steps": 100000,
+      "lr_loaded": 0.00026353405848480966,
+      "lr_expected_exact": 0.00026353405848480966,
+      "lr_expected_reported_12dp": 0.000263534058,
+      "lr_rounded_12dp": 0.000263534058,
+      "lr_matches_exact": true,
+      "lr_rounded_matches_reported": true,
+      "full_state_keys_present": true,
+      "p3_source_alpha": 0.611736306101146,
+      "p3_source_beta": 0.1767698740047126,
+      "p3_matches_source": true
+    }
+  },
+  "expected": {
+    "alpha_P3": 0.611736306101146,
+    "beta_P3": 0.1767698740047126,
+    "alpha_P0": 1.0,
+    "beta_P0": 1.0,
+    "s_q": 0.05754248797893524,
+    "s_v": 0.013043714687228203,
+    "mass_weighted_rms_targets": [
+      0.07221529632806778,
+      0.015784917399287224
+    ],
+    "optimizer_steps": 25000,
+    "scheduler_last_epoch": 25000,
+    "total_scheduler_steps": 100000,
+    "lr_at_25000_exact": 0.00026353405848480966,
+    "lr_at_25000_reported_12dp": 0.000263534058
+  },
+  "protected_stage1_hashes": {
+    "runs/round13_P0_seed1/stage1_final.pt": {
+      "size_bytes": 38099177,
+      "sha256": "253717ff1e18f1a444fb125f409e6f4a24a062412c8057e68c149639feee1f76"
+    },
+    "runs/round13_P0_seed1/best.pt": {
+      "size_bytes": 38092737,
+      "sha256": "cdd2479d6fdcdfb8e6b84016c22d5e95a70bd19ee09e519ac75c4238ff943226"
+    },
+    "runs/round13_P0_seed1/checkpoints/epoch_0020.pt": {
+      "size_bytes": 38097695,
+      "sha256": "47b8d30fc59041e2513f6ec322748e6bc9abc5a6bfe91ec5b0670f0f17d20ce5"
+    },
+    "runs/round13_P0_seed2/stage1_final.pt": {
+      "size_bytes": 38099241,
+      "sha256": "d7fbe89e0234b0bd0219c86358812c59805826dadf4cc7e1a570653fa9903c17"
+    },
+    "runs/round13_P0_seed2/best.pt": {
+      "size_bytes": 38092801,
+      "sha256": "a1d4bea80e45fbb6d429086c4e513ca84f0a8fc556a8ff585698e4b976d8507c"
+    },
+    "runs/round13_P0_seed2/checkpoints/epoch_0020.pt": {
+      "size_bytes": 38097759,
+      "sha256": "ad9f8dba06d6101e754ca8b2dc7116fcff2700f93c076a20081bfaabf5a108ce"
+    },
+    "runs/round13_P3_seed1/stage1_final.pt": {
+      "size_bytes": 38101097,
+      "sha256": "ca621290b979a0317bf5c08f7187179cd4696fd4cec30751e48650897eae5b66"
+    },
+    "runs/round13_P3_seed1/best.pt": {
+      "size_bytes": 38094593,
+      "sha256": "aafe4115934fb63b5b5bd3ed70a13f033eb785dc00a2cec6947e89bd62d6924b"
+    },
+    "runs/round13_P3_seed1/checkpoints/epoch_0020.pt": {
+      "size_bytes": 38099551,
+      "sha256": "7af86981b9a5a6bdbfede98c5f34d41df89f7b5489e53cb0379b7a9196c4cc68"
+    },
+    "runs/round13_P3_seed2/stage1_final.pt": {
+      "size_bytes": 38101097,
+      "sha256": "6192c05ce4fa7568b7978daffc78ed8f3ac961dc43becb4f2cd0b4751f01f066"
+    },
+    "runs/round13_P3_seed2/best.pt": {
+      "size_bytes": 38094657,
+      "sha256": "c064c3c3d63f6be86935347ea16323b210c240f23ea74ee4d7e4753a88d0bde1"
+    },
+    "runs/round13_P3_seed2/checkpoints/epoch_0020.pt": {
+      "size_bytes": 38097887,
+      "sha256": "2ddb5d1995b8be6bed3bc6d0e9f06e193793c4fe5e12a7b0b23713a5754200aa"
+    },
+    "ROUND13_STAGE1_REPORT.md": {
+      "size_bytes": 31887,
+      "sha256": "a5a1c4fae23d5a2d7973b846634d00538bfd4518c3d688391a186550e461cb03"
+    },
+    "results/round13/MANIFEST.json": {
+      "size_bytes": 8241,
+      "sha256": "1ff39bab4101f71ba20a7b21efd7273826a6cab5bd994c2c5d5aace6e1b768ad"
+    },
+    "results/round13/SUMMARY.json": {
+      "size_bytes": 40171,
+      "sha256": "1352898dc7a1658520e88ff1ca11060c51ce813498657819169cc8e382784ea4"
+    },
+    "results/round13/learning_curves.csv": {
+      "size_bytes": 45998,
+      "sha256": "bcf9bf6345981061070f95d9f6faa1bae4f8aa8f03b014cc9b34661e32367fee"
+    },
+    "configs/round13_stage1.json": {
+      "size_bytes": 7598,
+      "sha256": "e21d478981b8a031e84645e162918c2457c6abf7da3362645b1a9bec929ab2e2"
+    }
+  }
+}
