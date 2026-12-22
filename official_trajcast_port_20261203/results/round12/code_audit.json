@@ -1,0 +1,819 @@
+{
+  "generated_at": "2026-12-22T14:46:01+0800",
+  "file_hashes": {
+    "production_h1h2_relational_transition": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2/relational_transition.py",
+      "sha256": "1ace1bf7a71b587f612d55e07f33af8d3d824b488b9fbc574d89448bed4d2290",
+      "size_bytes": 29472,
+      "mtime": 1797579985.7243807
+    },
+    "production_h1h2_spectral_collective": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2/spectral_collective.py",
+      "sha256": "a9728ccc605f839a248c70903688bc6d0857f4183fcfe7fa27f62c02866eedb8",
+      "size_bytes": 20864,
+      "mtime": 1797579985.731381
+    },
+    "production_h1h2_dsrt_primitives": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2/dsrt_primitives.py",
+      "sha256": "506d768de502aa979e94fa1b2069f27461a0c7c51578aec9405d1dc8c6c6e33c",
+      "size_bytes": 1056,
+      "mtime": 1795169886.1700778
+    },
+    "production_h1h2_train_relational": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2/train_relational.py",
+      "sha256": "30f8d968b8c73e05fb74c02a9409f3598263a68e3fd67162896ef107b2f91dfc",
+      "size_bytes": 37405,
+      "mtime": 1797085640.96535
+    },
+    "production_h1h2_motion_loss": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2/motion_loss.py",
+      "sha256": "f60306237fd95e11ce682aad03ec0fd22701986faefd0e8e57a8a40517d10a2f",
+      "size_bytes": 7477,
+      "mtime": 1795174312.334325
+    },
+    "exp_spectral_collective": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/spectral_collective.py",
+      "sha256": "a9728ccc605f839a248c70903688bc6d0857f4183fcfe7fa27f62c02866eedb8",
+      "size_bytes": 20864,
+      "mtime": 1797579997.930791
+    },
+    "exp_round12_common": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/round12_common.py",
+      "sha256": "93f074075bfb31fe83acd1fe2fb76d11601b6de75f573a72d1ed20b6709ac0a8",
+      "size_bytes": 15517,
+      "mtime": 1797921782.9472327
+    },
+    "exp_run_dsrt_rollout": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/run_dsrt_rollout.py",
+      "sha256": "62e166b15e5647ae13d36d402573bb73a93124088858264673c84ce25a3599fd",
+      "size_bytes": 18772,
+      "mtime": 1797580023.695655
+    },
+    "exp_run_official_rollout": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/run_official_rollout.py",
+      "sha256": "4c97e712f3ff2798c2ecbc23151b2bbf8c7af3bec3d3fe8cd021bb834bc966c7",
+      "size_bytes": 6862,
+      "mtime": 1797579794.5228806
+    },
+    "exp_dsrt_forecast_adapter": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/dsrt_forecast_adapter.py",
+      "sha256": "735e26d9f28afd7e5fcb5772067aa2bd853e501faa707c7579c4538bde4a978b",
+      "size_bytes": 849,
+      "mtime": 1796288243.2990959
+    },
+    "upstream_models": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/model/models.py",
+      "sha256": "9271c0b6ceff92ce34096811308425ffdd1a1ff57682cf99b9c762a49b3a1a79",
+      "size_bytes": 27074,
+      "mtime": 1793070563.5631104
+    },
+    "upstream_forecast": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/model/forecast.py",
+      "sha256": "be541e70321be6284153daf8bb4989b7bc203bb2b18fcaf57ec8336ba6641e6d",
+      "size_bytes": 20910,
+      "mtime": 1793070563.5631104
+    },
+    "upstream_normalization": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/nn/_normalization.py",
+      "sha256": "c926a513bab4b11a55f2d05c6bae99b419ad01a3bcf3b565be4d1884ef216d71",
+      "size_bytes": 2898,
+      "mtime": 1793070563.5641103
+    },
+    "upstream_modules": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/nn/modules.py",
+      "sha256": "721672b7e5201bd95c6c5546c556dff14b05366cbcb9cca7c1cb8f5a739587a5",
+      "size_bytes": 16164,
+      "mtime": 1793070563.5641103
+    },
+    "upstream_message_passing": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/nn/_message_passing.py",
+      "sha256": "44c76c2fa096a9bffbbaaa5a1aa85f0f9eeb67c735d4e26d29566570ac8a1a25",
+      "size_bytes": 36687,
+      "mtime": 1793070563.5641103
+    },
+    "upstream_encoding": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/nn/_encoding.py",
+      "sha256": "cdfef264f55b7a4a660bda6d7c39bae38b53cc4a6dcf9e496e6d5dda3b8ebf03",
+      "size_bytes": 14096,
+      "mtime": 1793070563.5641103
+    },
+    "upstream_thermostat": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/model/forecast_tools/_thermostat.py",
+      "sha256": "e76c7af557979b5299cd09ff3efbd017275f0ebc946ee40b584ca870223e6a8d",
+      "size_bytes": 4594,
+      "mtime": 1793070563.5631104
+    },
+    "upstream_momentum": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/model/forecast_tools/_momentum.py",
+      "sha256": "5a8aec8b1bc2be7302b8484db8facd5691b896257061a52325815112cbb6165e",
+      "size_bytes": 4654,
+      "mtime": 1793070563.5631104
+    },
+    "upstream_training": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/model/training.py",
+      "sha256": "b9726b3ce7b417f5ffffbdc7ff6a63bd954ad76a2a6aef68bd44738b921a6852",
+      "size_bytes": 18371,
+      "mtime": 1793070563.5631104
+    },
+    "upstream_losses": {
+      "path": "/data1/wyd/research/foundation_mlip_adaptation/upstream/trajcast-c52f107/trajcast/model/losses.py",
+      "sha256": "7ebb2f5d76e250b098df1fd0eb8e7b83a4e7de3f4d8645e84fb7fc8e0c2d5f52",
+      "size_bytes": 31735,
+      "mtime": 1793070563.5631104
+    },
+    "exp_old_code_snapshot_spectral": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code_snapshot/spectral_collective.py",
+      "sha256": "c3f0eed632d90970179d21e8446f54c0d902122ae5490f9760f408047aaf3f41",
+      "size_bytes": 19525,
+      "mtime": 1797318292.2625878
+    },
+    "snapshot_repo_core_spectral": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127/official_trajcast_port_20261203/code_snapshot/spectral_collective.py",
+      "sha256": "a9728ccc605f839a248c70903688bc6d0857f4183fcfe7fa27f62c02866eedb8",
+      "size_bytes": 20864,
+      "mtime": 1797579985.731381
+    },
+    "snapshot_repo_core_relational": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127/official_trajcast_port_20261203/code_snapshot/relational_transition.py",
+      "sha256": "1ace1bf7a71b587f612d55e07f33af8d3d824b488b9fbc574d89448bed4d2290",
+      "size_bytes": 29472,
+      "mtime": 1797579985.7243807
+    }
+  },
+  "version_checks": {
+    "production_h1h2_spectral_collective__vs__exp_spectral_collective": {
+      "same": true,
+      "a": "a9728ccc605f839a248c70903688bc6d0857f4183fcfe7fa27f62c02866eedb8",
+      "b": "a9728ccc605f839a248c70903688bc6d0857f4183fcfe7fa27f62c02866eedb8"
+    },
+    "production_h1h2_spectral_collective__vs__snapshot_repo_core_spectral": {
+      "same": true,
+      "a": "a9728ccc605f839a248c70903688bc6d0857f4183fcfe7fa27f62c02866eedb8",
+      "b": "a9728ccc605f839a248c70903688bc6d0857f4183fcfe7fa27f62c02866eedb8"
+    },
+    "production_h1h2_spectral_collective__vs__exp_old_code_snapshot_spectral": {
+      "same": false,
+      "a": "a9728ccc605f839a248c70903688bc6d0857f4183fcfe7fa27f62c02866eedb8",
+      "b": "c3f0eed632d90970179d21e8446f54c0d902122ae5490f9760f408047aaf3f41"
+    },
+    "production_h1h2_relational_transition__vs__snapshot_repo_core_relational": {
+      "same": true,
+      "a": "1ace1bf7a71b587f612d55e07f33af8d3d824b488b9fbc574d89448bed4d2290",
+      "b": "1ace1bf7a71b587f612d55e07f33af8d3d824b488b9fbc574d89448bed4d2290"
+    }
+  },
+  "official_checkpoint": {
+    "path": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
+    "sha256": "a7f189542d655b7675ebc74bfce11b4e36772e68b448fae4ba5a3f1eb15a62ea",
+    "note": "IBM published water e3nn state_dict, HuggingFace ibm-research/trajcast.models-arxiv2025 revision 621f593",
+    "epoch": 0,
+    "config": {
+      "training": {
+        "model_type": "EfficientTrajCastModel"
+      }
+    },
+    "resolved_native_model_config": {
+      "precision": 64,
+      "num_chem_elements": 2,
+      "edge_cutoff": 6,
+      "num_edge_rbf": 8,
+      "num_edge_poly_cutoff": 6,
+      "num_vel_rbf": 8,
+      "vel_max": 0.135,
+      "max_rotation_order": 2,
+      "num_hidden_channels": 64,
+      "num_mp_layers": 4,
+      "edge_mlp_kwargs": {
+        "n_neurons": [
+          64,
+          64,
+          64
+        ],
+        "activation": "silu"
+      },
+      "vel_mlp_kwargs": {
+        "n_neurons": [
+          64,
+          64,
+          64
+        ],
+        "activation": "silu"
+      },
+      "nl_gate_kwargs": {
+        "activation_scalars": {
+          "o": "tanh",
+          "e": "silu"
+        },
+        "activation_gates": {
+          "e": "silu"
+        }
+      },
+      "conserve_ang_mom": false,
+      "o3_backend": "e3nn",
+      "net_lin_mom": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rms_targets": [
+      0.05754248884677461,
+      0.013043715008686495
+    ],
+    "mean_targets": null,
+    "avg_num_neighbors": 89.75443267822266,
+    "conservation": {
+      "_conservation.prefactor_vel": 0.013043715008686495,
+      "_conservation.prefactor_disps": 0.05754248884677461,
+      "_conservation.net_lin_mom": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "_conservation.net_ang_mom": []
+    },
+    "state_has_optimizer_or_scheduler": false,
+    "state_float_numel_including_buffers": 2330868
+  },
+  "dsrt_checkpoints": {
+    "seed1_base": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_official_water_5fs_6A_mass/best.pt",
+      "sha256": "c13b90565396d30b07a5734fe90b067f04accb35452d4ca41ab7d4ab3859b7c6",
+      "epoch_zero_based": 399,
+      "selected_epoch": 400,
+      "selected_optimizer_steps": 250000,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221529632806778,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0003,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 130,
+      "state_float_numel_including_buffers": 2357634
+    },
+    "seed1_A": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_c_v2_water_A_50k/best.pt",
+      "sha256": "f089814706075bf2d219f2fae51f93a88f26bf12d74a2bd22df57a597f897141",
+      "epoch_zero_based": 78,
+      "selected_epoch": 79,
+      "selected_optimizer_steps": 49375,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "off"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221529632806778,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 130,
+      "state_float_numel_including_buffers": 2357634
+    },
+    "seed1_B": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_c_v2_water_B_50k/best.pt",
+      "sha256": "cd42305b3970a0bc917f018dcf60197f6d7b0f68566579f56683cc8e5ee81a00",
+      "epoch_zero_based": 75,
+      "selected_epoch": 76,
+      "selected_optimizer_steps": 47500,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "spectral_future"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221529632806778,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 148,
+      "state_float_numel_including_buffers": 2365660
+    },
+    "seed1_C": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_c_v2_water_C_50k/best.pt",
+      "sha256": "41605af14904380bba05aa221fa821512db2aa9ba31914bd45cbbb67407258ab",
+      "epoch_zero_based": 78,
+      "selected_epoch": 79,
+      "selected_optimizer_steps": 49375,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "spectral_current"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221529632806778,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 148,
+      "state_float_numel_including_buffers": 2365660
+    },
+    "seed2_base": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_v1_seed20261214/best.pt",
+      "sha256": "3664fabd311d352382797627744e2c84329eebe91a2f7ec040d52dacf8e0e216",
+      "epoch_zero_based": 397,
+      "selected_epoch": 398,
+      "selected_optimizer_steps": 248750,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221528887748718,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0003,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 130,
+      "state_float_numel_including_buffers": 2357634
+    },
+    "seed2_A": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_A_50k/best.pt",
+      "sha256": "ed5280c30801a2d002c290ed7ad902a41f935b44326b892688bbdf3e85576542",
+      "epoch_zero_based": 78,
+      "selected_epoch": 79,
+      "selected_optimizer_steps": 49375,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "off"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221528887748718,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 130,
+      "state_float_numel_including_buffers": 2357634
+    },
+    "seed2_B": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_B_50k/best.pt",
+      "sha256": "24de31943837800c88648b4457a5d8921820d42a35f57af5bf53f4c4054ea80c",
+      "epoch_zero_based": 78,
+      "selected_epoch": 79,
+      "selected_optimizer_steps": 49375,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "spectral_future"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221528887748718,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 148,
+      "state_float_numel_including_buffers": 2365660
+    },
+    "seed2_C": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_C_50k/best.pt",
+      "sha256": "649b976f1180784bd50601adc7f776ce465b5bb3ae1ec670150e941c9dbdb205",
+      "epoch_zero_based": 78,
+      "selected_epoch": 79,
+      "selected_optimizer_steps": 49375,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "spectral_current"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221528887748718,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 148,
+      "state_float_numel_including_buffers": 2365660
+    },
+    "seed3_base": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_round11_water_v1_seed20261218/best.pt",
+      "sha256": "e45f4026efc297585fd38a9278e31f02e638308063ed748b0dee5c8c93e2139a",
+      "epoch_zero_based": 397,
+      "selected_epoch": 398,
+      "selected_optimizer_steps": 248750,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221529632806778,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0003,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 130,
+      "state_float_numel_including_buffers": 2357634
+    },
+    "seed3_A": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round11_water_A_seed20261218_50k/best.pt",
+      "sha256": "0db8baaf829757d1738e96c2fc2ca91238c4a1c2a6ecc28de23beaf8f31cd6d6",
+      "epoch_zero_based": 79,
+      "selected_epoch": 80,
+      "selected_optimizer_steps": 50000,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "off"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221529632806778,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 130,
+      "state_float_numel_including_buffers": 2357634
+    },
+    "seed3_B": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round11_water_B_seed20261218_50k/best.pt",
+      "sha256": "38da671bafa06d280802933bf1eaa5e88ba1986f65339e8d1e980a23404e0b5b",
+      "epoch_zero_based": 79,
+      "selected_epoch": 80,
+      "selected_optimizer_steps": 50000,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "spectral_future"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221529632806778,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 148,
+      "state_float_numel_including_buffers": 2365660
+    },
+    "seed3_C": {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round11_water_C_seed20261218_50k/best.pt",
+      "sha256": "a1319d480bbf4510ab7656511da9fe06bebc4e4b298eb98ad712dac96ddb1348",
+      "epoch_zero_based": 79,
+      "selected_epoch": 80,
+      "selected_optimizer_steps": 50000,
+      "config_model": {
+        "scalar_channels": 192,
+        "vector_channels": 48,
+        "edge_channels": 96,
+        "radial_channels": 16,
+        "cutoff_angstrom": 6.0,
+        "horizon_fs": 5.0,
+        "proposal_layers": 2,
+        "refinement_layers": 2,
+        "velocity_scale": 0.01,
+        "block_type": "geometry_gated",
+        "collective_context": "spectral_current"
+      },
+      "config_normalization": {
+        "rms_targets": [
+          0.05754248797893524,
+          0.013043714687228203
+        ],
+        "aggregation_scale": null,
+        "source": "complete TRAIN split only",
+        "mass_weighted": {
+          "rms_targets": [
+            0.07221529632806778,
+            0.015784917399287224
+          ],
+          "source": "complete TRAIN split only; sqrt(m)-weighted state error"
+        }
+      },
+      "config_loss": {
+        "mode": "mass_weighted"
+      },
+      "config_selection": {
+        "mode": "endpoint"
+      },
+      "config_validation_selection": "endpoint selection on official VAL; no test selection",
+      "config_batch_size": 8,
+      "config_learning_rate": 0.0001,
+      "config_precision": "fp32",
+      "state_num_float_tensors": 148,
+      "state_float_numel_including_buffers": 2365660
+    }
+  },
+  "cache_vs_raw_val_frame0": {
+    "frame0_pos_max_abs_diff": 4.7551025339487296e-07,
+    "frame0_vel_max_abs_diff": 1.6592788670832803e-09,
+    "frame0_disp_max_abs_diff": 7.361984244447228e-09,
+    "frame0_update_vel_max_abs_diff": 1.8119335198907294e-09,
+    "frame0_pos_rms_A": 7.148587261442915,
+    "frame0_disp_rms_A": 0.05751988349531482,
+    "frame0_vel_rms_A_fs": 0.012927276251682066,
+    "frame0_update_vel_rms_A_fs": 0.012651790118892739,
+    "edge_index_shape": [
+      2,
+      17138
+    ],
+    "num_edges": 17138,
+    "num_atoms": 192,
+    "avg_neighbors": 89.26041666666667
+  },
+  "source_scope_note": "Official training hyperparameters/optimizer/scheduler/data augmentation are absent from the published checkpoint payload (only model state + architecture + rms targets + provenance note) and are not inferred from README; marked unknown in report. Pinned repository contains inference/model/training classes but no pretrained-run training config."
+}

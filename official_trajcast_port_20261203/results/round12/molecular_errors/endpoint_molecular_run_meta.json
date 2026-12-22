@@ -1,0 +1,21 @@
+{
+  "device": "cuda",
+  "batch_size_dsrt": 8,
+  "batch_size_official": 4,
+  "checkpoints_done": [
+    "official",
+    "seed1_base",
+    "seed1_A",
+    "seed1_B",
+    "seed1_C",
+    "seed2_base",
+    "seed2_A",
+    "seed2_B",
+    "seed2_C",
+    "seed3_base",
+    "seed3_A",
+    "seed3_B",
+    "seed3_C"
+  ],
+  "completed_at": "2026-12-22T15:02:49+0800"
+}

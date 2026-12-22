@@ -1,0 +1,13 @@
+{
+  "note": "Round-12 files excluded from Git snapshot because large/internal; kept in full experiment dir.",
+  "experiment_root": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203",
+  "scope": "p0",
+  "excluded": [
+    {
+      "path": "molecular_errors/val_molecule_metric_arrays.npz",
+      "size_bytes": 56374492,
+      "reason": "large npz (kept in experiment dir)"
+    }
+  ],
+  "excluded_total_GiB": 0.0525028370320797
+}

@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-12-22T15:20:21+0800",
+  "round": 12,
+  "training_updates": 0,
+  "training_allowed": false,
+  "objective": "DSRT zero-training root-cause diagnosis (endpoint accuracy gap & seed sensitivity)",
+  "training_budget_remaining": 0,
+  "p0_status": {
+    "code_audit": "completed",
+    "endpoint_reproduction": "completed",
+    "molecular_error_decomposition": "completed",
+    "parameterization_E": "completed"
+  },
+  "p1_status": {
+    "precision_B": "missing_or_running",
+    "internal_representation_C": "completed",
+    "intermediate_checkpoints_F1": "completed",
+    "short_rollouts_F2": "completed"
+  },
+  "p2_status": {
+    "long_trajectory_consistency_F3": "completed"
+  },
+  "checkpoint_manifest": {
+    "n_checkpoints": 13,
+    "official_test_reproduction_all_pass": true,
+    "n_test_rows": 13,
+    "max_relative_diff_vs_stored": 2.467827704317452e-07
+  },
+  "key_p0_numbers": {
+    "parameterization": {
+      "train_global": {
+        "frames": 5000,
+        "rms_dq": 0.057542488847944995,
+        "rms_hv": 0.06524067882920087,
+        "rms_rq": 0.04857943161488433,
+        "R_q": 0.8442358435912395,
+        "cos_dq_hv": 0.6935760521965936,
+        "cos_rq_hv": -0.5214261620285319,
+        "rms_vn": 0.01304371500888033,
+        "rms_rv": 0.01673920075743873,
+        "R_v": 1.2833154316881705,
+        "cos_vn_v": 0.17682979647906472,
+        "cos_rv_v": -0.6417043711430173
+      },
+      "val_global": {
+        "frames": 1250,
+        "rms_dq": 0.057406492165806844,
+        "rms_hv": 0.06517439140918528,
+        "rms_rq": 0.048676067495965716,
+        "R_q": 0.84791921017182,
+        "cos_dq_hv": 0.6914258292136367,
+        "cos_rq_hv": -0.5235028479510614,
+        "rms_vn": 0.013028502817648684,
+        "rms_rv": 0.016781179314972257,
+        "R_v": 1.2880358971285724,
+        "cos_vn_v": 0.1708876075913552,
+        "cos_rv_v": -0.6440827788061637
+      },
+      "train_modes": {
+        "translation": {
+          "rms_dq": 0.03211057170127787,
+          "rms_hv": 0.03215634794528808,
+          "rms_rq": 0.003097052986437036,
+          "R_q": 0.09644963706185856,
+          "rms_vn": 0.006432049658090892,
+          "rms_rv": 0.001233050927464459,
+          "R_v": 0.1917041989738685
+        },
+        "rotation": {
+          "rms_dq": 0.07072586878157716,
+          "rms_hv": 0.07148381179021561,
+          "rms_rq": 0.020902907751979113,
+          "R_q": 0.2955482641935952,
+          "rms_vn": 0.014229035944780938,
+          "rms_rv": 0.00790553794027223,
+          "R_v": 0.555591957947924
+        },
+        "internal": {
+          "rms_dq": 0.06117087219487957,
+          "rms_hv": 0.08029536437153631,
+          "rms_rq": 0.08176970889781128,
+          "R_q": 1.3367425698510143,
+          "rms_vn": 0.016114576406152322,
+          "rms_rv": 0.027829062468031844,
+          "R_v": 1.7269496738001189
+        }
+      },
+      "alpha_beta": {
+        "global": {
+          "alpha": 0.6117363118371,
+          "beta": 0.17676988588589523
+        },
+        "H": {
+          "alpha": 0.6013745395518595,
+          "beta": 0.15492981860279595
+        },
+        "O": {
+          "alpha": 0.9422326122879786,
+          "beta": 0.8733747947721038
+        },
+        "mode_translation": {
+          "alpha": 0.9939394278929147,
+          "beta": 0.9817415927126094
+        },
+        "mode_rotation": {
+          "alpha": 0.946700070692209,
+          "beta": 0.8423916455370416
+        },
+        "mode_internal": {
+          "alpha": 0.27165721380333774,
+          "beta": -0.4980408641460947
+        },
+        "oh_stretch": {
+          "alpha": -0.020869971285014492,
+          "beta": -0.9736456826872703
+        },
+        "oh_bend": {
+          "alpha": 0.8687239948545655,
+          "beta": 0.6275644154100442
+        },
+        "dir_abs_parallel": {
+          "alpha": 0.04193324171309923,
+          "beta": -0.8537388459629142
+        },
+        "dir_abs_perp": {
+          "alpha": 0.8798388219568862,
+          "beta": 0.65699893103304
+        },
+        "dir_comrel_parallel": {
+          "alpha": -0.01703861769212565,
+          "beta": -0.9679544903493483
+        },
+        "dir_comrel_perp": {
+          "alpha": 0.8741537791090084,
+          "beta": 0.6408529406445183
+        },
+        "dir_relOH_parallel": {
+          "alpha": -0.020869971285014492,
+          "beta": -0.9736456826872703
+        },
+        "dir_relOH_perp": {
+          "alpha": 0.8687239948545655,
+          "beta": 0.6275644154100442
+        }
+      },
+      "harmonic_pass": true
+    },
+    "official_vs_dsrt_val_endpoint": {
+      "official": {
+        "pos": 0.00010049711689426922,
+        "vel": 5.0576761194288155e-05
+      },
+      "seed1_B": {
+        "pos": 0.00042689139208163527,
+        "vel": 0.00015132298948373416
+      },
+      "seed2_B": {
+        "pos": 0.0004216456922554265,
+        "vel": 0.00014788389578860675
+      },
+      "seed3_B": {
+        "pos": 0.0004180201780630245,
+        "vel": 0.00014821025174190536
+      }
+    }
+  },
+  "files_count": 138,
+  "reports": {
+    "ROUND12_MOLECULAR_ERROR_DECOMPOSITION.md": {
+      "size_bytes": 15713,
+      "sha256": "7909ba1b2f42a245217d5568b083e3c4e0bb303ef95710472023be5f232910c8"
+    },
+    "ROUND12_OFFICIAL_VS_DSRT_CODE_AUDIT.md": {
+      "size_bytes": 26170,
+      "sha256": "2e219aed47dc454592ab72f0e4f6a29c55a09c4c33a3140a5a806cb67c5a2060"
+    },
+    "ROUND12_PARAMETERIZATION_DIAGNOSTICS.md": {
+      "size_bytes": 15210,
+      "sha256": "1c944c8057fc246e78d25c458936edb17fe0a909107a8828a4a5d4066c7e9a18"
+    }
+  },
+  "notes": [
+    "All model inference is inference-only; no optimizer.step/backward for training, no weight updates.",
+    "Large per-run arrays/raw caches remain in experiment directory outside Git; see MANIFEST large_local_only."
+  ]
+}

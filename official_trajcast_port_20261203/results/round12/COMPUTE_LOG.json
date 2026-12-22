@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-22T15:20:21+0800",
+  "round": 12,
+  "training_updates_executed": 0,
+  "training_allowed": false,
+  "weights_modified": false,
+  "optimizer_steps": 0,
+  "gpu_inference_budget_cap_hours": 8.0,
+  "gpu_jobs": [
+    {
+      "job": "endpoint_molecular_official_plus_12_DSRT",
+      "status": "completed",
+      "device": "shared L40S GPU ed405bf3 (remote index5) and earlier attempts; CUDA_VISIBLE_DEVICES selected",
+      "notes": "Official TEST/VAL full 1000/1250 frames + 12 DSRT TEST/VAL full; shared GPU; allocator warning recovered (R12-04)",
+      "log": "logs/round12_endpoint_molecular.log"
+    },
+    {
+      "job": "short_rollouts_NVE_13_models_16configs_K128",
+      "status": "completed",
+      "notes": "13 model sets x16 configs x129 steps NVE; run across GPU0/GPU4/other shared GPUs",
+      "logs": [
+        "logs/round12_short_job1.log",
+        "logs/round12_short_job2b.log",
+        "logs/round12_short_job3.log",
+        "logs/round12_short_job1b.log"
+      ]
+    },
+    {
+      "job": "short_rollouts_NVT_B_3_models_16configs_K128",
+      "status": "completed",
+      "notes": "seed1_B/seed2_B/seed3_B NVT CSVR tdamp50 controls",
+      "logs": [
+        "logs/round12_short_job2b.log",
+        "logs/round12_short_job1b.log"
+      ]
+    },
+    {
+      "job": "precision_B",
+      "status": "missing_or_running",
+      "log": "logs/round12_precision.log",
+      "notes": "Official FP64/FP32 full VAL1250; 3 DSRT B FP32/FP64 full VAL1250; remaining 9 DSRT first 256 VAL; layerwise 8 frames primary"
+    },
+    {
+      "job": "representation_C",
+      "status": "completed",
+      "log": "logs/round12_representation.log",
+      "notes": "12 DSRT first 128 VAL; Official final 128 for context; first proposal block real-edge bins on 16 configs? first batch per model; SVD over 128 frames"
+    },
+    {
+      "job": "intermediate_checkpoints_F1_F4",
+      "status": "completed",
+      "log": "logs/round12_intermediate.log",
+      "notes": "30 actual snapshot checkpoints (base/B epochs20/40/60/80+best \u00d73 seeds) fixed VAL128"
+    }
+  ],
+  "cpu_jobs": [
+    {
+      "job": "prepare_data_target_npz",
+      "status": "completed",
+      "cpu_seconds": 6.2
+    },
+    {
+      "job": "code_audit",
+      "status": "completed"
+    },
+    {
+      "job": "parameterization_E",
+      "status": "completed",
+      "cpu_seconds": 40.7
+    },
+    {
+      "job": "trajectory_consistency_F3",
+      "status": "completed",
+      "cpu_seconds": "~150 s including 4GB/4GB/4GB/4GB trajectory streaming (official slow-path 60s)"
+    },
+    {
+      "job": "aggregate_short_rollouts",
+      "status": "completed"
+    },
+    {
+      "job": "build_outputs_plots_manifests",
+      "status": "completed"
+    }
+  ],
+  "gpu_state_now": [
+    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 69135 MiB, 28116 MiB, 93 %",
+    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, NVIDIA L40S, 46068 MiB, 43794 MiB, 1665 MiB, 99 %",
+    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, NVIDIA L40S, 46068 MiB, 18724 MiB, 26734 MiB, 97 %",
+    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 67904 MiB, 29347 MiB, 92 %",
+    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, NVIDIA L40S, 46068 MiB, 28326 MiB, 17132 MiB, 85 %",
+    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, NVIDIA L40S, 46068 MiB, 36889 MiB, 8570 MiB, 100 %"
+  ],
+  "round12_processes_now": [
+    "2752973 /bin/bash -c cd /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203 && env CUDA_VISIBLE_DEVICES=GPU-f48b2c84-f983-64e3-000b-d669b9e64454 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 nice -n 10 /data1/wyd/envs/mlip/bin/python -u code/round12_precision.py --device cuda --batch-size 8 --official-batch-size 4 > logs/round12_precision.log 2>&1; echo PRECISION_RC=$?; tail -20 logs/round12_precision.log",
+    "2752974 /data1/wyd/envs/mlip/bin/python -u code/round12_precision.py --device cuda --batch-size 8 --official-batch-size 4",
+    "2765181 /bin/bash -c cd /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203 && /data1/wyd/envs/mlip/bin/python code/round12_build_outputs.py > logs/round12_build_outputs_p0.log 2>&1 && tail -12 logs/round12_build_outputs_p0.log && /data1/wyd/envs/mlip/bin/python code/copy_round12_to_snapshot.py --scope p0 && cd /data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127 && git status --short | head -60 && echo ===COUNT && git status --short | wc -l && echo ===SIZE && git status --porcelain | awk '{print $2}' | while read f; do [ -f \"$f\" ] && stat -c '%s %n' \"$f\"; done | sort -nr | head -12",
+    "2765182 /data1/wyd/envs/mlip/bin/python code/round12_build_outputs.py"
+  ],
+  "disk_data2": "/dev/sdc1        15T   12T  2.7T  82% /data2",
+  "notes": [
+    "No new training/checkpoint selection; 0 updates. All GPU use inference-only within 8 GPU-hour suggestion.",
+    "Shared cluster GPUs: timings are shared-load latency not clean exclusive hardware benchmarks; no training impact.",
+    "Large local data (raw target NPZ caches, per-molecule NPZ, per-run partial JSON, trajectory sample caches) outside Git."
+  ]
+}
