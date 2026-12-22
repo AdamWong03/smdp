@@ -1,0 +1,32 @@
+{
+  "fit_split": "train",
+  "n_fit_frames": 5000,
+  "must_equal_5000": 5000,
+  "fit_data": "Official Water P:64 cache TRAIN 5000 frames (float64)",
+  "u_definition": "u_i = v_i - V_COM; V_COM = sum_i m_i v_i / sum_i m_i per 192-atom frame; unweighted mean over atoms and Cartesian components",
+  "targets": {
+    "position": "batch.displacements = q_{t+h} - q_t [A]",
+    "velocity": "batch.update_velocities = v_{t+h} [A/fs]"
+  },
+  "horizon_fs": 5.0,
+  "n_fit_atoms": 960000,
+  "n_fit_components": 2880000,
+  "numerator_alpha": 1499.766564456448,
+  "denominator_alpha": 2451.655312098597,
+  "numerator_beta": 86.6757601245306,
+  "denominator_beta": 490.331062419719,
+  "alpha_com_optimal": 0.611736306101146,
+  "beta_com_optimal": 0.1767698740047126,
+  "alpha_formula": "E[(dq_i - h V_COM).u_i] / (h E[||u_i||^2])",
+  "beta_formula": "E[(v'_i - V_COM).u_i] / E[||u_i||^2]",
+  "p3_coefficients_source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round13/p3_coefficients.json",
+  "train_target_RMS_dq_A": 0.05754248884677461,
+  "train_target_RMS_vn_A_fs": 0.01304371500868649,
+  "val_target_RMS_dq_A": 0.057406492161311766,
+  "val_target_RMS_vn_A_fs": 0.01302850281761225,
+  "seeds_using_fixed_coefficients": [
+    "seed1",
+    "seed2"
+  ],
+  "note": "Coefficients are computed once on TRAIN 5000 only and frozen identically for P3 seed1/seed2; VAL/TEST never used for fitting."
+}

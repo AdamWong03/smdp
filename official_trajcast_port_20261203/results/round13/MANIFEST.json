@@ -1,0 +1,244 @@
+{
+  "round": 13,
+  "stage": 1,
+  "generated_at": "2026-12-22T21:16:03+0800",
+  "config": "configs/round13_stage1.json",
+  "protocol": "Official P:64 Water 5 fs 6 A, train5000/val1250/test1000; mass_weighted loss; proposal_weight 0.02; unweighted endpoint validation selection; FP32 no TF32; AdamW(lr=3e-4, wd=0, amsgrad=True); batch 8; grad_clip 10; 100k warmup_cosine schedule stopped at stage1 25k",
+  "reports": {
+    "ROUND13_STAGE1_REPORT.md": {
+      "size_bytes": 31887,
+      "sha256": "a5a1c4fae23d5a2d7973b846634d00538bfd4518c3d688391a186550e461cb03"
+    }
+  },
+  "results_files": [
+    {
+      "path": "COMPUTE_LOG.json",
+      "size_bytes": 2900,
+      "sha256": "0a91ab3b4d79416e8f058108ef9fab7eaeb6a4d0c9b07ea9eeb4b504626645ac"
+    },
+    {
+      "path": "DATA_DICTIONARY.md",
+      "size_bytes": 4190,
+      "sha256": "7d0b12779013bccb899d575ff5b056784f3238635a7b8aa72e7e85bb5a58db0c"
+    },
+    {
+      "path": "MANIFEST.json",
+      "size_bytes": 8241,
+      "sha256": "0b039c34b9a89d334041279558bba2fc05bd47ab34b6ab1d7c846f0ad47a9b5a"
+    },
+    {
+      "path": "SUMMARY.json",
+      "size_bytes": 40171,
+      "sha256": "1352898dc7a1658520e88ff1ca11060c51ce813498657819169cc8e382784ea4"
+    },
+    {
+      "path": "aggregation_metadata.json",
+      "size_bytes": 220,
+      "sha256": "ba46d0cc12f9b812e3e075ae23e840469d7de0e9a255615d91a38e7104a46c5c"
+    },
+    {
+      "path": "anomaly_register.csv",
+      "size_bytes": 5565,
+      "sha256": "b68a61410e2ef52475c5e1a2245ee115de1e24e1cc5d0c0aeb407868b371273f"
+    },
+    {
+      "path": "anomaly_register.json",
+      "size_bytes": 6658,
+      "sha256": "f54c24d81abd08048006ce675bc5302f336ae67be630cfb618a7755c65dddda0"
+    },
+    {
+      "path": "collective_seed_gap.csv",
+      "size_bytes": 7933,
+      "sha256": "88050e01b7e9208433e8473a339ad05c242ba33a3201e8fc8855a7ce3de898b8"
+    },
+    {
+      "path": "collective_summary.csv",
+      "size_bytes": 7517,
+      "sha256": "dbd8f5e5e4fbec19016a39bc266a741cf84ecc6e85084ae6bef53cbce74544f0"
+    },
+    {
+      "path": "collective_summary.json",
+      "size_bytes": 36718,
+      "sha256": "f00f0ad9ead75d16fae108df93a5b4a23700d099db33fc7d1c44260d526268f5"
+    },
+    {
+      "path": "endpoint_summary.csv",
+      "size_bytes": 30254,
+      "sha256": "88563ae1f681fbbb43ceaae112b3c9f520b4d0677857c2312e7a4d82e916e4f4"
+    },
+    {
+      "path": "endpoint_summary.json",
+      "size_bytes": 71818,
+      "sha256": "5ce56bb2592f8594cb540817517305d57c699af0ae62f95b4e656c657d62303d"
+    },
+    {
+      "path": "learning_curves.csv",
+      "size_bytes": 45998,
+      "sha256": "bcf9bf6345981061070f95d9f6faa1bae4f8aa8f03b014cc9b34661e32367fee"
+    },
+    {
+      "path": "learning_curves.json",
+      "size_bytes": 137878,
+      "sha256": "ec708fb33283a9093ee26fa8a79df9d415e6429ba5e617706ff6fd4b76ee314f"
+    },
+    {
+      "path": "manual_anomalies.json",
+      "size_bytes": 6658,
+      "sha256": "f54c24d81abd08048006ce675bc5302f336ae67be630cfb618a7755c65dddda0"
+    },
+    {
+      "path": "official_reference.json",
+      "size_bytes": 3285,
+      "sha256": "ee09e26fa17c90bd1898f86ea23a58c3ddee0f459715efbbea1453627a674339"
+    },
+    {
+      "path": "p3_coefficients.json",
+      "size_bytes": 1438,
+      "sha256": "9829955bff981bdb8cb91e602cef16b509b7a5f9e12bba2d09e66da212b66b24"
+    },
+    {
+      "path": "p3_fit_pass_diagnostics.json",
+      "size_bytes": 311,
+      "sha256": "2967951d1d29e613aa06e52e02f17f45c1c816c945a9b9cd43320fb115f415ee"
+    },
+    {
+      "path": "p3_target_rms.csv",
+      "size_bytes": 1618,
+      "sha256": "d9e9b83edc56667316259d6cb70c8033371b04a56d7b6d3543ce045cde5da317"
+    },
+    {
+      "path": "paired_internal_KE_by_config.csv",
+      "size_bytes": 20750,
+      "sha256": "faabaf035fdca5da2fc8f37d29d9a8e7db8eeea89b981895cc987e7f260eb68a"
+    },
+    {
+      "path": "plots/fig01_learning_curves_val_rmse.png",
+      "size_bytes": 228014,
+      "sha256": "7806d90839a921c8f036a30c9dc280983da738aea84f23061899c2cff9af5be6"
+    },
+    {
+      "path": "plots/fig02_endpoint_best_val_test.png",
+      "size_bytes": 167611,
+      "sha256": "1e7c9560cea51fa5e5c3715b6478ee1f3d4ea78b1c3520e105fb5c5199a256fc"
+    },
+    {
+      "path": "plots/fig03_HO_improvement_vs_p0.png",
+      "size_bytes": 95960,
+      "sha256": "682f099d8095d9cfb70bb2a6df10f8c09a2ee2a340147b619e6f5bf6e92991cd"
+    },
+    {
+      "path": "plots/fig04_molecular_modes_vs_p0.png",
+      "size_bytes": 210171,
+      "sha256": "06aa9d4f7dd509afe5e30af644d6cbb7942f89fe3018a97c72e54415d4ca975d"
+    },
+    {
+      "path": "plots/fig05_collective_scalar_residual.png",
+      "size_bytes": 68652,
+      "sha256": "22af99386a113c18592998c8c4437ff8d0cb6113818195beccbfc21c02615188"
+    },
+    {
+      "path": "plots/fig06_short_rollout_internal_KE_drift.png",
+      "size_bytes": 65677,
+      "sha256": "395fdcb82484ad73f6c495061601ef15bcce7f9ce535cc2dd02d44f81af68377"
+    },
+    {
+      "path": "plots/fig07_significance_forest.png",
+      "size_bytes": 110366,
+      "sha256": "307019ee1d5b693c3af9051525ace76ffa09694c080ca215202837a465a7b8c2"
+    },
+    {
+      "path": "post_training_audit.json",
+      "size_bytes": 8638,
+      "sha256": "5eb9433633e98fe1e72c6bdb5c2a12498d8fccda325910a43682b5cdb58f2655"
+    },
+    {
+      "path": "preflight_com_consistency.json",
+      "size_bytes": 1159,
+      "sha256": "3db9e7649d2b1fd044e39cb07ec90f741b260651e59d9206a9bbd5778ef7c3ac"
+    },
+    {
+      "path": "preflight_p0_equivalence.json",
+      "size_bytes": 1659,
+      "sha256": "99701ac821f13b61eaea1ffefc0c0e96868244e4a8f8dee823220159ccc0f267"
+    },
+    {
+      "path": "preflight_scheduler_resume.json",
+      "size_bytes": 353,
+      "sha256": "2d251fb315a6687545498bdaff74a2ce534a970e4232306ad5f9bd26bfcb927f"
+    },
+    {
+      "path": "q_answers.json",
+      "size_bytes": 35152,
+      "sha256": "3e6eba8d5e50e32b2baff47e09514aea2e9b7029194afbfd24a03fe0210e427d"
+    },
+    {
+      "path": "relative_changes.csv",
+      "size_bytes": 68453,
+      "sha256": "324ecb724360bd78433da11d280313c776ac1b234d4674e41236b23b15959166"
+    },
+    {
+      "path": "run_summary.csv",
+      "size_bytes": 4280,
+      "sha256": "440e51da1c968cc0e871e0524b734ac65cb9a019defa0cce09e76d6e61cccc90"
+    },
+    {
+      "path": "run_summary.json",
+      "size_bytes": 9402,
+      "sha256": "0f3a57369562b90582df254c83d44709630ef2d662323dd467d16118aa4e4aed"
+    },
+    {
+      "path": "seed_alignment_audit.json",
+      "size_bytes": 873,
+      "sha256": "a7bd9545863d60ab4f3b0526750edab0172688727c44bf124023659d60da7efe"
+    },
+    {
+      "path": "short_rollout_config_summary.csv",
+      "size_bytes": 157538,
+      "sha256": "c8d23d58c10eaba5d45487d2d11239a3aae39e1c7d460076d28055266cb532b0"
+    },
+    {
+      "path": "short_rollout_model_summary.csv",
+      "size_bytes": 4536,
+      "sha256": "2721203ad15ef29f797cf5327f15b5b283293aae6af45f2d8796b308750e6414"
+    },
+    {
+      "path": "short_rollout_model_summary.json",
+      "size_bytes": 13023,
+      "sha256": "ba5ec81502efc03a283d93558840c02b58aa77bdfcf585203efc13c2b67be3ff"
+    },
+    {
+      "path": "short_rollout_per_step.csv",
+      "size_bytes": 426691,
+      "sha256": "f7857b3d3cffb7090d47a989dcc3930c70dd8de841d4a40f2260d389b438fa1e"
+    },
+    {
+      "path": "short_rollout_seed_gap.csv",
+      "size_bytes": 785,
+      "sha256": "41c47b2cc250d1eb9ac58897b5f2ba12c4d21095724859b3d4ad974564415318"
+    },
+    {
+      "path": "significance_by_seed.csv",
+      "size_bytes": 17214,
+      "sha256": "6a3b91f2629d836de3b7d351becc783fd8f83d3233b0f0d5c6393a8d18c27ffe"
+    },
+    {
+      "path": "significance_summary.csv",
+      "size_bytes": 9730,
+      "sha256": "cbe94b4a2cd35aff738d792d3605bad9feabdf34dd4d6c2d462d6ca66968943c"
+    },
+    {
+      "path": "significance_tests.json",
+      "size_bytes": 84397,
+      "sha256": "d32ecbe660b680248e67ba2d4e1f65e5391bcc60aab625c90cda8c0eb34d8d21"
+    },
+    {
+      "path": "tests/test_round13_preflight.log",
+      "size_bytes": 1658,
+      "sha256": "9f2ba67b7c36491e24d9c7c30d3ff315342c54f93dc19c0117b2fb0084e138a8"
+    }
+  ],
+  "warnings": [
+    "Weights and runs/round13_* are intentionally outside Git and listed in LARGE_ARTIFACTS_EXTERNAL.json in the snapshot copy."
+  ],
+  "stage2_started": false
+}

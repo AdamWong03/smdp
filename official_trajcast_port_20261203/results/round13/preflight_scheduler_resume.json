@@ -1,0 +1,11 @@
+{
+  "initial_lr": 1e-05,
+  "lr_at_25000": 0.00026353405848480966,
+  "expected_lr_at_25000": 0.00026353405848480966,
+  "lr_after_resume_plus_100_steps": 0.0002632236772658397,
+  "expected_after_resume": 0.0002632236772658397,
+  "lr_at_100000": 1e-05,
+  "resumed_vs_continuous_max_abs_diff": 0.0,
+  "no_lr_jump": true,
+  "total_scheduler_steps": 100000
+}

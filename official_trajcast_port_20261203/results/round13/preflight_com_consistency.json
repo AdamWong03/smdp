@@ -1,0 +1,31 @@
+{
+  "max_abs_errors": {
+    "P0": {
+      "final_dq_com_error_A": 1.129162541246842e-09,
+      "final_v_com_error_A_fs": 1.4095472011810273e-10,
+      "proposal_dq_com_error_A": 2.025066558886124e-09,
+      "proposal_v_com_error_A_fs": 2.5646521017996804e-10
+    },
+    "P1": {
+      "final_dq_com_error_A": 2.304219037796429e-10,
+      "final_v_com_error_A_fs": 8.431166875766394e-11,
+      "proposal_dq_com_error_A": 1.4353673805089784e-10,
+      "proposal_v_com_error_A_fs": 7.078088115619607e-11
+    },
+    "P2": {
+      "final_dq_com_error_A": 1.3110017516027028e-09,
+      "final_v_com_error_A_fs": 7.757217090897939e-11,
+      "proposal_dq_com_error_A": 2.025066558886124e-09,
+      "proposal_v_com_error_A_fs": 7.078088115619607e-11
+    },
+    "P3": {
+      "final_dq_com_error_A": 6.195544077769455e-10,
+      "final_v_com_error_A_fs": 9.883738272264964e-11,
+      "proposal_dq_com_error_A": 6.17938811231511e-10,
+      "proposal_v_com_error_A_fs": 2.3226753853577975e-11
+    }
+  },
+  "tolerance": 1e-05,
+  "pass": true,
+  "definition": "mass-weighted COM of predicted displacement = h*V_COM; COM of predicted velocity = V_COM; proposal and final"
+}

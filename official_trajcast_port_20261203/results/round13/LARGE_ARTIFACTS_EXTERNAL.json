@@ -1,0 +1,972 @@
+{
+  "note": "Round-13 training weights/checkpoints and internal work caches are intentionally kept in the experiment directory outside Git; hashes/sizes recorded here.",
+  "generated_at": "2026-12-22T21:16:07+0800",
+  "experiment_root": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203",
+  "excluded_from_git": [
+    {
+      "path": "results/round13/_short_work/P0_seed1__best__config_summaries.json",
+      "size_bytes": 58800,
+      "sha256": "2387c2201fa6058b30dee30010b96f7bfd5a677ad9102ba190971b2c67fbba41",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P0_seed1__best__rows.json",
+      "size_bytes": 147604,
+      "sha256": "603e833957d13c5f06edd34ce9e5a7c5319689ea1801fef83355f5cef439a4da",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P0_seed1__short_done.json",
+      "size_bytes": 154,
+      "sha256": "caa81d3e740353ae3a33bec445e2c18aa1368268c0a6f378ef72a3ed0353d7e1",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P0_seed2__best__config_summaries.json",
+      "size_bytes": 58824,
+      "sha256": "24a81c24edc6e5459196b55e8dc5ac488d07824abb216a5f1fea41369690f31c",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P0_seed2__best__rows.json",
+      "size_bytes": 147627,
+      "sha256": "9632074dbf22d075086903b834ad8f278c07064cb88a793165c2f34334ef25a0",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P0_seed2__short_done.json",
+      "size_bytes": 154,
+      "sha256": "44979afeb24181695028428e258a03d42243abdc08702cba3d6b9bf82230166d",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P1_seed1__best__config_summaries.json",
+      "size_bytes": 58929,
+      "sha256": "3b05d24067c45b58d3832148140b3e6f154308a6735235609a715a867f890089",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P1_seed1__best__rows.json",
+      "size_bytes": 147632,
+      "sha256": "8233ee399a336356c99c2f0547eff9f32899cec94a868c82e57506fc33cdf0f8",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P1_seed1__short_done.json",
+      "size_bytes": 153,
+      "sha256": "da16f0ed91c1b442e329c1036b4b1dbfcc83563417814ded8cbf85a212174219",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P1_seed2__best__config_summaries.json",
+      "size_bytes": 58866,
+      "sha256": "f9033d71f5b7732d15dd14026214a2a1d25416f21782f1cdb94d3f8340ec09c4",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P1_seed2__best__rows.json",
+      "size_bytes": 147604,
+      "sha256": "8fc2d20dac6a52368b6a3fa96ad86494ab3c0cb021ee0e24ad3be9ce57e25025",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P1_seed2__short_done.json",
+      "size_bytes": 154,
+      "sha256": "b3616b364bfc7772f99001702b20915fd71ef015aaca46ae431bcd93610393fc",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P2_seed1__best__config_summaries.json",
+      "size_bytes": 58794,
+      "sha256": "cfa2b9728ab4d8ec2b09b1f7b097967e2689f74653b9e2d3aeb0ffc1fa3d8919",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P2_seed1__best__rows.json",
+      "size_bytes": 147574,
+      "sha256": "fabe885d25d09daea5c46873c69c71a05fbf616fa3f28083b009bc526ab3c0b2",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P2_seed1__short_done.json",
+      "size_bytes": 153,
+      "sha256": "68ca8143d0db28b1940408600f781177d5766d1dc97eb5fe18b5ebd44a4d7b31",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P2_seed2__best__config_summaries.json",
+      "size_bytes": 58796,
+      "sha256": "6acfd0ac5a3489976b33a3e2339e212596097d35abb33fe826f1a83c05886603",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P2_seed2__best__rows.json",
+      "size_bytes": 147617,
+      "sha256": "573bcd05116424a60cda40a679afd655771ef6edce79316a17754063d7992e3e",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P2_seed2__short_done.json",
+      "size_bytes": 154,
+      "sha256": "3604fca173954abe027af8430e2b970295a8216520ef60b402c5da5cb481497c",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P3_seed1__best__config_summaries.json",
+      "size_bytes": 58903,
+      "sha256": "59a4df7875a469e65a584be554ca16b2b48c707c3facf6020ec1cb879f9f41be",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P3_seed1__best__rows.json",
+      "size_bytes": 147609,
+      "sha256": "1dc5a0d0b92910e2a4f930c95e7734949213774999851e02ab022c8a98a167f1",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P3_seed1__short_done.json",
+      "size_bytes": 155,
+      "sha256": "0034e3b53085aab5e85592f35af88697c73d8e914d51dc9caa8fee5a343fdddb",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P3_seed2__best__config_summaries.json",
+      "size_bytes": 58970,
+      "sha256": "a4c33f2d9449fcb79459c62cee1e0b0a4ac4e69667b8a5fc4d0ef4b8a2eb0e7b",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P3_seed2__best__rows.json",
+      "size_bytes": 147607,
+      "sha256": "19e91d72286b561b70a504f8a240a985ebacaa85c94025e62034553471c8cfe6",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_short_work/P3_seed2__short_done.json",
+      "size_bytes": 155,
+      "sha256": "0b142aa8aa2cba70548a2e443075ef8da3270d062d59d60a1eafef64e229ee8c",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed1__best__test_per_frame.csv.gz",
+      "size_bytes": 528535,
+      "sha256": "283515b6cab08343f261b31d6f11994b9c3d1e6e9e0cad70cbc0f6d9096c0558",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed1__best__test_summary.json",
+      "size_bytes": 4391,
+      "sha256": "77402354a185e0a17633824884d4439ea424010600d4aaa4c451804e2cdcb718",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed1__best__val_per_frame.csv.gz",
+      "size_bytes": 660326,
+      "sha256": "08ec49bba26e82559b13a743043746ab6ea6c196f38c433778a9bce488da9185",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed1__best__val_summary.json",
+      "size_bytes": 4391,
+      "sha256": "624db4c8ce9f7e669410b2dc246d6c500b09d7ed7e6dc94a7641b4c6ed1328fd",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed1__collective.json",
+      "size_bytes": 2358,
+      "sha256": "d01b180f756e5a817d683f134580786a4a4c14f49c28aaa55c569ab098037d64",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed1__eval_done.json",
+      "size_bytes": 203,
+      "sha256": "acc31b7ea5acc332330c04b172155103e28815377595775e620a5dfc60a15e31",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed2__best__test_per_frame.csv.gz",
+      "size_bytes": 528241,
+      "sha256": "75014d0336ce8171cb7f589b8b407d6c74bd5a821e029bc0123e2eaa5144852a",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed2__best__test_summary.json",
+      "size_bytes": 4391,
+      "sha256": "803f857f76dfca6e10e38811424577d302601dbfabc6ff61a17ad808705c44c4",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed2__best__val_per_frame.csv.gz",
+      "size_bytes": 659883,
+      "sha256": "678c879edf7bc228acb8debb0707eacb5f51859cad78b3545251336f0262962d",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed2__best__val_summary.json",
+      "size_bytes": 4389,
+      "sha256": "1634aac160d64baaf40cb838cc28583f43bab7ad2a9747de5a604a3065f56431",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed2__collective.json",
+      "size_bytes": 2366,
+      "sha256": "a6c6ff2a120986c30daaf9ce9ba3cc28cc7ae377bf6aa7860196d35566e70117",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P0_seed2__eval_done.json",
+      "size_bytes": 203,
+      "sha256": "42b6564ad3f5125ac95f9ce8c7c97a6169b0175c5d61e8e673d7a2b5a6378e4d",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed1__best__test_per_frame.csv.gz",
+      "size_bytes": 528805,
+      "sha256": "d768095a7003393653c838fbfd6cac73cbc54726024c90ef0aa0ebd5b9726e9a",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed1__best__test_summary.json",
+      "size_bytes": 4399,
+      "sha256": "b75a7250420e3b906fb7ee3b45abb53dd6ad2077f38b0ef1c9c54004c2875a6d",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed1__best__val_per_frame.csv.gz",
+      "size_bytes": 660672,
+      "sha256": "d654494943bc96796c91c4bff74d36e3ad5655482e432a2c92821159808e666b",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed1__best__val_summary.json",
+      "size_bytes": 4387,
+      "sha256": "3f8192ac860a34c470c62957129064e77947ab6e739d796c27393481c5b3fe69",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed1__collective.json",
+      "size_bytes": 2363,
+      "sha256": "8005b134d9b82f657b20ec4723c5936df005be42ce6beb2520bbeec8566cc279",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed1__eval_done.json",
+      "size_bytes": 204,
+      "sha256": "024e6c42e8ecddbdbd720c9fae647a29d6b96e4bf21fde269dc503a477486c36",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed2__best__test_per_frame.csv.gz",
+      "size_bytes": 529113,
+      "sha256": "6b1f90a43c74926a8317617164cd3b663a50209dc865af2a2822945c20cb54f2",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed2__best__test_summary.json",
+      "size_bytes": 4395,
+      "sha256": "4064e5e2f1b632cfdc9125e0e70f05eb4ab061da2b5a2770065d3ce6a3dd6b28",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed2__best__val_per_frame.csv.gz",
+      "size_bytes": 661005,
+      "sha256": "032bb98871a6c29c463986081b29f4b78fed0d5341e576e50c27b8a53186e443",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed2__best__val_summary.json",
+      "size_bytes": 4395,
+      "sha256": "d7d02799bc171235eca6ae08f11b7682e0cb8493a7ccac2e46090509011b242b",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed2__collective.json",
+      "size_bytes": 2361,
+      "sha256": "87af04e3afe3bbe9341a7981ca902067fe3e9b72edc31cd7408dd04f1dd56232",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P1_seed2__eval_done.json",
+      "size_bytes": 204,
+      "sha256": "b1c574a45e33c401cced4fa9e1a2297d7cc008892658d058e4a05cb6721895fc",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed1__best__test_per_frame.csv.gz",
+      "size_bytes": 527584,
+      "sha256": "3556832fbaea44b0dbd234e0516c21faa39156deb0efc5f14b24db567c328f08",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed1__best__test_summary.json",
+      "size_bytes": 4390,
+      "sha256": "1c458520b97c702726361f7f96c0998bec0a902ec9858b293b6aa5efc3ac1b0a",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed1__best__val_per_frame.csv.gz",
+      "size_bytes": 659291,
+      "sha256": "d58ec9dfb173f3b28a463a8ea168fd424847d98cbf7258c9ffc12926b38f387a",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed1__best__val_summary.json",
+      "size_bytes": 4394,
+      "sha256": "5ee480479b3560ef45227a2f6e8478f3021b2f3fb6c9c5e85e0fa31f3ba83d59",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed1__collective.json",
+      "size_bytes": 2366,
+      "sha256": "f8744713fd5d743b533498c60cfcd49724bdf3b941ffec0dcf674c58236a0f15",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed1__eval_done.json",
+      "size_bytes": 204,
+      "sha256": "34ddeb2b811cc593f40882e9e0187b47eb1ce8e643f254e19de95ba37bc4d436",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed2__best__test_per_frame.csv.gz",
+      "size_bytes": 529356,
+      "sha256": "a0c31e944af879bad3a2795394a053c5a8a2b0279319e1f2fb44e1cc2787a02c",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed2__best__test_summary.json",
+      "size_bytes": 4401,
+      "sha256": "0f4eec9a163437075a7404e9ba3f980ed1237808ab3dfb15cc2b241cc204b110",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed2__best__val_per_frame.csv.gz",
+      "size_bytes": 661773,
+      "sha256": "9561dc09ca0126de0a1b7daeb664724f0b22c8bbcd9a507b777ade441c0d2121",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed2__best__val_summary.json",
+      "size_bytes": 4392,
+      "sha256": "b4b01528e721445504fda54222a86884837bdba35123860040f71ab998ff236f",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed2__collective.json",
+      "size_bytes": 2365,
+      "sha256": "0c85803aaf9e6bb92165da42419e7158eb656ae936c6503e5e4aa9e507ab8466",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P2_seed2__eval_done.json",
+      "size_bytes": 204,
+      "sha256": "1336a4a64b46f7c244bb8d8667c3b54c91376439a647fd4e9d5438bbfcd4af21",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed1__best__test_per_frame.csv.gz",
+      "size_bytes": 529514,
+      "sha256": "6730c426257e6dbd42d11ffa1950454df5d45038ab62dc08d8525a55fc629d8e",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed1__best__test_summary.json",
+      "size_bytes": 4427,
+      "sha256": "57650246d285e0bf8ad4530e86e82a98e6e47602eb58f5adc32267346c2e0fa2",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed1__best__val_per_frame.csv.gz",
+      "size_bytes": 661311,
+      "sha256": "48f927fb3e0a189a1e2eac3138421b1cdbdc799aa35be9d1cf8737ed9b7a9fbd",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed1__best__val_summary.json",
+      "size_bytes": 4425,
+      "sha256": "ee2586ac20c439ab63af5d39f47f993d04b9ac4844676db708fbca2c5d70ecf6",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed1__collective.json",
+      "size_bytes": 2364,
+      "sha256": "08e93a4bdf93ed284b0e64c6674c6028f2b670069cb7fbe1c229eb04fec2fdbd",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed1__eval_done.json",
+      "size_bytes": 204,
+      "sha256": "7489c5f9e96476fe71d60191b3609beb64a95a95c0426df8a59ea1722fc95ea5",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed2__best__test_per_frame.csv.gz",
+      "size_bytes": 527701,
+      "sha256": "bd75fa8c97628592a4c47719e01b2526f94db54459b2a10fc61181294e6cbf78",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed2__best__test_summary.json",
+      "size_bytes": 4421,
+      "sha256": "800a8c2f382e1514c80000990b292ffd4795850049ce641c480069c9009ac578",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed2__best__val_per_frame.csv.gz",
+      "size_bytes": 659235,
+      "sha256": "897f20f0eeee25e02d9833f570fa7fb71a5deac7f35133c59432a7794c670f35",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed2__best__val_summary.json",
+      "size_bytes": 4419,
+      "sha256": "e554da6cefd25df759f57493ff0121a486c0baad2502228c16545a02d181b749",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed2__collective.json",
+      "size_bytes": 2366,
+      "sha256": "134769af8c5bd9096287a549acd45d8bafa1465fa8aad7b295ff07ead5450303",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "results/round13/_work/eval/P3_seed2__eval_done.json",
+      "size_bytes": 203,
+      "sha256": "d0fdb57e78bb6fc4a2f7e8fc065ecf5eb21715449aee665579dc7a2533e1bc5f",
+      "reason": "internal per-run work cache"
+    },
+    {
+      "path": "runs/round13_P0_seed1/best.pt",
+      "size_bytes": 38092737,
+      "sha256": "cdd2479d6fdcdfb8e6b84016c22d5e95a70bd19ee09e519ac75c4238ff943226",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/best_meta.json",
+      "size_bytes": 967,
+      "sha256": "09200b4c631f064a48f4f510f4e3ece955887a25ca714f46e1860cbb084241e0",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/checkpoints/epoch_0020.pt",
+      "size_bytes": 38097695,
+      "sha256": "47b8d30fc59041e2513f6ec322748e6bc9abc5a6bfe91ec5b0670f0f17d20ce5",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/checkpoints/epoch_0020_meta.json",
+      "size_bytes": 1353,
+      "sha256": "c1934b1fd7d592f81aefd2d3c4d7229d4fa5dd3d96456b5beee69600adec8995",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/config.json",
+      "size_bytes": 2589,
+      "sha256": "e0ae5ee3699076a682f575858ecaad01b73e166054227ee78774f37e63e9fe2f",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/last.pt",
+      "size_bytes": 38092737,
+      "sha256": "d68aea9a83c50b5429eac7882e0171ef053ce559303fca9e6fd085a62ccf37a1",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/metadata.json",
+      "size_bytes": 1012,
+      "sha256": "4e78c29195981673adc92068abbe11a17eaf2db624f04f2b72dc01a3f6189c5b",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/stage1_complete.json",
+      "size_bytes": 3454,
+      "sha256": "f3b5804f21b52c2d3cdb57cdab8e1cc669382cf712f6496130521e4bc02134a4",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/stage1_final.pt",
+      "size_bytes": 38099177,
+      "sha256": "253717ff1e18f1a444fb125f409e6f4a24a062412c8057e68c149639feee1f76",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/status.json",
+      "size_bytes": 3454,
+      "sha256": "f3b5804f21b52c2d3cdb57cdab8e1cc669382cf712f6496130521e4bc02134a4",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed1/training_curve.jsonl",
+      "size_bytes": 12302,
+      "sha256": "38a835a4fea9e9fd8051dd830235bccf56ce5670594baccc2165299526187bc4",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/best.pt",
+      "size_bytes": 38092801,
+      "sha256": "a1d4bea80e45fbb6d429086c4e513ca84f0a8fc556a8ff585698e4b976d8507c",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/best_meta.json",
+      "size_bytes": 967,
+      "sha256": "5454df6cb12dfa5c2b6d891257c835237919720626de403935fa2346be51b0ee",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/checkpoints/epoch_0020.pt",
+      "size_bytes": 38097759,
+      "sha256": "ad9f8dba06d6101e754ca8b2dc7116fcff2700f93c076a20081bfaabf5a108ce",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/checkpoints/epoch_0020_meta.json",
+      "size_bytes": 1350,
+      "sha256": "e0eb42e3100d2d355440f7969f69e6ac72790578ea75d6ea5a3712eae82798c2",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/config.json",
+      "size_bytes": 2589,
+      "sha256": "ec106ea6d5001a257bc30de58138c8900d807e1a4512e4f5bf9f9de1009bee9e",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/last.pt",
+      "size_bytes": 38092801,
+      "sha256": "49f222fb8e056770de909cf4d7059b12d4f927777dd4f1ed6e9d9a02c5dec61f",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/metadata.json",
+      "size_bytes": 1012,
+      "sha256": "d128a2c7680366a64123908068d0e52988ec0f83a667a38486b0fc604e580f65",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/stage1_complete.json",
+      "size_bytes": 3453,
+      "sha256": "cd51d6d45adfb8ba6e9e1c52033fa3c70906bf25c1ca802d9550e53cc473788b",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/stage1_final.pt",
+      "size_bytes": 38099241,
+      "sha256": "d7fbe89e0234b0bd0219c86358812c59805826dadf4cc7e1a570653fa9903c17",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/status.json",
+      "size_bytes": 3453,
+      "sha256": "cd51d6d45adfb8ba6e9e1c52033fa3c70906bf25c1ca802d9550e53cc473788b",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P0_seed2/training_curve.jsonl",
+      "size_bytes": 12289,
+      "sha256": "aaa38df63e57bfa790468570d7e48935ac558a2ae596e0d5f5c4cdfc907c1a34",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/best.pt",
+      "size_bytes": 38092737,
+      "sha256": "973ef605dbe136748f6b779420f2568a517fcbd398709b495d3b4f8302f7bfb2",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/best_meta.json",
+      "size_bytes": 970,
+      "sha256": "1327188dd58b89d71c6208fbf9e1a52a8a34acfd3d2c8de55bbbc480367164e9",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/checkpoints/epoch_0020.pt",
+      "size_bytes": 38097695,
+      "sha256": "5c4db52ec268f7863fd8fc2cf483acee6e63cafdbd7094831845ad88a9edd02b",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/checkpoints/epoch_0020_meta.json",
+      "size_bytes": 1360,
+      "sha256": "e05587775d63b5887c3eca82f28182d80730727fbec0227254b71755daf762e6",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/config.json",
+      "size_bytes": 2606,
+      "sha256": "8950226d6666d37ae5b32d103917e5e0aabba332feef1468ae9aa7c9da32158a",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/last.pt",
+      "size_bytes": 38092737,
+      "sha256": "827c704694c354210290892b35d1bafcbec1a373c4d1a4207ed9dd80415be40d",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/metadata.json",
+      "size_bytes": 1012,
+      "sha256": "d45f4eec2cb92e4e9fd379f1ea4f61074917d55176002a36998e49a2ebd94491",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/stage1_complete.json",
+      "size_bytes": 3461,
+      "sha256": "2cc9e3f66a1a4f5bb9ebae4123e24f474d8b3d39300a986cc363be3667df83f8",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/stage1_final.pt",
+      "size_bytes": 38099177,
+      "sha256": "97e42cea161f581de6bfe735f98b2bab8295cf178f3b26ca9ef1494f907ba479",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/status.json",
+      "size_bytes": 3461,
+      "sha256": "2cc9e3f66a1a4f5bb9ebae4123e24f474d8b3d39300a986cc363be3667df83f8",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed1/training_curve.jsonl",
+      "size_bytes": 12303,
+      "sha256": "423aeae08a4e762a872355dc1d742e39c9839e429712bbf35de6eb988979b502",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/best.pt",
+      "size_bytes": 38092801,
+      "sha256": "97ad54271870d6706b5086c496f353f5e9cfdea026730a304cd28fcb994d0f1e",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/best_meta.json",
+      "size_bytes": 968,
+      "sha256": "cba48216e6337d3dfd9b410f5b66ae265d7311876caf3ec250adec8b438e0f73",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/checkpoints/epoch_0020.pt",
+      "size_bytes": 38097759,
+      "sha256": "5555758907705a713e3ef158bc4f73abdc13fd0bcdd91473d6f299ba52019bed",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/checkpoints/epoch_0020_meta.json",
+      "size_bytes": 1357,
+      "sha256": "26fe97cf45c1c5a517b066bd990abb8c7e4d0f037d7a348df72aa23e15d17e79",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/config.json",
+      "size_bytes": 2606,
+      "sha256": "6b9bf4fee8beced75f42694a5b24cfa1c5d836beb0f2a901ea24df7d36ed228d",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/last.pt",
+      "size_bytes": 38092801,
+      "sha256": "f0f328e9f6139d92d914c10302598c42e8bf9dcf2cc3a4956bf633abf1a6881b",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/metadata.json",
+      "size_bytes": 1012,
+      "sha256": "46ff6b8570a76580e1dfa28bfc0e5234be2b5dc90edbd0b75ae29a88050acb43",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/stage1_complete.json",
+      "size_bytes": 3456,
+      "sha256": "ef323d9e0ccaf7bcdb6693e2b3c720eff61cac78e81aace730202e0447fed9bf",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/stage1_final.pt",
+      "size_bytes": 38099241,
+      "sha256": "0e372ce24a0d4c505d6b6924f6be485b3d7dc55b9cb212638369213f3123fcb2",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/status.json",
+      "size_bytes": 3456,
+      "sha256": "ef323d9e0ccaf7bcdb6693e2b3c720eff61cac78e81aace730202e0447fed9bf",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P1_seed2/training_curve.jsonl",
+      "size_bytes": 12301,
+      "sha256": "0c0b64a147e5ccf360ee1f9d5d40c205c520dbf17b872745286b7f8a7b574500",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/best.pt",
+      "size_bytes": 38094465,
+      "sha256": "020665fc5cb3e54f1a5167f59d8b36311e6cbc85e056f5c5962f3c133361f5ad",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/best_meta.json",
+      "size_bytes": 966,
+      "sha256": "bc28ee5d335e7e262979bccaf9efe39ebbc36d50a88a390617fb846e6d72115c",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/checkpoints/epoch_0020.pt",
+      "size_bytes": 38099423,
+      "sha256": "14031b9fdbde63450e654f6f5495b146c866a3f939cb790ca73875f950462faf",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/checkpoints/epoch_0020_meta.json",
+      "size_bytes": 1355,
+      "sha256": "60518511bda9e2ee01f7ab50638c6dcdd8e01e4bbfafb5f998724af3d2eda3d4",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/config.json",
+      "size_bytes": 2626,
+      "sha256": "c838b2ca9f714d4fa288e8f5ce01d3452eba3c648848383b8d82796e0f77ddb1",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/last.pt",
+      "size_bytes": 38094465,
+      "sha256": "d6473d54d05e239bdca18d923ee033e765b8f44ce2cf3afa6c874cf740451e7f",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/metadata.json",
+      "size_bytes": 1012,
+      "sha256": "77d094f825e9f50a580767a26ae7c0ebfd14e32933bf483aa4123a03343cf099",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/stage1_complete.json",
+      "size_bytes": 3455,
+      "sha256": "bcc7daeab881f165ca874cff52aef1ee50a6ee09309abbff6f082ac3115960bb",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/stage1_final.pt",
+      "size_bytes": 38100905,
+      "sha256": "dedca84749e2f857dd217c62bb360f5661f1eda85844c8193ff386c82dea35f4",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/status.json",
+      "size_bytes": 3455,
+      "sha256": "bcc7daeab881f165ca874cff52aef1ee50a6ee09309abbff6f082ac3115960bb",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed1/training_curve.jsonl",
+      "size_bytes": 12306,
+      "sha256": "de6dd46e61a3b34d3fa4c030db0d456e967860a89631ba39c63f2e15c7e17edf",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/best.pt",
+      "size_bytes": 38094529,
+      "sha256": "6ad3823ce0804694ae2d2c23cc65853c5b5b7d35158fb4801b8aa8945d25f404",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/best_meta.json",
+      "size_bytes": 968,
+      "sha256": "299718ea4a409985aa8c5ead101118f13c6d33bb92b8159d5094f91e3f0bc9c4",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/checkpoints/epoch_0020.pt",
+      "size_bytes": 38099487,
+      "sha256": "c4a712c730eaaed5b1e5ba797f400f7724dae6003a063dbbfedb01f0b1e47ba5",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/checkpoints/epoch_0020_meta.json",
+      "size_bytes": 1357,
+      "sha256": "f7142167a3e4b93f8d223f6aa2da7722e549d6b9fd13d38b57740ffe3dd6985c",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/config.json",
+      "size_bytes": 2626,
+      "sha256": "dd1e7feb87cd28cddeb73bed62a7f0e971c08f64b5e24d277daf49c1ebef3898",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/last.pt",
+      "size_bytes": 38094529,
+      "sha256": "29c488ad55f9d0d9fc9a166d5d85b2329b8c48293a78a09199c71b4ff4cd5514",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/metadata.json",
+      "size_bytes": 1012,
+      "sha256": "997d5714d57c674e337dae396c92f4e34e11f7b284a174e6da50e57dba9654d1",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/stage1_complete.json",
+      "size_bytes": 3455,
+      "sha256": "63bae2c37cbfd45a0dcb846a8df8f9ac6dd6c181b3e2091c6779ec5355345172",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/stage1_final.pt",
+      "size_bytes": 38101033,
+      "sha256": "fc135e111f56da7190f6046b65e628aaf753c081474a4b7f922452e7ddf4b799",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/status.json",
+      "size_bytes": 3455,
+      "sha256": "63bae2c37cbfd45a0dcb846a8df8f9ac6dd6c181b3e2091c6779ec5355345172",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P2_seed2/training_curve.jsonl",
+      "size_bytes": 12302,
+      "sha256": "76a813eafcc682a14be70d4bde33be1f454cd337b82efe33f53228bbdb976d87",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/best.pt",
+      "size_bytes": 38094593,
+      "sha256": "aafe4115934fb63b5b5bd3ed70a13f033eb785dc00a2cec6947e89bd62d6924b",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/best_meta.json",
+      "size_bytes": 998,
+      "sha256": "73eb2e4a31cb09524dba47d937dc49594c1d8997b567b88924706efabf1c35cb",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/checkpoints/epoch_0020.pt",
+      "size_bytes": 38099551,
+      "sha256": "7af86981b9a5a6bdbfede98c5f34d41df89f7b5489e53cb0379b7a9196c4cc68",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/checkpoints/epoch_0020_meta.json",
+      "size_bytes": 1358,
+      "sha256": "c08ea3c5469530207f5dcada7cb07768e8a8c69a75cbb16626ea9d3cd4715167",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/config.json",
+      "size_bytes": 2776,
+      "sha256": "ec65ff78ae3144af6cb785e48b25804d1c8ca57322311be463f5ad8697320f1d",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/last.pt",
+      "size_bytes": 38094593,
+      "sha256": "c9fc2479f42a383a485a6b74d890a88c571bcd695d8f7e7ed8e21142e3751c84",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/metadata.json",
+      "size_bytes": 1041,
+      "sha256": "b51cfd490c09f19545db4745f3f8dc351a0f13bc8adf474bdba6affb7a35ccdd",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/stage1_complete.json",
+      "size_bytes": 3489,
+      "sha256": "0dba762e652cfe7f1a445b19738eeee3b31b96ad3632b5c6ac880e0397642838",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/stage1_final.pt",
+      "size_bytes": 38101097,
+      "sha256": "ca621290b979a0317bf5c08f7187179cd4696fd4cec30751e48650897eae5b66",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/status.json",
+      "size_bytes": 3489,
+      "sha256": "0dba762e652cfe7f1a445b19738eeee3b31b96ad3632b5c6ac880e0397642838",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed1/training_curve.jsonl",
+      "size_bytes": 12298,
+      "sha256": "72a8ecc836b5587174e2a67981845f5f4768b745ea0716a37d41d10cd4eeeb80",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/best.pt",
+      "size_bytes": 38094657,
+      "sha256": "c064c3c3d63f6be86935347ea16323b210c240f23ea74ee4d7e4753a88d0bde1",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/best_meta.json",
+      "size_bytes": 995,
+      "sha256": "fb3134bd1c1eea5254221ed6889c17636f49c0c9132455e8dbc6925344dd7492",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/checkpoints/epoch_0020.pt",
+      "size_bytes": 38097887,
+      "sha256": "2ddb5d1995b8be6bed3bc6d0e9f06e193793c4fe5e12a7b0b23713a5754200aa",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/checkpoints/epoch_0020_meta.json",
+      "size_bytes": 1357,
+      "sha256": "0d656251a4f0f7825c2b788d7210a45adb03e82dc7ed872c26d52277dd998ed8",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/config.json",
+      "size_bytes": 2776,
+      "sha256": "73cdbf524b6c69d2cbc15103be865f15d57f75d099f7ce442d6b366b9136581f",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/last.pt",
+      "size_bytes": 38094657,
+      "sha256": "e15d4b575827e4c966cbbba7efdeadb93ac982187864021c8789dde6eff28f59",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/metadata.json",
+      "size_bytes": 1008,
+      "sha256": "582487457b1f7a274db4fa8cbf3a4ab6d16603009fd686092e1ab3c18a76482b",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/stage1_complete.json",
+      "size_bytes": 3482,
+      "sha256": "33b58eda722cdf772c69916e925992583601542639b73234316ddecf74d87c22",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/stage1_final.pt",
+      "size_bytes": 38101097,
+      "sha256": "6192c05ce4fa7568b7978daffc78ed8f3ac961dc43becb4f2cd0b4751f01f066",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/status.json",
+      "size_bytes": 3482,
+      "sha256": "33b58eda722cdf772c69916e925992583601542639b73234316ddecf74d87c22",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    },
+    {
+      "path": "runs/round13_P3_seed2/training_curve.jsonl",
+      "size_bytes": 12314,
+      "sha256": "3dafef70f7d7198fa4f1c2ec016a7b472cf9d94f3985052d07bd24b6de1f477f",
+      "reason": "training checkpoint/optimizer/scheduler/RNG state (outside Git)"
+    }
+  ],
+  "excluded_count": 160,
+  "excluded_total_bytes": 1230544928,
+  "excluded_total_GiB": 1.1460342705249786,
+  "weights_and_checkpoints_count": 88,
+  "weights_and_checkpoints_total_GiB": 1.135551044717431
+}

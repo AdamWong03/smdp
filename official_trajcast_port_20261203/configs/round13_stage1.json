@@ -1,0 +1,236 @@
+{
+  "round": 13,
+  "stage": 1,
+  "frozen_at": "2026-12-22T16:05:31+0800",
+  "purpose": "Single-variable controlled experiment: finite-time propagation output baseline (alpha,beta) effect on DSRT single-step accuracy, H/O decomposition, internal dynamics drift and seed stability",
+  "strict_boundaries": {
+    "architecture": "unchanged GatedGeometryRelationalBlock / Proposal-Refinement / local edge relations / collective spectral representation",
+    "loss": "unchanged mass_weighted final + 0.02*proposal; no new loss terms",
+    "selection": "unchanged unweighted normalized endpoint final loss on official VAL; no TEST selection",
+    "precision": "FP32; torch.backends.cuda.matmul.allow_tf32=False; cudnn.allow_tf32=False; no AMP/BF16",
+    "optimizer": "AdamW(lr=3e-4, weight_decay=0.0, amsgrad=True), batch_size=8, gradient_clip=10.0",
+    "data": "Official P:64 Water 5 fs 6 A; train=5000, val=1250, test=1000; fixed split",
+    "existing_runs": "Round 11/12 checkpoints, logs, scripts and results never modified/overwritten",
+    "stage2": "not started; only Stage-1 25k x 2 seeds x 4 variants = 8 runs / 200k steps"
+  },
+  "seeds": {
+    "seed1": 20261204,
+    "seed2": 20261214
+  },
+  "variants": {
+    "P0": {
+      "alpha": 1.0,
+      "beta": 1.0,
+      "description": "current ballistic baseline"
+    },
+    "P1": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "description": "COM-relative endpoint only (alpha=0,beta=0)"
+    },
+    "P2": {
+      "alpha": 1.0,
+      "beta": 0.0,
+      "description": "position ballistic, velocity COM-relative only (alpha=1,beta=0)"
+    },
+    "P3": {
+      "alpha": 0.611736306101146,
+      "beta": 0.1767698740047126,
+      "description": "TRAIN-5000-only COM-relative optimal scalar linear baseline",
+      "source": "results/round13/p3_coefficients.json"
+    }
+  },
+  "p3_fit": {
+    "fit_split": "train",
+    "fit_frames": 5000,
+    "fit_atoms": 960000,
+    "fit_components": 2880000,
+    "alpha_com_optimal": 0.611736306101146,
+    "beta_com_optimal": 0.1767698740047126,
+    "formulae": {
+      "alpha": "E[(dq_i - h V_COM).u_i] / (h E[||u_i||^2])",
+      "beta": "E[(v'_i - V_COM).u_i] / E[||u_i||^2]"
+    },
+    "u_definition": "u_i = v_i - V_COM; V_COM = sum_i m_i v_i / sum_i m_i per 192-atom frame; unweighted mean over atoms and Cartesian components",
+    "forbidden_inputs": [
+      "VAL 1250",
+      "TEST 1000",
+      "Round12 global coefficients"
+    ],
+    "target_rms_table": "results/round13/p3_target_rms.csv"
+  },
+  "dataset": {
+    "cache": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0",
+    "dataset_name": "water",
+    "atom_type_mapper": {
+      "1": 0,
+      "8": 1
+    },
+    "split_counts": {
+      "train": 5000,
+      "val": 1250,
+      "test": 1000
+    }
+  },
+  "model": {
+    "scalar_channels": 192,
+    "vector_channels": 48,
+    "edge_channels": 96,
+    "radial_channels": 16,
+    "cutoff_angstrom": 6.0,
+    "horizon_fs": 5.0,
+    "proposal_layers": 2,
+    "refinement_layers": 2,
+    "velocity_scale": 0.01,
+    "block_type": "geometry_gated",
+    "collective_context": "spectral_future"
+  },
+  "normalization": {
+    "rms_targets": [
+      0.05754248797893524,
+      0.013043714687228203
+    ],
+    "mass_weighted_rms_targets": [
+      0.07221529632806778,
+      0.015784917399287224
+    ],
+    "source": "existing production DSRT TRAIN-5000 statistics (identical across all variants and seeds)"
+  },
+  "training": {
+    "batch_size": 8,
+    "precision": "fp32",
+    "learning_rate": 0.0003,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0003,
+      "weight_decay": 0.0,
+      "amsgrad": true
+    },
+    "scheduler": {
+      "type": "warmup_cosine",
+      "initial_lr": 1e-05,
+      "peak_lr": 0.0003,
+      "warmup_steps": 2500,
+      "minimum_lr": 1e-05,
+      "total_scheduler_steps": 100000
+    },
+    "gradient_clip": 10.0,
+    "proposal_weight": 0.02,
+    "loss_mode": "mass_weighted",
+    "selection_mode": "endpoint_unweighted_final_loss",
+    "stage1_optimizer_steps": 25000,
+    "eval_every_steps": 2500,
+    "epoch20_step": 12500,
+    "steps_per_epoch": 625,
+    "max_epochs_stage1": 40,
+    "tf32_allowed": false,
+    "amp_allowed": false,
+    "total_optimizer_steps_scheduler": 100000,
+    "save_epoch20_snapshot": true,
+    "save_best_snapshot": true,
+    "save_stage1_final_full_state": true,
+    "full_state_fields": [
+      "model",
+      "optimizer",
+      "scheduler",
+      "config",
+      "baseline",
+      "epoch",
+      "best",
+      "stale",
+      "record",
+      "optimizer_steps",
+      "elapsed_seconds",
+      "rng",
+      "cuda_rng",
+      "loader_rng",
+      "numpy_rng",
+      "python_rng"
+    ]
+  },
+  "run_ids": [
+    "P0_seed1",
+    "P0_seed2",
+    "P1_seed1",
+    "P1_seed2",
+    "P2_seed1",
+    "P2_seed2",
+    "P3_seed1",
+    "P3_seed2"
+  ],
+  "run_dirs": {
+    "P0_seed1": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1",
+    "P0_seed2": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed2",
+    "P1_seed1": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P1_seed1",
+    "P1_seed2": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P1_seed2",
+    "P2_seed1": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P2_seed1",
+    "P2_seed2": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P2_seed2",
+    "P3_seed1": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P3_seed1",
+    "P3_seed2": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P3_seed2"
+  },
+  "evaluation": {
+    "primary_checkpoints": [
+      "best.pt",
+      "stage1_final.pt if different from best"
+    ],
+    "endpoint_splits": [
+      "val_1250",
+      "test_1000"
+    ],
+    "primary_rmse": "global sqrt(mean atom-component MSE)",
+    "thresholds_pre_registered": {
+      "practical_relative_rmse_improvement_pct": 2.0,
+      "paired_bootstrap_reps": 2000,
+      "bootstrap_ci": 0.95,
+      "both_seeds_same_direction_required": true,
+      "note": "A variant reaches the practical significance threshold only if vs P0 relative RMSE improvement >=2% in both seeds with paired-frame bootstrap 95% CI excluding 0 and consistent direction; descriptive otherwise because n=2 seeds."
+    },
+    "collective_checkpoints": [
+      "epoch20 (step 12500)",
+      "best"
+    ],
+    "collective_val_frames": 1250,
+    "short_rollout": {
+      "initial_configs": 16,
+      "frames": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750
+      ],
+      "K_steps": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "ensemble": "NVE",
+      "dt_fs": 5.0,
+      "protocol": "round6-com-v1 momentum linear every 1 / angular every 100",
+      "official_reference": "Round12 results/round12/seed_sensitivity/short_rollout_config_summary.csv (official NVE, same 16 configs)"
+    }
+  },
+  "outputs": {
+    "results": "results/round13/",
+    "report": "ROUND13_STAGE1_REPORT.md",
+    "snapshot_branch": "research/official-trajcast-port-20261203"
+  },
+  "no_stage2": true
+}

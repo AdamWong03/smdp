@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-22T21:16:03+0800",
+  "round": 13,
+  "stage": 1,
+  "training_updates_executed": 200000,
+  "stage1_training_updates": 200000,
+  "stage2_training_updates": 0,
+  "eval_inference_only": true,
+  "weights_modified_except_training": false,
+  "gpu_job_assignments": {
+    "P0_seed1": "GPU0 RTX PRO 6000 (UUID f48b2c84)",
+    "P0_seed2": "GPU0 RTX PRO 6000",
+    "P1_seed1": "GPU0 RTX PRO 6000",
+    "P1_seed2": "GPU0 RTX PRO 6000",
+    "P2_seed1": "GPU3 RTX PRO 6000 (UUID 9e62da9a)",
+    "P2_seed2": "GPU3 RTX PRO 6000",
+    "P3_seed1": "GPU3 RTX PRO 6000",
+    "P3_seed2": "GPU4 L40S (UUID 18ea7690)"
+  },
+  "run_timing": [
+    {
+      "run_id": "P0_seed1",
+      "optimizer_steps": "25000",
+      "elapsed_seconds": "9629.50347852707",
+      "best_step": "25000"
+    },
+    {
+      "run_id": "P0_seed2",
+      "optimizer_steps": "25000",
+      "elapsed_seconds": "9629.002489805222",
+      "best_step": "25000"
+    },
+    {
+      "run_id": "P1_seed1",
+      "optimizer_steps": "25000",
+      "elapsed_seconds": "9631.129193782806",
+      "best_step": "25000"
+    },
+    {
+      "run_id": "P1_seed2",
+      "optimizer_steps": "25000",
+      "elapsed_seconds": "9631.005940675735",
+      "best_step": "25000"
+    },
+    {
+      "run_id": "P2_seed1",
+      "optimizer_steps": "25000",
+      "elapsed_seconds": "13427.170122385025",
+      "best_step": "25000"
+    },
+    {
+      "run_id": "P2_seed2",
+      "optimizer_steps": "25000",
+      "elapsed_seconds": "13429.846670150757",
+      "best_step": "25000"
+    },
+    {
+      "run_id": "P3_seed1",
+      "optimizer_steps": "25000",
+      "elapsed_seconds": "13435.291845560074",
+      "best_step": "25000"
+    },
+    {
+      "run_id": "P3_seed2",
+      "optimizer_steps": "25000",
+      "elapsed_seconds": "9282.416999578476",
+      "best_step": "25000"
+    }
+  ],
+  "preflight_tests": {
+    "status": "ALL PASS 5/5",
+    "log": "results/round13/tests/test_round13_preflight.log"
+  },
+  "gpu_state_now": [
+    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 41517 MiB, 55734 MiB, 61 %",
+    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, NVIDIA L40S, 46068 MiB, 27312 MiB, 18146 MiB, 100 %",
+    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, NVIDIA L40S, 46068 MiB, 23232 MiB, 22227 MiB, 100 %",
+    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 43984 MiB, 53266 MiB, 92 %",
+    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, NVIDIA L40S, 46068 MiB, 28326 MiB, 17132 MiB, 64 %",
+    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, NVIDIA L40S, 46068 MiB, 18744 MiB, 26714 MiB, 100 %"
+  ],
+  "gpu_hours_note": "Stage-1 training 8 runs x 25k steps on shared GPUs; timing is wall-clock elapsed from each run's stage1_complete.json, includes validation every 2500 steps. No exclusive benchmark claim.",
+  "no_stage2": true
+}

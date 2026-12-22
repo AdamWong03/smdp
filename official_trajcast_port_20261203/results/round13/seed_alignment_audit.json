@@ -1,0 +1,34 @@
+{
+  "seed1": {
+    "init_state_sha_unique": [
+      "4d0cf95e0be9623bb0e147ecea32c105af53c46014fa06e749d22a9287f6d63a"
+    ],
+    "init_state_identical_all_variants": true,
+    "first_batch_sha_unique": [
+      "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058"
+    ],
+    "first_batch_identical_all_variants": true,
+    "variant_runs": [
+      "P0_seed1",
+      "P1_seed1",
+      "P2_seed1",
+      "P3_seed1"
+    ]
+  },
+  "seed2": {
+    "init_state_sha_unique": [
+      "5f11eec8a5d4e8bd949c3b6c40a458d40d7bb84fb3d29e60655b8c096662bed7"
+    ],
+    "init_state_identical_all_variants": true,
+    "first_batch_sha_unique": [
+      "afbc99cda2f3495982b5058793c128de4e590311b3275d03396e920082c82165"
+    ],
+    "first_batch_identical_all_variants": true,
+    "variant_runs": [
+      "P0_seed2",
+      "P1_seed2",
+      "P2_seed2",
+      "P3_seed2"
+    ]
+  }
+}

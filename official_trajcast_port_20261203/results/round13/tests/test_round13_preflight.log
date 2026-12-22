@@ -1,0 +1,13 @@
+[RUN] test_config_and_architecture_surface
+PASS test_config_and_architecture_surface {"parameter_count": 2365642, "same_state_dict_keys_as_production": true}
+[RUN] test_p3_train_only_and_target_rms_table
+PASS test_p3_train_only_and_target_rms_table {"alpha_com": 0.611736306101146, "beta_com": 0.1767698740047126, "n_fit_frames": 5000, "recomputed_match": true}
+[RUN] test_p0_equivalence_to_production
+PASS test_p0_equivalence_to_production {"max_abs_diff": 7.152557373046875e-07, "max_global_relative_diff": 7.302953533497553e-07}
+[RUN] test_com_momentum_consistency_all_variants
+PASS test_com_momentum_consistency_all_variants {"max_error_A": 1.3110017516027028e-09, "max_error_A_fs": 1.4095472011810273e-10}
+[RUN] test_scheduler_resume_to_100k
+/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/test_round13_preflight.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sch.step()
+PASS test_scheduler_resume_to_100k {"initial_lr": 1e-05, "lr_at_25000": 0.00026353405848480966, "expected_lr_at_25000": 0.00026353405848480966, "lr_after_resume_plus_100_steps": 0.0002632236772658397, "expected_after_resume": 0.0002632236772658397, "lr_at_100000": 1e-05, "resumed_vs_continuous_max_abs_diff": 0.0, "no_lr_jump": true, "total_scheduler_steps": 100000}
+ALL PASS 5/5
