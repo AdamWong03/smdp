@@ -1,0 +1,63 @@
+{
+  "branch": "research/official-trajcast-port-20261203",
+  "snapshot_repo": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127",
+  "starting_commit": "3604fb77d3e0e9586ec83b18be1d8d118e6ab7f5",
+  "round13_sync_main_commit": "f0748d4ee48c5495a53553ec21f62d348ab5663f",
+  "round13_sync_main_commit_short": "f0748d4",
+  "round13_sync_main_commit_message": "Round 13 Stage 1: alpha/beta output-baseline controlled training (8x25k, VAL/TEST, molecular, collective, 640fs NVE, report/results)",
+  "pushed_to_origin": true,
+  "push_target": "origin/research/official-trajcast-port-20261203",
+  "recorded_at": "2026-12-22T21:16:43+0800",
+  "report": {
+    "path": "ROUND13_STAGE1_REPORT.md",
+    "size_bytes": 31887,
+    "sha256": "a5a1c4fae23d5a2d7973b846634d00538bfd4518c3d688391a186550e461cb03"
+  },
+  "main_commit_stats": {
+    "files_changed": 60,
+    "insertions": 18064,
+    "deletions": 0,
+    "shortstat": "60 files changed, 18064 insertions(+)"
+  },
+  "payload_counts": {
+    "result_files_manifest": 45,
+    "anomalies": 7,
+    "plots": 7,
+    "tests": "ALL PASS 5/5"
+  },
+  "large_artifacts": {
+    "excluded_count": 160,
+    "excluded_total_GiB": 1.1460342705249786,
+    "weights_and_checkpoints_count": 88,
+    "weights_and_checkpoints_total_GiB": 1.135551044717431
+  },
+  "completion_status": {
+    "training_runs_expected": 8,
+    "training_runs_completed": 8,
+    "optimizer_steps_per_run": 25000,
+    "total_stage1_optimizer_steps": 200000,
+    "p0_preflight_tests": "ALL PASS 5/5 (results/round13/tests/test_round13_preflight.log)",
+    "post_training_audit": "POST_AUDIT_PASS True, 0 errors (results/round13/post_training_audit.json)",
+    "eval_runs_completed": 8,
+    "short_rollout_runs_completed": 8,
+    "stage2_authorized": false,
+    "stage2_started": false,
+    "stage2_optimizer_steps": 0,
+    "anomalies": "R13-01..R13-07 registered",
+    "gpu_resume": "P3_seed2 resumed from step22500; P2_seed1/P2_seed2/P3_seed1 resumed from step5000 on GPU0; all exact 25000 steps"
+  },
+  "answer_summary": {
+    "threshold_definition": ">=2% relative RMSE improvement vs P0 same seed AND paired-frame bootstrap 95% CI excluding 0; both seeds required",
+    "position": "P1/P2/P3 all pass both seeds VAL/TEST (mean VAL improvement P1 +4.65%, P2 +12.53%, P3 +13.88%)",
+    "velocity": "only P3 passes both seeds VAL/TEST (mean VAL +8.36%); P1/P2 fail seed1",
+    "O_atoms": "O does not improve synchronously; P3 O pos seed1 +6.90%, seed2 -21.03%; P2 seed1 O pos -31.30%; gains driven mainly by H",
+    "collective_seed_gap": "best relS gaps P0 +0.00029, P1 -0.00182, P2 -0.00626, P3 -0.00329; epoch20 P3 gap -0.00104; no large seed divergence at 25k",
+    "short_rollout_heating": "P0 paired internal KE drift seed1 +1.398 seed2 -0.324 eV (gap 1.72); P3 +0.643/+0.232 (gap 0.41, lowest mean abs drift 0.437 eV); P1 gap 0.21 eV; P2 +1.258/+1.544 eV; all finite, zero topology events",
+    "stage2_candidate": "P3 primary vs P0 control; P2 optional 3rd discriminant (with O/heating risk); P1 lower priority"
+  },
+  "remaining_work": [
+    "Stage 2 (25k->100k) not authorized/not started; only proposed: P3 vs P0 primary continuation",
+    "long-time MD diffusion not tested in Round 13 Stage 1; only 640 fs NVE short rollouts"
+  ],
+  "note": "COMMIT_INFO.json is committed as a follow-up metadata commit after the main Round-13 sync commit; report/results/manifest hashes were produced before this overlay, same pattern as Rounds 11/12."
+}
