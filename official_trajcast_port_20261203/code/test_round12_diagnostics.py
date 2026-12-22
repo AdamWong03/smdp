@@ -126,6 +126,26 @@ def test_short_rollout_aggregate_if_present():
     assert all(r["max_original_OH_A"] and float(r["max_original_OH_A"]) < 1.3 for r in rows)
 
 
+def test_precision_and_representation_outputs_if_present():
+    pp = ROOT / "results/round12/precision/precision_summary.json"
+    if pp.exists():
+        s = json.load(open(pp))
+        assert len(s["discrepancy_rows"]) == 13
+        rows = list(csv.DictReader(open(ROOT / "results/round12/precision/precision_metrics.csv")))
+        assert len(rows) == 26
+        off_d = next(r for r in s["discrepancy_rows"] if r["checkpoint"] == "official")
+        assert abs(float(off_d["error_change_position_RMSE_A"])) < 1e-7
+        assert abs(float(off_d["error_change_velocity_RMSE_A_fs"])) < 1e-9
+        assert abs(float(off_d["relative_output_change_position"])) < 1e-4
+    rp = ROOT / "results/round12/representation/representation_summary.json"
+    if rp.exists():
+        s = json.load(open(rp))
+        assert len(s["checkpoints"]) == 13
+        assert len(list(csv.DictReader(open(ROOT / "results/round12/representation/collective_diagnostics.csv")))) == 6
+        for r in csv.DictReader(open(ROOT / "results/round12/representation/instrumented_forward_verification.csv")):
+            assert float(r["max_abs_diff_instrumented_vs_model"]) < 1e-5
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in tests:

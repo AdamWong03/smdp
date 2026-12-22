@@ -4,5 +4,6 @@ PASS test_dsrt_forward_and_instrumented_equivalence
 PASS test_endpoint_reproduction_table
 PASS test_harmonic_and_parameterization
 PASS test_molecular_zero_and_decomposition
+PASS test_precision_and_representation_outputs_if_present
 PASS test_short_rollout_aggregate_if_present
-ALL PASS 7
+ALL PASS 8

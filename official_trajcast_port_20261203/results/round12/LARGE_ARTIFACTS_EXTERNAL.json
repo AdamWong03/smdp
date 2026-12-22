@@ -1,13 +1,173 @@
 {
   "note": "Round-12 files excluded from Git snapshot because large/internal; kept in full experiment dir.",
   "experiment_root": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203",
-  "scope": "p0",
+  "scope": "all",
   "excluded": [
     {
       "path": "molecular_errors/val_molecule_metric_arrays.npz",
       "size_bytes": 56374492,
       "reason": "large npz (kept in experiment dir)"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/official_nve_rows.json",
+      "size_bytes": 141314,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/official_nve_summary.json",
+      "size_bytes": 33677,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_A_nve_rows.json",
+      "size_bytes": 140985,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_A_nve_summary.json",
+      "size_bytes": 33646,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_B_nve_rows.json",
+      "size_bytes": 140971,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_B_nve_summary.json",
+      "size_bytes": 33608,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_B_nvt_rows.json",
+      "size_bytes": 141037,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_B_nvt_summary.json",
+      "size_bytes": 33642,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_C_nve_rows.json",
+      "size_bytes": 140983,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_C_nve_summary.json",
+      "size_bytes": 33611,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_base_nve_rows.json",
+      "size_bytes": 141820,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed1_base_nve_summary.json",
+      "size_bytes": 33753,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_A_nve_rows.json",
+      "size_bytes": 141001,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_A_nve_summary.json",
+      "size_bytes": 33629,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_B_nve_rows.json",
+      "size_bytes": 141039,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_B_nve_summary.json",
+      "size_bytes": 33639,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_B_nvt_rows.json",
+      "size_bytes": 141011,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_B_nvt_summary.json",
+      "size_bytes": 33641,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_C_nve_rows.json",
+      "size_bytes": 140992,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_C_nve_summary.json",
+      "size_bytes": 33623,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_base_nve_rows.json",
+      "size_bytes": 141832,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed2_base_nve_summary.json",
+      "size_bytes": 33725,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_A_nve_rows.json",
+      "size_bytes": 140988,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_A_nve_summary.json",
+      "size_bytes": 33629,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_B_nve_rows.json",
+      "size_bytes": 141004,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_B_nve_summary.json",
+      "size_bytes": 33650,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_B_nvt_rows.json",
+      "size_bytes": 140993,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_B_nvt_summary.json",
+      "size_bytes": 33634,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_C_nve_rows.json",
+      "size_bytes": 140988,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_C_nve_summary.json",
+      "size_bytes": 33648,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_base_nve_rows.json",
+      "size_bytes": 141808,
+      "reason": "internal work cache"
+    },
+    {
+      "path": "seed_sensitivity/_short_work/seed3_base_nve_summary.json",
+      "size_bytes": 33724,
+      "reason": "internal work cache"
     }
   ],
-  "excluded_total_GiB": 0.0525028370320797
+  "excluded_total_GiB": 0.05510797444730997
 }

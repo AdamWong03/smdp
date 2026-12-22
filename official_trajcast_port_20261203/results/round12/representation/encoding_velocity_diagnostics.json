@@ -1,0 +1,35 @@
+{
+  "n_samples": 50000,
+  "rmax": 0.135,
+  "n_basis": 8,
+  "speed_sample_mean": 0.01876076811462598,
+  "speed_sample_p50": 0.01727599054701528,
+  "speed_sample_p95": 0.04137438762105774,
+  "speed_sample_p99": 0.05062778171726777,
+  "mean_activation_per_basis": [
+    1.5937016895397316,
+    1.171128776596056,
+    0.47044283119546926,
+    0.09011521238753084,
+    0.008318189314738083,
+    0.00035556830002724004,
+    5.114351359538792e-06,
+    1.64610033778227e-08
+  ],
+  "max_activation_per_basis": [
+    2.525381358461073,
+    2.52538135304496,
+    2.5253813613127885,
+    2.525335235948574,
+    2.502866647063885,
+    0.7619847727698876,
+    0.03139539203664486,
+    0.0001750638860026828
+  ],
+  "effective_rank_participation": 1.6905714924612913,
+  "top3_energy_fraction": 0.9942581721208955,
+  "active_basis_frac_mean_gt_1e-4": 0.75,
+  "speed_fraction_above_1pct_rmax": 0.99644,
+  "speed_fraction_above_10pct_rmax": 0.57812,
+  "note": "Official velocity speed basis is FixedBasis Gaussian soft one-hot on [0, 0.135] A/fs with cutoff; actual speeds are ~0.01-0.02 A/fs (see data stats)."
+}

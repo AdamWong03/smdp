@@ -1,0 +1,29 @@
+{
+  "torch_version": "2.13.0+cu130",
+  "device": "cuda",
+  "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "tf32_matmul": false,
+  "tf32_cudnn": false,
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": true,
+  "amp_enabled": false,
+  "official_native_dtype": "torch.float64",
+  "dsrt_native_dtype": "torch.float32",
+  "batch_size_dsrt": 8,
+  "batch_size_official": 4,
+  "full_val_indices": "0..1249 (Official + seed1_B/seed2_B/seed3_B)",
+  "subset_val_indices": "0..255 (remaining DSRT checkpoints)",
+  "notes": "No training. All floating parameters/buffers and inputs are cast to the requested dtype; index tensors remain int64. Official forward requires torch.get_default_dtype() set to float64 for FP64 because ElementBasedNormEncoding uses get_default_dtype(); otherwise a RuntimeError 'both inputs should have same dtype' occurs at its FullyConnectedTensorProduct. Official OneHotAtomTypeEncoding always emits float32 via .to(torch.float); for FP32 this matches, for FP64 the surrounding OP casts to float64 (verified forward succeeds).",
+  "operator_failure_observed": {
+    "model": "official",
+    "condition": "weights/inputs float64 while torch.get_default_dtype() is float32",
+    "location": "trajcast/nn/_encoding.py ElementBasedNormEncoding.forward -> FullyConnectedTensorProduct",
+    "error": "RuntimeError: both inputs should have same dtype",
+    "resolution": "set default dtype to float64 for entire forward (production eval_official_checkpoint.py also sets global default dtype float64); no silent model rewrite"
+  },
+  "initialization_controls": {
+    "tf32_disabled": true,
+    "amp_disabled": true,
+    "cudnn_deterministic": true
+  }
+}

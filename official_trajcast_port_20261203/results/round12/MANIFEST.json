@@ -1,12 +1,20 @@
 {
   "round": 12,
-  "generated_at": "2026-12-22T15:20:21+0800",
+  "generated_at": "2026-12-22T15:43:04+0800",
   "protocol": "round6-com-v1 (Water 192 atoms, 5 fs horizon, 6 A cutoff)",
   "config": "configs/round12_diagnostics.json",
   "reports": {
+    "ROUND12_FINAL_REPORT.md": {
+      "size_bytes": 18581,
+      "sha256": "8f7a41b8418a0491c5c7f206fdf3e15d6cf30cbae21c79e96605165f1ac79fd1"
+    },
+    "ROUND12_INTERNAL_REPRESENTATION_AUDIT.md": {
+      "size_bytes": 19145,
+      "sha256": "d03c3d57cf9b884b4ce14a757d246689a7163a111f446275673a8cd661b29ea4"
+    },
     "ROUND12_MOLECULAR_ERROR_DECOMPOSITION.md": {
-      "size_bytes": 15713,
-      "sha256": "7909ba1b2f42a245217d5568b083e3c4e0bb303ef95710472023be5f232910c8"
+      "size_bytes": 16364,
+      "sha256": "31ada1f1d9d4a947fd5efeb296729511c645954cc13784347ceb0fb1daa1c06a"
     },
     "ROUND12_OFFICIAL_VS_DSRT_CODE_AUDIT.md": {
       "size_bytes": 26170,
@@ -15,13 +23,25 @@
     "ROUND12_PARAMETERIZATION_DIAGNOSTICS.md": {
       "size_bytes": 15210,
       "sha256": "1c944c8057fc246e78d25c458936edb17fe0a909107a8828a4a5d4066c7e9a18"
+    },
+    "ROUND12_PRECISION_AUDIT.md": {
+      "size_bytes": 8804,
+      "sha256": "cb73c1f8f2b9d8bddcb952b41fdeca2354dee5bdade9c8584ca246e91e00874c"
+    },
+    "ROUND12_ROOT_CAUSE_EVIDENCE_MATRIX.md": {
+      "size_bytes": 30275,
+      "sha256": "3c990b8ceddb06361bcfc36fcceb91f7dc68a68a48af4332b91c4fd6bd225c21"
+    },
+    "ROUND12_SEED_SENSITIVITY_DIAGNOSIS.md": {
+      "size_bytes": 17231,
+      "sha256": "24115651bc835daa11a43f8009fccaa85b1840f4933018136ade9faabfbc3487"
     }
   },
   "results_files": [
     {
       "path": "COMPUTE_LOG.json",
-      "size_bytes": 5018,
-      "sha256": "279c5fef178fb110f76152b0da6daf723be9a1238c290976e860a57a2ee9fe99",
+      "size_bytes": 4909,
+      "sha256": "952b61c3bee29c0038101f9d440c12527daf4a1ab894bf8feac341a486a90c63",
       "large_local_only": false
     },
     {
@@ -32,14 +52,14 @@
     },
     {
       "path": "MANIFEST.json",
-      "size_bytes": 30219,
-      "sha256": "882371d3a264be506aa642c8ca1689c11293c23cc74a7678c644eea084fe3e43",
+      "size_bytes": 32624,
+      "sha256": "f6961520da61bb8f01c75dd90d48dd069766de29cf9ed5b9c3d35696619c8de2",
       "large_local_only": false
     },
     {
       "path": "SUMMARY.json",
-      "size_bytes": 5777,
-      "sha256": "edfe472587dc6e08b0262d7bbd5234974419f0b2b55eb759bb4bd7895c60f02c",
+      "size_bytes": 6562,
+      "sha256": "3b27c40f3aec93c5ad7ec943afeb76db82bc513edfa458c801a08184b802706e",
       "large_local_only": false
     },
     {
@@ -398,8 +418,8 @@
     },
     {
       "path": "molecular_errors/molecular_summary.json",
-      "size_bytes": 131710,
-      "sha256": "aa48d7080a7e2e69bd50884d07e8399c255f6d42df765606fce15574c2d80ddd",
+      "size_bytes": 137753,
+      "sha256": "2c2a25ffec6cb045c9fcd92f93c588cb94af65c3879abae7f64c2f6efe4afd41",
       "large_local_only": false
     },
     {
@@ -410,8 +430,8 @@
     },
     {
       "path": "molecular_errors/val_molecular_summary.csv",
-      "size_bytes": 19897,
-      "sha256": "20ceb0e286628b344c4d9e4c19843a52a6fb974832f556c6af2d4a3b3ff7a691",
+      "size_bytes": 23206,
+      "sha256": "0e418d0915236374396c10e3c7d6756700a934ece4bf214fd7bcde9c7eeaed02",
       "large_local_only": false
     },
     {
@@ -422,8 +442,8 @@
     },
     {
       "path": "molecular_errors/val_species_attribution.csv",
-      "size_bytes": 6374,
-      "sha256": "2f7001a7b87ab8883b0b9857233e4cbf1cf6b6298bdfb6b2e8415da7d89066b2",
+      "size_bytes": 6505,
+      "sha256": "86e9d77617bcf288b76203ad7f73e05adca26a490f9b8ba464f5c47e3a0f50ed",
       "large_local_only": false
     },
     {
@@ -505,9 +525,39 @@
       "large_local_only": false
     },
     {
+      "path": "precision/precision_discrepancy.csv",
+      "size_bytes": 7064,
+      "sha256": "04e785685f53c5019dd3442935c1dffbcab3246acf2979210ad2025a90241d3b",
+      "large_local_only": false
+    },
+    {
+      "path": "precision/precision_layerwise_discrepancy.csv",
+      "size_bytes": 6494,
+      "sha256": "5a0ac897ba306158c8fef8f102705657e7a40d3910de4e9833430d2ac0816955",
+      "large_local_only": false
+    },
+    {
+      "path": "precision/precision_metrics.csv",
+      "size_bytes": 11411,
+      "sha256": "68b6beb1bcc656577aa9e9c2ae857a6d6d59a496ccd0de0d1d7369b01d15b3c1",
+      "large_local_only": false
+    },
+    {
+      "path": "precision/precision_per_sample.csv",
+      "size_bytes": 2691841,
+      "sha256": "fe996275956d1e32580f7887a1910ad9c9d4ecf060ba9fcba198c03b31bb99d8",
+      "large_local_only": false
+    },
+    {
       "path": "precision/precision_settings.json",
       "size_bytes": 1681,
       "sha256": "e3e749b4760d45f36c4ed1b99d9bb3742d628c0f9e3ace7acd26af9accbc032b",
+      "large_local_only": false
+    },
+    {
+      "path": "precision/precision_summary.json",
+      "size_bytes": 41511,
+      "sha256": "abd53ff56c182bf9199315d5f5f17e4bcd1b3620293a3dbaeba5d1c5a67a0fef",
       "large_local_only": false
     },
     {
@@ -824,8 +874,8 @@
     },
     {
       "path": "tests/test_round12_diagnostics.log",
-      "size_bytes": 314,
-      "sha256": "ea6fa40040b64e8b9fbc7e29ca66aba34aa48ea57af7e63b2eab4995ba73a470",
+      "size_bytes": 372,
+      "sha256": "0f3f1d17cdcd5c48947197443726c59406f84813bdccf8d367d395da1aeae7ba",
       "large_local_only": false
     },
     {
@@ -849,7 +899,7 @@
   ],
   "result_directories": {
     "precision": {
-      "n_files": 1,
+      "n_files": 6,
       "exists": true
     },
     "representation": {

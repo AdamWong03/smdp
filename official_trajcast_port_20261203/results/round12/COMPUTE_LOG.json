@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T15:20:21+0800",
+  "generated_at": "2026-12-22T15:43:04+0800",
   "round": 12,
   "training_updates_executed": 0,
   "training_allowed": false,
@@ -36,7 +36,7 @@
     },
     {
       "job": "precision_B",
-      "status": "missing_or_running",
+      "status": "completed",
       "log": "logs/round12_precision.log",
       "notes": "Official FP64/FP32 full VAL1250; 3 DSRT B FP32/FP64 full VAL1250; remaining 9 DSRT first 256 VAL; layerwise 8 frames primary"
     },
@@ -83,18 +83,16 @@
     }
   ],
   "gpu_state_now": [
-    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 69135 MiB, 28116 MiB, 93 %",
-    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, NVIDIA L40S, 46068 MiB, 43794 MiB, 1665 MiB, 99 %",
-    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, NVIDIA L40S, 46068 MiB, 18724 MiB, 26734 MiB, 97 %",
-    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 67904 MiB, 29347 MiB, 92 %",
-    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, NVIDIA L40S, 46068 MiB, 28326 MiB, 17132 MiB, 85 %",
-    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, NVIDIA L40S, 46068 MiB, 36889 MiB, 8570 MiB, 100 %"
+    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 60928 MiB, 36323 MiB, 93 %",
+    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, NVIDIA L40S, 46068 MiB, 43794 MiB, 1665 MiB, 100 %",
+    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, NVIDIA L40S, 46068 MiB, 36744 MiB, 8715 MiB, 100 %",
+    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 67906 MiB, 29345 MiB, 94 %",
+    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, NVIDIA L40S, 46068 MiB, 28326 MiB, 17132 MiB, 66 %",
+    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, NVIDIA L40S, 46068 MiB, 40747 MiB, 4712 MiB, 93 %"
   ],
   "round12_processes_now": [
-    "2752973 /bin/bash -c cd /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203 && env CUDA_VISIBLE_DEVICES=GPU-f48b2c84-f983-64e3-000b-d669b9e64454 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 nice -n 10 /data1/wyd/envs/mlip/bin/python -u code/round12_precision.py --device cuda --batch-size 8 --official-batch-size 4 > logs/round12_precision.log 2>&1; echo PRECISION_RC=$?; tail -20 logs/round12_precision.log",
-    "2752974 /data1/wyd/envs/mlip/bin/python -u code/round12_precision.py --device cuda --batch-size 8 --official-batch-size 4",
-    "2765181 /bin/bash -c cd /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203 && /data1/wyd/envs/mlip/bin/python code/round12_build_outputs.py > logs/round12_build_outputs_p0.log 2>&1 && tail -12 logs/round12_build_outputs_p0.log && /data1/wyd/envs/mlip/bin/python code/copy_round12_to_snapshot.py --scope p0 && cd /data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127 && git status --short | head -60 && echo ===COUNT && git status --short | wc -l && echo ===SIZE && git status --porcelain | awk '{print $2}' | while read f; do [ -f \"$f\" ] && stat -c '%s %n' \"$f\"; done | sort -nr | head -12",
-    "2765182 /data1/wyd/envs/mlip/bin/python code/round12_build_outputs.py"
+    "2827092 /bin/bash -c cd /data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203 && /data1/wyd/envs/mlip/bin/python -u code/test_round12_diagnostics.py > results/round12/tests/test_round12_diagnostics.log 2>&1 && tail -10 results/round12/tests/test_round12_diagnostics.log && /data1/wyd/envs/mlip/bin/python -u code/round12_build_outputs.py | tail -25 && /data1/wyd/envs/mlip/bin/python code/copy_round12_to_snapshot.py --scope all && echo ===VERIFY_MANIFEST_FINAL_REPORT && /data1/wyd/envs/mlip/bin/python - <<'PY' import json,hashlib from pathlib import Path m=json.load(open('results/round12/MANIFEST.json')) p=Path('ROUND12_FINAL_REPORT.md') h=hashlib.sha256(p.read_bytes()).hexdigest() print('final report manifest hash match:', m['reports'][p.name]['sha256']==h, 'size:', p.stat().st_size, m['reports'][p.name]['size_bytes']) print('n reports',len(m['reports']),'n files',len(m['results_files'])) PY cd /data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127 && echo ===STATUS && git status --short | wc -l && git status --short | head -35 && echo ===SIZE && du -sh official_trajcast_port_20261203/results/round12 && find official_trajcast_port_20261203/results/round12 -type f | wc -l && echo ===BIG && find official_trajcast_port_20261203 -path '*/round12/*' -type f -size +8M -printf '%s %p\\n' | sort -nr | head -20",
+    "2827540 /data1/wyd/envs/mlip/bin/python -u code/round12_build_outputs.py"
   ],
   "disk_data2": "/dev/sdc1        15T   12T  2.7T  82% /data2",
   "notes": [

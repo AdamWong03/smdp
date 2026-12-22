@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T15:20:21+0800",
+  "generated_at": "2026-12-22T15:43:04+0800",
   "round": 12,
   "training_updates": 0,
   "training_allowed": false,
@@ -12,7 +12,7 @@
     "parameterization_E": "completed"
   },
   "p1_status": {
-    "precision_B": "missing_or_running",
+    "precision_B": "completed",
     "internal_representation_C": "completed",
     "intermediate_checkpoints_F1": "completed",
     "short_rollouts_F2": "completed"
@@ -147,28 +147,36 @@
     },
     "official_vs_dsrt_val_endpoint": {
       "official": {
-        "pos": 0.00010049711689426922,
-        "vel": 5.0576761194288155e-05
+        "pos": 0.00010276485756988051,
+        "vel": 5.103883676654977e-05
       },
       "seed1_B": {
-        "pos": 0.00042689139208163527,
-        "vel": 0.00015132298948373416
+        "pos": 0.00042918403872555595,
+        "vel": 0.0001520044284273524
       },
       "seed2_B": {
-        "pos": 0.0004216456922554265,
-        "vel": 0.00014788389578860675
+        "pos": 0.00042400311224817966,
+        "vel": 0.0001486090154254741
       },
       "seed3_B": {
-        "pos": 0.0004180201780630245,
-        "vel": 0.00014821025174190536
+        "pos": 0.0004203335618625393,
+        "vel": 0.0001488990248541987
       }
     }
   },
-  "files_count": 138,
+  "files_count": 143,
   "reports": {
+    "ROUND12_FINAL_REPORT.md": {
+      "size_bytes": 18581,
+      "sha256": "8f7a41b8418a0491c5c7f206fdf3e15d6cf30cbae21c79e96605165f1ac79fd1"
+    },
+    "ROUND12_INTERNAL_REPRESENTATION_AUDIT.md": {
+      "size_bytes": 19145,
+      "sha256": "d03c3d57cf9b884b4ce14a757d246689a7163a111f446275673a8cd661b29ea4"
+    },
     "ROUND12_MOLECULAR_ERROR_DECOMPOSITION.md": {
-      "size_bytes": 15713,
-      "sha256": "7909ba1b2f42a245217d5568b083e3c4e0bb303ef95710472023be5f232910c8"
+      "size_bytes": 16364,
+      "sha256": "31ada1f1d9d4a947fd5efeb296729511c645954cc13784347ceb0fb1daa1c06a"
     },
     "ROUND12_OFFICIAL_VS_DSRT_CODE_AUDIT.md": {
       "size_bytes": 26170,
@@ -177,6 +185,18 @@
     "ROUND12_PARAMETERIZATION_DIAGNOSTICS.md": {
       "size_bytes": 15210,
       "sha256": "1c944c8057fc246e78d25c458936edb17fe0a909107a8828a4a5d4066c7e9a18"
+    },
+    "ROUND12_PRECISION_AUDIT.md": {
+      "size_bytes": 8804,
+      "sha256": "cb73c1f8f2b9d8bddcb952b41fdeca2354dee5bdade9c8584ca246e91e00874c"
+    },
+    "ROUND12_ROOT_CAUSE_EVIDENCE_MATRIX.md": {
+      "size_bytes": 30275,
+      "sha256": "3c990b8ceddb06361bcfc36fcceb91f7dc68a68a48af4332b91c4fd6bd225c21"
+    },
+    "ROUND12_SEED_SENSITIVITY_DIAGNOSIS.md": {
+      "size_bytes": 17231,
+      "sha256": "24115651bc835daa11a43f8009fccaa85b1840f4933018136ade9faabfbc3487"
     }
   },
   "notes": [

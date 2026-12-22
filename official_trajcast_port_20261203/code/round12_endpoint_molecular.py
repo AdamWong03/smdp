@@ -335,13 +335,20 @@ def evaluate_val_model(model, kind, graphs, batch_size, device, dtype, key, seed
     keys_avg = [k for k in per_sample[0].keys() if k not in ("checkpoint", "seed", "model", "sample_id")]
     summary = {"checkpoint": key, "seed": seed, "model": model_name,
                "n_frames": len(per_sample), "n_molecules": int(len(mol_arrays["bond_abs"]))}
+    rmse_from_mse = {
+        "pos_MSE_A2": "pos_RMSE_A", "vel_MSE_A2_fs2": "vel_RMSE_A_fs",
+        "pos_MSE_H_A2": "pos_RMSE_H_A", "pos_MSE_O_A2": "pos_RMSE_O_A",
+        "vel_MSE_H_A2_fs2": "vel_RMSE_H_A_fs", "vel_MSE_O_A2_fs2": "vel_RMSE_O_A_fs",
+    }
     for k in keys_avg:
         vals = [float(r[k]) for r in per_sample]
-        summary[k] = float(np.mean(vals))
-        if k in ("pos_MSE_A2", "vel_MSE_A2_fs2", "pos_MSE_H_A2", "pos_MSE_O_A2",
-                 "vel_MSE_H_A2_fs2", "vel_MSE_O_A2_fs2", "mass_weighted_pos_MSE",
-                 "mass_weighted_vel_MSE"):
-            summary[k.replace("MSE", "RMSE")] = float(np.sqrt(np.mean(vals)))
+        if k in rmse_from_mse.values():
+            summary[f"mean_frame_{k}"] = float(np.mean(vals))
+        else:
+            summary[k] = float(np.mean(vals))
+    for mkey, rkey in rmse_from_mse.items():
+        summary[rkey] = float(np.sqrt(max(summary[mkey], 0.0)))
+    summary["rmse_definition"] = "global sqrt(mean atom-component MSE); mean_frame_* = mean of per-frame RMSE"
     summary["molecule_distributions"] = dist
     summary["error_covariances"] = cov
     return per_sample, summary, mol_arrays

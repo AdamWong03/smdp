@@ -171,7 +171,7 @@ def layerwise_discrepancy(model, kind, graphs, device):
             "mp_layer_3": inner.mp_layer_3,
             "LinearCompression": inner.LinearCompression,
             "LinearReadOut": inner.LinearReadOut,
-            "Conservation": inner.Conservation,
+            "Conservation": model._conservation,
         }
     else:
         targets = {
