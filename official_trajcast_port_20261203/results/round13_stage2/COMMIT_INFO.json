@@ -1,0 +1,65 @@
+{
+  "branch": "research/official-trajcast-port-20261203",
+  "snapshot_repo": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127",
+  "starting_commit": "c63f2fb940c968d66da32ab85e02632272d4f483",
+  "starting_commit_short": "c63f2fb",
+  "round13_stage2_sync_main_commit": "18ec4ed0b6f9e14a74b1bc1214cddcb7c168590a",
+  "round13_stage2_sync_main_commit_short": "18ec4ed",
+  "round13_stage2_sync_main_commit_message": "Round 13 Stage 2: P0/P3 lossless continuation 25k->100k, node diagnostics, 100ps NVT validation, report/results",
+  "pushed_to_origin": true,
+  "push_target": "origin/research/official-trajcast-port-20261203",
+  "recorded_at": "2026-12-23T03:56:33+0800",
+  "report": {
+    "path": "ROUND13_STAGE2_REPORT.md",
+    "size_bytes": 31359,
+    "sha256": "c4873360f3fd1f4ba7058b3c05eb4f68d549b05209be63382861c7bd8e104ff3"
+  },
+  "main_commit_stats": {
+    "files_changed": 146,
+    "insertions": 214812,
+    "deletions": 0,
+    "shortstat": "146 files changed, 214812 insertions(+)"
+  },
+  "large_artifacts": {
+    "excluded_count": 268,
+    "excluded_total_GiB": 7.367150839418173,
+    "weights_and_checkpoints_count": 84,
+    "weights_and_checkpoints_total_GiB": 1.2776497965678573,
+    "nvt_trajectory_count": 10,
+    "nvt_trajectory_total_GiB": 6.063054668717086
+  },
+  "completion_status": {
+    "stage2_lines_expected": 4,
+    "stage2_lines_completed": 4,
+    "lines": [
+      "P0_seed1",
+      "P0_seed2",
+      "P3_seed1",
+      "P3_seed2"
+    ],
+    "optimizer_steps_per_line": 100000,
+    "added_steps_per_line": 75000,
+    "total_stage2_added_optimizer_steps": 300000,
+    "scheduler_total_steps": 100000,
+    "final_lr": 1e-05,
+    "preflight": "PASS True, 0 errors, 4/4 Stage1_final SHA match LARGE_ARTIFACTS, LR at 25k exact 0.00026353405848480966 (12dp 0.000263534058)",
+    "post_training_audit": "POST_AUDIT_PASS True, 0 errors, audited added steps 300000/300000 (results/round13_stage2/post_training_audit.json)",
+    "fixed_snapshots": "40k/60k/80k/90k/95k/100k + stage2_best(100k all lines) + stage2_final saved",
+    "node_eval": "4 lines x 5 nodes (40k/60k/80k/100k/best) x VAL1250/TEST1000 + molecular geometry/proposal/collective",
+    "short_rollouts": "4 lines x 5 nodes x 16 fixed VAL configs x K=0..128 (640fs NVE), all finite, zero topology events",
+    "nvt100ps": "4 lines x VAL0/VAL600 x 20,000 steps (100 ps) at stage2_best; all 8 completed, all event-free; Official 100ps and Reference MD comparisons included",
+    "p1_p2_paused_untouched": true,
+    "stage1_protected_hashes_unchanged": true,
+    "no_250k_training": true,
+    "no_round14": true,
+    "tests": "preflight PASS; post_training_audit PASS True; driver/all analyses rc=0 after fixes"
+  },
+  "core_findings": {
+    "a_tail_endpoint": "P3 does NOT retain Stage-1 endpoint advantage: tail 90/95/100k mean P3 vs P0 pos -1.68%/-0.20% (seed1/2), vel -1.81%/+1.68%; at 100k VAL pos -1.66%/-0.27%, vel -1.82%/+1.58%; only O velocity improves both seeds +3.79%/+4.07% (100k) and tail +3.72%/+4.34%.",
+    "b_O_COM": "Mixed by seed: at 100k seed1 O pos -2.29%, COM disp -4.21% (worse); seed2 O pos +3.92%, COM disp +6.52% (better). Geometry residual weakness angular/rotational: angle -1.55%, orientation -3.85%, rot disp -1.94%, rot tangential vel -1.35%.",
+    "c_dynamics": "640fs NVE 100k: all finite/event-free; paired internal KE drift P0 +0.193/+0.283 eV vs P3 +0.001/+0.133 eV (seed1/2), P3 lower mean heating but seed gap 0.132 vs0.090 eV. 100ps NVT all event-free; P3 dramatically repairs seed1 (D 0.135/0.157 vs P0 0.0068/0.0266; KEint 2.68/2.62 vs3.52/3.42 eV; O-O RDF 0.057/0.036 vs0.256/0.195; rot integral6.15/5.56 vs16.8/15.0 ps), but seed2 P3 degrades KEint (3.06/2.98 vs2.87/2.80), O-O RDF (0.121/0.099 vs0.102/0.081) and rot integral (9.68/8.60 vs9.26/7.50); D agreement not improved, KE/rot gaps shrink.",
+    "d_official_gap": "P3 at100k still 6.34x Official pos (6.518e-4 vs1.028e-4) and 4.49x vel (2.290e-4 vs5.104e-5) VAL; TEST 6.49x/4.56x; P0 essentially same (6.28x/4.48x VAL). Next-round data basis: matched FP64-training control primary, optional minimal l=2 angular-equivariant control; do not start 250k/Round14."
+  },
+  "updated_at": "2026-12-23T04:05:00+0800",
+  "note": "COMMIT_INFO.json is committed as a follow-up provenance commit after the Stage-2 main sync commit; report/results/manifests were hashed before this overlay."
+}
