@@ -1,0 +1,281 @@
+{
+  "pre_registered": {
+    "node_step": 60000,
+    "reference": "P0_seed1",
+    "reference_val_position_RMSE_A": 0.0007111255932764338,
+    "reference_val_velocity_RMSE_A_fs": 0.00025123686568593863,
+    "reduction_fraction_required": 0.4,
+    "target_val_position_RMSE_A_strictly_below": 0.0004266753559658603,
+    "requires_synchronous_H_O_angle_orientation_improvement": true,
+    "question_a": "Is FP64 training the main cause of the endpoint gap? (Compare R14-FP64 vs P0_seed1 at 60k)",
+    "question_b": "Is minimal l=2 equivariant angular representation the main cause? (Compare R14-L2 vs P0_seed1 at 60k)",
+    "question_c": "640 fs NVE internal-heating behavior of both arms vs P0_seed1 and Official."
+  },
+  "reference_P0_seed1_60k_val": {
+    "position_RMSE_A": 0.0007111255874927337,
+    "velocity_RMSE_A_fs": 0.0002512368671037988,
+    "H_position_RMSE_A": 0.0008648512584405121,
+    "O_position_RMSE_A": 0.0001454764789538914,
+    "H_velocity_RMSE_A_fs": 0.0003054271452803323,
+    "O_velocity_RMSE_A_fs": 5.2805376140325037e-05,
+    "position_MAE_A": 0.00048695781050870816,
+    "velocity_MAE_A_fs": 0.000172582872170541,
+    "mass_weighted_position_RMSE_A": 0.0003201526326395518,
+    "mass_weighted_velocity_RMSE_A_fs": 0.00011364712796460601,
+    "bond_length_RMSE_A": 0.0007317141464037699,
+    "bond_length_MAE_A": 0.0005595436676214099,
+    "angle_RMSE_deg": 0.08115244420211373,
+    "angle_MAE_deg": 0.06438545473775002,
+    "HH_RMSE_A": 0.0010426845424113674,
+    "com_displacement_RMSE_A": 0.0002038444274726258,
+    "com_displacement_MAE_A": 0.00018220469655889823,
+    "orientation_error_deg_mean": 0.20098754444812658,
+    "disp_error_trans_RMS_A": 0.00020384442747262588,
+    "disp_error_rot_RMS_A": 0.000847091680352709,
+    "disp_error_internal_RMS_A": 0.00084627254347809,
+    "vel_trans_RMS_A_fs": 7.417124209492572e-05,
+    "vel_rot_angular_freq_RMS_rad_fs": 0.0005952303590464616,
+    "vel_rot_tangential_RMS_A_fs": 0.0003143347313211195,
+    "vel_internal_RMS_A_fs": 0.00028474323303955755,
+    "vel_total_error_RMS_A_fs": 0.00043340487472302456,
+    "vel_OH_stretch_RMS_A_fs": 0.00024355271577317138,
+    "vel_bend_RMS_A_fs": 0.0005069331259924732,
+    "KE_trans_MAE_per_molecule_eV": 0.00037644239040179206,
+    "KE_rot_MAE_per_molecule_eV": 0.0006612508535376689,
+    "KE_internal_MAE_per_molecule_eV": 0.0006326200272839607,
+    "KE_total_MAE_per_molecule_eV": 0.0010818925905126575,
+    "angle_bias_deg": -0.014448004330085397
+  },
+  "official_val": {
+    "position_RMSE_A": 0.0001027648575698806,
+    "velocity_RMSE_A_fs": 5.103883676654974e-05,
+    "H_position_RMSE_A": 0.0001239208912059903,
+    "O_position_RMSE_A": 3.112994216987549e-05,
+    "H_velocity_RMSE_A_fs": 6.180938027742388e-05,
+    "O_velocity_RMSE_A_fs": 1.3194301606722054e-05,
+    "position_MAE_A": 7.027619162039375e-05,
+    "velocity_MAE_A_fs": 3.4767831997133095e-05,
+    "mass_weighted_position_RMSE_A": 5.078494626483576e-05,
+    "mass_weighted_velocity_RMSE_A_fs": 2.4127500166442285e-05,
+    "bond_length_RMSE_A": 0.00010661165736780074,
+    "bond_length_MAE_A": 8.242308514743279e-05,
+    "angle_RMSE_deg": 0.011372945330826393,
+    "angle_MAE_deg": 0.008814498921583485,
+    "HH_RMSE_A": 0.00014892266367690354,
+    "com_displacement_RMSE_A": 4.6100266753888166e-05,
+    "com_displacement_MAE_A": 4.079679647186597e-05,
+    "orientation_error_deg_mean": 0.029212485959988838,
+    "disp_error_trans_RMS_A": 4.610026675388819e-05,
+    "disp_error_rot_RMS_A": 0.000120812637806303,
+    "disp_error_internal_RMS_A": 0.000120448958613134,
+    "vel_trans_RMS_A_fs": 1.9964235935271073e-05,
+    "vel_rot_angular_freq_RMS_rad_fs": 0.00010788977926529464,
+    "vel_rot_tangential_RMS_A_fs": 5.9660548422495196e-05,
+    "vel_internal_RMS_A_fs": 6.068008992019838e-05,
+    "vel_total_error_RMS_A_fs": 8.760152007078498e-05,
+    "vel_OH_stretch_RMS_A_fs": 5.7978302097273324e-05,
+    "vel_bend_RMS_A_fs": 9.612815294834232e-05,
+    "KE_trans_MAE_per_molecule_eV": 0.00010412339093211816,
+    "KE_rot_MAE_per_molecule_eV": 0.0001242094697119577,
+    "KE_internal_MAE_per_molecule_eV": 0.0001330978258327911,
+    "KE_total_MAE_per_molecule_eV": 0.0002275695400529905
+  },
+  "arms": {
+    "R14-FP64": {
+      "arm": "R14-FP64",
+      "node": "60k",
+      "split": "val",
+      "p0_position_RMSE_A": 0.0007111255874927337,
+      "arm_position_RMSE_A": 0.0006419006628585775,
+      "position_reduction_fraction": 0.09734556856296983,
+      "position_reduction_pct": 9.734556856296983,
+      "threshold_fraction": 0.4,
+      "threshold_position_RMSE_A_strict_upper": 0.0004266753524956402,
+      "position_cliff_40pct_pass": false,
+      "velocity_reduction_fraction": 0.11637508378556805,
+      "velocity_improved_synchronously": true,
+      "detail": {
+        "H_position_RMSE_A": {
+          "p0": 0.0008648512584405121,
+          "arm": 0.0007809873717361001,
+          "improvement_pct": 9.696914456207667,
+          "improved": true
+        },
+        "O_position_RMSE_A": {
+          "p0": 0.0001454764789538914,
+          "arm": 0.00012738458820564017,
+          "improvement_pct": 12.436299584887143,
+          "improved": true
+        },
+        "H_velocity_RMSE_A_fs": {
+          "p0": 0.0003054271452803323,
+          "arm": 0.00026976646310354364,
+          "improvement_pct": 11.675675436136487,
+          "improved": true
+        },
+        "O_velocity_RMSE_A_fs": {
+          "p0": 5.2805376140325037e-05,
+          "arm": 4.798943727442272e-05,
+          "improvement_pct": 9.120167713803296,
+          "improved": true
+        },
+        "angle_RMSE_deg": {
+          "p0": 0.08115244420211373,
+          "arm": 0.07284531376910049,
+          "improvement_pct": 10.236451304318045,
+          "improved": true
+        },
+        "orientation_error_deg_mean": {
+          "p0": 0.20098754444812658,
+          "arm": 0.20389499848359863,
+          "improvement_pct": -1.4465841868237952,
+          "improved": false
+        },
+        "bond_length_RMSE_A": {
+          "p0": 0.0007317141464037699,
+          "arm": 0.0006673732203004823,
+          "improvement_pct": 8.79317783037414,
+          "improved": true
+        },
+        "com_displacement_RMSE_A": {
+          "p0": 0.0002038444274726258,
+          "arm": 0.00017930148830267746,
+          "improvement_pct": 12.040034390071417,
+          "improved": true
+        },
+        "disp_error_rot_RMS_A": {
+          "p0": 0.000847091680352709,
+          "arm": 0.0007610945177663492,
+          "improvement_pct": 10.152049014405682,
+          "improved": true
+        },
+        "KE_internal_MAE_per_molecule_eV": {
+          "p0": 0.0006326200272839607,
+          "arm": 0.0005602115328736522,
+          "improvement_pct": 11.445811274926145,
+          "improved": true
+        },
+        "KE_rot_MAE_per_molecule_eV": {
+          "p0": 0.0006612508535376689,
+          "arm": 0.0005781091250933835,
+          "improvement_pct": 12.573402060576564,
+          "improved": true
+        },
+        "velocity_RMSE_A_fs": {
+          "p0": 0.0002512368671037988,
+          "arm": 0.0002219991556445706,
+          "improvement_pct": 11.637508378556808,
+          "improved": true
+        }
+      },
+      "synchronous_required_H_O_angle_orientation_pass": false,
+      "full_synchronous_improvement_pass": false,
+      "cliff_reached_with_synchronous_H_O_angle_orientation": false,
+      "official_factor_position": 6.246305186790941,
+      "official_factor_velocity": 4.349612367930498,
+      "best_step": 60000,
+      "best_position_RMSE_A": 0.000641900662858578,
+      "best_reduction_fraction_vs_p0_best60k": 0.09734561988086099,
+      "best_improved_vs_p0_best60k": true
+    },
+    "R14-L2": {
+      "arm": "R14-L2",
+      "node": "60k",
+      "split": "val",
+      "p0_position_RMSE_A": 0.0007111255874927337,
+      "arm_position_RMSE_A": 0.0007622734624722526,
+      "position_reduction_fraction": -0.07192523497833148,
+      "position_reduction_pct": -7.192523497833148,
+      "threshold_fraction": 0.4,
+      "threshold_position_RMSE_A_strict_upper": 0.0004266753524956402,
+      "position_cliff_40pct_pass": false,
+      "velocity_reduction_fraction": 0.0007079320469864925,
+      "velocity_improved_synchronously": true,
+      "detail": {
+        "H_position_RMSE_A": {
+          "p0": 0.0008648512584405121,
+          "arm": 0.000925674449562676,
+          "improvement_pct": -7.032792116396919,
+          "improved": false
+        },
+        "O_position_RMSE_A": {
+          "p0": 0.0001454764789538914,
+          "arm": 0.00017156957479087987,
+          "improvement_pct": -17.936298723079933,
+          "improved": false
+        },
+        "H_velocity_RMSE_A_fs": {
+          "p0": 0.0003054271452803323,
+          "arm": 0.0003049401912391495,
+          "improvement_pct": 0.15943377944873569,
+          "improved": true
+        },
+        "O_velocity_RMSE_A_fs": {
+          "p0": 5.2805376140325037e-05,
+          "arm": 5.5810724335535415e-05,
+          "improvement_pct": -5.6913678395623295,
+          "improved": false
+        },
+        "angle_RMSE_deg": {
+          "p0": 0.08115244420211373,
+          "arm": 0.09098926014681145,
+          "improvement_pct": -12.121404403050015,
+          "improved": false
+        },
+        "orientation_error_deg_mean": {
+          "p0": 0.20098754444812658,
+          "arm": 0.22726080017306957,
+          "improvement_pct": -13.072081554647744,
+          "improved": false
+        },
+        "bond_length_RMSE_A": {
+          "p0": 0.0007317141464037699,
+          "arm": 0.0008312551442381688,
+          "improvement_pct": -13.60380940065504,
+          "improved": false
+        },
+        "com_displacement_RMSE_A": {
+          "p0": 0.0002038444274726258,
+          "arm": 0.0002434577595154544,
+          "improvement_pct": -19.433119920900584,
+          "improved": false
+        },
+        "disp_error_rot_RMS_A": {
+          "p0": 0.000847091680352709,
+          "arm": 0.0008740987710759193,
+          "improvement_pct": -3.1882134306838186,
+          "improved": false
+        },
+        "KE_internal_MAE_per_molecule_eV": {
+          "p0": 0.0006326200272839607,
+          "arm": 0.0006676963224731254,
+          "improvement_pct": -5.544607137993793,
+          "improved": false
+        },
+        "KE_rot_MAE_per_molecule_eV": {
+          "p0": 0.0006612508535376689,
+          "arm": 0.0006362680045851641,
+          "improvement_pct": 3.778119728518669,
+          "improved": true
+        },
+        "velocity_RMSE_A_fs": {
+          "p0": 0.0002512368671037988,
+          "arm": 0.00025105900847419155,
+          "improvement_pct": 0.07079320469865076,
+          "improved": true
+        }
+      },
+      "synchronous_required_H_O_angle_orientation_pass": false,
+      "full_synchronous_improvement_pass": false,
+      "cliff_reached_with_synchronous_H_O_angle_orientation": false,
+      "official_factor_position": 7.417647243406171,
+      "official_factor_velocity": 4.91897982750917,
+      "best_step": 60000,
+      "best_position_RMSE_A": 0.0007622734718980144,
+      "best_reduction_fraction_vs_p0_best60k": -0.07192518729172903,
+      "best_improved_vs_p0_best60k": false
+    }
+  },
+  "any_arm_reaches_cliff": false,
+  "generated_at": "2026-12-24T07:42:24+0800"
+}

@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-24T07:43:20+0800",
+  "round": 14,
+  "kind": "two-arm_single-variable_screening_seed1",
+  "total_optimizer_steps": 120000,
+  "budget_breakdown": {
+    "R14-FP64": 60000,
+    "R14-L2": 60000
+  },
+  "arms": {
+    "R14-FP64": {
+      "optimizer_steps": 60000,
+      "expected_optimizer_steps": 60000,
+      "scheduler_total_steps": 100000,
+      "final_lr": 0.00011465846773211435,
+      "elapsed_seconds": 53325.97474050522,
+      "elapsed_minutes": 888.766245675087,
+      "world_size": 3,
+      "devices": [
+        0,
+        1,
+        4
+      ],
+      "local_batch_sizes": [
+        3,
+        3,
+        2
+      ],
+      "gpu_name": "NVIDIA L40S",
+      "precision": "fp64",
+      "dry_run_step_seconds_median": 2.4063923358917236,
+      "dry_run_step_seconds_mean": 2.4018033266067507,
+      "dry_run_peak_allocated_MB": 13927.554048
+    },
+    "R14-L2": {
+      "optimizer_steps": 60000,
+      "expected_optimizer_steps": 60000,
+      "scheduler_total_steps": 100000,
+      "final_lr": 0.00011465846773211435,
+      "elapsed_seconds": 20898.489656448364,
+      "elapsed_minutes": 348.3081609408061,
+      "world_size": 1,
+      "devices": [
+        5
+      ],
+      "local_batch_sizes": [
+        8
+      ],
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp32",
+      "dry_run_step_seconds_median": 0.7489190101623535,
+      "dry_run_step_seconds_mean": 0.8431431293487549,
+      "dry_run_peak_allocated_MB": 6418.213888
+    }
+  },
+  "new_files_only": true,
+  "protected_control": "P0_seed1 existing Round-13 checkpoints read-only",
+  "training_protocol": {
+    "seed": 20261204,
+    "batch_size_global": 8,
+    "precision": {
+      "R14-FP64": "native float64 end-to-end",
+      "R14-L2": "native float32, no TF32/AMP"
+    },
+    "loss": "mass_weighted, proposal_weight=0.02",
+    "optimizer": "AdamW(lr=3e-4, wd=0, amsgrad=True), clip=10",
+    "scheduler": "warmup_cosine total=100000, stop=60000",
+    "eval_every": 2500,
+    "snapshots": [
+      25000,
+      40000,
+      60000
+    ]
+  },
+  "node_evaluations": {
+    "new_arms": {
+      "nodes": [
+        "25k",
+        "40k",
+        "60k",
+        "best"
+      ],
+      "splits": [
+        "val1250",
+        "test1000"
+      ]
+    },
+    "control_P0_seed1": {
+      "nodes": [
+        "25k",
+        "40k",
+        "60k",
+        "best60k",
+        "best100k"
+      ]
+    },
+    "reference": [
+      "Official"
+    ],
+    "eval_seconds_by_run_node_split": {
+      "R14-FP64::25k::val": 80.66451478004456,
+      "R14-FP64::25k::test": 63.0534303188324,
+      "R14-FP64::40k::val": 80.49652075767517,
+      "R14-FP64::40k::test": 63.21068811416626,
+      "R14-FP64::60k::val": 77.81243109703064,
+      "R14-FP64::60k::test": 60.49437594413757,
+      "R14-FP64::best::val": 79.45630145072937,
+      "R14-FP64::best::test": 61.995673418045044,
+      "R14-L2::25k::val": 33.830188274383545,
+      "R14-L2::25k::test": 23.948368072509766,
+      "R14-L2::40k::val": 30.26164197921753,
+      "R14-L2::40k::test": 23.83629322052002,
+      "R14-L2::60k::val": 29.276076555252075,
+      "R14-L2::60k::test": 25.085450887680054,
+      "R14-L2::best::val": 31.676019191741943,
+      "R14-L2::best::test": 24.20667290687561,
+      "P0_seed1::25k::val": 28.696989059448242,
+      "P0_seed1::25k::test": 23.33448076248169,
+      "P0_seed1::40k::val": 30.35419535636902,
+      "P0_seed1::40k::test": 26.69851279258728,
+      "P0_seed1::60k::val": 28.76170063018799,
+      "P0_seed1::60k::test": 24.14117670059204,
+      "P0_seed1::best60k::val": 29.00853443145752,
+      "P0_seed1::best60k::test": 23.284196138381958,
+      "P0_seed1::best100k::val": 31.426600217819214,
+      "P0_seed1::best100k::test": 25.362905502319336,
+      "Official::official::val": 198.78788948059082,
+      "Official::official::test": 158.58257627487183
+    },
+    "bootstrap_reps": 2000
+  },
+  "short_rollouts": {
+    "protocol": "16 fixed VAL configs, NVE, 5 fs, K=0..128 (640 fs), formal round6-com-v1 momentum removal",
+    "new_arm_nodes": 8,
+    "configs_per_node": 16,
+    "completed_short_work": [
+      {
+        "file": "R14-FP64__25k__short_done.json",
+        "elapsed_seconds": 282.2490084171295,
+        "checkpoint_step": 25000
+      },
+      {
+        "file": "R14-FP64__40k__short_done.json",
+        "elapsed_seconds": 277.808228969574,
+        "checkpoint_step": 40000
+      },
+      {
+        "file": "R14-FP64__60k__short_done.json",
+        "elapsed_seconds": 275.9999690055847,
+        "checkpoint_step": 60000
+      },
+      {
+        "file": "R14-FP64__best__short_done.json",
+        "elapsed_seconds": 243.83191752433777,
+        "checkpoint_step": 60000
+      },
+      {
+        "file": "R14-L2__25k__short_done.json",
+        "elapsed_seconds": 417.50078201293945,
+        "checkpoint_step": 25000
+      },
+      {
+        "file": "R14-L2__40k__short_done.json",
+        "elapsed_seconds": 419.7423822879791,
+        "checkpoint_step": 40000
+      },
+      {
+        "file": "R14-L2__60k__short_done.json",
+        "elapsed_seconds": 422.44052147865295,
+        "checkpoint_step": 60000
+      },
+      {
+        "file": "R14-L2__best__short_done.json",
+        "elapsed_seconds": 417.4474148750305,
+        "checkpoint_step": 60000
+      }
+    ]
+  },
+  "plots": [
+    "results/round14/plots/fig01_training_curves_60k.png",
+    "results/round14/plots/fig02_node_endpoint_60k_val.png",
+    "results/round14/plots/fig03_pre_registered_cliff_60k.png",
+    "results/round14/plots/fig04_molecular_focus_60k.png",
+    "results/round14/plots/fig05_bootstrap_60k_vs_p0.png",
+    "results/round14/plots/fig06_collective_residual_leave_out.png",
+    "results/round14/plots/fig07_short_rollout_640fs_ke.png"
+  ],
+  "gpu_state_now": [
+    "0, GPU-f48b2c84-f983-64e3-000b-d669b9e64454, NVIDIA RTX PRO 6000 Blackwell Server Edition, 39237 MiB, 58014 MiB, 56 %",
+    "1, GPU-e021d5a1-42fd-70cc-8dd1-08de8f1d8987, NVIDIA L40S, 27312 MiB, 18146 MiB, 96 %",
+    "2, GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900, NVIDIA L40S, 19070 MiB, 26388 MiB, 86 %",
+    "3, GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95, NVIDIA RTX PRO 6000 Blackwell Server Edition, 39251 MiB, 58000 MiB, 67 %",
+    "4, GPU-18ea7690-4b23-bbfd-b455-f6efe865ab85, NVIDIA L40S, 41434 MiB, 4024 MiB, 100 %",
+    "5, GPU-ed405bf3-4069-2d20-0432-9ecda26de366, NVIDIA L40S, 42879 MiB, 2579 MiB, 99 %"
+  ],
+  "notes": [
+    "R14-FP64 training used transparent 3-rank NCCL data parallelism with identical global batch size 8 and exact global block-8 permutation; per-step loss/gradient matched single-GPU exactly in smoke verification.",
+    "All endpoint/molecular/rollout evaluations are inference-only.",
+    "No optimizer steps beyond 120,000; no 100k/second-seed/100ps rollouts were started."
+  ]
+}

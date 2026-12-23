@@ -1,0 +1,453 @@
+{
+  "generated_at": "2026-12-24T07:32:42+0800",
+  "round": 14,
+  "kind": "read_only_post_training_audit",
+  "pass": true,
+  "POST_AUDIT_PASS": true,
+  "errors": [],
+  "expected_total_optimizer_steps": 120000,
+  "actual_total_optimizer_steps": 120000,
+  "steps_per_arm_expected": 60000,
+  "n_arms": 2,
+  "arms": {
+    "R14-FP64": {
+      "errors": [],
+      "snapshots": {
+        "step_025000": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_fp64_seed1/checkpoints/step_025000.pt",
+          "size_bytes": 75954461,
+          "sha256": "f7d0a6a514f264264d934ac96405429bdf5fac6b5e070ff8ca58ac28dd00a530",
+          "optimizer_steps": 25000,
+          "scheduler_last_epoch": 25000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-FP64"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "step_040000": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_fp64_seed1/checkpoints/step_040000.pt",
+          "size_bytes": 75954461,
+          "sha256": "e0b225fd0e291cf70f6a80eb7b5e0b025e65855f091ec38430ecc73f03a1f1a3",
+          "optimizer_steps": 40000,
+          "scheduler_last_epoch": 40000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-FP64"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "step_060000": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_fp64_seed1/checkpoints/step_060000.pt",
+          "size_bytes": 75954461,
+          "sha256": "3ad7c77302c53b97d765eee23e48509ed4ce411f310da353ac3e0d2ca70649d5",
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-FP64"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "best": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_fp64_seed1/best.pt",
+          "size_bytes": 75948727,
+          "sha256": "d3bae8ff1c2f42d836614b31d82f32b85f93b88c1d62e263dba20dd00cd70d54",
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-FP64"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "last": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_fp64_seed1/last.pt",
+          "size_bytes": 75948727,
+          "sha256": "a58309adf6884ee4ee7225cd3980fb20e7100f8b3982dd4669ebba555243e47d",
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-FP64"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "final": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_fp64_seed1/final.pt",
+          "size_bytes": 75941345,
+          "sha256": "904e5bce47888a26808538d0620b199732bf34da899bae46062985790b0b6f21",
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-FP64"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float64"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        }
+      },
+      "arm": "R14-FP64",
+      "precision": "fp64",
+      "precision_mode": "native_float64_end_to_end",
+      "parameters": 2365642,
+      "expected_parameters": 2365642,
+      "optimizer_steps": 60000,
+      "expected_optimizer_steps": 60000,
+      "scheduler_last_epoch": 60000,
+      "scheduler_total_steps": 100000,
+      "final_lr": 0.00011465846773211435,
+      "expected_final_lr": 0.00011465846773211435,
+      "best_step": 60000,
+      "best_selection_loss": 0.00020705361478962355,
+      "curve_points": 24,
+      "curve_first_step": 2500,
+      "curve_last_step": 60000,
+      "curve_nan_inf_total": 0,
+      "curve_skipped_steps_total": 0,
+      "nonfinite_validation_values": 0,
+      "world_size": 3,
+      "devices": [
+        0,
+        1,
+        4
+      ],
+      "local_batch_sizes": [
+        3,
+        3,
+        2
+      ],
+      "elapsed_minutes": 888.766245675087,
+      "first_batch_sha256_global": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+      "preflight_audit_sha256_match": true,
+      "final_restore_strict": true,
+      "final_restored_lr": 0.00011465846773211435,
+      "resume_ready_for_100k_continuation": true,
+      "restored_parameter_count": 2365642,
+      "pass": true
+    },
+    "R14-L2": {
+      "errors": [],
+      "snapshots": {
+        "step_025000": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_l2_seed1/checkpoints/step_025000.pt",
+          "size_bytes": 38055793,
+          "sha256": "d17b507f00dd12af37ae8175aa1be8fcaf4da94ffa1f2b863dafba8a4c6bff31",
+          "optimizer_steps": 25000,
+          "scheduler_last_epoch": 25000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-L2"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "step_040000": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_l2_seed1/checkpoints/step_040000.pt",
+          "size_bytes": 38055793,
+          "sha256": "1e63c9fb5fecc708f8034e8c2b93bafe19bf38d574952557d9afaf56755f6c9c",
+          "optimizer_steps": 40000,
+          "scheduler_last_epoch": 40000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-L2"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "step_060000": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_l2_seed1/checkpoints/step_060000.pt",
+          "size_bytes": 38055793,
+          "sha256": "b21e4f25fca7a4ba3cbd3729261ebc4e4bcaf397246c4ff49b34974112b042b1",
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-L2"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "best": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_l2_seed1/best.pt",
+          "size_bytes": 38049583,
+          "sha256": "744d45535c67081e1151277f322fe9a9a575fe1028059d319018c3dbe87d97de",
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-L2"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "last": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_l2_seed1/last.pt",
+          "size_bytes": 38049583,
+          "sha256": "48e3d664b7f49c94a66ff3e0aebba40d0fc04e17526925c7e6f95989a7421ce9",
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-L2"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        },
+        "final": {
+          "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_l2_seed1/final.pt",
+          "size_bytes": 38041309,
+          "sha256": "3b900b508daf8dfc115c6b08e78b4b8e13224daf6319bd1ee5b3521cb674cd7b",
+          "optimizer_steps": 60000,
+          "scheduler_last_epoch": 60000,
+          "baseline": {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "variant": "R14-L2"
+          },
+          "full_state_keys_present": true,
+          "model_floating_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_floating_state_dtypes": [
+            "torch.float32"
+          ],
+          "optimizer_state_keys": [
+            "exp_avg",
+            "exp_avg_sq",
+            "max_exp_avg_sq",
+            "step"
+          ]
+        }
+      },
+      "arm": "R14-L2",
+      "precision": "fp32",
+      "precision_mode": "native_float32_no_tf32",
+      "parameters": 2357834,
+      "expected_parameters": "in_budget_2.13M-2.60M",
+      "optimizer_steps": 60000,
+      "expected_optimizer_steps": 60000,
+      "scheduler_last_epoch": 60000,
+      "scheduler_total_steps": 100000,
+      "final_lr": 0.00011465846773211435,
+      "expected_final_lr": 0.00011465846773211435,
+      "best_step": 60000,
+      "best_selection_loss": 0.0002729766634758562,
+      "curve_points": 24,
+      "curve_first_step": 2500,
+      "curve_last_step": 60000,
+      "curve_nan_inf_total": 0,
+      "curve_skipped_steps_total": 0,
+      "nonfinite_validation_values": 0,
+      "world_size": 1,
+      "devices": [
+        5
+      ],
+      "local_batch_sizes": [
+        8
+      ],
+      "elapsed_minutes": 348.3081609408061,
+      "first_batch_sha256_global": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+      "preflight_audit_sha256_match": true,
+      "final_restore_strict": true,
+      "final_restored_lr": 0.00011465846773211435,
+      "resume_ready_for_100k_continuation": true,
+      "restored_parameter_count": 2357834,
+      "restored_all_L2_blocks": true,
+      "pass": true
+    }
+  },
+  "preflight_pass": true,
+  "preflight_audit_sha256": "de24319a09098ec1bf1cc34ab6d4df189a43a025103ec60be34576f23f2be600",
+  "protected_control_unchanged": true,
+  "protected_control_hashes_now": {
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/stage1_final.pt": "253717ff1e18f1a444fb125f409e6f4a24a062412c8057e68c149639feee1f76",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/checkpoints/step_040000.pt": "51cfd1b0500fb886105b5cfd362729687c8a165b61d638eddc5060a1eaa417b9",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/checkpoints/step_060000.pt": "a111fd4aa32e9a17206d158638a5479141dcba75ec8d4784cfe44b9a33a27e31",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_best.pt": "972aed1195fc38bde22408285d215d03ed028bf53508ede7270e8cf4045f4702",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_final.pt": "80dbb0aea5d1da4391b71162508c1f8c808537e309ffbb9767a38b8067674487",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/metadata.json": "4e78c29195981673adc92068abbe11a17eaf2db624f04f2b72dc01a3f6189c5b",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/config.json": "e0ae5ee3699076a682f575858ecaad01b73e166054227ee78774f37e63e9fe2f",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/stage1_complete.json": "f3b5804f21b52c2d3cdb57cdab8e1cc669382cf712f6496130521e4bc02134a4",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_complete.json": "ae6b7b7a9cb4fc11fb22cb6f503f1bb3429a4f776664b5b9dac0e9c2aa25af95",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/metadata.json": "845feda7c0f872f57b036630dcf0724a8738e93ae33c126144ba59084dc98986"
+  },
+  "protocol": {
+    "seed": 20261204,
+    "global_batch_size": 8,
+    "normalization": {
+      "rms_targets": [
+        0.05754248797893524,
+        0.013043714687228203
+      ],
+      "mass_weighted_rms_targets": [
+        0.07221529632806778,
+        0.015784917399287224
+      ],
+      "source": "frozen production DSRT TRAIN-5000 statistics identical to Round-13 P0_seed1"
+    },
+    "scheduler_total_steps": 100000,
+    "stop_step": 60000,
+    "warmup_cosine": {
+      "type": "warmup_cosine",
+      "initial_lr": 1e-05,
+      "peak_lr": 0.0003,
+      "warmup_steps": 2500,
+      "minimum_lr": 1e-05,
+      "total_scheduler_steps": 100000
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0003,
+      "weight_decay": 0.0,
+      "amsgrad": true
+    },
+    "gradient_clip": 10.0,
+    "proposal_weight": 0.02,
+    "loss_mode": "mass_weighted",
+    "selection": "unweighted endpoint final loss VAL1250",
+    "fixed_snapshots": [
+      25000,
+      40000,
+      60000
+    ]
+  },
+  "note": "Read-only audit; no optimizer.step()/backward executed; no file under runs/ written."
+}

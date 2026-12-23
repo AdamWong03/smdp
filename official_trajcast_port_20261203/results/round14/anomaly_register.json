@@ -1,0 +1,42 @@
+[
+  {
+    "id": "R14-A1-completion-summary",
+    "stage": "post_completion_summary",
+    "topic": "R14-FP64 completion summary hash line formatting bug after all 60,000 steps/artifacts",
+    "early_record": "Formal training finished 60,000 steps and wrote last.pt/final.pt/best.pt/25k/40k/60k snapshots, then raised ValueError formatting a string snapshot key while assembling the final JSON summary (before training_complete.json/status update).",
+    "corrected_record": "round14_train.py fixed; read-only round14_finalize_completed.py verified exact final payload state/LR/curve/snapshots and wrote training_complete.json/status.json with zero additional optimizer/backward steps. All hashes/artifacts intact.",
+    "evidence_paths": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_fp64_seed1.stdout.log; runs/round14_fp64_seed1/training_complete.json; code/round14_finalize_completed.py",
+    "status": "CORRECTED_POST_COMPLETION",
+    "excluded_assets": "none"
+  },
+  {
+    "id": "R14-A1-completion-summary",
+    "stage": "post_completion_summary",
+    "topic": "R14-L2 completion summary hash line formatting bug after all 60,000 steps/artifacts",
+    "early_record": "Formal training finished 60,000 steps and wrote last.pt/final.pt/best.pt/25k/40k/60k snapshots, then raised ValueError formatting a string snapshot key while assembling the final JSON summary (before training_complete.json/status update).",
+    "corrected_record": "round14_train.py fixed; read-only round14_finalize_completed.py verified exact final payload state/LR/curve/snapshots and wrote training_complete.json/status.json with zero additional optimizer/backward steps. All hashes/artifacts intact.",
+    "evidence_paths": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round14_l2_seed1.stdout.log; runs/round14_l2_seed1/training_complete.json; code/round14_finalize_completed.py",
+    "status": "CORRECTED_POST_COMPLETION",
+    "excluded_assets": "none"
+  },
+  {
+    "id": "R14-01",
+    "stage": "training_environment",
+    "topic": "FP64 arm executed as transparent multi-GPU DDP (global batch 8 preserved)",
+    "early_record": "Single-process FP64 on shared GPUs measured ~2.4 s/step (~40 h for 60k); formal run used 3 ranks with contiguous global batch-8 slices on devices [0,1,4].",
+    "corrected_record": "Sampling signature of global batch-8 matched P0_seed1 exactly; DDP gradient averaging with rank loss weights equals exact global batch-8 gradient; strict 60,000 optimizer steps logged; no protocol variable changed.",
+    "evidence_paths": "results/round14/preflight_audit.json; runs/round14_fp64_seed1/metadata.json; results/round14/post_training_audit.json",
+    "status": "TRANSPARENT_IMPLEMENTATION_NOTE",
+    "excluded_assets": "none"
+  },
+  {
+    "id": "R14-A2-official-eval-retry",
+    "stage": "inference_eval",
+    "topic": "Official FP64 evaluation first attempt OOM on densely occupied shared GPU",
+    "early_record": "Official VAL output written but TEST forward hit CUDA OOM on device 5 (26.9 GiB process, 6.5 GiB free while other jobs held GPU memory); eval chain stopped after L2/P0 evaluations completed.",
+    "corrected_record": "Reran Official-only evaluation with PYTORCH_CUDA_ALLOC_CONF=expandable_segments on free device cuda:4; completed VAL+TEST natively in FP64 with 0 errors and metrics reproduced (VAL pos 1.0333e-4 \u00c5 / vel 5.0445e-5 \u00c5/fs; TEST pos 1.0033e-4 \u00c5 / vel 5.0445e-5 \u00c5/fs). No model/checkpoint change.",
+    "evidence_paths": "runs/round14_eval_official.log; results/round14/_work/eval/Official__official__val_summary.json; results/round14/_work/eval/Official__official__test_summary.json",
+    "status": "RETRIED_SUCCESSFULLY",
+    "excluded_assets": "none"
+  }
+]

@@ -1,0 +1,679 @@
+{
+  "round": 14,
+  "kind": "zero_training_preflight_gate",
+  "started_at": "2026-12-23T15:54:01+0800",
+  "config_path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/configs/round14.json",
+  "config_sha256": "ba34e4fa06a66e6aae41a68521ca2871d1ef47d1ede3151fd0b3bdb83010233e",
+  "device": "cuda:0",
+  "torch_version": "2.13.0+cu130",
+  "gpu_name": "NVIDIA L40S",
+  "gpu_free_memory_MB_start": 18574.934016,
+  "arms": {
+    "R14-FP64": {
+      "architecture": {
+        "parameters": 2365642,
+        "expected_parameters_exact_P0": 2365642,
+        "parameter_count_pass": true,
+        "dtype_audit": {
+          "n_parameters": 2365642,
+          "parameter_dtypes": [
+            "torch.float64"
+          ],
+          "buffer_dtypes": [
+            "torch.float64"
+          ],
+          "all_parameters_same_dtype": true,
+          "all_buffers_same_dtype": true,
+          "n_nonfloating_parameters": 0,
+          "n_nonfloating_buffers": 0,
+          "floating_buffer_names": [
+            "relations.rbf.centers",
+            "rms_targets"
+          ]
+        },
+        "all_floating_float64": true,
+        "state_keys_shapes_identical_to_P0_seed1": true,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "class": "BaselineRelationalTransition",
+        "graph_dtype_summary": {
+          "edge_index": [
+            "torch.int64"
+          ],
+          "pos": [
+            "torch.float64"
+          ],
+          "cutoff_radius": [
+            "torch.float64"
+          ],
+          "shifts": [
+            "torch.float64"
+          ],
+          "atom_types": [
+            "torch.int64"
+          ],
+          "total_mass": [
+            "torch.float64"
+          ],
+          "atomic_numbers": [
+            "torch.int64"
+          ],
+          "velocities": [
+            "torch.float64"
+          ],
+          "displacements": [
+            "torch.float64"
+          ],
+          "update_velocities": [
+            "torch.float64"
+          ],
+          "cell": [
+            "torch.float64"
+          ],
+          "pbc": [
+            "torch.bool"
+          ],
+          "timestep": [
+            "torch.float64"
+          ],
+          "atomic_masses": [
+            "torch.float64"
+          ]
+        },
+        "train_graphs_preserved_float64": true,
+        "first_batch": {
+          "indices": [
+            4511,
+            882,
+            1232,
+            3684,
+            4635,
+            4171,
+            3302,
+            496
+          ],
+          "raw_signature": "1b9e583979231d72192a99304ed03027d2ce9433be9ef53dc5c9b0ad8ea8721a",
+          "cast_to_float32_signature": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+          "expected_P0_seed1_first_batch_signature": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+          "sampling_order_matches_P0_seed1": true,
+          "all_floating_inputs_float64": true,
+          "input_dtypes": {
+            "edge_index": "torch.int64",
+            "pos": "torch.float64",
+            "cutoff_radius": "torch.float64",
+            "shifts": "torch.float64",
+            "atom_types": "torch.int64",
+            "total_mass": "torch.float64",
+            "atomic_numbers": "torch.int64",
+            "velocities": "torch.float64",
+            "displacements": "torch.float64",
+            "update_velocities": "torch.float64",
+            "cell": "torch.float64",
+            "pbc": "torch.bool",
+            "timestep": "torch.float64",
+            "atomic_masses": "torch.float64",
+            "batch": "torch.int64",
+            "ptr": "torch.int64"
+          }
+        },
+        "ddp_batch_order_checks": {
+          "world_size_4_batch_sizes_[2, 2, 2, 2]": {
+            "assembled_indices": [
+              4511,
+              882,
+              1232,
+              3684,
+              4635,
+              4171,
+              3302,
+              496
+            ],
+            "signature_cast_fp32": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+            "matches_P0_seed1": true
+          },
+          "world_size_3_batch_sizes_[3, 3, 2]": {
+            "assembled_indices": [
+              4511,
+              882,
+              1232,
+              3684,
+              4635,
+              4171,
+              3302,
+              496
+            ],
+            "signature_cast_fp32": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+            "matches_P0_seed1": true
+          },
+          "world_size_2_batch_sizes_[4, 4]": {
+            "assembled_indices": [
+              4511,
+              882,
+              1232,
+              3684,
+              4635,
+              4171,
+              3302,
+              496
+            ],
+            "signature_cast_fp32": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+            "matches_P0_seed1": true
+          },
+          "world_size_1_batch_sizes_[8]": {
+            "assembled_indices": [
+              4511,
+              882,
+              1232,
+              3684,
+              4635,
+              4171,
+              3302,
+              496
+            ],
+            "signature_cast_fp32": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+            "matches_P0_seed1": true
+          }
+        },
+        "forward_dtype_audit": {
+          "out.displacements": "torch.float64",
+          "out.velocities": "torch.float64",
+          "out.positions": "torch.float64",
+          "out.proposal_displacements": "torch.float64",
+          "out.proposal_velocities": "torch.float64",
+          "out.target": "torch.float64"
+        },
+        "forward_input_dtypes_device": {
+          "edge_index": "torch.int64",
+          "pos": "torch.float64",
+          "cutoff_radius": "torch.float64",
+          "shifts": "torch.float64",
+          "atom_types": "torch.int64",
+          "total_mass": "torch.float64",
+          "atomic_numbers": "torch.int64",
+          "velocities": "torch.float64",
+          "displacements": "torch.float64",
+          "update_velocities": "torch.float64",
+          "cell": "torch.float64",
+          "pbc": "torch.bool",
+          "timestep": "torch.float64",
+          "atomic_masses": "torch.float64",
+          "batch": "torch.int64",
+          "ptr": "torch.int64"
+        }
+      },
+      "train_load_seconds": 4.567713975906372,
+      "com_momentum": {
+        "proposal_position_center_residual_max_A": 1.284913482240658e-18,
+        "final_position_center_residual_max_A": 1.5993712314072825e-18,
+        "proposal_velocity_center_residual_max_A_fs": 2.2955462707367724e-19,
+        "final_velocity_center_residual_max_A_fs": 6.266586245354028e-19,
+        "pass": true
+      },
+      "dry_run": {
+        "steps": 10,
+        "optimizer_steps": 10,
+        "nonfinite_count": 0,
+        "losses_finite": true,
+        "grads_finite": true,
+        "loss_dtype": "torch.float64",
+        "grad_dtype": "torch.float64",
+        "optimizer_state_dtypes": [
+          "torch.float64"
+        ],
+        "rows": [
+          {
+            "step": 0,
+            "loss": 0.7742949130407389,
+            "raw_grad_norm": 4.986347979058086,
+            "step_seconds": 2.7840075492858887
+          },
+          {
+            "step": 1,
+            "loss": 0.7247907494518182,
+            "raw_grad_norm": 4.3878362281743115,
+            "step_seconds": 2.4063923358917236
+          },
+          {
+            "step": 2,
+            "loss": 0.7281711317319187,
+            "raw_grad_norm": 4.5555212732022445,
+            "step_seconds": 2.2230093479156494
+          },
+          {
+            "step": 3,
+            "loss": 0.6900066263586072,
+            "raw_grad_norm": 4.055705007461905,
+            "step_seconds": 2.499157667160034
+          },
+          {
+            "step": 4,
+            "loss": 0.6837377125875352,
+            "raw_grad_norm": 3.7710392575262746,
+            "step_seconds": 2.093303680419922
+          },
+          {
+            "step": 5,
+            "loss": 0.7151361480746184,
+            "raw_grad_norm": 3.881427785783974,
+            "step_seconds": 2.436371088027954
+          },
+          {
+            "step": 6,
+            "loss": 0.6887527492337068,
+            "raw_grad_norm": 3.554766262038382,
+            "step_seconds": 2.3935751914978027
+          },
+          {
+            "step": 7,
+            "loss": 0.6638495618207648,
+            "raw_grad_norm": 3.284699779974923,
+            "step_seconds": 2.428128242492676
+          },
+          {
+            "step": 8,
+            "loss": 0.606276958744767,
+            "raw_grad_norm": 2.5849309485365866,
+            "step_seconds": 2.3926467895507812
+          },
+          {
+            "step": 9,
+            "loss": 0.6090547726935089,
+            "raw_grad_norm": 2.557763843349956,
+            "step_seconds": 2.3614413738250732
+          }
+        ],
+        "step_seconds_median": 2.4063923358917236,
+        "step_seconds_mean": 2.4018033266067507,
+        "step_seconds_min": 2.093303680419922,
+        "step_seconds_max": 2.7840075492858887,
+        "peak_allocated_MB": 13927.554048,
+        "peak_reserved_MB": 14296.285184,
+        "device": "cuda:0",
+        "gpu_name": "NVIDIA L40S",
+        "gpu_total_memory_MB": 47665.709056,
+        "pass": true
+      }
+    },
+    "R14-L2": {
+      "architecture": {
+        "parameters": 2357834,
+        "parameter_budget_min": 2130000,
+        "parameter_budget_max": 2600000,
+        "parameter_count_in_budget": true,
+        "parameter_count_near_2p35M": true,
+        "dtype_audit": {
+          "n_parameters": 2357834,
+          "parameter_dtypes": [
+            "torch.float32"
+          ],
+          "buffer_dtypes": [
+            "torch.float32"
+          ],
+          "all_parameters_same_dtype": true,
+          "all_buffers_same_dtype": true,
+          "n_nonfloating_parameters": 0,
+          "n_nonfloating_buffers": 0,
+          "floating_buffer_names": [
+            "proposal_blocks.0.down.bias",
+            "proposal_blocks.0.down.output_mask",
+            "proposal_blocks.0.environment.bias",
+            "proposal_blocks.0.environment.output_mask",
+            "proposal_blocks.0.geometry_projection.bias",
+            "proposal_blocks.0.geometry_projection.output_mask",
+            "proposal_blocks.0.local.bias",
+            "proposal_blocks.0.local.output_mask",
+            "proposal_blocks.0.mix.bias",
+            "proposal_blocks.0.mix.output_mask",
+            "proposal_blocks.0.product._compiled_main_left_right._w3j_1_1_2",
+            "proposal_blocks.0.product._compiled_main_left_right._w3j_1_2_1",
+            "proposal_blocks.0.product._compiled_main_left_right._w3j_2_1_1",
+            "proposal_blocks.0.product._compiled_main_left_right._w3j_2_2_2",
+            "proposal_blocks.0.product.output_mask",
+            "proposal_blocks.0.up.bias",
+            "proposal_blocks.0.up.output_mask",
+            "proposal_blocks.1.down.bias",
+            "proposal_blocks.1.down.output_mask",
+            "proposal_blocks.1.environment.bias",
+            "proposal_blocks.1.environment.output_mask",
+            "proposal_blocks.1.geometry_projection.bias",
+            "proposal_blocks.1.geometry_projection.output_mask",
+            "proposal_blocks.1.local.bias",
+            "proposal_blocks.1.local.output_mask",
+            "proposal_blocks.1.mix.bias",
+            "proposal_blocks.1.mix.output_mask",
+            "proposal_blocks.1.product._compiled_main_left_right._w3j_1_1_2",
+            "proposal_blocks.1.product._compiled_main_left_right._w3j_1_2_1",
+            "proposal_blocks.1.product._compiled_main_left_right._w3j_2_1_1",
+            "proposal_blocks.1.product._compiled_main_left_right._w3j_2_2_2",
+            "proposal_blocks.1.product.output_mask",
+            "proposal_blocks.1.up.bias",
+            "proposal_blocks.1.up.output_mask",
+            "refinement_blocks.0.down.bias",
+            "refinement_blocks.0.down.output_mask",
+            "refinement_blocks.0.environment.bias",
+            "refinement_blocks.0.environment.output_mask",
+            "refinement_blocks.0.geometry_projection.bias",
+            "refinement_blocks.0.geometry_projection.output_mask",
+            "refinement_blocks.0.local.bias",
+            "refinement_blocks.0.local.output_mask",
+            "refinement_blocks.0.mix.bias",
+            "refinement_blocks.0.mix.output_mask",
+            "refinement_blocks.0.product._compiled_main_left_right._w3j_1_1_2",
+            "refinement_blocks.0.product._compiled_main_left_right._w3j_1_2_1",
+            "refinement_blocks.0.product._compiled_main_left_right._w3j_2_1_1",
+            "refinement_blocks.0.product._compiled_main_left_right._w3j_2_2_2",
+            "refinement_blocks.0.product.output_mask",
+            "refinement_blocks.0.up.bias",
+            "refinement_blocks.0.up.output_mask",
+            "refinement_blocks.1.down.bias",
+            "refinement_blocks.1.down.output_mask",
+            "refinement_blocks.1.environment.bias",
+            "refinement_blocks.1.environment.output_mask",
+            "refinement_blocks.1.geometry_projection.bias",
+            "refinement_blocks.1.geometry_projection.output_mask",
+            "refinement_blocks.1.local.bias",
+            "refinement_blocks.1.local.output_mask",
+            "refinement_blocks.1.mix.bias",
+            "refinement_blocks.1.mix.output_mask",
+            "refinement_blocks.1.product._compiled_main_left_right._w3j_1_1_2",
+            "refinement_blocks.1.product._compiled_main_left_right._w3j_1_2_1",
+            "refinement_blocks.1.product._compiled_main_left_right._w3j_2_1_1",
+            "refinement_blocks.1.product._compiled_main_left_right._w3j_2_2_2",
+            "refinement_blocks.1.product.output_mask",
+            "refinement_blocks.1.up.bias",
+            "refinement_blocks.1.up.output_mask",
+            "relations.rbf.centers",
+            "rms_targets"
+          ]
+        },
+        "all_floating_float32": true,
+        "all_blocks_L2EquivariantRelationalBlock": true,
+        "n_blocks": 4,
+        "l2_lmax": 2,
+        "l2_irreps": "0e+1o+2e",
+        "block_example_irreps": {
+          "node": "192x0e+48x1o+32x2e",
+          "message": "48x0e+48x1o+48x2e",
+          "coupling": "64x0e+64x1o+64x2e",
+          "geometry": "4x1o+4x2e",
+          "tensor_product_instructions": 11
+        },
+        "nonblock_parameters_identical_to_P0": true,
+        "n_nonblock_parameters": 38,
+        "forward_inherited_from_BaselineRelationalTransition": true,
+        "alpha": 1.0,
+        "beta": 1.0,
+        "class": "L2RelationalTransition",
+        "mro": [
+          "L2RelationalTransition",
+          "BaselineRelationalTransition",
+          "RelationalTransition",
+          "Module",
+          "object"
+        ],
+        "graph_dtype_summary": {
+          "edge_index": [
+            "torch.int64"
+          ],
+          "pos": [
+            "torch.float32"
+          ],
+          "cutoff_radius": [
+            "torch.float32"
+          ],
+          "shifts": [
+            "torch.float32"
+          ],
+          "atom_types": [
+            "torch.int64"
+          ],
+          "total_mass": [
+            "torch.float32"
+          ],
+          "atomic_numbers": [
+            "torch.int64"
+          ],
+          "velocities": [
+            "torch.float32"
+          ],
+          "displacements": [
+            "torch.float32"
+          ],
+          "update_velocities": [
+            "torch.float32"
+          ],
+          "cell": [
+            "torch.float32"
+          ],
+          "pbc": [
+            "torch.bool"
+          ],
+          "timestep": [
+            "torch.float32"
+          ],
+          "atomic_masses": [
+            "torch.float32"
+          ]
+        },
+        "train_graphs_float32": true,
+        "first_batch": {
+          "indices": [
+            4511,
+            882,
+            1232,
+            3684,
+            4635,
+            4171,
+            3302,
+            496
+          ],
+          "signature": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+          "expected_P0_seed1_first_batch_signature": "47c771c90a3f0119d0caa20fe0f7c8be6f2889476f7d7b5169c95a3b999f4058",
+          "sampling_order_matches_P0_seed1": true,
+          "all_floating_inputs_float32": true,
+          "input_dtypes": {
+            "edge_index": "torch.int64",
+            "pos": "torch.float32",
+            "cutoff_radius": "torch.float32",
+            "shifts": "torch.float32",
+            "atom_types": "torch.int64",
+            "total_mass": "torch.float32",
+            "atomic_numbers": "torch.int64",
+            "velocities": "torch.float32",
+            "displacements": "torch.float32",
+            "update_velocities": "torch.float32",
+            "cell": "torch.float32",
+            "pbc": "torch.bool",
+            "timestep": "torch.float32",
+            "atomic_masses": "torch.float32",
+            "batch": "torch.int64",
+            "ptr": "torch.int64"
+          }
+        },
+        "forward_dtype_audit": {
+          "out.displacements": "torch.float32",
+          "out.velocities": "torch.float32",
+          "out.positions": "torch.float32",
+          "out.proposal_displacements": "torch.float32",
+          "out.proposal_velocities": "torch.float32",
+          "out.target": "torch.float32"
+        }
+      },
+      "train_load_seconds": 4.7001633644104,
+      "so3_equivariance": {
+        "block_rotations": [
+          {
+            "s_rel": 3.125516556679031e-08,
+            "v_rel": 9.054954119847025e-08,
+            "e_rel": 7.041584382250221e-08,
+            "t_rel": 1.0097120650698344e-07
+          },
+          {
+            "s_rel": 3.155131977905512e-08,
+            "v_rel": 8.652025229594074e-08,
+            "e_rel": 7.045775163305734e-08,
+            "t_rel": 9.988156079998589e-08
+          },
+          {
+            "s_rel": 3.126906733541546e-08,
+            "v_rel": 8.489880087836355e-08,
+            "e_rel": 7.8239139611469e-08,
+            "t_rel": 1.005689256317055e-07
+          }
+        ],
+        "block_max_relative_error": 1.0097120650698344e-07,
+        "model_rotations": [
+          {
+            "displacements_rel": 1.095096919812022e-07,
+            "velocities_rel": 9.41069231430447e-08
+          },
+          {
+            "displacements_rel": 1.152247506297499e-07,
+            "velocities_rel": 1.000091245373369e-07
+          }
+        ],
+        "model_max_relative_error": 1.152247506297499e-07,
+        "threshold": 0.0001,
+        "block_pass": true,
+        "model_pass": true,
+        "pass": true
+      },
+      "com_momentum": {
+        "proposal_position_center_residual_max_A": 4.164032452180777e-10,
+        "final_position_center_residual_max_A": 3.846479523783586e-10,
+        "proposal_velocity_center_residual_max_A_fs": 6.01785635212515e-11,
+        "final_velocity_center_residual_max_A_fs": 6.562624055295174e-11,
+        "pass": true
+      },
+      "dry_run": {
+        "steps": 10,
+        "optimizer_steps": 10,
+        "nonfinite_count": 0,
+        "losses_finite": true,
+        "grads_finite": true,
+        "loss_dtype": "torch.float32",
+        "grad_dtype": "torch.float32",
+        "optimizer_state_dtypes": [
+          "torch.float32"
+        ],
+        "rows": [
+          {
+            "step": 0,
+            "loss": 0.8742718696594238,
+            "raw_grad_norm": 2.6982815265655518,
+            "step_seconds": 1.9496815204620361
+          },
+          {
+            "step": 1,
+            "loss": 0.8331759572029114,
+            "raw_grad_norm": 2.4609525203704834,
+            "step_seconds": 0.819983720779419
+          },
+          {
+            "step": 2,
+            "loss": 0.8618375658988953,
+            "raw_grad_norm": 2.809621572494507,
+            "step_seconds": 0.9529893398284912
+          },
+          {
+            "step": 3,
+            "loss": 0.8454074263572693,
+            "raw_grad_norm": 2.608078956604004,
+            "step_seconds": 0.7489190101623535
+          },
+          {
+            "step": 4,
+            "loss": 0.8451740145683289,
+            "raw_grad_norm": 2.4047343730926514,
+            "step_seconds": 0.7470896244049072
+          },
+          {
+            "step": 5,
+            "loss": 0.9097883701324463,
+            "raw_grad_norm": 2.7892906665802,
+            "step_seconds": 0.7313997745513916
+          },
+          {
+            "step": 6,
+            "loss": 0.8926628828048706,
+            "raw_grad_norm": 2.673679828643799,
+            "step_seconds": 0.5246520042419434
+          },
+          {
+            "step": 7,
+            "loss": 0.8777350187301636,
+            "raw_grad_norm": 2.8009145259857178,
+            "step_seconds": 0.8239808082580566
+          },
+          {
+            "step": 8,
+            "loss": 0.8064129948616028,
+            "raw_grad_norm": 2.4737298488616943,
+            "step_seconds": 0.462965726852417
+          },
+          {
+            "step": 9,
+            "loss": 0.8364614844322205,
+            "raw_grad_norm": 2.512544870376587,
+            "step_seconds": 0.6697697639465332
+          }
+        ],
+        "step_seconds_median": 0.7489190101623535,
+        "step_seconds_mean": 0.8431431293487549,
+        "step_seconds_min": 0.462965726852417,
+        "step_seconds_max": 1.9496815204620361,
+        "peak_allocated_MB": 6418.213888,
+        "peak_reserved_MB": 6729.760768,
+        "device": "cuda:0",
+        "gpu_name": "NVIDIA L40S",
+        "gpu_total_memory_MB": 47665.709056,
+        "pass": true
+      }
+    }
+  },
+  "checks": {
+    "normalization_identical_to_P0_seed1": true,
+    "protected_control_unchanged": true,
+    "fp64_parameters_exact_P0": true,
+    "fp64_all_native_float64": true,
+    "fp64_sampling_aligned": true,
+    "fp64_inputs_float64": true,
+    "fp64_com_momentum": true,
+    "fp64_dry_run": true,
+    "l2_parameter_budget": true,
+    "l2_all_native_float32": true,
+    "l2_blocks_equivariant_e3nn": true,
+    "l2_sampling_aligned": true,
+    "l2_so3_equivariance": true,
+    "l2_com_momentum": true,
+    "l2_dry_run": true
+  },
+  "errors": [],
+  "protected_control_hashes_before": {
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/stage1_final.pt": "253717ff1e18f1a444fb125f409e6f4a24a062412c8057e68c149639feee1f76",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/checkpoints/step_040000.pt": "51cfd1b0500fb886105b5cfd362729687c8a165b61d638eddc5060a1eaa417b9",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/checkpoints/step_060000.pt": "a111fd4aa32e9a17206d158638a5479141dcba75ec8d4784cfe44b9a33a27e31",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_best.pt": "972aed1195fc38bde22408285d215d03ed028bf53508ede7270e8cf4045f4702",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_final.pt": "80dbb0aea5d1da4391b71162508c1f8c808537e309ffbb9767a38b8067674487",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/metadata.json": "4e78c29195981673adc92068abbe11a17eaf2db624f04f2b72dc01a3f6189c5b",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/config.json": "e0ae5ee3699076a682f575858ecaad01b73e166054227ee78774f37e63e9fe2f",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/stage1_complete.json": "f3b5804f21b52c2d3cdb57cdab8e1cc669382cf712f6496130521e4bc02134a4",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_complete.json": "ae6b7b7a9cb4fc11fb22cb6f503f1bb3429a4f776664b5b9dac0e9c2aa25af95",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/metadata.json": "845feda7c0f872f57b036630dcf0724a8738e93ae33c126144ba59084dc98986"
+  },
+  "protected_control_hashes_after": {
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/stage1_final.pt": "253717ff1e18f1a444fb125f409e6f4a24a062412c8057e68c149639feee1f76",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/checkpoints/step_040000.pt": "51cfd1b0500fb886105b5cfd362729687c8a165b61d638eddc5060a1eaa417b9",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/checkpoints/step_060000.pt": "a111fd4aa32e9a17206d158638a5479141dcba75ec8d4784cfe44b9a33a27e31",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_best.pt": "972aed1195fc38bde22408285d215d03ed028bf53508ede7270e8cf4045f4702",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_final.pt": "80dbb0aea5d1da4391b71162508c1f8c808537e309ffbb9767a38b8067674487",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/metadata.json": "4e78c29195981673adc92068abbe11a17eaf2db624f04f2b72dc01a3f6189c5b",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/config.json": "e0ae5ee3699076a682f575858ecaad01b73e166054227ee78774f37e63e9fe2f",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_P0_seed1/stage1_complete.json": "f3b5804f21b52c2d3cdb57cdab8e1cc669382cf712f6496130521e4bc02134a4",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/stage2_complete.json": "ae6b7b7a9cb4fc11fb22cb6f503f1bb3429a4f776664b5b9dac0e9c2aa25af95",
+    "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round13_stage2_P0_seed1/metadata.json": "845feda7c0f872f57b036630dcf0724a8738e93ae33c126144ba59084dc98986"
+  },
+  "pass": true,
+  "completed_at": "2026-12-23T15:54:55+0800",
+  "elapsed_seconds": 54.36498713493347
+}

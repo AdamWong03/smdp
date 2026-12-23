@@ -1,0 +1,219 @@
+{
+  "round": 14,
+  "purpose": "Two-arm single-variable screening (R14-FP64 vs R14-L2), seed1 only, 60,000 steps per arm; P0_seed1 free read-only control",
+  "created_at": "2026-12-23T16:00:00+0800",
+  "seed_name": "seed1",
+  "seed": 20261204,
+  "arms": {
+    "R14-FP64": {
+      "arm": "R14-FP64",
+      "run_id": "R14-FP64_seed1",
+      "run_dir": "runs/round14_fp64_seed1",
+      "precision": "fp64",
+      "precision_mode": "native_float64_end_to_end",
+      "architecture": "exact P0 production architecture (2,365,642 parameters)",
+      "tf32_allowed": false,
+      "amp_allowed": false,
+      "description": "Same production P0 model/loss/optimizer/data; all floating parameters, buffers, inputs, outputs, gradients and optimizer states native torch.float64."
+    },
+    "R14-L2": {
+      "arm": "R14-L2",
+      "run_id": "R14-L2_seed1",
+      "run_dir": "runs/round14_l2_seed1",
+      "precision": "fp32",
+      "precision_mode": "native_float32_no_tf32",
+      "architecture": "DSRT proposal/refinement + relation reconstruction + SpectralCollective + EndpointHead; GatedGeometryRelationalBlock replaced by e3nn 0e+1o+2e (lmax=2) CG-equivariant block",
+      "tf32_allowed": false,
+      "amp_allowed": false,
+      "description": "Only the relational block type changes; remaining DSRT modules, loss, optimizer and data are frozen identical to P0."
+    }
+  },
+  "arm_order": [
+    "R14-FP64",
+    "R14-L2"
+  ],
+  "model_p0": {
+    "scalar_channels": 192,
+    "vector_channels": 48,
+    "edge_channels": 96,
+    "radial_channels": 16,
+    "cutoff_angstrom": 6.0,
+    "horizon_fs": 5.0,
+    "proposal_layers": 2,
+    "refinement_layers": 2,
+    "velocity_scale": 0.01,
+    "block_type": "geometry_gated",
+    "collective_context": "spectral_future"
+  },
+  "model_l2": {
+    "scalar_channels": 192,
+    "vector_channels": 48,
+    "edge_channels": 96,
+    "radial_channels": 16,
+    "cutoff_angstrom": 6.0,
+    "horizon_fs": 5.0,
+    "proposal_layers": 2,
+    "refinement_layers": 2,
+    "velocity_scale": 0.01,
+    "block_type": "l2_equivariant",
+    "collective_context": "spectral_future",
+    "l2_channels": 32,
+    "l2_coupling_channels": 64,
+    "l2_message_channels": 48,
+    "l2_geometry_channels": 4,
+    "l2_gate_hidden": 400,
+    "l2_edge_hidden": 224,
+    "l2_lmax": 2,
+    "l2_irreps": "0e+1o+2e"
+  },
+  "normalization": {
+    "rms_targets": [
+      0.05754248797893524,
+      0.013043714687228203
+    ],
+    "mass_weighted_rms_targets": [
+      0.07221529632806778,
+      0.015784917399287224
+    ],
+    "source": "frozen production DSRT TRAIN-5000 statistics identical to Round-13 P0_seed1"
+  },
+  "dataset": {
+    "cache": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0",
+    "dataset_name": "water",
+    "atom_type_mapper": {
+      "1": 0,
+      "8": 1
+    },
+    "split_counts": {
+      "train": 5000,
+      "val": 1250,
+      "test": 1000
+    },
+    "source_precision": "P:64 cache read as float64; FP64 arm preserved as float64, L2 arm cast to float32"
+  },
+  "training": {
+    "optimizer_steps_per_arm": 60000,
+    "stop_optimizer_step": 60000,
+    "total_scheduler_steps": 100000,
+    "shared_budget_optimizer_steps": 120000,
+    "eval_every_steps": 2500,
+    "steps_per_epoch": 625,
+    "snapshot_steps": [
+      25000,
+      40000,
+      60000
+    ],
+    "scheduler": {
+      "type": "warmup_cosine",
+      "initial_lr": 1e-05,
+      "peak_lr": 0.0003,
+      "warmup_steps": 2500,
+      "minimum_lr": 1e-05,
+      "total_scheduler_steps": 100000
+    },
+    "expected_lr_at_25000": 0.00026353405848480966,
+    "expected_lr_at_40000": 0.00020641770862116763,
+    "expected_lr_at_60000": 0.00011465846773211435,
+    "expected_lr_at_100000": 1e-05,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0003,
+      "weight_decay": 0.0,
+      "amsgrad": true
+    },
+    "batch_size": 8,
+    "learning_rate": 0.0003,
+    "gradient_clip": 10.0,
+    "proposal_weight": 0.02,
+    "loss_mode": "mass_weighted",
+    "selection_mode": "unweighted_endpoint_final_loss_VAL1250",
+    "tf32_allowed": false,
+    "amp_allowed": false
+  },
+  "control": {
+    "label": "P0_seed1",
+    "description": "Existing Round-13 seed1 P0 (alpha=1, beta=1) run; read-only free control, not retrained.",
+    "seed": 20261204,
+    "paths": {
+      "25k": "runs/round13_P0_seed1/stage1_final.pt",
+      "40k": "runs/round13_stage2_P0_seed1/checkpoints/step_040000.pt",
+      "60k": "runs/round13_stage2_P0_seed1/checkpoints/step_060000.pt",
+      "stage2_best": "runs/round13_stage2_P0_seed1/stage2_best.pt",
+      "stage2_final": "runs/round13_stage2_P0_seed1/stage2_final.pt"
+    },
+    "steps": {
+      "25k": 25000,
+      "40k": 40000,
+      "60k": 60000,
+      "stage2_best": 100000
+    },
+    "val_reference": {
+      "25000": {
+        "position_RMSE_A": 0.0011777956964292868,
+        "velocity_RMSE_A_fs": 0.0003865160972209522,
+        "selection_loss": 0.0006485137177631259
+      },
+      "40000": {
+        "position_RMSE_A": 0.0008245986746467995,
+        "velocity_RMSE_A_fs": 0.00030212073208587355,
+        "selection_loss": 0.00037092119501903653
+      },
+      "60000": {
+        "position_RMSE_A": 0.0007111255932764338,
+        "velocity_RMSE_A_fs": 0.00025123686568593863,
+        "selection_loss": 0.0002618592497892678
+      },
+      "100000": {
+        "position_RMSE_A": 0.0006550459496585127,
+        "velocity_RMSE_A_fs": 0.00023092513498290988,
+        "selection_loss": 0.00022150895772501825
+      }
+    }
+  },
+  "pre_registered_cliff": {
+    "node_step": 60000,
+    "reference": "P0_seed1",
+    "reference_val_position_RMSE_A": 0.0007111255932764338,
+    "reference_val_velocity_RMSE_A_fs": 0.00025123686568593863,
+    "reduction_fraction_required": 0.40,
+    "target_val_position_RMSE_A_strictly_below": 0.0004266753559658603,
+    "requires_synchronous_H_O_angle_orientation_improvement": true,
+    "question_a": "Is FP64 training the main cause of the endpoint gap? (Compare R14-FP64 vs P0_seed1 at 60k)",
+    "question_b": "Is minimal l=2 equivariant angular representation the main cause? (Compare R14-L2 vs P0_seed1 at 60k)",
+    "question_c": "640 fs NVE internal-heating behavior of both arms vs P0_seed1 and Official."
+  },
+  "diagnostics": {
+    "node_eval": {
+      "new_arms": [
+        "25k",
+        "40k",
+        "60k",
+        "best"
+      ],
+      "control": [
+        "25k",
+        "40k",
+        "60k",
+        "best60k",
+        "stage2_best100k"
+      ],
+      "reference_models": [
+        "Official"
+      ],
+      "splits": [
+        "val",
+        "test"
+      ],
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 20261204
+    },
+    "short_rollout": {
+      "initial_configs": 16,
+      "step_fs": 5.0,
+      "n_k_points": 128,
+      "total_fs": 640.0,
+      "ensemble": "NVE",
+      "reuse": "Round-12/13 fixed official VAL16 configurations and round6-com-v1 momentum schedule"
+    }
+  }
+}
