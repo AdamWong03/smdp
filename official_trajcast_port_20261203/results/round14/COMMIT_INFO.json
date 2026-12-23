@@ -1,0 +1,77 @@
+{
+  "round": 14,
+  "branch": "research/official-trajcast-port-20261203",
+  "snapshot_repo": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127",
+  "starting_commit": "7832830933b33d7b2a2eba0d9a7c8994011010a6",
+  "starting_commit_short": "7832830",
+  "round14_sync_main_commit": "69aaa30e0c92ed0e872049d6c7bfe7f90374af11",
+  "round14_sync_main_commit_short": "69aaa30",
+  "round14_sync_main_commit_message": "Round 14: R14-FP64 vs R14-L2 60k screening, diagnostics, 640fs NVE, report/results",
+  "pushed_to_origin": true,
+  "push_target": "origin/research/official-trajcast-port-20261203",
+  "recorded_at": "2026-12-24T07:43:55+0800",
+  "report": {
+    "path": "ROUND14_SCREENING_REPORT.md",
+    "size_bytes": 27476,
+    "sha256": "b502c24c22b803263a2f22cfa2ef12548c4b6b3bf60e884c9759414bfa359fea"
+  },
+  "main_commit_stats": {
+    "files_changed": 56,
+    "insertions": 33203,
+    "deletions": 0,
+    "shortstat": "56 files changed, 33203 insertions(+)"
+  },
+  "preflight_pass": true,
+  "post_training_audit_pass": true,
+  "protocol": {
+    "seed": 20261204,
+    "global_batch_size": 8,
+    "steps_per_arm": 60000,
+    "arms": [
+      "R14-FP64",
+      "R14-L2"
+    ],
+    "total_optimizer_steps": 120000
+  },
+  "precision": {
+    "R14-FP64": "native torch.float64 end-to-end, exact P0 2,365,642 params",
+    "R14-L2": "native float32 no TF32/AMP, e3nn 0e+1o+2e lmax=2 block, 2,357,834 params"
+  },
+  "cliff": {
+    "threshold_fraction": 0.4,
+    "target_val_position_RMSE_A_strict_upper": 0.0004266753559658603,
+    "any_arm_reached": false,
+    "R14-FP64": {
+      "val_pos_RMSE_A": 0.0006419006628585775,
+      "position_reduction_pct": 9.734556810448728,
+      "velocity_reduction_pct": 11.637508323967367,
+      "cliff_reached": false,
+      "synchronous_required_pass": false
+    },
+    "R14-L2": {
+      "val_pos_RMSE_A": 0.0007622734624722526,
+      "position_reduction_pct": -7.192523644516534,
+      "velocity_reduction_pct": 0.07079301292892598,
+      "cliff_reached": false,
+      "synchronous_required_pass": false
+    }
+  },
+  "answers": {
+    "a_fp64_main_cause": "no",
+    "b_l2_minimal_main_cause": "no",
+    "combined": "Neither FP64 training alone nor minimal l=2 equivariance alone is the main cause of the endpoint gap at 60k."
+  },
+  "large_artifacts": {
+    "excluded_count": 131,
+    "excluded_total_GiB": 0.6546165188774467,
+    "weight_checkpoint_count": 38,
+    "weight_checkpoint_total_GiB": 0.6375679923221469
+  },
+  "new_files_only": true,
+  "no_100k_no_second_seed_no_100ps": true,
+  "notes": [
+    "Both arms completed exactly 60,000 optimizer steps.",
+    "A post-completion summary hash formatting bug was recovered read-only with zero extra steps; see anomaly_register.csv.",
+    "R14-FP64 used transparent 3-rank DDP global-batch-8 execution; see metadata/COMPUTE_LOG."
+  ]
+}
