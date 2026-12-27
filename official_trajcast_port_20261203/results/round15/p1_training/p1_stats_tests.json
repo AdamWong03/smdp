@@ -1,0 +1,162 @@
+{
+  "round": 15,
+  "purpose": "P1 preflight single-batch tests before formal training",
+  "all_pass": true,
+  "tests": {
+    "single_batch_forward_and_base_backward": {
+      "device": "cpu",
+      "n_graphs": 8,
+      "params": 2365642,
+      "base_loss": 0.0001034923770930618,
+      "base_grad_norm": 0.023445244885539653,
+      "all_parameter_tensors_have_grad": true,
+      "out_shapes": {
+        "displacements": [
+          1536,
+          3
+        ],
+        "velocities": [
+          1536,
+          3
+        ]
+      },
+      "pass": true
+    },
+    "decomposition_and_invariance": {
+      "direct_formula_max_err": 0.0,
+      "K_sum_state0_err": 0.0,
+      "K_sum_state1_err": 0.0,
+      "K_sum_vs_total_KE_per_mol_err": 0.0,
+      "translation_max_err": 6.938893903907228e-18,
+      "rotation_cell_max_err": 2.7755575615628914e-17,
+      "periodic_reimage_max_err": 1.734723475976807e-17,
+      "stats_eV_per_mol": [
+        0.03800466903839915,
+        0.03698169517438214,
+        0.037214868018165606,
+        0.0017804136572429192,
+        0.011243058648335285,
+        0.1284495619070742
+      ],
+      "pass": true
+    },
+    "finite_difference": {
+      "eps": 1e-06,
+      "max_rel_err": 9.685679232814412e-08,
+      "max_abs_err": 7.239858669169652e-13,
+      "checked_v1_q1_entries": 10,
+      "pass": true
+    },
+    "split_half_and_gradient_scaling": {
+      "negative_single_batch_example": {
+        "seed": 0,
+        "loss": -4.0,
+        "products": [
+          -4.0,
+          -4.0,
+          -4.0,
+          -4.0,
+          -4.0,
+          -4.0
+        ]
+      },
+      "unbiased_mean_estimate": 0.5483746408800826,
+      "target_squared_bias": 0.5625,
+      "mc_se": 0.009246084497816413,
+      "base_norm": 5.0,
+      "stats_norm": 10.0,
+      "scaled_to": 1.25,
+      "zero_threshold_handled": true,
+      "pass": true
+    },
+    "forward_backward_graph_rebuild_periodic_boundary": {
+      "grad_norm": 0.1372201625954512,
+      "missing_grad_elements": 0,
+      "rebuilt_edges": 17210,
+      "lattice_shift_disp_max_err": 7.5018033385276794e-06,
+      "lattice_shift_vel_max_err": 1.0309740900993347e-06,
+      "cross_graph_isolated_max_err": 0.0,
+      "pass": true
+    },
+    "T1_stopgrad_split_and_independent_gradient_rescale": {
+      "base_loss": 0.0001034923770930618,
+      "split_stat_loss": 0.1839831918478012,
+      "base_grad_norm": 0.023445244885539653,
+      "stats_grad_norm": 252.6875273282651,
+      "scale": 2.319588656930626e-05,
+      "scaled_stats_norm": 0.005861311221384913,
+      "total_grad_norm_before_clip": 0.026420963490660306,
+      "clip_return": 0.026420913636684418,
+      "base_missing_grad_elements": 0,
+      "split_diag_keys": [
+        "full_mean_minus_ref",
+        "full_stat_mean",
+        "full_stat_var",
+        "group_A_indices",
+        "group_A_mean_minus_ref",
+        "group_B_indices",
+        "group_B_mean_minus_ref",
+        "loss",
+        "mean_squared_standardized_bias_full",
+        "ref_var_floor_sq",
+        "standardized_products",
+        "variance_ratio_full_over_ref"
+      ],
+      "full_mean_minus_ref": [
+        -0.0004929713904857635,
+        -0.0026431791484355927,
+        -0.0026665329933166504,
+        7.69392354413867e-05,
+        0.00095342006534338,
+        -0.008152395486831665
+      ],
+      "variance_ratio": [
+        1.0162564516067505,
+        0.2229316532611847,
+        0.7823219299316406,
+        2.0092105865478516,
+        0.6998505592346191,
+        1.356860637664795
+      ],
+      "pass": true
+    },
+    "T2_replicas_ages_reset_stopgrad_truncated_gradient": {
+      "initial_start_ids": [
+        2,
+        4,
+        1,
+        0,
+        3,
+        5,
+        6,
+        7
+      ],
+      "forward_calls_8_no_grad": 8,
+      "plus_1_grad_prediction": 9,
+      "stats_loss": 0.06582958251237869,
+      "stats_grad_norm": 96.75518284234204,
+      "missing_grad_elements": 0,
+      "ages_event0": 8,
+      "ages_event1": 16,
+      "short_reset_age": 16,
+      "short_reset_count": 1,
+      "short_reset_new_ids_distinct": true,
+      "reset_events": [
+        {
+          "update": 10,
+          "reason": "age_reached_reset_limit",
+          "age_reached": 16
+        }
+      ],
+      "pass": true
+    }
+  },
+  "tested_code_sha256": {
+    "code/round15_stats.py": "0e20c7db3fcd3d8a7e5c21a3d48a6f9db72e2329921f3fdc7f345f91d86e624c",
+    "code/round15_common.py": "fd61714b314c73760dbc0e7380de6cf8b34635def0d5d88466a7fc1d482d6486"
+  },
+  "reference_sha256": "f8a909aa6c5229da2172e8066a40245b95872c794f1fd3530a1ddbb19507aedd",
+  "test_graphs_sha256": "255f20640ea15fcd1d2499f64d8580955da5e1ce0cf38d4c680da4f9f0f855f9",
+  "n_params_expected": 2365642,
+  "elapsed_s": 143.44417572021484
+}

@@ -1,0 +1,37 @@
+{
+  "round": 15,
+  "run_id": "seed2_T1",
+  "seed_name": "seed2",
+  "seed": 20261214,
+  "arm": "T1",
+  "checkpoint": "runs/round15_seed2_T1/final.pt",
+  "checkpoint_sha256": "00db3942b4274216980da02bec6d1d1d9ac0a42852ec8cde4209a47f179358b2",
+  "protocol": "round6-com-v1",
+  "timestep_fs": 5.0,
+  "tdamp_fs": 50.0,
+  "temperature_K": 300.0,
+  "extra_dof": 6,
+  "zero_linear_every": 1,
+  "zero_angular_every": 100,
+  "seed_per_trajectory": 42,
+  "initial_frames": [
+    0,
+    600
+  ],
+  "initial_file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+  "initial_velocities": "stored_official_val_velocities",
+  "safety_steps": 20000,
+  "safety_ps": 100.0,
+  "total_steps": 100000,
+  "total_ps": 500.0,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA L40S",
+  "rms_targets": [
+    0.05754248797893524,
+    0.013043714687228203
+  ],
+  "neighborlist": "fast exact periodic cutoff graph; edge set/shifts identical to official graph; row-major ordering (FP roundoff only)",
+  "continuation": "same-process lossless continuation from step 20000 to 100000; state+RNG saved at 20000",
+  "torch_version": "2.13.0+cu130",
+  "started_at": "2026-12-27T04:11:15+0800"
+}

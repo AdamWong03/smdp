@@ -1,0 +1,852 @@
+{
+  "policy": "files >50MB (and all P1 final weights) remain external; hashes/sizes recorded here and in results/round15/MANIFEST.json",
+  "artifacts": [
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "8891dcd1a94f6b50cb94315e479f25cb4e88934ab0ee3cd3c074bf242541d7b1",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "55bd3a4a248d9b468147ec86199db378bb75ab0f0d078a06225eb29b8b90afe7",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_failed_oom_attempt1/val0/trajectory.extxyz",
+      "size_bytes": 97945065,
+      "sha256": "ec8c93ee347539708112119b85c0184c262314b78eba502f84d8d378d942fb9f",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_failed_oom_attempt1/val600/trajectory.extxyz",
+      "size_bytes": 97945065,
+      "sha256": "631a5f75a6097c15589618e17e8f2091a9c9f7763a43462fda7261c81cd0e345",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T1/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "93783056f4ded7ff2432a5b590b49a05c4cac47ad48aef11c39b29e7aa1a9151",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T1/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "de94e598cb918f87c3a7983a1b4873dcca80d1f3da5f5badf1a8dd25222f1662",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T2/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "3a0163d9cbf9a942150a2bb1b508c37cbfed7efb63c51e70b7f10c43eb6b6ec8",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T2/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "4436aaabf149a2338698ef4652859b4d79bf5b87c8a5d16fb5cfb24a420c0ea4",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "f1388cde47ff378ac4d52558087a805fb524344725ded26eb578379ccdadd4ec",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "ebec5a977ff379394c5aef2cd51ea5d06a557927177944c3ae92491f4d4ab290",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "009f206226a95ccf888a187238d96f80559d571e71e4a4df4e34c9b061c6726e",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "a3197204c6f06a02200770c4ca3a96497a890623eb3cf0a96e04cb3519c93f99",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T2/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "1492b82d6c499b396133fa362abc08576c69c06c9058dd82c1c71a304ef4ef73",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T2/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "cb98ed3ba6f747ae4fcaa016c77dff2c6e7cd15e829ae87a78ca60c7d35f4a9c",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "d3528bf5a5a6a5696f89b5bdead54344d980fff81b44f498a64603b87b0c8094",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "8ea0777340cf71061d1bdace9d439d9619680c4b88705b23356ebebc709e631b",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T1/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "91193cca7e14d5a750cc09c64b7d2007c0bc69c6411d6ba5036d4f6ae51d7593",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T1/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "8c64b52831b16f9bc270baeed6776c7946c2991690e9568c94495fdf90ede501",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T2/val0/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "7395f9e28a8f0005717a22e32c69ce94da8d1a75c53ec09c823d35346d6b246e",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T2/val600/trajectory.extxyz",
+      "size_bytes": 2032609217,
+      "sha256": "3e9727c0c4e2dc2e91ae9548e8a28bc159e99b428e383ef0fe5252ec801d603b",
+      "kind": "P2 full 500 ps trajectory",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "f16222a283d0a7c4f5778b7c90844b2a57331b465c6c63c80bd649f0f3644eb3",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "e47e3ca75e9fbc04891343d5d9eecc065022f2bde812585d2e923fa1dbd6d4de",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T1/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "73846400984d07f8711305dfc7f715f7029bd7f6d296147a204bf8005f4438c2",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T1/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "698f1f16fbedc00d23387b4e25a57e28884adbfa4b1bd952f1b1792394246e57",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T2/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "791b82361ea9b57b51e33dc2048ebc8dd2cc878aae0aade6e6fd4f488c70ae32",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T2/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "05236060ed5bece35f54d0cd68fe83843b30d458f1bbd8be811698faa849099c",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "388f73ec499f704e1c83d003a5e26f1d9d27d813b2aaacc9124aec35a8773948",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "e1b2528496d246b33fd88bafb687691d0ef6be8a474ea8afe6fc2068e7741177",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "9ecc65e460d67ceb1af0ea404d3d88598b8d3ea426a6fc9e4ecc5d5124677893",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "62f2f2913ab10221956ad4af3d32f6cc575b0831a38e046818141826ef486403",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T2/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "18360c2a359b5a59ebef603122abe4874531b94293b90462b803bcd71a6a9d04",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T2/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "ecb691e2c5a78826bb45e4ff5824916ec76ad2480e86ec3f165b8df656c21386",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "4e7d0f2c03e0ad3c1c443c4b307377d75d3dee1a4f86dd17d7226f521fe1c04e",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "901980086902692731056781f1b4140027b2d41baf5b88cb721d1b5dd510346d",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T1/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "e7c868acd04eceeceb938cf2c73cf54027bba0c963ac8b6e24130738989153c2",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T1/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "828080146e9f5b0338a406837d02d7d130153af347626da3d5fde1dbb2d5a4ff",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T2/val0/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "b1c00bd807ab2564072e7d2816eb43bd900564a32b0aad7557ab820b8b21c601",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T2/val600/trajectory_100ps.extxyz",
+      "size_bytes": 406529216,
+      "sha256": "4b57861fedbc4f6307fc77a7c7322172caea356deb68420647ef717716389ba1",
+      "kind": "P2 100 ps safety trajectory prefix",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "61f91dd573605d71d73321c4087e15a20b99f0b447bf96de1301196ca0bc4fcb",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "9309cea97cae1b1572d5303e4d51539b685b547188cb3dab06ab5e369d33e44d",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_failed_oom_attempt1/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "f88d378583fc5281bdfa68a8226040960f40cda1489fdec1e1fe51c83e23f62c",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_failed_oom_attempt1/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "d13977ad8b0cbdd0abe3bbf0e92506f434510f53663e1e73c2fa81959373b524",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_superseded_preopt_043207/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "46dabce155cef07979662efd238011606f7722f43e46f7a2c68bb0e1adcd233b",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_superseded_preopt_043207/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "5d229e9d6fce19c81eef4031ceb315438db1df80c33ccbe782d3b82a2e2ea3c1",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T1/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "78a887dadf10d560625b633fd5c4525316374c087ece4a7e0c69e86d6667416c",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T1/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "00c2eaec7a553e968d4531c812fd86480f3a1a3b948efe533069cb50cca7bcf5",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T2/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "99aed84dad3751f5171087534bfbd5a8e21b1117cb52093611158e52895473b1",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T2/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "7457390d3095bc2df2a65254c52f0b930ebe69d2920fb0dddf788f64593c0e5f",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "c860796477b2676bbfb26e4f5482a621d29c2c1c88f77c9a0de150afaa9c1431",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "8e4373be719ee5c630bc06b4d9ea702d6dd525ab0a619f4016b5d2c57a857ba9",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0_superseded_preopt_043207/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "a148f1daed9a90e4493fe312ed0cf44871011172146877cb0c28b761d03f12fb",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0_superseded_preopt_043207/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "31f46077f9ce196d9845ebf532de62cbc478bbf1fa91c24edaeaba6c3842c8db",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "6053c505b726189ed4babe3a785e403c173e1ae88d048cd5979590c59ca8ad67",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "665a49f330a4ee64a8636b7510040f77acbdfa8ffbebd04f746f6bb04c85f329",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1_failed_oom_attempt1/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "4c34996ae28dec494ed8772ed82b2c95ca0b57e6783be4e0c2ed1946b259d7b2",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1_failed_oom_attempt1/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "63f966c565e61e01b98aeaca274d2af03f6cd8c0843f12be151bcbaa9be23204",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T2/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "46277750886af2cce57e5e55176e9e6f953c759b5479d0794a397982b21ab984",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T2/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "0995f53ce9a2740615585ac166f4ce325164335bbe7cad8e9e85485894d79e0f",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "7da53c680d80cea4210562831ec99aa0f71eab04475e0794397be8ea8bfdb492",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "3b9d616e1a7da836193d1d14cc9bd941ae56a9605b0c543e19c3a4d71ef52879",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0_failed_oom_attempt1/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "e5a76af1c32964dc556fca45cc6eb34debee12b325fad8b0c361c73c12f3a966",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0_failed_oom_attempt1/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "507ebb8968a6d2170b83a35aa2fd9fd4ab1ad475020ce9605f47d2e59a187587",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T1/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "2662db8290d4a546c1601283f38a8944cb193eea939535dfd9ebdfa395b7d871",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T1/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "6382b432d212d774d044305ff50bd9ffec31603c738cf99897b19ccc62055066",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T2/val0/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "24f28e9ed89ec0f74f9a5aaa0f3acf12f384fc91ab98d37a1fad4e755b0cbd30",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T2/val600/positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "8d80a2998a125b42b5508d34a47b7e25a6906821f56e5aa6017c189226d38041",
+      "kind": "P2 full 5fs positions array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "1786be8a317c400c171581fc3a07b8cbc4288aaa62904e67a4a511d121d2bbf7",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "41c532c00140659f818c5c1cec0c700c33b4048181b7f9e2615c219c64ef301e",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_failed_oom_attempt1/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "71904cb9b29f6569e37e29b2e17796f345b6c4f003acce9d77b50ec133c3f43a",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_failed_oom_attempt1/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "a8f74ab33117ec47047a39980f534c31d4af9b67f2633144c055ed60096e332f",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_superseded_preopt_043207/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "39e751240387aabed2df2fbd2f2b0c4e1350123be9ec6a07af798eea78bc037d",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T0_superseded_preopt_043207/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "d954385708253d12824861fb19a053ef5dd4a54920973afe4d57ed792b58edaf",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T1/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "dd141e4640f7406bf80def7c6023352c3785114aa5935b7aa59390fdb8c3584f",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T1/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "1da29ad08f56be3ba433e9fa8db138ecbedab64cb75eba572bb6aba95be30c8d",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T2/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "540a4fc7efb9b3e4113a011446975b0dc84f4b26556326859726bb12aeb86739",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed1_T2/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "f7e5d07473b89dc426e41efe9148e15cc61f390b7177b201aad4fd22c832e40d",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "a2fcd63f54103b22596c91cbe92080f3a9b576e8bc75dce15dd17f4e68ccb542",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "78e209236e51130ba068d7a6061306892d9b60c5ff6b1e2d8337ccaf271de643",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0_superseded_preopt_043207/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "4cececc94a4ec21166584755c902d2956c87ce7be37899eff7206fce0611ba18",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T0_superseded_preopt_043207/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "2fcd27c2fe8d735afd9e64cd695ca2c8d21307a06b8f1421507fa0ed60d7aaf6",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "404b704cb36e973c28f52d234525ea3dbdab3489ff8360a307d912a033f79680",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "a3840801e0e4ff4c05569ae68adec85cab124ad219237ead5a64cb29b95618bb",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1_failed_oom_attempt1/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "3c75f66400d9f433b84ceb2dee4389dd67e545331b983591de2c96fb875f8b7e",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T1_failed_oom_attempt1/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "d1d6672afe4b1ac4dca161ebb34eee3bbec7bcd85cb18c0e5d0231279ba981be",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T2/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "41942e6ab95f19e4f1c8bee1b2b50693287faabc5b7c6ffa77a250d6fe21d467",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed2_T2/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "9d5ff780415807f84ac94238fe5b4ba8300571ecb65b792c7d88fcb56f1141ea",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "2258a62ea2883e16738281305c2d7f74730fd097bcec6a20c352c67e287ae3e2",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "37b0a28c6ce593fbeaf3203c061bd8f4419e1dbef51bf40de76f05348b170cfe",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0_failed_oom_attempt1/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "026f06d108c2cfb2e7cbf961550d2a4afc8b96c17e34ffb03ccc8ca15cd1ef0d",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T0_failed_oom_attempt1/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "1a49473519a5399995d5867330eb27a9f34343a8a36e5f85c8f7cad6c99e47d0",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T1/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "90a35f177cd66ecddf91d0ea1947562abe52bf324d22f4d52b65cc43c357e18c",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T1/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "8393d508c8fad6461f67dac22ee5329d68235d153a7f76575cff4b2c4771ed1c",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T2/val0/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "aab262af850366b29641aae64f023cc431826d1129961e77dbe3b42551af1bb6",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/rollouts/seed3_T2/val600/velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "196665ac2a64490f8971afd8cd06608913c9a100a601db196753069083fc1bd5",
+      "kind": "P2 full 5fs velocities array",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed1_B_val0_positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "f8382e7b042b160b2eab5fcb0b0b8bd0af860d253e10f398cd784389be86dae3",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed1_B_val0_velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "40e4f53a3de52cd0fb15cd888d122f46d5bd613628c7221f86dae93dc8c63bb1",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed1_B_val600_positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "4f199c301748eb8c4ed53c6f695afa2003e9e43b8f13824bca9a9afb742c577f",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed1_B_val600_velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "700e606cf536e391bca1c407b8ff9fa58051f07a450549227afa40bb1bb63ebb",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed2_B_val0_positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "c7686b51f8d9a1e1be69fbe3ba14bedd3ca11ca9f90c450388e851ec4618d61a",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed2_B_val0_velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "3121d10332b67aa71ec7cdf99e1962c4ac9022fefc9922a6f2531d1dbca808be",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed2_B_val600_positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "8d3d5481336827a35dabec4984c15a98ac63162d3d76cc27823927d052f76118",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed2_B_val600_velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "c0f7687c3cbcfc12417248820f6a045a718cb782405f484941cac0b004dd5999",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed3_B_val0_positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "91eefd96ccdb21504b40662cd4fc9d4080a5d3f882987fd425fb34af2c8b7f89",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed3_B_val0_velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "7934b2f271ef248b23e15a9702ca8b28783fd4bc3301e355cd255861b9a142f2",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed3_B_val600_positions.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "f2b0e12de2dd481e50558864525e56370a9554cf1c57910682f3638da1de87c6",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "results/round15/p2_rollouts/baseline_arrays/seed3_B_val600_velocities.f32.npy",
+      "size_bytes": 230402432,
+      "sha256": "e6ffc230049e711260f2882e5c998f91593b1aadc434238bd6fcbb67316e82af",
+      "kind": "frozen original-B compact arrays",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed1_T0/final.pt",
+      "size_bytes": 38065321,
+      "sha256": "03c9238e718b6ad694dfab60b01990d5c49d2dd19c65daeceb0add5ea357909f",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed1_T1/final.pt",
+      "size_bytes": 38065321,
+      "sha256": "7dd40e0c570b38839e00c6a29189c60c2e3c7b6005b528abe495770849bdf65d",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed1_T2/final.pt",
+      "size_bytes": 38065641,
+      "sha256": "cf727a140defc5bce117f58e337e640cc299f94edad15e1d349936ba0e6b724c",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed2_T0/final.pt",
+      "size_bytes": 38065385,
+      "sha256": "2e1cfedd8ac8ac15a8f5ac94ace6742a32421b9669e74e6de854597e41795aeb",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed2_T1/final.pt",
+      "size_bytes": 38065321,
+      "sha256": "00db3942b4274216980da02bec6d1d1d9ac0a42852ec8cde4209a47f179358b2",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed2_T2/final.pt",
+      "size_bytes": 38065641,
+      "sha256": "7e76a5beed7718d0905edb293b91a10fe5645d4c0e905dbdb7b8f341f66a6535",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed3_T0/final.pt",
+      "size_bytes": 38065385,
+      "sha256": "fb00f479bfd1bdd9219c7c58e2ce9029455829a17a8b15724e53ab73ceaaa79f",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed3_T1/final.pt",
+      "size_bytes": 38065385,
+      "sha256": "de68f838c2dd9ee01e7177388615c2dccbf424ecdeacf6ad9b9bcd60bb10d9c6",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed3_T2/final.pt",
+      "size_bytes": 38065705,
+      "sha256": "f6885c950882698ffbecb6c7d21bac68f9d6ca7460980458e76d10875aae638e",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed1_T1_failed_oom_attempt1/failed_partial.pt",
+      "size_bytes": 9516315,
+      "sha256": "fbd5f214ee3f636662098e556f80cabc3ab48ac492464c6f9f9265a6dff9e5e4",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed1_T2_failed_device_attempt1/failed_partial.pt",
+      "size_bytes": 38070619,
+      "sha256": "261d9d4a791f2ed339d4766eb26da71904634035e7f1383960f06a78fa367202",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed2_T2_failed_device_attempt1/failed_partial.pt",
+      "size_bytes": 38070619,
+      "sha256": "6998bd67ab76557177604cfffa6d8eb144c84c8aea348528aa156a44658ee3c6",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed2_T2_failed_oom_attempt2/failed_partial.pt",
+      "size_bytes": 9516251,
+      "sha256": "2d8f72e4e0b829a7aa930b080605f48f59554195bcdd74be7609e06f0b3e8e2d",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed3_T1_failed_oom_attempt2/failed_partial.pt",
+      "size_bytes": 9516315,
+      "sha256": "4a62c8ea2767ca34d3aa9ad290c1515ccf85d3ccb737ec336a76f3896c54fd8e",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    },
+    {
+      "path": "runs/round15_seed3_T2_failed_oom_attempt2/failed_partial.pt",
+      "size_bytes": 9516315,
+      "sha256": "7b44272ff57534ea4c5f0a33cf269e5a33e61e16f51cff8a25f71e77c8f25550",
+      "kind": "P1 checkpoint",
+      "reason_excluded_from_git": "large artifact (>50 MB); remains external in workspace"
+    }
+  ]
+}

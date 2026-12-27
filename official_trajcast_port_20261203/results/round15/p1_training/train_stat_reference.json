@@ -1,0 +1,112 @@
+{
+  "n_frames": 5000,
+  "stat_names": [
+    "K_translation",
+    "K_rotation",
+    "K_internal",
+    "J_translation",
+    "J_rotation",
+    "J_internal"
+  ],
+  "mean": [
+    0.03862262109702542,
+    0.038828846884174394,
+    0.03875646429721817,
+    0.0014194006344151516,
+    0.012649145450173637,
+    0.12753688771625452
+  ],
+  "std_sample_ddof1": [
+    0.003788725767473483,
+    0.003716937713379221,
+    0.003947228064278315,
+    0.00026712211090175453,
+    0.001297375519707524,
+    0.01360212474524617
+  ],
+  "std_population_ddof0": [
+    0.003788346875951212,
+    0.003716566001021336,
+    0.003946833321733773,
+    0.00026709539735492025,
+    0.0012972457756680268,
+    0.013600764464754219
+  ],
+  "std_floor": [
+    0.003788725767473483,
+    0.003716937713379221,
+    0.003947228064278315,
+    0.00026712211090175453,
+    0.001297375519707524,
+    0.01360212474524617
+  ],
+  "std_floor_value": 1e-08,
+  "min_std_raw": 0.00026712211090175453,
+  "mean_abs_std": 0.0044365856534977445,
+  "init_KE_components_mean_eV_per_mol": [
+    0.03861325348277928,
+    0.03887053620438149,
+    0.03874239263351987
+  ],
+  "final_KE_components_mean_eV_per_mol": [
+    0.03862262109702542,
+    0.038828846884174394,
+    0.03875646429721817
+  ],
+  "init_KE_components_std_eV_per_mol": [
+    0.003771215007779968,
+    0.0037671352832261526,
+    0.0039346479082088
+  ],
+  "final_KE_components_std_eV_per_mol": [
+    0.003788725767473483,
+    0.003716937713379221,
+    0.003947228064278315
+  ],
+  "final_minus_init_KE_mean_eV_per_mol": [
+    9.36761424606549e-06,
+    -4.168932020710258e-05,
+    1.4071663698193593e-05
+  ],
+  "final_minus_init_KE_std_eV_per_mol": [
+    0.0010618336691271817,
+    0.002912575514360959,
+    0.0033827291623497674
+  ],
+  "final_minus_init_KE_se_eV_per_mol": [
+    1.5016595758640459e-05,
+    4.119003793845061e-05,
+    4.78390145923002e-05
+  ],
+  "final_minus_init_KE_t": [
+    0.6238174348320871,
+    -1.0121214325997474,
+    0.2941461862899337
+  ],
+  "init_total_KE_mean_eV_per_mol": 0.11622618232068063,
+  "final_total_KE_mean_eV_per_mol": 0.11620793227841798,
+  "total_KE_drift_final_minus_init_eV_per_mol": -1.8250042262843497e-05,
+  "total_KE_frame_index_slope_initial_eV_per_mol_per_frame": 7.650742663359689e-07,
+  "total_KE_frame_index_slope_final_eV_per_mol_per_frame": 8.230145904442081e-07,
+  "preparation_state_stationarity_note": "TRAIN pairs are official 5 fs consecutive pairs; initial/final component KE means, paired differences/t and frame-index slopes are recorded because the prepared split is not assumed strictly stationary.",
+  "source": "official Water 5 fs TRAIN split only",
+  "units": "six stats in eV per molecule; K end-state component kinetic energy; J component velocity-change energy",
+  "vectorized_vs_single_graph_API_max_abs_err_first8": 2.7755575615628914e-17,
+  "provenance": {
+    "source": "official Water 5 fs TRAIN split only",
+    "cache": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0",
+    "train_cache_file": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0/water_train;P:64.pt",
+    "n_train_graphs": 5000,
+    "implementation": "vectorized frame chunks using the existing decompose_modes; cross-checked against round15_stats.pair_statistics_batch",
+    "code_sha256": {
+      "code/round15_stats.py": "0e20c7db3fcd3d8a7e5c21a3d48a6f9db72e2329921f3fdc7f345f91d86e624c",
+      "code/round15_common.py": "fd61714b314c73760dbc0e7380de6cf8b34635def0d5d88466a7fc1d482d6486",
+      "code/round15_build_train_reference.py": "3cd118496d07301ef321401fd4de36b3292324f61f516f4f9a32fc81326c0f1f"
+    },
+    "built_at_epoch": 1798311953.1699414,
+    "elapsed_s": 9.228187799453735,
+    "test_split_used": false,
+    "val_split_used": false,
+    "diffusion_rdf_rotation_targets_used": false
+  }
+}

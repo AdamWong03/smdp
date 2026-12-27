@@ -1,0 +1,27 @@
+{
+  "name": "seed3_B_val0",
+  "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round11/water_three_seed/rollouts/B_val0_2p5ns/nested_500ps/trajectory.extxyz",
+  "frames": 100001,
+  "q_sha256": "91eefd96ccdb21504b40662cd4fc9d4080a5d3f882987fd425fb34af2c8b7f89",
+  "v_sha256": "7934b2f271ef248b23e15a9702ca8b28783fd4bc3301e355cd255861b9a142f2",
+  "q_bytes": 230402432,
+  "v_bytes": 230402432,
+  "cell": [
+    [
+      12.417200088500977,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      12.417200088500977,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      12.417200088500977
+    ]
+  ],
+  "elapsed_s": 186.07640290260315
+}

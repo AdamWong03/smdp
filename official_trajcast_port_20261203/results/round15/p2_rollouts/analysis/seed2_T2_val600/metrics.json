@@ -1,0 +1,138 @@
+{
+  "seed_name": "seed2",
+  "seed": 20261214,
+  "arm": "T2",
+  "initial": "val600",
+  "q_path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round15/p2_rollouts/rollouts/seed2_T2/val600/positions.f32.npy",
+  "v_path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round15/p2_rollouts/rollouts/seed2_T2/val600/velocities.f32.npy",
+  "frames": 100001,
+  "duration_ps": 500.0,
+  "dt_fs": 5.0,
+  "finite": true,
+  "D_oxygen_100ps_blocks": {
+    "thermalization_ps": 20.0,
+    "block_ps": 100.0,
+    "fit_interval_ps": [
+      10.0,
+      90.0
+    ],
+    "slope_divisor": 6.0,
+    "n_complete_blocks": 4,
+    "D_mean_A2_per_ps": 0.7100062315890259,
+    "D_std_A2_per_ps": 0.06293899394947634,
+    "D_abs_error_vs_0.189463": 0.5205432315890259,
+    "blocks": [
+      {
+        "block_index": 0,
+        "start_ps": 20.0,
+        "clean_duration_ps": 99.995,
+        "D_A2_per_ps": 0.7073327433192292,
+        "slope_A2_per_ps": 4.243996459915375,
+        "r2": 0.9997714293729956,
+        "n_fit_points": 16001
+      },
+      {
+        "block_index": 1,
+        "start_ps": 120.0,
+        "clean_duration_ps": 99.995,
+        "D_A2_per_ps": 0.6139292449469574,
+        "slope_A2_per_ps": 3.6835754696817444,
+        "r2": 0.999676937083234,
+        "n_fit_points": 16001
+      },
+      {
+        "block_index": 2,
+        "start_ps": 220.0,
+        "clean_duration_ps": 99.995,
+        "D_A2_per_ps": 0.7888051396868115,
+        "slope_A2_per_ps": 4.7328308381208695,
+        "r2": 0.9992913902639085,
+        "n_fit_points": 16001
+      },
+      {
+        "block_index": 3,
+        "start_ps": 320.0,
+        "clean_duration_ps": 99.995,
+        "D_A2_per_ps": 0.7299577984031052,
+        "slope_A2_per_ps": 4.379746790418631,
+        "r2": 0.9996649779565855,
+        "n_fit_points": 16001
+      }
+    ]
+  },
+  "D_raw_A2_per_ps": 0.7100062315890259,
+  "D_abs_error_vs_0.189463": 0.5205432315890259,
+  "reference_D_A2_per_ps": 0.189463,
+  "reference_D_std_A2_per_ps": 0.0291,
+  "temperature_and_KE": {
+    "frames": 96001,
+    "per_frame_values": {
+      "translation_eV": {
+        "mean": 3.2972772768960104,
+        "std": 0.317662349294261
+      },
+      "rotation_eV": {
+        "mean": 3.0718815879311547,
+        "std": 0.3053406684752173
+      },
+      "internal_eV": {
+        "mean": 1.2623873612105918,
+        "std": 0.16199857850437818
+      },
+      "total_KE_eV": {
+        "mean": 7.631546226037754,
+        "std": 0.4563433255108365
+      }
+    },
+    "temperature_K": {
+      "mean": 310.7383034228149,
+      "std": 18.581208387855895,
+      "extra_dof": 6
+    },
+    "energy_identity_note": "translation+rotation+internal=total kinetic energy enforced by motion_partition"
+  },
+  "rdf_OO": {
+    "pair": "O-O",
+    "rmax_A": 6.2,
+    "bins": 155,
+    "candidate_frames_stride_frames_5fs": 100,
+    "candidate_frames": 961,
+    "reference": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round15/p2_reference_same_window.npz",
+    "reference_window_ps": [
+      20.0,
+      500.0
+    ],
+    "rmse_vs_same_window_reference": 0.1813635780515457,
+    "abs_deviation_vs_same_window_reference": 0.1813635780515457
+  },
+  "orientation_correlation": {
+    "lag_window_ps": [
+      0.0,
+      20.0
+    ],
+    "dt_ps": 0.1,
+    "integral_0_20ps_ps": 0.9989055954793882,
+    "reference_same_window_integral_0_20ps_ps": 4.2823616786117755,
+    "abs_deviation_vs_same_window_reference": 3.2834560831323873,
+    "c0": 1.0
+  },
+  "topology_events": {
+    "detector": "official O-H exchange criterion; assigned O-H >1.3 A and nearest alternative O <1.3 A; sustained two consecutive 0.1ps samples",
+    "stride_frames_5fs": 20,
+    "first_sustained_exchange_ps": null,
+    "sustained_exchange_present": false,
+    "max_assigned_OH_A": 1.1648475114778982,
+    "max_exchange_count": 0,
+    "final_exchange_count": 0,
+    "n_samples_with_exchange": 0
+  },
+  "com_msd_auxiliary": {
+    "numerator_lag_ps": 1.0,
+    "denominator_lag_ps": 0.1,
+    "msd_1ps_A2": 4.600774998862112,
+    "msd_0p1ps_A2": 0.3288552716231535,
+    "ratio_1ps_over_10x_0p1ps": 1.3990272912925348,
+    "note": "production-period whole-trajectory auxiliary only; not used for model selection"
+  },
+  "elapsed_s": 18.621575355529785
+}

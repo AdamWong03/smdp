@@ -1,0 +1,302 @@
+{
+  "round": 15,
+  "created_at": "2026-12-27T00:00:00+0800",
+  "base_snapshot_commit": "9b34c1d04d9b401f2b1251444e2380fa55820c48",
+  "branch": "research/official-trajcast-port-20261203",
+  "scope": "Water-only falsifiable hypothesis: can training-time constraints on DSRT autonomous propagated state molecular-motion statistics repair Water B seed2/3 long-time transport while protecting seed1? No backbone change, no inference correction, no thermostat change, no TEST in this round.",
+  "new_dirs": {
+    "results": "results/round15",
+    "config": "configs/round15.json",
+    "runs_pattern": "runs/round15_*"
+  },
+  "p0_offline_correction": {
+    "legacy_script": "code/round12_trajectory_consistency.py",
+    "legacy_summary_dir": "results/round12/trajectory_consistency",
+    "corrected_summary_dir": "results/round15/p0_offline/trajectory_consistency_corrected",
+    "correction": "autocorr_vec keeps its single 3D /3; remove the two extra 1/3 factors in the running Green-Kubo integrals; independent COM-MSD path untouched",
+    "expected_corrected_D_GK_step_plateau_10_50ps_A2_ps": {
+      "seed1_B": 0.178,
+      "seed2_B": 0.10885,
+      "seed3_B": 0.08021,
+      "official": 0.19236,
+      "reference_MD_192": 0.1972
+    },
+    "training_seed_strata": [
+      20261204,
+      20261214,
+      20261218
+    ],
+    "seed1_C_val600_event_ps": 309.5,
+    "sampling_control_trajectories": [
+      "seed1_B_val0_5fs",
+      "seed2_B_val0_5fs",
+      "seed3_B_val0_5fs_first500ps",
+      "official_matched_val0_5fs"
+    ],
+    "verify_script": "verify_dsrt_transport.py",
+    "verify_command": "python3 verify_dsrt_transport.py /path/to/official_trajcast_port_20261203"
+  },
+  "p1_training": {
+    "seed_name": "seed1",
+    "seeds": {
+      "seed1": 20261204,
+      "seed2": 20261214,
+      "seed3": 20261218
+    },
+    "initial_checkpoints": {
+      "seed1": "runs/dsrt_c_v2_water_B_50k/best.pt",
+      "seed2": "runs/dsrt_independent_water_B_50k/best.pt",
+      "seed3": "runs/round11_water_B_seed20261218_50k/best.pt"
+    },
+    "original_B_frozen": true,
+    "arms": [
+      "T0",
+      "T1",
+      "T2"
+    ],
+    "arm_description": {
+      "T0": "original mass-weighted endpoint loss only (continued-training control)",
+      "T1": "original loss + six-stat split-half training stat with second state from model one-step prediction on real TRAIN starts",
+      "T2": "original loss + six-stat split-half training stat with sampled autonomous-propagated states from 8 TRAIN-start replicas; one-step differentiable prediction from sampled states"
+    },
+    "updates_per_arm": 5000,
+    "n_arms": 9,
+    "total_updates_cap": 45000,
+    "batch_size": 8,
+    "tensor_order": "same deterministic TRAIN batch-8 order per seed across T0/T1/T2",
+    "precision": "fp32",
+    "tf32_allowed": false,
+    "amp_allowed": false,
+    "loss": {
+      "mode": "mass_weighted",
+      "proposal_weight": 0.02
+    },
+    "model_config_source": "exact original B checkpoint config/model/collective_context; all model parameters updated (parameter count recorded from loaded model; expected 2365642); no architecture or normalization changes",
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 1e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "amsgrad": true,
+      "scheduler": "none_fixed_lr"
+    },
+    "gradient_clip": 10.0,
+    "evaluation": {
+      "checkpoint": "fixed final step 5000 only",
+      "no_best_selection": true,
+      "split": "VAL1250",
+      "test_prohibited": true,
+      "metrics": [
+        "position_RMSE_A",
+        "velocity_RMSE_A_fs"
+      ]
+    },
+    "stats": {
+      "target_source": "official Water 5 fs TRAIN 5000 pairs only",
+      "components": [
+        "translation",
+        "rotation",
+        "internal"
+      ],
+      "quantities": [
+        "K_s_end_component_kinetic_energy_per_molecule_eV",
+        "J_s_component_velocity_change_energy_per_molecule_eV"
+      ],
+      "six_stat_order": [
+        "K_translation",
+        "K_rotation",
+        "K_internal",
+        "J_translation",
+        "J_rotation",
+        "J_internal"
+      ],
+      "kinetic_unit": "eV via physics.units.KINETIC_TO_EV",
+      "decomposition": "existing mass-orthogonal translation/rotation/internal projection; each state projected with its own geometry; initial molecule assignment O,H,H; minimum image; same lab frame",
+      "std_ddof": 1,
+      "std_floor": 1e-08,
+      "split_halves_unbiased_product": true,
+      "clamp_negative_batch_loss": false,
+      "schedule_every_updates": 5,
+      "first_stats_update": 5,
+      "gradient": {
+        "mix_fraction_of_base_norm": 0.25,
+        "stats_norm_zero_threshold": 1e-10,
+        "separate_base_and_stats_gradients": true,
+        "then_original_clip": 10.0,
+        "one_step_gradient_only": true,
+        "truncated_BPTT_recorded": true
+      },
+      "t2_autonomous": {
+        "replicas": 8,
+        "distinct_train_start_states": true,
+        "advance_steps_per_stats_event_without_grad": 8,
+        "reset_age_steps": 1000,
+        "step_fs": 5.0,
+        "no_thermostat": true,
+        "no_post_rescaling": true,
+        "record_weight_version_and_ages": true,
+        "reset_after_age_reaches_1000": true,
+        "pure_model_propagation_no_momentum_postprocessing": true,
+        "stats_start_update": 200,
+        "stats_cadence_updates": 5,
+        "age_increment_per_active_stats_event": 8,
+        "schedule_interpretation": "Training updates are 1..5000; T2 statistics are inactive before update 200. From update 200 onward, at every multiple-of-5 statistics update, each of the 8 replicas is advanced 8 no-grad 5-fs steps before sampling with no thermostat/no rescaling/no momentum postprocessing; sampled state is detached first state, then one differentiable 5-fs model prediction supplies the end state. Age increments by 8 per active event, is recorded in every diagnostics row, and when age reaches 1000 the age-1000 state is sampled and then all replicas reset to 8 fresh distinct TRAIN starts at age 0. Total age never exceeds 1000.",
+        "distinct_start_selection": "deterministic per-seed permutation of official TRAIN 5000 frames; 8 distinct frames per replica set; reset advances to next 8 distinct frames",
+        "weight_version_definition": "optimizer_steps completed before the update (pre-step weights used for base and stats gradients)",
+        "failure_exchange_definition": "official criterion assigned O-H >1.3 A and nearest alternative O <1.3 A; sustained if any exchange count >0 on two consecutive propagated 5-fs steps in a replica (matches detector two-consecutive-sample rule)"
+      },
+      "failure_policy": "stop arm on non-finite loss/grad/state or sustained bond exchange; retain failed artifacts; never drop bad samples or retry; incomplete arm never passes",
+      "diagnostics_log": "every stats update: loss, full mean/var deviations, variance ratio, grad norms base/stats/scaled/total, T2 ages/start ids/weight versions"
+    },
+    "required_tests_before_training": [
+      "forward",
+      "target_statistics",
+      "decomposition_sum",
+      "rigid_rotation_translation_periodic_reimage",
+      "finite_difference",
+      "stop_gradient_last_step",
+      "graph_rebuild_cross_molecule_periodic_boundary",
+      "gradient_rescale_rule"
+    ]
+  },
+  "p2_rollouts": {
+    "checkpoint_rule": "all 9 arms evaluated only at fixed final step 5000; original B reused frozen baseline from Round 11 corresponding 500ps windows; no checkpoint selection",
+    "protocol": {
+      "name": "round6-com-v1",
+      "ensemble": "nvt",
+      "thermostat": "CSVR",
+      "Tdamp_fs": 50.0,
+      "temperature_K": 300.0,
+      "extra_dof": 6,
+      "zero_linear_every": 1,
+      "zero_angular_every": 100,
+      "timestep_fs": 5.0,
+      "seed": 42,
+      "initial_states": {
+        "file": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/dataset/water/val.extxyz",
+        "frames": [
+          0,
+          600
+        ],
+        "velocities": "stored_official_val_velocities"
+      }
+    },
+    "safety_screen": {
+      "steps": 20000,
+      "duration_ps": 100.0,
+      "fail_on_nonfinite": true,
+      "fail_on_sustained_exchange": true,
+      "no_formal_block_diffusion_at_100ps": true
+    },
+    "extension": {
+      "steps_total": 100000,
+      "duration_ps": 500.0,
+      "save_state_rng_step": 20000,
+      "lossless_continue_same_trajectory": true
+    },
+    "baseline_reuse": {
+      "seed1": {
+        "val0": "results/round6_water_linear/B_val0_500ps",
+        "val600": "results/round6_water_linear/B_val600_500ps"
+      },
+      "seed2": {
+        "val0": "results/round7_water_ind05/B_val0_500ps",
+        "val600": "results/round7_water_ind05/B_val600_500ps"
+      },
+      "seed3": {
+        "val0": "results/round11/water_three_seed/rollouts/B_val0_2p5ns/nested_500ps",
+        "val600": "results/round11/water_three_seed/rollouts/B_val600_2p5ns/nested_500ps"
+      }
+    },
+    "analysis": {
+      "main_D": {
+        "metric": "oxygen 3D MSD 100 ps complete blocks",
+        "thermalization_ps": 20.0,
+        "block_ps": 100.0,
+        "complete_blocks_only": true,
+        "fit_lo_ps": 10.0,
+        "fit_hi_ps": 90.0,
+        "slope_divisor": 6.0
+      },
+      "reference_D_A2_per_ps": 0.189463,
+      "reference_D_std_A2_per_ps": 0.0291,
+      "reference_D_note": "CSVR reference run; potential and protocol angle differences retained",
+      "per_trajectory_abs_D_error": "abs(D_block_mean - 0.189463); mean over two initial states within each training seed before comparison",
+      "report_columns": [
+        "D_raw",
+        "D_abs_error",
+        "temperature_mean_std",
+        "KE_translation_rotation_internal_total_mean_std",
+        "O-O_RDF_RMSE",
+        "orientation_correlation_integral_0_20ps",
+        "topology_events",
+        "max_OH",
+        "VAL_position_velocity_RMSE",
+        "COM_MSD_1ps_over_10x_COM_MSD_0.1ps"
+      ],
+      "com_msd_auxiliary": {
+        "numerator_lag_ps": 1.0,
+        "denominator_lag_ps": 0.1,
+        "denominator_factor": 10.0,
+        "note": "production-period whole-trajectory estimate only; auxiliary, not for model selection"
+      },
+      "RDF": {
+        "pair": "O-O",
+        "r_max_A": 6.2,
+        "bins": 155,
+        "candidate_stride_frames_5fs": 100,
+        "reference_md_npz": "results/round10_collective_cache/water_prim_reference_2p5ns.npz",
+        "same_window_production_ps": [
+          20.0,
+          500.0
+        ]
+      },
+      "orientation_integral": {
+        "lag_window_ps": [
+          0.0,
+          20.0
+        ],
+        "dt_sampling_ps": 0.1,
+        "reference_md_npz": "results/round10_collective_cache/water_prim_reference_2p5ns.npz",
+        "same_window_production_ps": [
+          20.0,
+          500.0
+        ]
+      },
+      "topology": {
+        "detector": "code/detect_water_events.py",
+        "stride_frames_5fs": 20,
+        "assigned_OH_gt_A": 1.3,
+        "sustained_consecutive_samples": 2,
+        "nearest_alternative_lt_A": 1.3
+      }
+    },
+    "thresholds": {
+      "thresholds_are_resource_decision_not_significance": true,
+      "t2_seed2_and_seed3_mean_abs_D_error_reduction_min_fraction_vs_original_B": 0.5,
+      "t2_seed2_and_seed3_must_each_beat_T0_and_T1_same_seed_abs_D_error": true,
+      "seed1_mean_abs_D_error_increase_max_vs_original_B_A2_per_ps": 0.01,
+      "all_three_seeds_no_persistent_exchange": true,
+      "all_three_seeds_finite": true,
+      "val_position_RMSE_worsening_max_fraction_vs_same_seed_original_B": 0.1,
+      "val_velocity_RMSE_worsening_max_fraction_vs_same_seed_original_B": 0.1,
+      "seed2_and_seed3_O_O_RDF_RMSE_abs_deviation_must_decrease_vs_original_B": true,
+      "seed2_and_seed3_orientation_integral_abs_deviation_must_decrease_vs_original_B": true,
+      "stop_if_T2_only_repairs_kinetic_but_not_diffusion_or_rotation": true,
+      "stop_if_T1_equals_T2": true,
+      "stop_if_T0_equals_T2": true,
+      "distinguish_optimization_failure_vs_hypothesis_failure_if_T2_does_not_move_target": true,
+      "no_auto_extension_or_new_seed_on_partial_success": true,
+      "equivalence_tolerance_abs_D_error_A2_per_ps": 0.005,
+      "T1_equals_T2_definition": "For either seed2 or seed3, |absDerr(T1)-absDerr(T2)| <= 0.005 A2/ps OR T1 also meets T2 D-repair threshold; then autonomous-state attribution is not established.",
+      "T0_equals_T2_definition": "For either seed2 or seed3, |absDerr(T0)-absDerr(T2)| <= 0.005 A2/ps OR T0 also meets T2 D-repair threshold; then statistics-target attribution is not established.",
+      "kinetic_only_repair_definition": "Compare T2 seed2/seed3 mean total and component KE mean absolute deviation from same-window Reference MD kinetic partition vs original B; if T2 improves KE deviation while failing D, RDF, or orientation improvement thresholds, stop as kinetic-only repair.",
+      "orientation_reference_value_ps": 4.2823616786117755,
+      "reference_D_A2_per_ps": 0.189463
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "corrected_script": "code/round12_trajectory_consistency.py",
+  "changes": [
+    "autocorr_vec 3D dot-product /3 retained exactly once",
+    "removed the two extra 1/3 factors in stored and step Green-Kubo running integrals",
+    "updated units/notes/docstring/conclusion text and added --out-dir/--cache-dir/--skip-trajectory-read",
+    "independent COM-MSD path msd_from_positions/fit_msd_diffusion unchanged",
+    "historical results/round12/trajectory_consistency left read-only; corrected outputs in new directory"
+  ],
+  "downstream_consumers": [
+    {
+      "path": "code/round12_build_outputs.py",
+      "usage": "reads Round-12 summary CSV for historical task-F3 bar plot and report text",
+      "affected_by_old_gk": true,
+      "action": "do not overwrite historical report/figure; corrected replacement outputs generated in results/round15/p0_offline"
+    },
+    {
+      "path": "code/round13_stage2_traj_metrics.py",
+      "usage": "imports T12 relay/msd/rotation helpers, never calls Green-Kubo integral",
+      "affected_by_old_gk": false,
+      "action": "no change"
+    },
+    {
+      "path": "code/verify_dsrt_transport.py",
+      "usage": "read-only base-table verification of corrected GK relation",
+      "affected_by_old_gk": true,
+      "action": "explicitly multiplies archived D_GK_step by 3 and verifies target values"
+    }
+  ],
+  "other_gk_sources_checked": [
+    {
+      "path": "code/analyze_com_vacf.py",
+      "note": "uses integral*var/3 once with its own VACF definition; no double /3"
+    },
+    {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2/green_kubo.py",
+      "note": "integral /3 once on un-averaged VACF; no double /3"
+    },
+    {
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/code/h1h2/position_velocity_audit.py",
+      "note": "MSD slope/6 only; no GK integration"
+    }
+  ],
+  "npz_new_keys": [
+    "official__lag_ps",
+    "official__msd_A2",
+    "official__rot_corr",
+    "official__rot_lag_ps",
+    "official__running_D_GK_step",
+    "official__running_D_GK_stored",
+    "official__vacf_step",
+    "official__vacf_step_norm",
+    "official__vacf_stored",
+    "official__vacf_stored_norm",
+    "reference_MD_192__lag_ps",
+    "reference_MD_192__msd_A2",
+    "reference_MD_192__rot_corr",
+    "reference_MD_192__rot_lag_ps",
+    "reference_MD_192__running_D_GK_step",
+    "reference_MD_192__running_D_GK_stored",
+    "reference_MD_192__vacf_step",
+    "reference_MD_192__vacf_step_norm",
+    "reference_MD_192__vacf_stored",
+    "reference_MD_192__vacf_stored_norm",
+    "seed1_B__lag_ps",
+    "seed1_B__msd_A2",
+    "seed1_B__rot_corr",
+    "seed1_B__rot_lag_ps",
+    "seed1_B__running_D_GK_step",
+    "seed1_B__running_D_GK_stored",
+    "seed1_B__vacf_step",
+    "seed1_B__vacf_step_norm",
+    "seed1_B__vacf_stored",
+    "seed1_B__vacf_stored_norm",
+    "seed2_B__lag_ps",
+    "seed2_B__msd_A2",
+    "seed2_B__rot_corr",
+    "seed2_B__rot_lag_ps",
+    "seed2_B__running_D_GK_step",
+    "seed2_B__running_D_GK_stored",
+    "seed2_B__vacf_step",
+    "seed2_B__vacf_step_norm",
+    "seed2_B__vacf_stored",
+    "seed2_B__vacf_stored_norm",
+    "seed3_B__lag_ps",
+    "seed3_B__msd_A2",
+    "seed3_B__rot_corr",
+    "seed3_B__rot_lag_ps",
+    "seed3_B__running_D_GK_step",
+    "seed3_B__running_D_GK_stored",
+    "seed3_B__vacf_step",
+    "seed3_B__vacf_step_norm",
+    "seed3_B__vacf_stored",
+    "seed3_B__vacf_stored_norm"
+  ],
+  "npz_new_shapes": {
+    "official__lag_ps": [
+      501
+    ],
+    "official__msd_A2": [
+      501
+    ],
+    "official__rot_corr": [
+      201
+    ],
+    "official__rot_lag_ps": [
+      201
+    ],
+    "official__running_D_GK_step": [
+      501
+    ],
+    "official__running_D_GK_stored": [
+      501
+    ],
+    "official__vacf_step": [
+      501
+    ],
+    "official__vacf_step_norm": [
+      501
+    ],
+    "official__vacf_stored": [
+      501
+    ],
+    "official__vacf_stored_norm": [
+      501
+    ],
+    "reference_MD_192__lag_ps": [
+      501
+    ],
+    "reference_MD_192__msd_A2": [
+      501
+    ],
+    "reference_MD_192__rot_corr": [
+      201
+    ],
+    "reference_MD_192__rot_lag_ps": [
+      201
+    ],
+    "reference_MD_192__running_D_GK_step": [
+      501
+    ],
+    "reference_MD_192__running_D_GK_stored": [
+      501
+    ],
+    "reference_MD_192__vacf_step": [
+      501
+    ],
+    "reference_MD_192__vacf_step_norm": [
+      501
+    ],
+    "reference_MD_192__vacf_stored": [
+      501
+    ],
+    "reference_MD_192__vacf_stored_norm": [
+      501
+    ],
+    "seed1_B__lag_ps": [
+      501
+    ],
+    "seed1_B__msd_A2": [
+      501
+    ],
+    "seed1_B__rot_corr": [
+      201
+    ],
+    "seed1_B__rot_lag_ps": [
+      201
+    ],
+    "seed1_B__running_D_GK_step": [
+      501
+    ],
+    "seed1_B__running_D_GK_stored": [
+      501
+    ],
+    "seed1_B__vacf_step": [
+      501
+    ],
+    "seed1_B__vacf_step_norm": [
+      501
+    ],
+    "seed1_B__vacf_stored": [
+      501
+    ],
+    "seed1_B__vacf_stored_norm": [
+      501
+    ],
+    "seed2_B__lag_ps": [
+      501
+    ],
+    "seed2_B__msd_A2": [
+      501
+    ],
+    "seed2_B__rot_corr": [
+      201
+    ],
+    "seed2_B__rot_lag_ps": [
+      201
+    ],
+    "seed2_B__running_D_GK_step": [
+      501
+    ],
+    "seed2_B__running_D_GK_stored": [
+      501
+    ],
+    "seed2_B__vacf_step": [
+      501
+    ],
+    "seed2_B__vacf_step_norm": [
+      501
+    ],
+    "seed2_B__vacf_stored": [
+      501
+    ],
+    "seed2_B__vacf_stored_norm": [
+      501
+    ],
+    "seed3_B__lag_ps": [
+      501
+    ],
+    "seed3_B__msd_A2": [
+      501
+    ],
+    "seed3_B__rot_corr": [
+      201
+    ],
+    "seed3_B__rot_lag_ps": [
+      201
+    ],
+    "seed3_B__running_D_GK_step": [
+      501
+    ],
+    "seed3_B__running_D_GK_stored": [
+      501
+    ],
+    "seed3_B__vacf_step": [
+      501
+    ],
+    "seed3_B__vacf_step_norm": [
+      501
+    ],
+    "seed3_B__vacf_stored": [
+      501
+    ],
+    "seed3_B__vacf_stored_norm": [
+      501
+    ]
+  },
+  "sampling_control_conclusion": "0.1 ps sampling aliases stored velocity; 5 fs control quantifies the change; both remain stored-velocity estimates and are not independent of trajectory",
+  "sampling_control_ratio_rows": [
+    {
+      "name": "seed1_B",
+      "D_GK_5fs": 0.17794991227369267,
+      "D_GK_0p1ps_stored": 0.3817776737314048,
+      "ratio_5fs_over_0p1ps": 0.4661087447425939
+    },
+    {
+      "name": "seed2_B",
+      "D_GK_5fs": 0.10886345202464658,
+      "D_GK_0p1ps_stored": 0.29097356894685733,
+      "ratio_5fs_over_0p1ps": 0.3741351917930701
+    },
+    {
+      "name": "seed3_B",
+      "D_GK_5fs": 0.08026886551427702,
+      "D_GK_0p1ps_stored": 0.2699578633896558,
+      "ratio_5fs_over_0p1ps": 0.29733849759515
+    },
+    {
+      "name": "official",
+      "D_GK_5fs": 0.1922893511965492,
+      "D_GK_0p1ps_stored": 0.37727439276085334,
+      "ratio_5fs_over_0p1ps": 0.5096803676215511
+    }
+  ],
+  "note": "Both stored-velocity and displacement-derived step-velocity estimates come from the same positions/velocities trajectory and are not independent evidence. 5 fs sampling control shows 0.1 ps stored-velocity GK is aliased upward; corrected displacement step GK (0.1 ps) agrees with independent COM-MSD D."
+}

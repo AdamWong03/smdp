@@ -1,0 +1,217 @@
+{
+  "round": 15,
+  "config_sha256": "4e0fb03dc1f1143b011c1d92c9d788401c1ba6206751e15bd46332cb058a2e22",
+  "p0_tests_all_pass": true,
+  "p1_preflight_all_pass": true,
+  "p1": {
+    "seed1": {
+      "T0": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 0,
+        "t2_events": 0,
+        "t2_reset_count": 0,
+        "final_checkpoint_sha256": "03c9238e718b6ad694dfab60b01990d5c49d2dd19c65daeceb0add5ea357909f",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 0,
+        "final_state_sha256": "fb8d00d1d58306cca5457fb91fc4817f4e0cc9dbd55d506657d5caa425f3893a"
+      },
+      "T1": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 1000,
+        "t2_events": 0,
+        "t2_reset_count": 0,
+        "final_checkpoint_sha256": "7dd40e0c570b38839e00c6a29189c60c2e3c7b6005b528abe495770849bdf65d",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 1000,
+        "final_state_sha256": "9d3e280b640cb2a5b9ac77aa2553395b7f27ce9a177902dde63a433cf42a1598"
+      },
+      "T2": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 961,
+        "t2_events": 961,
+        "t2_reset_count": 7,
+        "final_checkpoint_sha256": "cf727a140defc5bce117f58e337e640cc299f94edad15e1d349936ba0e6b724c",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 961,
+        "t2_resets_logged": 7,
+        "final_state_sha256": "8e6ecb24fefad0f4486adf0fc4ffe70a499caab197fbebbea0c78792245a0e89"
+      }
+    },
+    "seed2": {
+      "T0": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 0,
+        "t2_events": 0,
+        "t2_reset_count": 0,
+        "final_checkpoint_sha256": "2e1cfedd8ac8ac15a8f5ac94ace6742a32421b9669e74e6de854597e41795aeb",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 0,
+        "final_state_sha256": "7c0e3814708164e13d39755ff15aa0d1e5b3a6bf4669f01af9e4368e2a8aa2e8"
+      },
+      "T1": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 1000,
+        "t2_events": 0,
+        "t2_reset_count": 0,
+        "final_checkpoint_sha256": "00db3942b4274216980da02bec6d1d1d9ac0a42852ec8cde4209a47f179358b2",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 1000,
+        "final_state_sha256": "8bbff8bdc6d4b511e3a430c764fb7e9a069c6179ce24b25b35e259284fb379be"
+      },
+      "T2": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 961,
+        "t2_events": 961,
+        "t2_reset_count": 7,
+        "final_checkpoint_sha256": "7e76a5beed7718d0905edb293b91a10fe5645d4c0e905dbdb7b8f341f66a6535",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 961,
+        "t2_resets_logged": 7,
+        "final_state_sha256": "ae3b239cd75df79767b5a408893b475037bd493ff891dd3b623a2fd3d7624f51"
+      }
+    },
+    "seed3": {
+      "T0": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 0,
+        "t2_events": 0,
+        "t2_reset_count": 0,
+        "final_checkpoint_sha256": "fb00f479bfd1bdd9219c7c58e2ce9029455829a17a8b15724e53ab73ceaaa79f",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 0,
+        "final_state_sha256": "f1d2fdc33dd06ce2b6ea3cb25ad7498762147790d76d65769d3ea421394c38fe"
+      },
+      "T1": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 1000,
+        "t2_events": 0,
+        "t2_reset_count": 0,
+        "final_checkpoint_sha256": "de68f838c2dd9ee01e7177388615c2dccbf424ecdeacf6ad9b9bcd60bb10d9c6",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 1000,
+        "final_state_sha256": "52c44a8d407f8ee14b1d88fd678aaa1276d66ad0af9869a70b6b43dbf556b392"
+      },
+      "T2": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "updates": 5000,
+        "final_step": 5000,
+        "stats_events": 961,
+        "t2_events": 961,
+        "t2_reset_count": 7,
+        "final_checkpoint_sha256": "f6885c950882698ffbecb6c7d21bac68f9d6ca7460980458e76d10875aae638e",
+        "training_curve_rows": 5000,
+        "stats_diag_rows": 961,
+        "t2_resets_logged": 7,
+        "final_state_sha256": "319af79465c2b77a1137dbc7057cafd7bfa6d60018d6a35d4ac8a35f90c54d24"
+      }
+    }
+  },
+  "p2": {
+    "seed1": {
+      "T0": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      },
+      "T1": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      },
+      "T2": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      }
+    },
+    "seed2": {
+      "T0": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      },
+      "T1": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      },
+      "T2": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      }
+    },
+    "seed3": {
+      "T0": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      },
+      "T1": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      },
+      "T2": {
+        "errors": [],
+        "failed": false,
+        "state": "completed",
+        "steps": 100000,
+        "duration_ps": 500.0
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "POST_AUDIT_PASS": true
+}

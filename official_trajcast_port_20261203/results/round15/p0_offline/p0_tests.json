@@ -1,0 +1,89 @@
+{
+  "tests": {
+    "constant_3d_vector": {
+      "C_expected": 3.0,
+      "C_max_err": 8.526512829121202e-14,
+      "integral_max_err": 4.973799150320701e-14,
+      "pass": true
+    },
+    "analytic_exponential": {
+      "A": 1.5,
+      "tau_ps": 2.0,
+      "D_limit": 3.0,
+      "integral_50ps": 3.0000015624997807,
+      "max_abs_err": 1.562499869489642e-06,
+      "pass": true
+    },
+    "gaussian_random_walk": {
+      "D_true": 0.18,
+      "D_GK_corrected": 0.17838734901403328,
+      "D_MSD": 0.17453448065146068,
+      "rel_err_GK": 0.008959172144259547,
+      "rel_err_MSD": 0.030363996380773948,
+      "wrong_double_third_value": 0.06,
+      "pass": true
+    },
+    "base_table_verification": {
+      "rows": [
+        {
+          "name": "seed1_B",
+          "old_D_GK_step": 0.059333527097222824,
+          "new_D_GK_step": 0.17800058129166843,
+          "expected": 0.178,
+          "D_MSD_unchanged": 0.17748440651465938,
+          "new_D_GK_stored": 0.38177767293085024
+        },
+        {
+          "name": "seed2_B",
+          "old_D_GK_step": 0.036283753267078035,
+          "new_D_GK_step": 0.10885125980123413,
+          "expected": 0.10885,
+          "D_MSD_unchanged": 0.10531278058070291,
+          "new_D_GK_stored": 0.2909735689374038
+        },
+        {
+          "name": "seed3_B",
+          "old_D_GK_step": 0.026738076543267462,
+          "new_D_GK_step": 0.08021422962980239,
+          "expected": 0.08021,
+          "D_MSD_unchanged": 0.08348499406162846,
+          "new_D_GK_stored": 0.2699578638027549
+        },
+        {
+          "name": "official",
+          "old_D_GK_step": 0.06411878633665641,
+          "new_D_GK_step": 0.19235635889112074,
+          "expected": 0.19236,
+          "D_MSD_unchanged": 0.18657125960766105,
+          "new_D_GK_stored": 0.37727439305610666
+        },
+        {
+          "name": "reference_MD_192",
+          "old_D_GK_step": 0.06573430175255766,
+          "new_D_GK_step": 0.19720290525767298,
+          "expected": 0.1972,
+          "D_MSD_unchanged": 0.2033424379614511,
+          "new_D_GK_stored": 0.39097637561937276
+        }
+      ],
+      "pass": true
+    },
+    "sampling_interval_control": {
+      "rows": 4,
+      "ratio_5fs_over_0p1ps_stored": [
+        0.4661087447425939,
+        0.3741351917930701,
+        0.29733849759515,
+        0.5096803676215511
+      ],
+      "note": "0.1 ps stored-velocity sampling aliases fast motion; 5 fs raw-frame control on same 20-500 ps window is much closer to corrected step/MSD D; both are from same trajectory, not independent",
+      "pass": true
+    },
+    "verify_dsrt_transport": {
+      "returncode": 0,
+      "stdout_sha256": "e8e4486d7ca36cc20f96215d6e667c014ce8ea743ac8ec7e9b75e4cf228cf56d",
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

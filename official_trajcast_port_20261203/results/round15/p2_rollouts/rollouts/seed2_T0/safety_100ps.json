@@ -1,0 +1,23 @@
+{
+  "steps": 20000,
+  "duration_ps": 100.0,
+  "per_trajectory": {
+    "val0": {
+      "pass": true,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.160482667592707,
+      "max_exchange_count": 0,
+      "events_json": "results/round15/p2_rollouts/rollouts/seed2_T0/val0/events_100ps.json"
+    },
+    "val600": {
+      "pass": true,
+      "first_sustained_exchange_ps": null,
+      "max_assigned_OH_A": 1.1446251043544309,
+      "max_exchange_count": 0,
+      "events_json": "results/round15/p2_rollouts/rollouts/seed2_T0/val600/events_100ps.json"
+    }
+  },
+  "arm_safety_pass": true,
+  "criterion": "no nonfinite state and no sustained O-H exchange (official assigned>1.3A & nearest<1.3A on two consecutive 0.1ps samples)",
+  "no_formal_block_diffusion_at_100ps": true
+}

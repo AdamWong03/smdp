@@ -1,0 +1,35 @@
+{
+  "window_ps": [
+    20,
+    500
+  ],
+  "reference_npz": "results/round10_collective_cache/water_prim_reference_2p5ns.npz",
+  "rdf_pair": "O-O",
+  "rdf_rmax": 6.2,
+  "rdf_bins": 155,
+  "rdf_frames": 961,
+  "rdf_g_max": 3.204187247692703,
+  "orientation_integral_0_20ps_ps": 4.2823616786117755,
+  "orientation_frames": 4801,
+  "rdf_estimator": "fast exact O-O minimum-image RDF, same formula/bins/mask as physics.metrics.rdf; verified vs slow reference",
+  "kinetic_partition_reference_20_500ps": {
+    "translation_eV": {
+      "mean": 2.4415652506076166,
+      "std": 0.2559509665689427
+    },
+    "rotation_eV": {
+      "mean": 2.4841034812073315,
+      "std": 0.2589199757778238
+    },
+    "internal_eV": {
+      "mean": 2.4755674280453053,
+      "std": 0.2655985427282196
+    },
+    "total_KE_eV": {
+      "mean": 7.401236159860254,
+      "std": 0.4397570108781649
+    }
+  },
+  "kinetic_partition_reference_frames": 4801,
+  "kinetic_partition_reference_note": "Reference MD same-window 20-500 ps, 0.1 ps cached frames, exact motion_partition; diagnostic only for kinetic-only stop check"
+}

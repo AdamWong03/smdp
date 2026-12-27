@@ -1,0 +1,19 @@
+{
+  "run_id": "seed3_T1",
+  "label": "val0",
+  "frame": 0,
+  "seed_name": "seed3",
+  "seed": 20261218,
+  "arm": "T1",
+  "steps": 100000,
+  "duration_ps": 500.0,
+  "trajectory": "results/round15/p2_rollouts/rollouts/seed3_T1/val0/trajectory.extxyz",
+  "trajectory_sha256": "91193cca7e14d5a750cc09c64b7d2007c0bc69c6411d6ba5036d4f6ae51d7593",
+  "trajectory_bytes": 2032609217,
+  "trajectory_100ps": "results/round15/p2_rollouts/rollouts/seed3_T1/val0/trajectory_100ps.extxyz",
+  "state_20k": "results/round15/p2_rollouts/rollouts/seed3_T1/val0/state.extxyz",
+  "events_first_sustained_exchange_ps": null,
+  "max_assigned_OH_A": 1.193474954885444,
+  "max_exchange_count": 0,
+  "completed": true
+}

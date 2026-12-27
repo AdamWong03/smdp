@@ -1,13 +1,25 @@
-"""Round-12 Task F3: stored-velocity vs displacement-consistency analysis.
+"""Round-12 Task F3 / Round-15 P0 corrected trajectory consistency analysis.
 
 Offline only.  Common 20-500 ps production window (0.1 ps sampling, 4801
 frames) for Seed1/2/3 B and Official matched VAL0 trajectories, plus the
 matched 0.1 ps-sampled reference MD cache.  Compares molecular COM VACF /
 Green-Kubo running integrals, COM MSD diffusion, stored vs displacement-derived
 velocities, and rotational correlation.  Does NOT alter trajectories.
+
+ROUND-15 P0 CORRECTION: autocorr_vec() already returns the 3D average
+C(t) = <v(0).v(t)>/3 (A^2/ps^2).  The Green-Kubo diffusivity is therefore
+D = integral_0^tau C(t) dt (NO additional 1/3).  The historical Round-12
+script multiplied the running integral by an extra 1/3 at lines 284 and 291,
+under-reporting all D_GK values and running integral curves by a factor of 3.
+Those two integration factors are removed here; autocorr_vec() retains its
+single /3.  Historical Round-12 outputs stay archived read-only under
+results/round12/trajectory_consistency; corrected outputs are written to the
+new --out-dir directory.  The independent COM-MSD path (msd_from_positions /
+fit_msd_diffusion) is untouched.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
@@ -213,6 +225,18 @@ def autocorr_vec(x):
     return out
 
 
+def green_kubo_running_integral(acf, dt_ps, max_lag):
+    """Trapezoidal running integral of 3D-averaged VACF C(t) in A^2/ps.
+
+    acf[0]..acf[max_lag] are already C(t)=<v(0).v(t)>/3 (A^2/ps^2), so the
+    3D Green-Kubo diffusivity is the plain integral D(tau)=int_0^tau C(t) dt.
+    The prefactor 1/3 must NOT be applied again here.
+    """
+    n = min(int(max_lag), len(acf) - 1)
+    return np.concatenate([[0.0], np.cumsum(
+        0.5 * (acf[1:n + 1] + acf[:n]) * dt_ps)])
+
+
 def msd_from_positions(r):
     """r [M,T,3] unwrapped -> mean over molecules of <|dr(tau)|^2>."""
     M, T, D = r.shape
@@ -281,14 +305,16 @@ def analyze_series(name, q, v, cell, masses, out_prefix):
     lags_ps = np.arange(T) * DT_PS
     # integrate to max 50 ps
     max_lag = min(T - 1, int(round(50.0 / DT_PS)))
-    running_stored = (1.0 / 3.0) * np.concatenate([[0.0], np.cumsum(0.5 * (C_stored[1:max_lag + 1] + C_stored[:max_lag]) * DT_PS)])
+    # autocorr_vec already divides the 3D dot product by 3; do NOT divide again.
+    running_stored = green_kubo_running_integral(C_stored, DT_PS, max_lag)
     # MSD and D_MSD
     msd = msd_from_positions(com_pos)
     D_msd = fit_msd_diffusion(msd, DT_PS)
     # step-derived velocity v_step(t)=(R(t+h)-R(t))/h  in A/ps
     v_step = np.diff(com_pos, axis=1) / DT_PS  # [M,T-1,3] A/ps
     C_step = autocorr_vec(v_step.transpose(0, 2, 1))
-    running_step = (1.0 / 3.0) * np.concatenate([[0.0], np.cumsum(0.5 * (C_step[1:max_lag + 1] + C_step[:max_lag]) * DT_PS)])
+    # autocorr_vec already divides the 3D dot product by 3; do NOT divide again.
+    running_step = green_kubo_running_integral(C_step, DT_PS, max_lag)
     # consistency between stored and step velocity
     v_s = com_vel_ps[:, :-1, :]
     v_mid = 0.5 * (com_vel_ps[:, :-1, :] + com_vel_ps[:, 1:, :])
@@ -372,7 +398,7 @@ def analyze_series(name, q, v, cell, masses, out_prefix):
         "rot_corr_5ps": at(C_rot, 5.0),
         "rot_corr_integral_0_20ps_ps": rot_int,
         "rot_corr_zero_crossing_ps": crossing(C_rot, lags_rot, 0.0),
-        "D_GK_stored_units_note": "COM velocity converted A/fs -> A/ps (x1000); C(t) A^2/ps^2; D=(1/3) integral C(t) dt in A^2/ps; plateau mean 10-50 ps",
+        "D_GK_stored_units_note": "COM velocity converted A/fs -> A/ps (x1000); C(t)=<v(0).v(t)>/3 in A^2/ps^2 already includes the 3D 1/3; D=integral C(t) dt in A^2/ps (corrected Round-15 P0; no second 1/3); plateau mean 10-50 ps",
     }
     arrays = {
         "lag_ps": lags_ps[:max_lag + 1],
@@ -389,6 +415,19 @@ def analyze_series(name, q, v, cell, masses, out_prefix):
 
 
 def main():
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", type=Path, default=None,
+                    help="corrected output directory (default preserves legacy Round-12 path only when omitted)")
+    ap.add_argument("--cache-dir", type=Path, default=None,
+                    help="0.1 ps cache directory (default runs/round12_traj_cache)")
+    ap.add_argument("--skip-trajectory-read", action="store_true",
+                    help="require existing caches rather than reading raw trajectories")
+    args = ap.parse_args()
+    if args.out_dir is not None:
+        OUT = args.out_dir
+    OUT.mkdir(parents=True, exist_ok=True)
+    cache_dir = args.cache_dir if args.cache_dir is not None else ROOT / "runs/round12_traj_cache"
     trajectories = {
         "seed1_B": ROOT / "results/round6_water_linear/B_val0_500ps/trajectory.extxyz",
         "seed2_B": ROOT / "results/round7_water_ind05/B_val0_500ps/trajectory.extxyz",
@@ -400,12 +439,14 @@ def main():
     all_arrays = {}
     for name, path in trajectories.items():
         t0 = time.time()
-        cache_dir = ROOT / "runs/round12_traj_cache"; cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_dir.mkdir(parents=True, exist_ok=True)
         cache = cache_dir / f"{name}_0p1ps_wrapped.npz"
         if cache.exists():
             cd = np.load(cache); q = cd["q"]; v = cd["v"]; cell = cd["cell"]
             print(f"[traj] cached {name} frames={len(q)}", flush=True)
         else:
+            if args.skip_trajectory_read:
+                raise FileNotFoundError(cache)
             print(f"[traj] reading {name} {path}", flush=True)
             q, v, cell, frames_read = read_sampled_extxyz(path, stride=STRIDE,
                                                          max_frames=int(MAX_FRAMES_PS * 1000 / 5.0) + 1)
@@ -449,7 +490,7 @@ def main():
         "notes": [
             "COM velocity is mass-weighted molecular COM velocity from stored velocities; units converted A/fs -> A/ps.",
             "v_step(t)=[R_COM(t+0.1ps)-R_COM(t)]/0.1ps from unwrapped molecular COM positions.",
-            "D_GK = (1/3) integral_0^tau <v(0).v(t)> dt; plateau mean over 10-50 ps lags; D_MSD linear fit of COM MSD 10-90 ps /6.",
+            "CORRECTED Round-15 P0: C(t)=<v(0).v(t)>/3 (A^2/ps^2, already 3D-averaged); D_GK = integral_0^tau C(t) dt (no extra 1/3); plateau mean over 10-50 ps lags; D_MSD linear fit of COM MSD 10-90 ps /6 (independent path unchanged).",
             "Rotation correlation uses body frame from initial O-H geometry per frame with minimum-image bonds; averaged over molecules.",
             "Reference MD uses existing 0.1ps-sampled cache of the formal 192-atom 2.5ns NVT CSVR reference trajectory (20-500 ps matching window).",
             "Sampling at 0.1 ps aliases fast velocity autocorrelation; direct comparison of stored vs interval-derived velocity is quantified, not assumed error-free.",

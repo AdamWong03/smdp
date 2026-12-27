@@ -1,0 +1,48 @@
+{
+  "round": 15,
+  "all_pass": true,
+  "tests": {
+    "fast_edges_exact_set_shifts": {
+      "n_edges": 17210,
+      "max_shift_err": 0.0,
+      "model_disp_max_diff": 1.1175870895385742e-07,
+      "model_vel_max_diff": 4.0978193283081055e-08,
+      "pass": true
+    },
+    "fast_writer_roundtrip": {
+      "frames_read": 2,
+      "pos_max_err": 4.9902340037988324e-09,
+      "vel_max_err": 4.996724128208951e-09,
+      "pass": true
+    },
+    "thermostat_alpha_cpu_exact": {
+      "our": [
+        1.0031577348709106,
+        1.0027108192443848,
+        1.0055073499679565
+      ],
+      "official": [
+        1.0031577348709106,
+        1.0027108192443848,
+        1.0055073499679565
+      ],
+      "max_abs_err": 0.0,
+      "pass": true
+    },
+    "safety_detector_matches_chunked": {
+      "first_sustained": null,
+      "max_assigned_OH_A": 1.170141272393311,
+      "pass": true
+    },
+    "baseline_analyzer_orientation_matches_P0": {
+      "abs_diff": 1.915578806688245e-10,
+      "pass": true
+    }
+  },
+  "elapsed_s": 2.524836778640747,
+  "code_sha256": {
+    "code/round15_rollout.py": "b2950c014ed83767c1f16519d3cd029d7a379c735ab0914adcae324538e8113a",
+    "code/round15_p2_analyze.py": "d2202c38e08e71e6026b3ce8b7d48df4672d8c80a02bc2c7e7e428659fc476d8",
+    "code/round15_stats.py": "0e20c7db3fcd3d8a7e5c21a3d48a6f9db72e2329921f3fdc7f345f91d86e624c"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "seed3_T2",
+  "seed_name": "seed3",
+  "seed": 20261218,
+  "arm": "T2",
+  "state": "completed",
+  "steps": 100000,
+  "duration_ps": 500.0,
+  "safety_passed_100ps": true,
+  "elapsed_seconds": 12537.02264046669,
+  "checkpoint": "runs/round15_seed3_T2/final.pt",
+  "checkpoint_sha256": "f6885c950882698ffbecb6c7d21bac68f9d6ca7460980458e76d10875aae638e",
+  "trajectories": {
+    "val0": {
+      "trajectory_sha256": "7395f9e28a8f0005717a22e32c69ce94da8d1a75c53ec09c823d35346d6b246e",
+      "bytes": 2032609217
+    },
+    "val600": {
+      "trajectory_sha256": "3e9727c0c4e2dc2e91ae9548e8a28bc159e99b428e383ef0fe5252ec801d603b",
+      "bytes": 2032609217
+    }
+  },
+  "protocol_sha256": "56b4e469b18f11f54cbcbcc9fab32893c56379f766e0250cb84670a932c97df5",
+  "code_sha256": {
+    "code/round15_rollout.py": "b2950c014ed83767c1f16519d3cd029d7a379c735ab0914adcae324538e8113a",
+    "code/run_dsrt_rollout.py": "62e166b15e5647ae13d36d402573bb73a93124088858264673c84ce25a3599fd"
+  },
+  "completed_at": "2026-12-27T12:22:55+0800"
+}

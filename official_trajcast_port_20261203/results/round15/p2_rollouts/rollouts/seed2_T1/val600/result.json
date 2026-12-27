@@ -1,0 +1,19 @@
+{
+  "run_id": "seed2_T1",
+  "label": "val600",
+  "frame": 600,
+  "seed_name": "seed2",
+  "seed": 20261214,
+  "arm": "T1",
+  "steps": 100000,
+  "duration_ps": 500.0,
+  "trajectory": "results/round15/p2_rollouts/rollouts/seed2_T1/val600/trajectory.extxyz",
+  "trajectory_sha256": "a3197204c6f06a02200770c4ca3a96497a890623eb3cf0a96e04cb3519c93f99",
+  "trajectory_bytes": 2032609217,
+  "trajectory_100ps": "results/round15/p2_rollouts/rollouts/seed2_T1/val600/trajectory_100ps.extxyz",
+  "state_20k": "results/round15/p2_rollouts/rollouts/seed2_T1/val600/state.extxyz",
+  "events_first_sustained_exchange_ps": 363.20000000000005,
+  "max_assigned_OH_A": 10.655561736510291,
+  "max_exchange_count": 64,
+  "completed": true
+}

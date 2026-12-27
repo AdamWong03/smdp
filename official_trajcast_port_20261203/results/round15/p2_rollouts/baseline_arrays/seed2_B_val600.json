@@ -1,0 +1,27 @@
+{
+  "name": "seed2_B_val600",
+  "source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round7_water_ind05/B_val600_500ps/trajectory.extxyz",
+  "frames": 100001,
+  "q_sha256": "8d3d5481336827a35dabec4984c15a98ac63162d3d76cc27823927d052f76118",
+  "v_sha256": "c0f7687c3cbcfc12417248820f6a045a718cb782405f484941cac0b004dd5999",
+  "q_bytes": 230402432,
+  "v_bytes": 230402432,
+  "cell": [
+    [
+      12.417200088500977,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      12.417200088500977,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      12.417200088500977
+    ]
+  ],
+  "elapsed_s": 185.1635148525238
+}
