@@ -1,0 +1,47 @@
+{
+  "round": 15,
+  "branch": "research/official-trajcast-port-20261203",
+  "snapshot_repo": "/data2/wyd/research/foundation_mlip_adaptation/reproducibility/snapshot_20261127",
+  "starting_commit": "9b34c1d04d9b401f2b1251444e2380fa55820c48",
+  "starting_commit_short": "9b34c1d",
+  "round15_sync_main_commit": "6ecefbf088b7da7c19ff1203a20259f44515aae4",
+  "round15_sync_main_commit_short": "6ecefbf",
+  "round15_sync_main_commit_message": "Round 15: Water B autonomous-state statistics P0/P1/P2 decision (negative; no extension)",
+  "pushed_to_origin": true,
+  "push_target": "origin/research/official-trajcast-port-20261203",
+  "recorded_at": "2026-12-27T14:00:15+0800",
+  "report": {
+    "path": "ROUND15_DECISION_REPORT.md",
+    "size_bytes": 25080,
+    "sha256": "b56d885e9afc745cc6edeb18fae56a5927f8fe4739a4f14f978360e93171f13c"
+  },
+  "main_commit_stats": {
+    "shortstat": "336 files changed, 2064838 insertions(+), 6 deletions(-)"
+  },
+  "p0_tests_pass": true,
+  "p1_preflight_pass": true,
+  "p2_preflight_pass": true,
+  "post_training_audit_pass": true,
+  "decision": {
+    "all_prereg_thresholds_pass": false,
+    "attribution_clear": false,
+    "all_9_arms_completed_and_safety_passed": true,
+    "recommend_next_round_new_seeds_and_unseen_initials": false,
+    "T0_equals_T2": true,
+    "T1_equals_T2": false,
+    "kinetic_only": false,
+    "summary": "Negative decision; T2 failed pre-registered transport/protection/RDF/orientation/VAL gates and T2 statistics objective never matched TRAIN; T0 matched T2 on seed3; no next-round extension authorized."
+  },
+  "counts": {
+    "p1_final_arms": 9,
+    "p2_final_arms": 9,
+    "trajectories_analyzed": 24,
+    "p1_updates": 45000,
+    "p2_steps_per_arm": 100000,
+    "p2_safety_screen_steps": 20000
+  },
+  "config_sha256": "4e0fb03dc1f1143b011c1d92c9d788401c1ba6206751e15bd46332cb058a2e22",
+  "manifest": "d536b54db66590db3c6513593d472c9752f6416039865ac65f3b54a6cc87824e",
+  "large_artifacts_external": "8ea6c35969b9c0e907227ef065d76d7bc5c987fe911b8295720938a8ea7a2d2c",
+  "archived_failure_attempts_note": "Infrastructure OOM/device-placement attempt failures preserved under runs/round15_*_failed_* and results/round15/p2_rollouts/rollouts/*_failed_*; all final formal arms completed and audited. Device bug fixed and preflight rerun before retry."
+}
