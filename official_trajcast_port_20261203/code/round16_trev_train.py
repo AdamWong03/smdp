@@ -310,6 +310,12 @@ def main():
     t_start = time.time()
     total_updates = 0
     rev_events = 0
+    clipped_count = 0
+    max_grad_norm_seen = 0.0
+    forward_calls_total = 0
+    backward_calls_total = 0
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
 
     try:
         for epoch in range(epochs):
@@ -322,9 +328,11 @@ def main():
                 batch = Batch.from_data_list([graphs[i] for i in idxs]).to(device)
                 model.train()
                 optimizer.zero_grad(set_to_none=True)
+                fwd_calls_update = 0
 
                 # 1. Forward 1-step supervised loss
                 out_fwd = model(batch)
+                fwd_calls_update += 1
                 loss_fwd, _ = TR.mass_weighted_objective(
                     model, out_fwd, batch, mass_scales, proposal_weight
                 )
@@ -333,6 +341,7 @@ def main():
                 if arm_spec.get("time_reversal_aug", False):
                     rev_batch = build_reversed_supervised_batch(batch, cutoff)
                     out_rev = model(rev_batch)
+                    fwd_calls_update += 1
                     loss_rev_sup, _ = TR.mass_weighted_objective(
                         model, out_rev, rev_batch, mass_scales, proposal_weight
                     )
@@ -355,6 +364,7 @@ def main():
                         cutoff=cutoff,
                         use_checkpointing=bool(arm_spec.get("use_checkpointing", True)),
                     )
+                    fwd_calls_update += 2 * k_steps
                     total_loss = sup_loss + rev_weight * rev_loss
                     rev_events += 1
                 else:
@@ -365,9 +375,16 @@ def main():
                     raise ArmFailure(f"non-finite total loss at update {update}")
 
                 total_loss.backward()
+                backward_calls_update = 1
+                forward_calls_total += fwd_calls_update
+                backward_calls_total += backward_calls_update
                 grad_norm = float(torch.nn.utils.clip_grad_norm_(params, float(opt_cfg["grad_clip"])))
                 if not math.isfinite(grad_norm):
                     raise ArmFailure(f"non-finite grad norm at update {update}")
+                clipped = bool(grad_norm > float(opt_cfg["grad_clip"]))
+                if clipped:
+                    clipped_count += 1
+                max_grad_norm_seen = max(max_grad_norm_seen, grad_norm)
                 optimizer.step()
                 total_updates = update
 
@@ -380,6 +397,12 @@ def main():
                         "rev_sup_loss": float(loss_rev_sup.detach()),
                         "grad_norm": grad_norm,
                         "elapsed_s": time.time() - t_start,
+                        "clipped": clipped,
+                        "rev_executed": bool(rev_metrics is not None),
+                        "forward_calls": int(fwd_calls_update),
+                        "backward_calls": int(backward_calls_update),
+                        "peak_cuda_mem_bytes": (int(torch.cuda.max_memory_allocated(device))
+                                                if device.type == "cuda" else None),
                     }
                     if rev_metrics is not None:
                         row.update(rev_metrics)
@@ -414,6 +437,29 @@ def main():
         }
         ckpt_out = run_dir / "final.pt"
         R.atomic_save(final_payload, ckpt_out)
+        mechanism_summary = {
+            "run_id": run_id,
+            "arm": args.arm,
+            "arm_spec": arm_spec,
+            "updates": total_updates,
+            "rev_events": rev_events,
+            "lambda_rev_weight": float(arm_spec.get("rev_weight", 0.0)),
+            "k_steps": int(arm_spec.get("rev_k_steps", 0)),
+            "forward_calls_total": int(forward_calls_total),
+            "backward_calls_total": int(backward_calls_total),
+            "forward_calls_per_update_mean": (float(forward_calls_total) / max(total_updates, 1)),
+            "clipped_count": int(clipped_count),
+            "clipping_frequency": (float(clipped_count) / max(total_updates, 1)),
+            "max_grad_norm_seen": float(max_grad_norm_seen),
+            "wall_time_seconds": float(elapsed),
+            "peak_cuda_mem_bytes": (int(torch.cuda.max_memory_allocated(device))
+                                    if device.type == "cuda" else None),
+            "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+            "logged_rows_for_mechanism": "training_curve.jsonl (every 50 updates; final row always logged)",
+        }
+        if device.type == "cuda":
+            mechanism_summary["max_memory_reserved_bytes"] = int(torch.cuda.max_memory_reserved(device))
+        R.write_json(run_dir / "mechanism_summary.json", mechanism_summary)
         summary = {
             "status": "completed",
             "run_id": run_id,
@@ -425,6 +471,7 @@ def main():
             "val_metrics": val_metrics,
             "final_checkpoint": str(ckpt_out),
             "final_state_sha256": R.state_sha(final_payload["model"]),
+            "mechanism_summary": mechanism_summary,
         }
         R.write_json(run_dir / "training_complete.json", summary)
         print(json.dumps({"event": "16b_complete", **summary}), flush=True)

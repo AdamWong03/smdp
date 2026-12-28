@@ -1,0 +1,147 @@
+{
+  "event": "production_smoke",
+  "seed_name": "seed2",
+  "seed": 20261214,
+  "initial_checkpoint": "runs/dsrt_independent_water_B_50k/best.pt",
+  "initial_checkpoint_sha256": "24de31943837800c88648b4457a5d8921820d42a35f57af5bf53f4c4054ea80c",
+  "batch_graphs": 8,
+  "batch_atoms": 1536,
+  "n_edges": 137926,
+  "device": "cuda",
+  "gpu_name": "NVIDIA L40S",
+  "arms": {
+    "R16_Aug": {
+      "updates": [
+        {
+          "update": 1,
+          "total_loss": 9.686252451501787e-05,
+          "fwd_loss": 9.944943303707987e-05,
+          "rev_sup_loss": 9.427562326891348e-05,
+          "rev_executed": false,
+          "grad_norm": 0.024250447750091553,
+          "params_with_grad": 146,
+          "n_params": 2365642,
+          "grad_entries": 2365642,
+          "nonzero_grad_entries": 2337562,
+          "forward_calls": 2,
+          "peak_cuda_mem_bytes": 13524561408
+        },
+        {
+          "update": 2,
+          "total_loss": 0.004159344360232353,
+          "fwd_loss": 0.004180884920060635,
+          "rev_sup_loss": 0.004137804266065359,
+          "rev_executed": false,
+          "grad_norm": 2.030738592147827,
+          "params_with_grad": 146,
+          "n_params": 2365642,
+          "grad_entries": 2365642,
+          "nonzero_grad_entries": 2337562,
+          "forward_calls": 2,
+          "peak_cuda_mem_bytes": 13561702400
+        }
+      ],
+      "arm_spec": {
+        "time_reversal_aug": true,
+        "rev_k_steps": 0,
+        "rev_weight": 0.0,
+        "rev_every_updates": 0
+      },
+      "elapsed_s": 3.834656000137329,
+      "finite_all": true
+    },
+    "R16_Rev1": {
+      "updates": [
+        {
+          "update": 1,
+          "total_loss": 0.0001379867026116699,
+          "fwd_loss": 9.94492947938852e-05,
+          "rev_sup_loss": 9.427557961316779e-05,
+          "rev_executed": true,
+          "grad_norm": 0.04081588238477707,
+          "params_with_grad": 146,
+          "n_params": 2365642,
+          "grad_entries": 2365642,
+          "nonzero_grad_entries": 2337562,
+          "forward_calls": 4,
+          "peak_cuda_mem_bytes": 20452894720,
+          "rev_loss": 8.224852354032919e-05,
+          "rev_pos_rmse_A": 0.0004573071200866252,
+          "rev_vel_rmse_A_fs": 0.0001458533515688032
+        },
+        {
+          "update": 2,
+          "total_loss": 0.011412558145821095,
+          "fwd_loss": 0.004643101245164871,
+          "rev_sup_loss": 0.004556391853839159,
+          "rev_executed": true,
+          "grad_norm": 4.51577615737915,
+          "params_with_grad": 146,
+          "n_params": 2365642,
+          "grad_entries": 2365642,
+          "nonzero_grad_entries": 2337562,
+          "forward_calls": 4,
+          "peak_cuda_mem_bytes": 20482585088,
+          "rev_loss": 0.013625623658299446,
+          "rev_pos_rmse_A": 0.003980834037065506,
+          "rev_vel_rmse_A_fs": 0.0023250975646078587
+        }
+      ],
+      "arm_spec": {
+        "time_reversal_aug": true,
+        "rev_k_steps": 1,
+        "rev_weight": 0.5,
+        "rev_every_updates": 1,
+        "use_checkpointing": true
+      },
+      "elapsed_s": 2.1698150634765625,
+      "finite_all": true
+    },
+    "R16_Rev2": {
+      "updates": [
+        {
+          "update": 1,
+          "total_loss": 9.68625390669331e-05,
+          "fwd_loss": 9.94493966572918e-05,
+          "rev_sup_loss": 9.427567420061678e-05,
+          "rev_executed": false,
+          "grad_norm": 0.024250490590929985,
+          "params_with_grad": 146,
+          "n_params": 2365642,
+          "grad_entries": 2365642,
+          "nonzero_grad_entries": 2337562,
+          "forward_calls": 2,
+          "peak_cuda_mem_bytes": 13552219136
+        },
+        {
+          "update": 2,
+          "total_loss": 0.011311709880828857,
+          "fwd_loss": 0.004180910997092724,
+          "rev_sup_loss": 0.004137828946113586,
+          "rev_executed": true,
+          "grad_norm": 7.115597248077393,
+          "params_with_grad": 146,
+          "n_params": 2365642,
+          "grad_entries": 2365642,
+          "nonzero_grad_entries": 2337562,
+          "forward_calls": 6,
+          "peak_cuda_mem_bytes": 20492925952,
+          "rev_loss": 0.01430467888712883,
+          "rev_pos_rmse_A": 0.00790790468454361,
+          "rev_vel_rmse_A_fs": 0.0015693509485572577
+        }
+      ],
+      "arm_spec": {
+        "time_reversal_aug": true,
+        "rev_k_steps": 2,
+        "rev_weight": 0.5,
+        "rev_every_updates": 2,
+        "use_checkpointing": true
+      },
+      "elapsed_s": 1.7176308631896973,
+      "finite_all": true
+    }
+  },
+  "formal_first_fwd_loss": 9.944936755346134e-05,
+  "rel_diff_vs_formal_update1": 7.316243223238261e-07
+}

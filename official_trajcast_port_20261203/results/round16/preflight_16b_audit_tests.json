@@ -1,0 +1,90 @@
+{
+  "reversed_batch": {
+    "n_graphs": 8,
+    "n_atoms": 1536,
+    "max_abs_q_back_error": 9.5367431640625e-07,
+    "n_edges": 137818,
+    "max_edge_length": 5.9999775886535645,
+    "signs_ok": true
+  },
+  "periodic_free_particle_cycle": {
+    "k1": {
+      "loss": 0.0,
+      "rev_loss": 0.0,
+      "rev_pos_rmse_A": 0.0,
+      "rev_vel_rmse_A_fs": 0.0
+    },
+    "k2": {
+      "loss": 0.0,
+      "rev_loss": 0.0,
+      "rev_pos_rmse_A": 0.0,
+      "rev_vel_rmse_A_fs": 0.0
+    }
+  },
+  "non_mutation": true,
+  "round15_T0_equivalence": {
+    "updates_equal": true,
+    "batch_equal": true,
+    "precision_equal": true,
+    "proposal_weight_equal": true,
+    "optimizer_equal": {
+      "name": "AdamW",
+      "lr": 1e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "amsgrad": true
+    },
+    "grad_clip_equal": true,
+    "initial_checkpoint_hashes": {
+      "seed1": {
+        "path": "runs/dsrt_c_v2_water_B_50k/best.pt",
+        "sha256": "cd42305b3970a0bc917f018dcf60197f6d7b0f68566579f56683cc8e5ee81a00",
+        "matches_round15_T0": true
+      },
+      "seed2": {
+        "path": "runs/dsrt_independent_water_B_50k/best.pt",
+        "sha256": "24de31943837800c88648b4457a5d8921820d42a35f57af5bf53f4c4054ea80c",
+        "matches_round15_T0": true
+      },
+      "seed3": {
+        "path": "runs/round11_water_B_seed20261218_50k/best.pt",
+        "sha256": "38da671bafa06d280802933bf1eaa5e88ba1986f65339e8d1e980a23404e0b5b",
+        "matches_round15_T0": true
+      }
+    },
+    "first_step_fwd_loss_vs_T0": {
+      "seed2": {
+        "r16_update1_fwd_loss": 9.944936755346134e-05,
+        "r15_T0_update1_base_loss": 9.944951307261363e-05,
+        "relative_diff": 1.4632465035541891e-06,
+        "data_order_and_initial_forward_consistent": true
+      },
+      "seed3": {
+        "r16_update1_fwd_loss": 9.637420589569956e-05,
+        "r15_T0_update1_base_loss": 9.637416223995388e-05,
+        "relative_diff": 4.5298184358174555e-07,
+        "data_order_and_initial_forward_consistent": true
+      }
+    },
+    "seed2_first_batch_indices": [
+      2680,
+      3332,
+      536,
+      3339,
+      1565,
+      437,
+      3374,
+      4814
+    ]
+  },
+  "real_batch_shape": {
+    "n_graphs": 8,
+    "n_atoms": 1536,
+    "n_edges": 137958
+  },
+  "all_pass": true
+}

@@ -1,0 +1,65 @@
+{
+  "name": "post_round15_frozen_weight_phase_space_diagnostics_v2",
+  "purpose": "Corrected frozen-weight phase-space diagnostics (NO training). Main analysis uses only the three independent probe patterns local_internal, local_rotation, long_wave_collective; the linearly dependent fourth mixed pattern is removed. Adds explicit basis rank/singular-value/residual checks, S0 checks, complete Sk/S0/cross-block saving, 8-frame replication with k=1/2/4, branch controls and epsilon convergence.",
+  "created_at": "2026-12-29T00:00:00+0800",
+  "supersedes_for_symplectic_probe": "results/phase_space_diagnostics/ (historical v1 retained unchanged; v1 fourth direction was numerically degenerate after Gram-Schmidt)",
+  "training_or_optimizer_updates": 0,
+  "test_split_used": false,
+  "probe_data": {
+    "path": "results/phase_space_diagnostics/probe_graphs.pt",
+    "train_frames": 8,
+    "val_frames": 8,
+    "replication_frames": [
+      "train0", "train1", "train2", "train3",
+      "val0", "val1", "val2", "val3"
+    ]
+  },
+  "checkpoints": {
+    "B_seed1": "runs/dsrt_c_v2_water_B_50k/best.pt",
+    "B_seed2": "runs/dsrt_independent_water_B_50k/best.pt",
+    "B_seed3": "runs/round11_water_B_seed20261218_50k/best.pt",
+    "T0_seed1": "runs/round15_seed1_T0/final.pt",
+    "T1_seed1": "runs/round15_seed1_T1/final.pt",
+    "T2_seed1": "runs/round15_seed1_T2/final.pt",
+    "T0_seed2": "runs/round15_seed2_T0/final.pt",
+    "T1_seed2": "runs/round15_seed2_T1/final.pt",
+    "T2_seed2": "runs/round15_seed2_T2/final.pt",
+    "T0_seed3": "runs/round15_seed3_T0/final.pt",
+    "T1_seed3": "runs/round15_seed3_T1/final.pt",
+    "T2_seed3": "runs/round15_seed3_T2/final.pt"
+  },
+  "probe_patterns": [
+    "local_internal",
+    "local_rotation",
+    "long_wave_collective"
+  ],
+  "excluded_pattern": {
+    "name": "local_collective_mixed",
+    "reason": "Constructed as local_internal + 0.85*long_wave_collective, hence linearly dependent on the first two independent patterns; after Gram-Schmidt its theoretical norm is zero and v1 silently normalized a floating-point residual, producing s0_expected_max_abs_err 0.43-0.82."
+  },
+  "basis_requirements": {
+    "coordinates": "mass-weighted x_q = sqrt(M) q with COM projection, float64",
+    "orthonormalization": "sequential modified Gram-Schmidt with two reorthogonalization passes plus singular-value rank check",
+    "max_Q_QT_minus_I": 1e-10,
+    "max_S0_minus_Omega_probe": 1e-10,
+    "min_residual_norm_before_normalization": 1e-6,
+    "rank_rtol": 1e-12,
+    "forbid_silent_normalization": true
+  },
+  "finite_difference": {
+    "primary_eps": 0.02,
+    "convergence_eps": [0.002, 0.005, 0.01, 0.02, 0.04],
+    "coordinate": "x=(M^(1/2) q, h M^(1/2) v), h=5 fs; central difference q/p canonical directions per pattern",
+    "k_steps": [1, 2, 4]
+  },
+  "variants": ["full", "collective_off", "proposal_only"],
+  "reference_checks_expected_from_v1_diagnostics": {
+    "note": "Expected v2 TRAIN0 correlations after excluding the dependent fourth pattern (recomputed, not used to tune any algorithm).",
+    "k1_rho_D_raw": 0.764,
+    "k1_rho_D_abs_error": 0.182,
+    "k2_rho_D_raw": 0.518,
+    "k2_rho_D_abs_error": 0.155,
+    "k4_rho_D_raw": 0.573,
+    "k4_rho_D_abs_error": 0.155
+  }
+}

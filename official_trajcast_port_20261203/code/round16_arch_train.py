@@ -134,6 +134,8 @@ def main():
     model.to(device)
     params = list(model.parameters())
     n_params = sum(param.numel() for param in params)
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
 
     opt_cfg = p["optimizer"]
     optimizer = torch.optim.AdamW(
@@ -168,6 +170,14 @@ def main():
         "total_scheduler_steps": total_sched,
         "device": str(device),
         "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+        "torch_version": torch.__version__,
+        "precision": p["precision"],
+        "tf32_allowed": bool(p["tf32_allowed"]),
+        "amp_allowed": bool(p["amp_allowed"]),
+        "optimizer": p["optimizer"],
+        "loss": p["loss"],
+        "time_reversal_aug": bool(p["loss"]["time_reversal_aug"]),
+        "code_sha256_round16_arch_train": R.sha256_file(Path(__file__)),
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
     R.write_json(run_dir / "metadata.json", metadata)
@@ -260,6 +270,8 @@ def main():
                         "train_loss": float(loss.detach()),
                         "grad_norm": gn,
                         "elapsed_s": time.time() - t_start,
+                        "peak_cuda_mem_bytes": (int(torch.cuda.max_memory_allocated(device))
+                                                if device.type == "cuda" else None),
                         **vm,
                     }
                     with open(curve_path, "a") as f:
@@ -294,6 +306,13 @@ def main():
                 "steps": step,
                 "best_val_pos_RMSE_A": best_pos,
                 "elapsed_seconds": time.time() - t_start,
+                "peak_cuda_mem_bytes": (int(torch.cuda.max_memory_allocated(device))
+                                        if device.type == "cuda" else None),
+                "peak_cuda_mem_reserved_bytes": (int(torch.cuda.max_memory_reserved(device))
+                                                 if device.type == "cuda" else None),
+                "batch_size": batch_size,
+                "micro_batch_size": micro_batch,
+                "gradient_accumulation_steps": n_micro,
             },
         )
     except Exception as exc:

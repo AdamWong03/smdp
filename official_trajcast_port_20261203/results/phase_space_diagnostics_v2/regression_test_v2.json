@@ -1,0 +1,53 @@
+{
+  "pattern_names": [
+    "local_internal",
+    "local_rotation",
+    "long_wave_collective"
+  ],
+  "basis_diagnostics": {
+    "pattern_names": [
+      "local_internal",
+      "local_rotation",
+      "long_wave_collective"
+    ],
+    "n_patterns": 3,
+    "raw_norms": [
+      1.0,
+      1.0,
+      0.9999999999999999
+    ],
+    "singular_values": [
+      1.0058517751793656,
+      0.9999990644938617,
+      0.9941147204321646
+    ],
+    "s_max": 1.0058517751793656,
+    "s_min": 0.9941147204321646,
+    "rank": 3,
+    "pre_normalization_residual_norms": [
+      1.0,
+      0.9999999900183334,
+      0.999931130817034
+    ],
+    "min_residual_norm_threshold": 1e-06,
+    "orthonormality_max_abs_err": 4.440892098500626e-16,
+    "orthonormality_threshold": 1e-10,
+    "rank_rtol": 1e-12,
+    "basis_coordinates": "mass-weighted sqrt(M)*q, COM-projected, float64",
+    "seed": 20261228
+  },
+  "s0_expected_max_abs_err": 2.220446049250313e-16,
+  "s0_check_pass": true,
+  "dependent_input_rejected": true,
+  "dependent_error": "linearly dependent probe patterns: rank 3 < 4, singular_values=[1.6404184134747042, 1.0057726461809176, 0.9999990186092049, 3.149287389053232e-16]",
+  "near_zero_rejected": true,
+  "near_zero_error": "near-zero probe pattern(s) before normalization: ['a']",
+  "tensor_saved_fields": [
+    "S0",
+    "S0_expected",
+    "k1/k2/k4 Sk",
+    "A",
+    "cross_pattern_blocks"
+  ],
+  "all_pass": true
+}

@@ -1,0 +1,64 @@
+{
+  "arm": "16A_dsrtv3_direct",
+  "seed": 20261204,
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "batch_indices": [
+    4511,
+    882,
+    1232,
+    3684,
+    4635,
+    4171,
+    3302,
+    496
+  ],
+  "rms_targets": [
+    0.05754248797893524,
+    0.013043714687228203
+  ],
+  "comparisons": {
+    "micro4_vs_micro8": {
+      "grad_max_abs_diff": 1.4901161193847656e-08,
+      "grad_max_rel_diff": 8.029188620639616e-07,
+      "weight_max_abs_diff": 7.450580596923828e-09,
+      "weight_max_rel_diff": 2.306026232190561e-07
+    },
+    "micro2_vs_micro8": {
+      "grad_max_abs_diff": 1.4901161193847656e-08,
+      "grad_max_rel_diff": 7.817851042091206e-07,
+      "weight_max_abs_diff": 7.450580596923828e-09,
+      "weight_max_rel_diff": 6.695258889521938e-07
+    }
+  },
+  "runs": [
+    {
+      "micro_batch_size": 8,
+      "n_micro": 1,
+      "effective_batch_size": 8,
+      "loss_val": 0.9426157176494598,
+      "grad_norm_preclip": 2.186044692993164,
+      "peak_cuda_mem_bytes": 8487501824,
+      "step_elapsed_s": 2.7585601806640625
+    },
+    {
+      "micro_batch_size": 4,
+      "n_micro": 2,
+      "effective_batch_size": 8,
+      "loss_val": 0.9426157176494598,
+      "grad_norm_preclip": 2.186044692993164,
+      "peak_cuda_mem_bytes": 4287204864,
+      "step_elapsed_s": 1.4005718231201172
+    },
+    {
+      "micro_batch_size": 2,
+      "n_micro": 4,
+      "effective_batch_size": 8,
+      "loss_val": 0.9426156803965569,
+      "grad_norm_preclip": 2.186044692993164,
+      "peak_cuda_mem_bytes": 2194172416,
+      "step_elapsed_s": 1.459594964981079
+    }
+  ],
+  "note": "One optimizer step after exact accumulation; all micro sizes use N=8 effective batch and identical initial weights."
+}

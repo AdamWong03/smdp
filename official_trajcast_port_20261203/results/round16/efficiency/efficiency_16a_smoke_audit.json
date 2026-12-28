@@ -1,0 +1,103 @@
+{
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "batch1": {
+    "graphs": 1,
+    "atoms": 192,
+    "edges": 17138
+  },
+  "batch8": {
+    "graphs": 8,
+    "atoms": 1536,
+    "edges": 137894
+  },
+  "torch_version": "2.13.0+cu130",
+  "iters": 10,
+  "gate_protocol": "single-graph batch-1 forward median latency (Round-11 convention); TF32 disabled; FP32 models vs official published FP64",
+  "official_fp64": {
+    "n_params": 2258856,
+    "checkpoint": "/data2/wyd/research/foundation_mlip_adaptation/reference/trajcast_published_water/published_checkpoint.pt",
+    "forward_batch1": {
+      "mean_ms": 180.6115966796875,
+      "median_ms": 187.5130615234375,
+      "std_ms": 24.904505335900385,
+      "iters": 5,
+      "warmup": 3,
+      "peak_cuda_mem_bytes": 2268840448
+    },
+    "flops_batch1": {
+      "total_flops": 25639774208
+    }
+  },
+  "official_fp32": {
+    "checkpoint": "runs/SMOKE_round16_16A_official_fp32_seed1/final.pt",
+    "n_params": 2258856,
+    "forward_batch1": {
+      "mean_ms": 38.491808128356936,
+      "median_ms": 37.17631912231445,
+      "std_ms": 7.791327309478758,
+      "iters": 10,
+      "warmup": 3,
+      "peak_cuda_mem_bytes": 1151355392
+    },
+    "flops_batch1": {
+      "total_flops": 25639774208
+    },
+    "forward_batch8": {
+      "mean_ms": 258.0576538085937,
+      "median_ms": 246.59423828125,
+      "std_ms": 45.695525575233525,
+      "iters": 5,
+      "warmup": 3,
+      "peak_cuda_mem_bytes": 8961519104
+    },
+    "flops_batch8": {
+      "total_flops": 206220806144
+    },
+    "train_step_batch4": {
+      "mean_ms": 915.3349812825521,
+      "median_ms": 672.1365966796875,
+      "iters": 3,
+      "warmup": 1,
+      "peak_cuda_mem_bytes": 13177873408
+    }
+  },
+  "dsrtv3_direct": {
+    "checkpoint": "runs/SMOKE_round16_16A_dsrtv3_direct_seed1/final.pt",
+    "n_params": 1319842,
+    "forward_batch1": {
+      "mean_ms": 51.68056898117065,
+      "median_ms": 37.25379180908203,
+      "std_ms": 50.8333088435555,
+      "iters": 10,
+      "warmup": 3,
+      "peak_cuda_mem_bytes": 341422080
+    },
+    "flops_batch1": {
+      "total_flops": 12456930304
+    },
+    "forward_batch8": {
+      "mean_ms": 105.5388168334961,
+      "median_ms": 106.27670288085938,
+      "std_ms": 19.957518109680937,
+      "iters": 5,
+      "warmup": 3,
+      "peak_cuda_mem_bytes": 2236833280
+    },
+    "flops_batch8": {
+      "total_flops": 100209984512
+    },
+    "train_step_batch4": {
+      "mean_ms": 193.77033487955728,
+      "median_ms": 214.03173828125,
+      "iters": 3,
+      "warmup": 1,
+      "peak_cuda_mem_bytes": 4285836800
+    }
+  },
+  "ratios": {
+    "official_fp64_over_official_fp32_batch1": 5.043884546678694,
+    "official_fp64_over_dsrtv3_direct_batch1": 5.033395324814266,
+    "official_fp32_over_dsrtv3_direct_batch1": 0.997920408017401
+  }
+}
