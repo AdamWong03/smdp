@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-28T14:03:36+0800",
+  "round": "post_round15_frozen_weight_phase_space_diagnostics",
+  "training_updates": 0,
+  "test_split_used": false,
+  "base_round15_commits": [
+    "6ecefbf",
+    "865e452"
+  ],
+  "files": {
+    "configs/phase_space_diagnostics.json": {
+      "sha256": "e05326fffc54b98cbab707c090cea318b21c4a22214e6edb0ab55949a0e544f4",
+      "bytes": 4149
+    },
+    "ROUND15_DECISION_REPORT.md": {
+      "sha256": "aaa41b523106a561fa32e80ffb9f0e4b9eda9adf3ad51ac725628dc435068ee2",
+      "bytes": 25354
+    },
+    "PHASE_SPACE_DIAGNOSTICS_REPORT.md": {
+      "sha256": "dbfd68607a660b8707794598e1e97cb329b8639aa74d5d346db034eb4c85d4ef",
+      "bytes": 30272
+    },
+    "code/phase_space_branch_ablation.py": {
+      "sha256": "59c7af6666549d47a8606aadf06af7812ba8aeecb8efe111b44c8a4b0ccb5e6a",
+      "bytes": 5738
+    },
+    "code/phase_space_branch_symplectic.py": {
+      "sha256": "2d862d82b6d798055a08cf40dd92ed6f8f8f5f74d2dd43c3e0b1ff303f66f469",
+      "bytes": 3374
+    },
+    "code/phase_space_build_probe.py": {
+      "sha256": "20f0233b7fb87b693a62550c8accaecfa878bde6a5e9f7948b341f0c88852fa5",
+      "bytes": 1920
+    },
+    "code/phase_space_copy_to_snapshot.py": {
+      "sha256": "c9cc679c9d573e6bd404789aff64d1bd200ea842c9adf9370c7188e155c5cf69",
+      "bytes": 1536
+    },
+    "code/phase_space_diagnostics.py": {
+      "sha256": "cd1bace757891f6b44b89d9782243adecf833596d15017ae2ffa79ee1880993d",
+      "bytes": 37554
+    },
+    "code/phase_space_finalize.py": {
+      "sha256": "7c2e4e0f47960b9e61111a562b4910901a391a614402a7f1f7b202fb7a3f7697",
+      "bytes": 22323
+    },
+    "code/phase_space_replicate.py": {
+      "sha256": "613049dd24ea22cd64831888ee0113cf256e35a20dbc81517c90809d293a006a",
+      "bytes": 7895
+    },
+    "code/phase_space_thermostat_control.py": {
+      "sha256": "4b9a0dc27f42d7427c67e86498e47271ebade9ae15aaa9bf6ff6ba46ac577dc0",
+      "bytes": 11040
+    },
+    "code/round15_make_report.py": {
+      "sha256": "b2b6a8657c6af576647d2e7a2ac39f4092a12c36cae6a411af7b8f86f11e8e2d",
+      "bytes": 28200
+    },
+    "results/phase_space_diagnostics/branch_ablation.csv": {
+      "sha256": "dc1c7097dec77af389c859abec63242109236d34eda10132f5b65b10d5e8af15",
+      "bytes": 16647
+    },
+    "results/phase_space_diagnostics/branch_ablation.json": {
+      "sha256": "100403a1a368898b2f3b395fba215a12fb45266173da477df8c4f0a4d2d06e44",
+      "bytes": 40574
+    },
+    "results/phase_space_diagnostics/branch_symplectic.csv": {
+      "sha256": "b734efbae6cf790786f525b4de2dadcb9f773634b4b230de6d5c10eaaa9847e1",
+      "bytes": 11154
+    },
+    "results/phase_space_diagnostics/branch_symplectic.json": {
+      "sha256": "ec861fa76728ba50fa5818713073444c3f2145513072b064b4483282345c82e6",
+      "bytes": 26733
+    },
+    "results/phase_space_diagnostics/diagnostics.csv": {
+      "sha256": "64fbe474da994caaba957ad16b81bbefba36070adf9ca7d3eeb81ef0f17e4f38",
+      "bytes": 15037
+    },
+    "results/phase_space_diagnostics/diagnostics.json": {
+      "sha256": "2c87bb749601ed92f17169c300337ed0e7dadbd6f7b4109dbdb07cc2a693bd0c",
+      "bytes": 156203
+    },
+    "results/phase_space_diagnostics/flatness_fixed.json": {
+      "sha256": "ad51411358b88582323e0053d5c971ac192ec1d547b2e47440b6040dda85a9c0",
+      "bytes": 8344
+    },
+    "results/phase_space_diagnostics/probe_graphs.pt": {
+      "sha256": "e01d6933429445329ceb3aafcf2573e39f401d51092193c5c5ddb1917de6369e",
+      "bytes": 7994621
+    },
+    "results/phase_space_diagnostics/probe_graphs_meta.json": {
+      "sha256": "e8c14c7731e4cf1f87df14a7c8524087c582cc7b46e410fa3a99a1f7c87880a9",
+      "bytes": 708
+    },
+    "results/phase_space_diagnostics/replication.csv": {
+      "sha256": "25e06c03ec79db172c1e11797e32974eb3e4919f5f527dff496cd9356c697e1c",
+      "bytes": 23898
+    },
+    "results/phase_space_diagnostics/replication.json": {
+      "sha256": "f7b0af88c489ae6b95f8c82bbde33e3cba99c29b9e823fdccd26e7c662f4f2c7",
+      "bytes": 105817
+    },
+    "results/phase_space_diagnostics/summary_for_report.json": {
+      "sha256": "3be8e6a817c2af7264959665e727cfbda5b5ec351b60b158c6a3abffef834a8c",
+      "bytes": 221564
+    },
+    "results/phase_space_diagnostics/thermostat_control.csv": {
+      "sha256": "bbd0c9d49858bf3ac1af83d1479d64b38f2f03e496f008d696b766eaa2bcf8bc",
+      "bytes": 15508
+    },
+    "results/phase_space_diagnostics/thermostat_control.json": {
+      "sha256": "a57fd67aea11e9caca999c7516f8739cfe02ba38a497ed02c263a31124e433af",
+      "bytes": 39263
+    },
+    "results/phase_space_diagnostics/thermostat_series.npz": {
+      "sha256": "80fb44730d734ffc859c456865d777fe0be79f25c74ad4320895a42dbae33e30",
+      "bytes": 159807
+    }
+  }
+}

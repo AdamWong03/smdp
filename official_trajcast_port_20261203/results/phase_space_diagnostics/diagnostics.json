@@ -1,0 +1,3955 @@
+{
+  "config": {
+    "name": "post_round15_frozen_weight_phase_space_diagnostics",
+    "purpose": "No-training frozen-weight mechanistic diagnostics for cross-seed/long-time dynamical variability and the proposed finite-time symplectic-structure hypothesis.",
+    "created_at": "2026-12-28T13:15:00+0800",
+    "training_or_optimizer_updates": 0,
+    "test_split_used": false,
+    "probe_data": {
+      "path": "results/phase_space_diagnostics/probe_graphs.pt",
+      "train_frames": 8,
+      "val_frames": 8,
+      "source_note": "first 8 official TRAIN frames (Round-15 preflight probe) and first 8 official VAL frames"
+    },
+    "checkpoints": {
+      "A_seed1": "runs/dsrt_c_v2_water_A_50k/best.pt",
+      "A_seed2": "runs/dsrt_independent_water_A_50k/best.pt",
+      "A_seed3": "runs/round11_water_A_seed20261218_50k/best.pt",
+      "B_seed1": "runs/dsrt_c_v2_water_B_50k/best.pt",
+      "B_seed2": "runs/dsrt_independent_water_B_50k/best.pt",
+      "B_seed3": "runs/round11_water_B_seed20261218_50k/best.pt",
+      "T0_seed1": "runs/round15_seed1_T0/final.pt",
+      "T1_seed1": "runs/round15_seed1_T1/final.pt",
+      "T2_seed1": "runs/round15_seed1_T2/final.pt",
+      "T0_seed2": "runs/round15_seed2_T0/final.pt",
+      "T1_seed2": "runs/round15_seed2_T1/final.pt",
+      "T2_seed2": "runs/round15_seed2_T2/final.pt",
+      "T0_seed3": "runs/round15_seed3_T0/final.pt",
+      "T1_seed3": "runs/round15_seed3_T1/final.pt",
+      "T2_seed3": "runs/round15_seed3_T2/final.pt"
+    },
+    "deterministic_phase_map": {
+      "coordinates": "x=(M^(1/2) q, h M^(1/2) v), h=5 fs; mass-weighted Euclidean phase space",
+      "map": "DSRT RelationalTransition one-step or k-step map with fixed reference graph edges/shifts and no periodic wrapping, thermostat, or momentum postprocessing; local tangent map",
+      "symplectic_form": "Omega(q,p)=sum_i(q_i p_i' - p_i q_i')",
+      "defect": "E_k = A_k^T Omega A_k - Omega evaluated on local/angular/long-wave collective/local-collective-coupling probe directions",
+      "probe_patterns": [
+        "local_internal",
+        "local_rotation",
+        "long_wave_collective",
+        "local_collective_mixed"
+      ],
+      "directions_per_pattern": 2,
+      "k_steps": [
+        1,
+        2,
+        4
+      ],
+      "finite_difference": "central difference in mass-weighted x with eps=0.02 normalized x-space norm; convergence checked on seed1 B (eps 0.002\u20130.04)",
+      "probe_reference_graph": "results/phase_space_diagnostics/probe_graphs.pt train frame 0"
+    },
+    "other_diagnostics": {
+      "one_step_loss": "mass_weighted endpoint objective on 8 TRAIN + 8 VAL probe frames (checkpoint's own normalization scales; proposal_weight=0.02); positional/velocity RMSE diagnostics",
+      "one_step_mode_energy": "translation/rotation/internal kinetic energy bias of predicted endpoint vs true endpoint on probe frames",
+      "parameter_geometry": "relative parameter L2 distance/cosine to same-seed B; B->T0 interpolation path and random-direction perturbation of equal parameter norm evaluated on probe frames",
+      "short_nve": "30-step deterministic rollout (150 fs) with wrap+fast periodic neighbor rebuild, no thermostat and no momentum postprocessing; kinetic partition drift",
+      "behavior_map": "existing Round-15 B/T0/T1/T2 500 ps behavior metrics from results/round15/p2_rollouts/analysis (no new rollout)"
+    },
+    "falsification_criteria": {
+      "symplectic_hypothesis": "Would be supported only if short-k symplectic defect ranks consistently with long-term diffusion/internal-KE across frozen B seeds and R15 arms (|Spearman rho| >= 0.6 with consistent sign after excluding the known T1 seed2 physical collapse outlier, and consistent direction for T0 vs B for at least 2/3 seeds). Otherwise abandon the symplectic-structure hypothesis without training.",
+      "flat_manifold_hypothesis": "Supported if B->T0 relative parameter distance loss change is small while long-term observable changes are large, and the path loss curvature is much smaller than an equal-norm random direction perturbation.",
+      "no_training_rule": "This diagnostic round performs zero optimizer updates and does not authorize Round 16 training; any future intervention requires a separate pre-registered protocol."
+    }
+  },
+  "config_sha256": "e05326fffc54b98cbab707c090cea318b21c4a22214e6edb0ab55949a0e544f4",
+  "probe_graphs_sha256": "e01d6933429445329ceb3aafcf2573e39f401d51092193c5c5ddb1917de6369e",
+  "software": {
+    "torch": "2.13.0+cu130",
+    "threads": 8
+  },
+  "elapsed_s": 534.7442455291748,
+  "eps": 0.02,
+  "eps_convergence": {
+    "0.002": {
+      "k1": 0.001628531391459558,
+      "k2": 0.0009222311563588747
+    },
+    "0.005": {
+      "k1": 0.001470379483619533,
+      "k2": 0.0006391483541335754
+    },
+    "0.01": {
+      "k1": 0.0014170028287524832,
+      "k2": 0.00070384218267674
+    },
+    "0.02": {
+      "k1": 0.001435236923416953,
+      "k2": 0.0006893845407311455
+    },
+    "0.04": {
+      "k1": 0.0013934343717939687,
+      "k2": 0.0006735854725089342
+    }
+  },
+  "models": [
+    {
+      "id": "A_seed1",
+      "arm": "A",
+      "seed": "seed1",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_c_v2_water_A_50k/best.pt",
+      "relpath": "runs/dsrt_c_v2_water_A_50k/best.pt",
+      "sha256": "f089814706075bf2d219f2fae51f93a88f26bf12d74a2bd22df57a597f897141",
+      "parameter_distance_to_same_seed_B_abs": null,
+      "parameter_distance_to_same_seed_B_rel": null,
+      "parameter_cosine_to_same_seed_B": null,
+      "parameter_geometry_note": "different parameter key set vs B; skipped",
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00011257401638431475,
+        "mass_weighted_final": 8.25904389785137e-05,
+        "mass_weighted_proposal": 0.0014991789939813316,
+        "position_RMSE_A": 0.0004355901132811163,
+        "velocity_RMSE_A_fs": 0.0001571718664383277,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": 0.0012616311615117337,
+        "rotation_eV": -0.0009432049584352509,
+        "internal_eV": -0.00018175249779933678,
+        "total_KE_eV": 0.0001366737052773681,
+        "pred_internal_eV": 2.3110711164524105,
+        "pred_total_KE_eV": 7.06574417269141
+      },
+      "one_step_internal_KE_bias_eV": -0.00018175249779933678,
+      "one_step_total_KE_bias_eV": 0.0001366737052773681,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0010161890014889203,
+          "max_abs_defect": 0.0011339160371278932,
+          "canonical_pair_values": [
+            0.9993502522089608,
+            0.9991720032445157,
+            1.0001434206746325,
+            0.9997969568239884
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0006497477910392124,
+            0.0008279967554842838,
+            0.00014342067463246622,
+            0.00020304317601160804
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0006497477910392124,
+            "local_rotation": 0.0008279967554842838,
+            "long_wave_collective": 0.00014342067463246622,
+            "local_collective_mixed": 0.00020304317601160804
+          },
+          "cross_pattern_leakage_rms": 0.0010827871607707233,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0014064775433364643,
+            "local_internal__long_wave_collective": 0.0008926574753370864,
+            "local_internal__local_collective_mixed": 0.000787977596846816,
+            "local_rotation__long_wave_collective": 0.0003125305866974442,
+            "local_rotation__local_collective_mixed": 0.0009073097695533086,
+            "long_wave_collective__local_collective_mixed": 0.0006106558893959279
+          },
+          "det_Sk_over_det_S0": 0.9986270167217327,
+          "mean_direction_response_norm": 1.1445396393421792
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.002043298589323434,
+          "max_abs_defect": 0.0024004196810829548,
+          "canonical_pair_values": [
+            1.00235457990692,
+            0.9993964866283004,
+            1.000052745400598,
+            1.001827427021682
+          ],
+          "canonical_pair_abs_deviation": [
+            0.002354579906920007,
+            0.0006035133716996155,
+            5.274540059807542e-05,
+            0.0018274270216820376
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.002354579906920007,
+            "local_rotation": 0.0006035133716996155,
+            "long_wave_collective": 5.274540059807542e-05,
+            "local_collective_mixed": 0.0018274270216820376
+          },
+          "cross_pattern_leakage_rms": 0.0018999364963531089,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0014543640642842573,
+            "local_internal__long_wave_collective": 0.0011188381771154456,
+            "local_internal__local_collective_mixed": 0.0029827343492488966,
+            "local_rotation__long_wave_collective": 0.0006689871657092633,
+            "local_rotation__local_collective_mixed": 0.0009000147781620614,
+            "long_wave_collective__local_collective_mixed": 0.0009580117095644583
+          },
+          "det_Sk_over_det_S0": 1.0047359985585282,
+          "mean_direction_response_norm": 1.3518536155196126
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.004040029568600338,
+          "max_abs_defect": 0.005627958880929493,
+          "canonical_pair_values": [
+            1.0017033587928117,
+            0.9973181789471044,
+            1.0005581883159314,
+            1.0023229520350534
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0017033587928116933,
+            0.0026818210528956055,
+            0.0005581883159313517,
+            0.002322952035053394
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0017033587928116933,
+            "local_rotation": 0.0026818210528956055,
+            "long_wave_collective": 0.0005581883159313517,
+            "local_collective_mixed": 0.002322952035053394
+          },
+          "cross_pattern_leakage_rms": 0.004382059245453696,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.001985092501264888,
+            "local_internal__long_wave_collective": 0.005984371066749865,
+            "local_internal__local_collective_mixed": 0.003741090879692489,
+            "local_rotation__long_wave_collective": 0.0006832620688082811,
+            "local_rotation__local_collective_mixed": 0.0020555134731743943,
+            "long_wave_collective__local_collective_mixed": 0.004285876801349046
+          },
+          "det_Sk_over_det_S0": 0.9975032289711008,
+          "mean_direction_response_norm": 1.854078227544183
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.7613626274286367,
+          "rotation_eV": 2.6442831163459863,
+          "internal_eV": 2.471064602587565,
+          "total_KE_eV": 7.876710346362187
+        },
+        "delta_total_KE_eV": 0.2930942049502283,
+        "delta_internal_eV": -0.04947047100649549,
+        "delta_translation_eV": 0.3639971599229619,
+        "delta_rotation_eV": -0.02143248396623676,
+        "relative_delta_total_KE": 0.03864834394105533
+      },
+      "behavior": null,
+      "elapsed_s": 25.096302032470703
+    },
+    {
+      "id": "B_seed1",
+      "arm": "B",
+      "seed": "seed1",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_c_v2_water_B_50k/best.pt",
+      "relpath": "runs/dsrt_c_v2_water_B_50k/best.pt",
+      "sha256": "cd42305b3970a0bc917f018dcf60197f6d7b0f68566579f56683cc8e5ee81a00",
+      "parameter_distance_to_same_seed_B_rel": 0.0,
+      "parameter_cosine_to_same_seed_B": 1.0,
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00010252673382638022,
+        "mass_weighted_final": 7.471481512766331e-05,
+        "mass_weighted_proposal": 0.001390596036799252,
+        "position_RMSE_A": 0.00041309348030783,
+        "velocity_RMSE_A_fs": 0.00014937866092345695,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": 0.002078064004574609,
+        "rotation_eV": -0.00025247091779267983,
+        "internal_eV": -0.0014973781185771695,
+        "total_KE_eV": 0.0003282149682048985,
+        "pred_internal_eV": 2.309755490831633,
+        "pred_total_KE_eV": 7.065935713954339
+      },
+      "one_step_internal_KE_bias_eV": -0.0014973781185771695,
+      "one_step_total_KE_bias_eV": 0.0003282149682048985,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.001435236923416953,
+          "max_abs_defect": 0.00177386319929429,
+          "canonical_pair_values": [
+            0.9982261368007059,
+            0.9994623465681677,
+            1.0000937035426136,
+            0.9989735368741748
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0017738631992940679,
+            0.000537653431832319,
+            9.370354261362124e-05,
+            0.0010264631258252166
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0017738631992940679,
+            "local_rotation": 0.000537653431832319,
+            "long_wave_collective": 9.370354261362124e-05,
+            "local_collective_mixed": 0.0010264631258252166
+          },
+          "cross_pattern_leakage_rms": 0.0013407041346739017,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0009718999261468683,
+            "local_internal__long_wave_collective": 0.0011141770999321557,
+            "local_internal__local_collective_mixed": 0.001966776732493412,
+            "local_rotation__long_wave_collective": 0.00028723183669822187,
+            "local_rotation__local_collective_mixed": 0.0006454554345347365,
+            "long_wave_collective__local_collective_mixed": 0.0007979001623062514
+          },
+          "det_Sk_over_det_S0": 0.9962959760588262,
+          "mean_direction_response_norm": 1.1443405626484453
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0006893845407311455,
+          "max_abs_defect": 0.0009513859858899052,
+          "canonical_pair_values": [
+            1.0000424909194516,
+            1.0000155751489785,
+            0.9998541061135375,
+            1.0002523390352192
+          ],
+          "canonical_pair_abs_deviation": [
+            4.249091945163208e-05,
+            1.557514897854162e-05,
+            0.00014589388646246704,
+            0.00025233903521915124
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 4.249091945163208e-05,
+            "local_rotation": 1.557514897854162e-05,
+            "long_wave_collective": 0.00014589388646246704,
+            "local_collective_mixed": 0.00025233903521915124
+          },
+          "cross_pattern_leakage_rms": 0.0008077118243012465,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0006392678793832977,
+            "local_internal__long_wave_collective": 0.0009937471939622247,
+            "local_internal__local_collective_mixed": 0.0006244491148592879,
+            "local_rotation__long_wave_collective": 0.00042184050775321717,
+            "local_rotation__local_collective_mixed": 0.00042377790439443523,
+            "long_wave_collective__local_collective_mixed": 0.0006825854042258729
+          },
+          "det_Sk_over_det_S0": 0.9995848017925242,
+          "mean_direction_response_norm": 1.3514945051957803
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.0032221587661560662,
+          "max_abs_defect": 0.004123909970564341,
+          "canonical_pair_values": [
+            0.9983880266298911,
+            0.9988335774746455,
+            1.0002803910505367,
+            0.9998935382595155
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0016119733701088768,
+            0.0011664225253544824,
+            0.0002803910505366769,
+            0.00010646174048445367
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0016119733701088768,
+            "local_rotation": 0.0011664225253544824,
+            "long_wave_collective": 0.0002803910505366769,
+            "local_collective_mixed": 0.00010646174048445367
+          },
+          "cross_pattern_leakage_rms": 0.00370340560069219,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0035213398990028375,
+            "local_internal__long_wave_collective": 0.004591530967368097,
+            "local_internal__local_collective_mixed": 0.0015081662738105303,
+            "local_rotation__long_wave_collective": 0.0010633622289960482,
+            "local_rotation__local_collective_mixed": 0.0030820726403923675,
+            "long_wave_collective__local_collective_mixed": 0.002911079587399397
+          },
+          "det_Sk_over_det_S0": 0.9923434231362723,
+          "mean_direction_response_norm": 1.8535599442171276
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.7857304965393506,
+          "rotation_eV": 2.659561389287035,
+          "internal_eV": 2.4201263837125224,
+          "total_KE_eV": 7.8654182695389085
+        },
+        "delta_total_KE_eV": 0.2818021281269498,
+        "delta_internal_eV": -0.10040868988153795,
+        "delta_translation_eV": 0.38836502903367576,
+        "delta_rotation_eV": -0.006154211025187983,
+        "relative_delta_total_KE": 0.03715933439564656
+      },
+      "behavior": {
+        "D_raw": 0.1897676322097463,
+        "D_abs_error": 0.011702146415983841,
+        "KE_internal": 2.4721595147138196,
+        "KE_total": 7.381016939958827,
+        "RDF_RMSE": 0.016197597503947406,
+        "orientation_abs_dev": 0.29696288328348874
+      },
+      "elapsed_s": 28.867985248565674
+    },
+    {
+      "id": "T0_seed1",
+      "arm": "T0",
+      "seed": "seed1",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed1_T0/final.pt",
+      "relpath": "runs/round15_seed1_T0/final.pt",
+      "sha256": "03c9238e718b6ad694dfab60b01990d5c49d2dd19c65daeceb0add5ea357909f",
+      "parameter_distance_to_same_seed_B_abs": 0.26171860041599315,
+      "parameter_distance_to_same_seed_B_rel": 0.0013799579862372486,
+      "parameter_cosine_to_same_seed_B": 0.9999990565145493,
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00010426141670905054,
+        "mass_weighted_final": 7.656407979084179e-05,
+        "mass_weighted_proposal": 0.0013848668313585222,
+        "position_RMSE_A": 0.0004235127111299324,
+        "velocity_RMSE_A_fs": 0.0001504203276724228,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": 0.002557692855307825,
+        "rotation_eV": 0.0027040882616417017,
+        "internal_eV": 0.0020285321967738745,
+        "total_KE_eV": 0.007290313313723873,
+        "pred_internal_eV": 2.313281401146984,
+        "pred_total_KE_eV": 7.072897812299857
+      },
+      "one_step_internal_KE_bias_eV": 0.0020285321967738745,
+      "one_step_total_KE_bias_eV": 0.007290313313723873,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.001030625594334638,
+          "max_abs_defect": 0.0011087908006448544,
+          "canonical_pair_values": [
+            0.9988912091993554,
+            1.0005227941944905,
+            1.0001390022534524,
+            0.9994747243712017
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0011087908006446323,
+            0.0005227941944905279,
+            0.0001390022534524249,
+            0.0005252756287983384
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0011087908006446323,
+            "local_rotation": 0.0005227941944905279,
+            "long_wave_collective": 0.0001390022534524249,
+            "local_collective_mixed": 0.0005252756287983384
+          },
+          "cross_pattern_leakage_rms": 0.0010282211511422844,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0007543747517131045,
+            "local_internal__long_wave_collective": 0.0010840708276421372,
+            "local_internal__local_collective_mixed": 0.001233627150409517,
+            "local_rotation__long_wave_collective": 0.00028334490492932596,
+            "local_rotation__local_collective_mixed": 0.000574823364163094,
+            "long_wave_collective__local_collective_mixed": 0.0007430490804071088
+          },
+          "det_Sk_over_det_S0": 1.000553911568232,
+          "mean_direction_response_norm": 1.1447891048501155
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0016262962022130247,
+          "max_abs_defect": 0.0020648687773909824,
+          "canonical_pair_values": [
+            1.001476448830446,
+            1.0020648687773908,
+            0.9999992893350791,
+            1.0013753115667061
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0014764488304459533,
+            0.0020648687773907604,
+            7.106649209109861e-07,
+            0.0013753115667061167
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0014764488304459533,
+            "local_rotation": 0.0020648687773907604,
+            "long_wave_collective": 7.106649209109861e-07,
+            "local_collective_mixed": 0.0013753115667061167
+          },
+          "cross_pattern_leakage_rms": 0.001291501376243934,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0005213949353954407,
+            "local_internal__long_wave_collective": 0.0010507293102784481,
+            "local_internal__local_collective_mixed": 0.0020699664334697158,
+            "local_rotation__long_wave_collective": 0.00041923974624580914,
+            "local_rotation__local_collective_mixed": 0.0003997286884388184,
+            "long_wave_collective__local_collective_mixed": 0.0008220172944294168
+          },
+          "det_Sk_over_det_S0": 1.0082465721741345,
+          "mean_direction_response_norm": 1.3524162021017974
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.0038321193559025875,
+          "max_abs_defect": 0.004123928939450117,
+          "canonical_pair_values": [
+            1.001607000699245,
+            1.0022919993308501,
+            1.0005783552437064,
+            1.0022617805816645
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0016070006992450203,
+            0.002291999330850114,
+            0.0005783552437064188,
+            0.0022617805816644854
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0016070006992450203,
+            "local_rotation": 0.002291999330850114,
+            "long_wave_collective": 0.0005783552437064188,
+            "local_collective_mixed": 0.0022617805816644854
+          },
+          "cross_pattern_leakage_rms": 0.0041844491821903034,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0033242475536159988,
+            "local_internal__long_wave_collective": 0.004951909543277983,
+            "local_internal__local_collective_mixed": 0.0034154381181616773,
+            "local_rotation__long_wave_collective": 0.0011615425226929508,
+            "local_rotation__local_collective_mixed": 0.002980238812240087,
+            "long_wave_collective__local_collective_mixed": 0.003545448908361957
+          },
+          "det_Sk_over_det_S0": 1.0097862768061672,
+          "mean_direction_response_norm": 1.8560240833340615
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.801541789671708,
+          "rotation_eV": 2.728132390539619,
+          "internal_eV": 2.4933086009001206,
+          "total_KE_eV": 8.022982781111448
+        },
+        "delta_total_KE_eV": 0.4393666396994895,
+        "delta_internal_eV": -0.02722647269393974,
+        "delta_translation_eV": 0.40417632216603305,
+        "delta_rotation_eV": 0.06241679022739577,
+        "relative_delta_total_KE": 0.057936297342402916
+      },
+      "behavior": {
+        "D_raw": 0.15235327721352493,
+        "D_abs_error": 0.03710972278647506,
+        "KE_internal": 2.59076611106532,
+        "KE_total": 7.4705527670456355,
+        "RDF_RMSE": 0.018138799337766732,
+        "orientation_abs_dev": 0.8466670097736371
+      },
+      "elapsed_s": 26.74035382270813
+    },
+    {
+      "id": "T1_seed1",
+      "arm": "T1",
+      "seed": "seed1",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed1_T1/final.pt",
+      "relpath": "runs/round15_seed1_T1/final.pt",
+      "sha256": "7dd40e0c570b38839e00c6a29189c60c2e3c7b6005b528abe495770849bdf65d",
+      "parameter_distance_to_same_seed_B_abs": 0.2294928086777687,
+      "parameter_distance_to_same_seed_B_rel": 0.0012100417533011975,
+      "parameter_cosine_to_same_seed_B": 0.9999992747856711,
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00010345524424337782,
+        "mass_weighted_final": 7.584298509755172e-05,
+        "mass_weighted_proposal": 0.001380612957291305,
+        "position_RMSE_A": 0.00041926392021348404,
+        "velocity_RMSE_A_fs": 0.000149867985194539,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": -0.0024223955424945154,
+        "rotation_eV": -0.0029051121297192783,
+        "internal_eV": 0.0006237141148496828,
+        "total_KE_eV": -0.004703793557363167,
+        "pred_internal_eV": 2.3118765830650596,
+        "pred_total_KE_eV": 7.060903705428771
+      },
+      "one_step_internal_KE_bias_eV": 0.0006237141148496828,
+      "one_step_total_KE_bias_eV": -0.004703793557363167,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0013832757252817446,
+          "max_abs_defect": 0.001592734152556008,
+          "canonical_pair_values": [
+            0.9984072658474442,
+            0.9992150143712417,
+            0.9996225229386838,
+            0.9987979313425338
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0015927341525557859,
+            0.0007849856287582835,
+            0.0003774770613161893,
+            0.0012020686574661932
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0015927341525557859,
+            "local_rotation": 0.0007849856287582835,
+            "long_wave_collective": 0.0003774770613161893,
+            "local_collective_mixed": 0.0012020686574661932
+          },
+          "cross_pattern_leakage_rms": 0.0012365852364089062,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0006733661517030154,
+            "local_internal__long_wave_collective": 0.0010368084810986713,
+            "local_internal__local_collective_mixed": 0.0018893860254747112,
+            "local_rotation__long_wave_collective": 0.0003132409145906043,
+            "local_rotation__local_collective_mixed": 0.0003791893104213169,
+            "long_wave_collective__local_collective_mixed": 0.0008811892134552847
+          },
+          "det_Sk_over_det_S0": 0.9943528398624141,
+          "mean_direction_response_norm": 1.1443453525158331
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0008031634875512062,
+          "max_abs_defect": 0.0010062257225120774,
+          "canonical_pair_values": [
+            1.0001795212413769,
+            0.9995144821454238,
+            0.9989937742774879,
+            0.9999180213575286
+          ],
+          "canonical_pair_abs_deviation": [
+            0.00017952124137687875,
+            0.00048551785457617846,
+            0.0010062257225120774,
+            8.197864247139197e-05
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.00017952124137687875,
+            "local_rotation": 0.00048551785457617846,
+            "long_wave_collective": 0.0010062257225120774,
+            "local_collective_mixed": 8.197864247139197e-05
+          },
+          "cross_pattern_leakage_rms": 0.0007702283688455073,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.00046532086645802547,
+            "local_internal__long_wave_collective": 0.0010055340580490749,
+            "local_internal__local_collective_mixed": 0.0006124954843997565,
+            "local_rotation__long_wave_collective": 0.0004541105769902821,
+            "local_rotation__local_collective_mixed": 0.0002754341938764399,
+            "long_wave_collective__local_collective_mixed": 0.000698679884023329
+          },
+          "det_Sk_over_det_S0": 0.9950138122492711,
+          "mean_direction_response_norm": 1.3513553652919987
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.003455118087356618,
+          "max_abs_defect": 0.0042724002219644355,
+          "canonical_pair_values": [
+            0.9990678710874941,
+            0.997182732832589,
+            0.998506197223341,
+            0.9998317585017134
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0009321289125059362,
+            0.0028172671674110417,
+            0.0014938027766590034,
+            0.00016824149828664758
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0009321289125059362,
+            "local_rotation": 0.0028172671674110417,
+            "long_wave_collective": 0.0014938027766590034,
+            "local_collective_mixed": 0.00016824149828664758
+          },
+          "cross_pattern_leakage_rms": 0.0037639866782414773,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.003352868118801665,
+            "local_internal__long_wave_collective": 0.004827063419724799,
+            "local_internal__local_collective_mixed": 0.0015062762728339954,
+            "local_rotation__long_wave_collective": 0.0012607427431464977,
+            "local_rotation__local_collective_mixed": 0.003134362805796172,
+            "long_wave_collective__local_collective_mixed": 0.002906122210599149
+          },
+          "det_Sk_over_det_S0": 0.9832645458740005,
+          "mean_direction_response_norm": 1.8529650344439443
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.7342500180434195,
+          "rotation_eV": 2.635347496717872,
+          "internal_eV": 2.4276208445672807,
+          "total_KE_eV": 7.797218359328572
+        },
+        "delta_total_KE_eV": 0.2136022179166135,
+        "delta_internal_eV": -0.0929142290267797,
+        "delta_translation_eV": 0.3368845505377447,
+        "delta_rotation_eV": -0.030368103594351048,
+        "relative_delta_total_KE": 0.028166275024152775
+      },
+      "behavior": {
+        "D_raw": 0.09268035920443427,
+        "D_abs_error": 0.09678264079556573,
+        "KE_internal": 2.826921218878123,
+        "KE_total": 7.349783538845936,
+        "RDF_RMSE": 0.07915108691136033,
+        "orientation_abs_dev": 4.0279565060451175
+      },
+      "elapsed_s": 27.19437527656555
+    },
+    {
+      "id": "T2_seed1",
+      "arm": "T2",
+      "seed": "seed1",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed1_T2/final.pt",
+      "relpath": "runs/round15_seed1_T2/final.pt",
+      "sha256": "cf727a140defc5bce117f58e337e640cc299f94edad15e1d349936ba0e6b724c",
+      "parameter_distance_to_same_seed_B_abs": 0.26093102611386926,
+      "parameter_distance_to_same_seed_B_rel": 0.0013758053603014394,
+      "parameter_cosine_to_same_seed_B": 0.9999990621966567,
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00010563664909568615,
+        "mass_weighted_final": 7.792542601237074e-05,
+        "mass_weighted_proposal": 0.0013855613069608808,
+        "position_RMSE_A": 0.00043531226074412983,
+        "velocity_RMSE_A_fs": 0.00015100108424587094,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": 0.0021935854773839636,
+        "rotation_eV": -0.0014459567387610228,
+        "internal_eV": -0.00443337623011103,
+        "total_KE_eV": -0.0036857474914878674,
+        "pred_internal_eV": 2.306819492720099,
+        "pred_total_KE_eV": 7.061921751494645
+      },
+      "one_step_internal_KE_bias_eV": -0.00443337623011103,
+      "one_step_total_KE_bias_eV": -0.0036857474914878674,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0023465707791012346,
+          "max_abs_defect": 0.0032244368070383223,
+          "canonical_pair_values": [
+            0.9967755631929619,
+            0.9996496751271027,
+            1.0000851448051522,
+            0.9979005540411237
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0032244368070381,
+            0.00035032487289732295,
+            8.514480515220413e-05,
+            0.0020994459588763448
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0032244368070381,
+            "local_rotation": 0.00035032487289732295,
+            "long_wave_collective": 8.514480515220413e-05,
+            "local_collective_mixed": 0.0020994459588763448
+          },
+          "cross_pattern_leakage_rms": 0.0020192173012164483,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0007723497643618464,
+            "local_internal__long_wave_collective": 0.001108342101997407,
+            "local_internal__local_collective_mixed": 0.0036743599868647153,
+            "local_rotation__long_wave_collective": 0.0002529162352201464,
+            "local_rotation__local_collective_mixed": 0.0005234320397834971,
+            "long_wave_collective__local_collective_mixed": 0.0008032052223281419
+          },
+          "det_Sk_over_det_S0": 0.9930375024633828,
+          "mean_direction_response_norm": 1.1441682931250916
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0017375163608541275,
+          "max_abs_defect": 0.0024605472307963616,
+          "canonical_pair_values": [
+            0.9975394527692039,
+            1.0003664843741298,
+            0.9998714066556408,
+            0.9984995541047941
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0024605472307961396,
+            0.00036648437412978296,
+            0.000128593344359218,
+            0.0015004458952059263
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0024605472307961396,
+            "local_rotation": 0.00036648437412978296,
+            "long_wave_collective": 0.000128593344359218,
+            "local_collective_mixed": 0.0015004458952059263
+          },
+          "cross_pattern_leakage_rms": 0.0014725226584638264,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0005114489667440837,
+            "local_internal__long_wave_collective": 0.001002728528105488,
+            "local_internal__local_collective_mixed": 0.0025644153776380155,
+            "local_rotation__long_wave_collective": 0.0004011468594923126,
+            "local_rotation__local_collective_mixed": 0.0003145909965850763,
+            "long_wave_collective__local_collective_mixed": 0.000755072741540872
+          },
+          "det_Sk_over_det_S0": 0.9940807711733003,
+          "mean_direction_response_norm": 1.3514506921169638
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.005001249770529318,
+          "max_abs_defect": 0.006082477104601525,
+          "canonical_pair_values": [
+            0.9939175228953987,
+            0.9989780419370696,
+            1.0003497764036442,
+            0.9966868531647686
+          ],
+          "canonical_pair_abs_deviation": [
+            0.006082477104601303,
+            0.0010219580629303726,
+            0.0003497764036441975,
+            0.0033131468352314286
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.006082477104601303,
+            "local_rotation": 0.0010219580629303726,
+            "long_wave_collective": 0.0003497764036441975,
+            "local_collective_mixed": 0.0033131468352314286
+          },
+          "cross_pattern_leakage_rms": 0.00481617435297695,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.003292572970660197,
+            "local_internal__long_wave_collective": 0.004884985726902477,
+            "local_internal__local_collective_mixed": 0.005991926916903779,
+            "local_rotation__long_wave_collective": 0.0011414280822812973,
+            "local_rotation__local_collective_mixed": 0.0030563132617262303,
+            "long_wave_collective__local_collective_mixed": 0.0033957211716495106
+          },
+          "det_Sk_over_det_S0": 0.9827282371996434,
+          "mean_direction_response_norm": 1.8538438704174158
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.790942491593492,
+          "rotation_eV": 2.663559349932082,
+          "internal_eV": 2.3531597323995475,
+          "total_KE_eV": 7.807661573925123
+        },
+        "delta_total_KE_eV": 0.22404543251316422,
+        "delta_internal_eV": -0.16737534119451292,
+        "delta_translation_eV": 0.39357702408781714,
+        "delta_rotation_eV": -0.0021562503801408894,
+        "relative_delta_total_KE": 0.02954335086789483
+      },
+      "behavior": {
+        "D_raw": 0.3583851638371228,
+        "D_abs_error": 0.1689221638371228,
+        "KE_internal": 1.9006661458625256,
+        "KE_total": 7.3558441632421765,
+        "RDF_RMSE": 0.08841814994254468,
+        "orientation_abs_dev": 2.0902561518967504
+      },
+      "elapsed_s": 25.99498462677002
+    },
+    {
+      "id": "A_seed2",
+      "arm": "A",
+      "seed": "seed2",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_A_50k/best.pt",
+      "relpath": "runs/dsrt_independent_water_A_50k/best.pt",
+      "sha256": "ed5280c30801a2d002c290ed7ad902a41f935b44326b892688bbdf3e85576542",
+      "parameter_distance_to_same_seed_B_abs": null,
+      "parameter_distance_to_same_seed_B_rel": null,
+      "parameter_cosine_to_same_seed_B": null,
+      "parameter_geometry_note": "different parameter key set vs B; skipped",
+      "one_step_loss": {
+        "mass_weighted_loss": 9.619487173040397e-05,
+        "mass_weighted_final": 7.339863441302441e-05,
+        "mass_weighted_proposal": 0.0011398118222132325,
+        "position_RMSE_A": 0.00041925047507192876,
+        "velocity_RMSE_A_fs": 0.00014829704296263777,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": -0.00043615224963972077,
+        "rotation_eV": 0.0015876482054335561,
+        "internal_eV": -6.774391949904146e-06,
+        "total_KE_eV": 0.0011447215638441532,
+        "pred_internal_eV": 2.31124609455826,
+        "pred_total_KE_eV": 7.0667522205499775
+      },
+      "one_step_internal_KE_bias_eV": -6.774391949904146e-06,
+      "one_step_total_KE_bias_eV": 0.0011447215638441532,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.001717252385992145,
+          "max_abs_defect": 0.001970317896916818,
+          "canonical_pair_values": [
+            0.9980296821030834,
+            0.9999045113367233,
+            0.9999112989171328,
+            0.9987763569781966
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0019703178969165958,
+            9.548866327668826e-05,
+            8.870108286718192e-05,
+            0.0012236430218034444
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0019703178969165958,
+            "local_rotation": 9.548866327668826e-05,
+            "long_wave_collective": 8.870108286718192e-05,
+            "local_collective_mixed": 0.0012236430218034444
+          },
+          "cross_pattern_leakage_rms": 0.0016834564889259519,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.001041638453338486,
+            "local_internal__long_wave_collective": 0.0016439605809696113,
+            "local_internal__local_collective_mixed": 0.0022094388624732974,
+            "local_rotation__long_wave_collective": 0.0003464212896506459,
+            "local_rotation__local_collective_mixed": 0.0008040391731206998,
+            "long_wave_collective__local_collective_mixed": 0.0013785424013533674
+          },
+          "det_Sk_over_det_S0": 0.9962263674679049,
+          "mean_direction_response_norm": 1.1442712706471552
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.001663706753246485,
+          "max_abs_defect": 0.0016467667509802615,
+          "canonical_pair_values": [
+            1.001420210609226,
+            1.0009026869828435,
+            0.9999298451667439,
+            1.00102001167944
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0014202106092260358,
+            0.0009026869828434592,
+            7.015483325611971e-05,
+            0.0010200116794401026
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0014202106092260358,
+            "local_rotation": 0.0009026869828434592,
+            "long_wave_collective": 7.015483325611971e-05,
+            "local_collective_mixed": 0.0010200116794401026
+          },
+          "cross_pattern_leakage_rms": 0.0017196038785437355,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0017110857479849092,
+            "local_internal__long_wave_collective": 0.0009250366006615815,
+            "local_internal__local_collective_mixed": 0.0020323845178737985,
+            "local_rotation__long_wave_collective": 0.0011487313667919712,
+            "local_rotation__local_collective_mixed": 0.0012212307606615526,
+            "long_wave_collective__local_collective_mixed": 0.0010502702959520307
+          },
+          "det_Sk_over_det_S0": 1.003806676341778,
+          "mean_direction_response_norm": 1.3517316711686513
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.004484750109948199,
+          "max_abs_defect": 0.006897881252285576,
+          "canonical_pair_values": [
+            1.001198193264385,
+            1.0003793005379151,
+            1.0002944746140485,
+            1.0021574139728622
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0011981932643849724,
+            0.0003793005379151282,
+            0.00029447461404852326,
+            0.0021574139728621766
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0011981932643849724,
+            "local_rotation": 0.0003793005379151282,
+            "long_wave_collective": 0.00029447461404852326,
+            "local_collective_mixed": 0.0021574139728621766
+          },
+          "cross_pattern_leakage_rms": 0.005191375877433886,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.003536010459064392,
+            "local_internal__long_wave_collective": 0.007102467862180326,
+            "local_internal__local_collective_mixed": 0.003482248722770924,
+            "local_rotation__long_wave_collective": 0.0008815771119862017,
+            "local_rotation__local_collective_mixed": 0.002847415070488554,
+            "long_wave_collective__local_collective_mixed": 0.004882838042371434
+          },
+          "det_Sk_over_det_S0": 0.9993326290026385,
+          "mean_direction_response_norm": 1.8547824563064634
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.761417444639598,
+          "rotation_eV": 2.7072086439933303,
+          "internal_eV": 2.459769138962475,
+          "total_KE_eV": 7.928395227595403
+        },
+        "delta_total_KE_eV": 0.3447790861834443,
+        "delta_internal_eV": -0.060765934631585417,
+        "delta_translation_eV": 0.364051977133923,
+        "delta_rotation_eV": 0.04149304368110718,
+        "relative_delta_total_KE": 0.045463678508291624
+      },
+      "behavior": null,
+      "elapsed_s": 26.748642921447754
+    },
+    {
+      "id": "B_seed2",
+      "arm": "B",
+      "seed": "seed2",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/dsrt_independent_water_B_50k/best.pt",
+      "relpath": "runs/dsrt_independent_water_B_50k/best.pt",
+      "sha256": "24de31943837800c88648b4457a5d8921820d42a35f57af5bf53f4c4054ea80c",
+      "parameter_distance_to_same_seed_B_rel": 0.0,
+      "parameter_cosine_to_same_seed_B": 1.0,
+      "one_step_loss": {
+        "mass_weighted_loss": 9.326079089078121e-05,
+        "mass_weighted_final": 7.115120024536736e-05,
+        "mass_weighted_proposal": 0.0011054796632379293,
+        "position_RMSE_A": 0.0004131472800665456,
+        "velocity_RMSE_A_fs": 0.0001458901308264268,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": 0.0002548428167409855,
+        "rotation_eV": 0.00215815239211975,
+        "internal_eV": 0.00026959313344165903,
+        "total_KE_eV": 0.0026825883423023944,
+        "pred_internal_eV": 2.3115224620836514,
+        "pred_total_KE_eV": 7.068290087328435
+      },
+      "one_step_internal_KE_bias_eV": 0.00026959313344165903,
+      "one_step_total_KE_bias_eV": 0.0026825883423023944,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0018221273220922368,
+          "max_abs_defect": 0.0021275866595795723,
+          "canonical_pair_values": [
+            0.9978724133404206,
+            1.0000070449330452,
+            1.0000125754622238,
+            0.9986818636948362
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0021275866595793502,
+            7.044933045152746e-06,
+            1.2575462223773926e-05,
+            0.001318136305163753
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0021275866595793502,
+            "local_rotation": 7.044933045152746e-06,
+            "long_wave_collective": 1.2575462223773926e-05,
+            "local_collective_mixed": 0.001318136305163753
+          },
+          "cross_pattern_leakage_rms": 0.0017730195751874233,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0011808084298083855,
+            "local_internal__long_wave_collective": 0.0016279721182489901,
+            "local_internal__local_collective_mixed": 0.002391726076826864,
+            "local_rotation__long_wave_collective": 0.0004487976126897132,
+            "local_rotation__local_collective_mixed": 0.0009161017300163052,
+            "long_wave_collective__local_collective_mixed": 0.001329953603258416
+          },
+          "det_Sk_over_det_S0": 0.996437995559204,
+          "mean_direction_response_norm": 1.1442272372681583
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.001338792593472908,
+          "max_abs_defect": 0.001360535219327396,
+          "canonical_pair_values": [
+            1.0008038332637361,
+            1.0010103560674772,
+            1.0001405331307034,
+            1.0006925335913692
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0008038332637361201,
+            0.001010356067477236,
+            0.0001405331307033908,
+            0.0006925335913692265
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0008038332637361201,
+            "local_rotation": 0.001010356067477236,
+            "long_wave_collective": 0.0001405331307033908,
+            "local_collective_mixed": 0.0006925335913692265
+          },
+          "cross_pattern_leakage_rms": 0.0014145375091996698,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0014503212830159983,
+            "local_internal__long_wave_collective": 0.0008166728139375692,
+            "local_internal__local_collective_mixed": 0.0014038717034792955,
+            "local_rotation__long_wave_collective": 0.0011854871544201332,
+            "local_rotation__local_collective_mixed": 0.000988778256926211,
+            "long_wave_collective__local_collective_mixed": 0.000937742585277167
+          },
+          "det_Sk_over_det_S0": 1.0035127932879089,
+          "mean_direction_response_norm": 1.351541073208094
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.0042339056325934816,
+          "max_abs_defect": 0.006891071917412032,
+          "canonical_pair_values": [
+            1.000138305274414,
+            1.000633237232691,
+            1.0006866151524747,
+            1.0015319035423438
+          ],
+          "canonical_pair_abs_deviation": [
+            0.00013830527441394125,
+            0.0006332372326909308,
+            0.0006866151524747011,
+            0.0015319035423437821
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.00013830527441394125,
+            "local_rotation": 0.0006332372326909308,
+            "long_wave_collective": 0.0006866151524747011,
+            "local_collective_mixed": 0.0015319035423437821
+          },
+          "cross_pattern_leakage_rms": 0.004961718940353878,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0033747853392117077,
+            "local_internal__long_wave_collective": 0.007053131780973099,
+            "local_internal__local_collective_mixed": 0.0024871587419183203,
+            "local_rotation__long_wave_collective": 0.000732519424786254,
+            "local_rotation__local_collective_mixed": 0.0026904397756043756,
+            "long_wave_collective__local_collective_mixed": 0.00483505593198161
+          },
+          "det_Sk_over_det_S0": 0.9992140551222253,
+          "mean_direction_response_norm": 1.8542742265576546
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.77107951882524,
+          "rotation_eV": 2.7064257740997615,
+          "internal_eV": 2.4441205424109107,
+          "total_KE_eV": 7.921625835335913
+        },
+        "delta_total_KE_eV": 0.3380096939239543,
+        "delta_internal_eV": -0.07641453118314967,
+        "delta_translation_eV": 0.37371405131956514,
+        "delta_rotation_eV": 0.040710173787538384,
+        "relative_delta_total_KE": 0.04457104468647616
+      },
+      "behavior": {
+        "D_raw": 0.1153332043521482,
+        "D_abs_error": 0.0741297956478518,
+        "KE_internal": 2.7238820192604303,
+        "KE_total": 7.411423322612773,
+        "RDF_RMSE": 0.058754084257008746,
+        "orientation_abs_dev": 2.8818819565203118
+      },
+      "elapsed_s": 25.72658658027649
+    },
+    {
+      "id": "T0_seed2",
+      "arm": "T0",
+      "seed": "seed2",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed2_T0/final.pt",
+      "relpath": "runs/round15_seed2_T0/final.pt",
+      "sha256": "2e1cfedd8ac8ac15a8f5ac94ace6742a32421b9669e74e6de854597e41795aeb",
+      "parameter_distance_to_same_seed_B_abs": 0.25963489636046255,
+      "parameter_distance_to_same_seed_B_rel": 0.0013547253301640855,
+      "parameter_cosine_to_same_seed_B": 0.9999990895823058,
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00011941264892811887,
+        "mass_weighted_final": 9.72257912508212e-05,
+        "mass_weighted_proposal": 0.0011093429056927562,
+        "position_RMSE_A": 0.0006316650474013192,
+        "velocity_RMSE_A_fs": 0.0001496758834200119,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": -0.0024870788387198473,
+        "rotation_eV": 0.004153195175464197,
+        "internal_eV": 0.004412563865171165,
+        "total_KE_eV": 0.006078680201915931,
+        "pred_internal_eV": 2.315665432815381,
+        "pred_total_KE_eV": 7.071686179188049
+      },
+      "one_step_internal_KE_bias_eV": 0.004412563865171165,
+      "one_step_total_KE_bias_eV": 0.006078680201915931,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0035366906553735114,
+          "max_abs_defect": 0.0044984124654026125,
+          "canonical_pair_values": [
+            0.9955015875345976,
+            0.9995362340325813,
+            0.9987243788270794,
+            0.9965794465339006
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0044984124654023905,
+            0.00046376596741870557,
+            0.0012756211729205713,
+            0.003420553466099374
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0044984124654023905,
+            "local_rotation": 0.00046376596741870557,
+            "long_wave_collective": 0.0012756211729205713,
+            "local_collective_mixed": 0.003420553466099374
+          },
+          "cross_pattern_leakage_rms": 0.0030493419402155674,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0011275142218109154,
+            "local_internal__long_wave_collective": 0.001807114921341755,
+            "local_internal__local_collective_mixed": 0.00525948632229151,
+            "local_rotation__long_wave_collective": 0.0002960852811648458,
+            "local_rotation__local_collective_mixed": 0.0009147402647020373,
+            "long_wave_collective__local_collective_mixed": 0.0020175182264722136
+          },
+          "det_Sk_over_det_S0": 0.9862906879928822,
+          "mean_direction_response_norm": 1.143778870617314
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0034560261500570385,
+          "max_abs_defect": 0.004131071272233666,
+          "canonical_pair_values": [
+            0.9958689287277666,
+            1.0006342211134756,
+            0.9976316258498676,
+            0.9964004074558139
+          ],
+          "canonical_pair_abs_deviation": [
+            0.004131071272233444,
+            0.0006342211134755527,
+            0.0023683741501323574,
+            0.00359959254418607
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.004131071272233444,
+            "local_rotation": 0.0006342211134755527,
+            "long_wave_collective": 0.0023683741501323574,
+            "local_collective_mixed": 0.00359959254418607
+          },
+          "cross_pattern_leakage_rms": 0.002816795763673373,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.000954608009479885,
+            "local_internal__long_wave_collective": 0.0012353044585139605,
+            "local_internal__local_collective_mixed": 0.004690625153793516,
+            "local_rotation__long_wave_collective": 0.0008160442768913353,
+            "local_rotation__local_collective_mixed": 0.0006644417534199552,
+            "long_wave_collective__local_collective_mixed": 0.002488116657447977
+          },
+          "det_Sk_over_det_S0": 0.9841660941733289,
+          "mean_direction_response_norm": 1.3504532225076558
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.007477667919801154,
+          "max_abs_defect": 0.009368529879458465,
+          "canonical_pair_values": [
+            0.9906314701205418,
+            1.0005771585672645,
+            0.9956402487500229,
+            0.9933305629490383
+          ],
+          "canonical_pair_abs_deviation": [
+            0.009368529879458243,
+            0.0005771585672644797,
+            0.004359751249977117,
+            0.00666943705096168
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.009368529879458243,
+            "local_rotation": 0.0005771585672644797,
+            "long_wave_collective": 0.004359751249977117,
+            "local_collective_mixed": 0.00666943705096168
+          },
+          "cross_pattern_leakage_rms": 0.006435770399469134,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0025800590005125826,
+            "local_internal__long_wave_collective": 0.006659750176423467,
+            "local_internal__local_collective_mixed": 0.009707291304257864,
+            "local_rotation__long_wave_collective": 0.0012148131580448085,
+            "local_rotation__local_collective_mixed": 0.001916602260609069,
+            "long_wave_collective__local_collective_mixed": 0.003909852424348405
+          },
+          "det_Sk_over_det_S0": 0.9639203112460348,
+          "mean_direction_response_norm": 1.851434977591523
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.691925871066898,
+          "rotation_eV": 2.707387841108911,
+          "internal_eV": 2.2972830625363025,
+          "total_KE_eV": 7.696596774712113
+        },
+        "delta_total_KE_eV": 0.11298063330015395,
+        "delta_internal_eV": -0.22325201105775783,
+        "delta_translation_eV": 0.29456040356122326,
+        "delta_rotation_eV": 0.041672240796688076,
+        "relative_delta_total_KE": 0.014897989454292
+      },
+      "behavior": {
+        "D_raw": 0.3927793733613552,
+        "D_abs_error": 0.20331637336135522,
+        "KE_internal": 1.703425493958204,
+        "KE_total": 7.307351578401848,
+        "RDF_RMSE": 0.09322769092049231,
+        "orientation_abs_dev": 2.2692722725639385
+      },
+      "elapsed_s": 27.441313982009888
+    },
+    {
+      "id": "T1_seed2",
+      "arm": "T1",
+      "seed": "seed2",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed2_T1/final.pt",
+      "relpath": "runs/round15_seed2_T1/final.pt",
+      "sha256": "00db3942b4274216980da02bec6d1d1d9ac0a42852ec8cde4209a47f179358b2",
+      "parameter_distance_to_same_seed_B_abs": 0.24541835441475404,
+      "parameter_distance_to_same_seed_B_rel": 0.0012805461279413893,
+      "parameter_cosine_to_same_seed_B": 0.9999991868777998,
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00010773705434985459,
+        "mass_weighted_final": 8.441319005214609e-05,
+        "mass_weighted_proposal": 0.0011661931639537215,
+        "position_RMSE_A": 0.0004401237751848635,
+        "velocity_RMSE_A_fs": 0.00015553501326120804,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": -0.011168417203403336,
+        "rotation_eV": 0.0040711255413496406,
+        "internal_eV": -0.02004235582985367,
+        "total_KE_eV": -0.027139647491907115,
+        "pred_internal_eV": 2.2912105131203564,
+        "pred_total_KE_eV": 7.038467851494227
+      },
+      "one_step_internal_KE_bias_eV": -0.02004235582985367,
+      "one_step_total_KE_bias_eV": -0.027139647491907115,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.007505133735261027,
+          "max_abs_defect": 0.009981769793915074,
+          "canonical_pair_values": [
+            0.9900182302060851,
+            0.9997172925747954,
+            0.9973887050363619,
+            0.9921038250363694
+          ],
+          "canonical_pair_abs_deviation": [
+            0.009981769793914852,
+            0.0002827074252046424,
+            0.0026112949636381,
+            0.007896174963630598
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.009981769793914852,
+            "local_rotation": 0.0002827074252046424,
+            "long_wave_collective": 0.0026112949636381,
+            "local_collective_mixed": 0.007896174963630598
+          },
+          "cross_pattern_leakage_rms": 0.006138377533000235,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.001033863000040753,
+            "local_internal__long_wave_collective": 0.0017484176667804047,
+            "local_internal__local_collective_mixed": 0.011782838613831939,
+            "local_rotation__long_wave_collective": 0.00033631475979092375,
+            "local_rotation__local_collective_mixed": 0.0008795503116267737,
+            "long_wave_collective__local_collective_mixed": 0.002621235537348787
+          },
+          "det_Sk_over_det_S0": 0.9680700086398718,
+          "mean_direction_response_norm": 1.141719352567173
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.011118877330626654,
+          "max_abs_defect": 0.014615318153020529,
+          "canonical_pair_values": [
+            0.9853846818469797,
+            1.0006070954690585,
+            0.9949287236551615,
+            0.9879163367679106
+          ],
+          "canonical_pair_abs_deviation": [
+            0.014615318153020307,
+            0.0006070954690584607,
+            0.0050712763448385045,
+            0.012083663232089425
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.014615318153020307,
+            "local_rotation": 0.0006070954690584607,
+            "long_wave_collective": 0.0050712763448385045,
+            "local_collective_mixed": 0.012083663232089425
+          },
+          "cross_pattern_leakage_rms": 0.008884982161589356,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.001101339851228592,
+            "local_internal__long_wave_collective": 0.0018218543105380208,
+            "local_internal__local_collective_mixed": 0.01707578689567229,
+            "local_rotation__long_wave_collective": 0.0006315946610931172,
+            "local_rotation__local_collective_mixed": 0.0008540108493097662,
+            "long_wave_collective__local_collective_mixed": 0.004304507520871641
+          },
+          "det_Sk_over_det_S0": 0.9491576040365822,
+          "mean_direction_response_norm": 1.3460955042939349
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.02194196797321663,
+          "max_abs_defect": 0.029660780898816852,
+          "canonical_pair_values": [
+            0.9703392191011834,
+            1.000321427302526,
+            0.990366032566808,
+            0.9767068179016661
+          ],
+          "canonical_pair_abs_deviation": [
+            0.02966078089881663,
+            0.000321427302526045,
+            0.009633967433192003,
+            0.023293182098333864
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.02966078089881663,
+            "local_rotation": 0.000321427302526045,
+            "long_wave_collective": 0.009633967433192003,
+            "local_collective_mixed": 0.023293182098333864
+          },
+          "cross_pattern_leakage_rms": 0.017439350140808507,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0027510252569725815,
+            "local_internal__long_wave_collective": 0.006046484394549838,
+            "local_internal__local_collective_mixed": 0.03374288763213728,
+            "local_rotation__long_wave_collective": 0.0011259454159686458,
+            "local_rotation__local_collective_mixed": 0.0021837701602876775,
+            "long_wave_collective__local_collective_mixed": 0.005270346183040363
+          },
+          "det_Sk_over_det_S0": 0.8975021334717469,
+          "mean_direction_response_norm": 1.8407561573330755
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.641222802688637,
+          "rotation_eV": 2.703862365790343,
+          "internal_eV": 1.9382998195840615,
+          "total_KE_eV": 7.283384988063041
+        },
+        "delta_total_KE_eV": -0.3002311533489177,
+        "delta_internal_eV": -0.5822352540099989,
+        "delta_translation_eV": 0.24385733518296204,
+        "delta_rotation_eV": 0.03814676547811979,
+        "relative_delta_total_KE": -0.03958944489680078
+      },
+      "behavior": {
+        "D_raw": 30.071036603388826,
+        "D_abs_error": 29.881573603388826,
+        "KE_internal": 4.190054200052809,
+        "KE_total": 41.18656227027025,
+        "RDF_RMSE": 0.5439417916172078,
+        "orientation_abs_dev": 3.196008338936913
+      },
+      "elapsed_s": 27.76550579071045
+    },
+    {
+      "id": "T2_seed2",
+      "arm": "T2",
+      "seed": "seed2",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed2_T2/final.pt",
+      "relpath": "runs/round15_seed2_T2/final.pt",
+      "sha256": "7e76a5beed7718d0905edb293b91a10fe5645d4c0e905dbdb7b8f341f66a6535",
+      "parameter_distance_to_same_seed_B_abs": 0.2512459927467487,
+      "parameter_distance_to_same_seed_B_rel": 0.0013109536323795737,
+      "parameter_cosine_to_same_seed_B": 0.999999147668824,
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00010019151886808686,
+        "mass_weighted_final": 7.761044616927393e-05,
+        "mass_weighted_proposal": 0.001129053591284901,
+        "position_RMSE_A": 0.00043009810762492786,
+        "velocity_RMSE_A_fs": 0.00014856760845250426,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": 0.013338190502095726,
+        "rotation_eV": 0.009619038433985594,
+        "internal_eV": 0.004267409256485111,
+        "total_KE_eV": 0.027224638192566375,
+        "pred_internal_eV": 2.315520278206695,
+        "pred_total_KE_eV": 7.0928321371787
+      },
+      "one_step_internal_KE_bias_eV": 0.004267409256485111,
+      "one_step_total_KE_bias_eV": 0.027224638192566375,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0031819892748150788,
+          "max_abs_defect": 0.004225936463777447,
+          "canonical_pair_values": [
+            0.9957740635362228,
+            1.001118158386441,
+            1.0014480767386424,
+            0.9976956059259339
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0042259364637772245,
+            0.001118158386441026,
+            0.0014480767386424453,
+            0.0023043940740661295
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0042259364637772245,
+            "local_rotation": 0.001118158386441026,
+            "long_wave_collective": 0.0014480767386424453,
+            "local_collective_mixed": 0.0023043940740661295
+          },
+          "cross_pattern_leakage_rms": 0.002780924783570616,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0011431793117658406,
+            "local_internal__long_wave_collective": 0.0018784286924693064,
+            "local_internal__local_collective_mixed": 0.004874563124403215,
+            "local_rotation__long_wave_collective": 0.0002557580869605396,
+            "local_rotation__local_collective_mixed": 0.0008956211439759675,
+            "long_wave_collective__local_collective_mixed": 0.0012123952447917173
+          },
+          "det_Sk_over_det_S0": 1.000482546273351,
+          "mean_direction_response_norm": 1.1444101163921285
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.002981057502795485,
+          "max_abs_defect": 0.00367966559344457,
+          "canonical_pair_values": [
+            0.9969457328422284,
+            1.0036796655934443,
+            1.0030882944102237,
+            0.9988453314911048
+          ],
+          "canonical_pair_abs_deviation": [
+            0.003054267157771573,
+            0.003679665593444348,
+            0.0030882944102237353,
+            0.001154668508895229
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.003054267157771573,
+            "local_rotation": 0.003679665593444348,
+            "long_wave_collective": 0.0030882944102237353,
+            "local_collective_mixed": 0.001154668508895229
+          },
+          "cross_pattern_leakage_rms": 0.0020423245299568235,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0007993282291939603,
+            "local_internal__long_wave_collective": 0.0014574689824015552,
+            "local_internal__local_collective_mixed": 0.0033890460106567022,
+            "local_rotation__long_wave_collective": 0.0006268006060386639,
+            "local_rotation__local_collective_mixed": 0.0005147813661468395,
+            "long_wave_collective__local_collective_mixed": 0.0013333059562583211
+          },
+          "det_Sk_over_det_S0": 1.0127284739267308,
+          "mean_direction_response_norm": 1.3522487699695467
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.007275581382400525,
+          "max_abs_defect": 0.007149884228333514,
+          "canonical_pair_values": [
+            0.9928501157716667,
+            1.0066998022148748,
+            1.0066943013170624,
+            0.9975357941914023
+          ],
+          "canonical_pair_abs_deviation": [
+            0.007149884228333292,
+            0.006699802214874762,
+            0.00669430131706239,
+            0.0024642058085977414
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.007149884228333292,
+            "local_rotation": 0.006699802214874762,
+            "long_wave_collective": 0.00669430131706239,
+            "local_collective_mixed": 0.0024642058085977414
+          },
+          "cross_pattern_leakage_rms": 0.006193885122875179,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0024620340624334487,
+            "local_internal__long_wave_collective": 0.006335047935461747,
+            "local_internal__local_collective_mixed": 0.007534743204921705,
+            "local_rotation__long_wave_collective": 0.0016232361672130062,
+            "local_rotation__local_collective_mixed": 0.0020487509926072956,
+            "long_wave_collective__local_collective_mixed": 0.006607403131635434
+          },
+          "det_Sk_over_det_S0": 1.0194877615489564,
+          "mean_direction_response_norm": 1.8569884966425743
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 3.0194828042906536,
+          "rotation_eV": 2.8029019185978337,
+          "internal_eV": 2.3958777159406246,
+          "total_KE_eV": 8.218262438829113
+        },
+        "delta_total_KE_eV": 0.6346462974171541,
+        "delta_internal_eV": -0.12465735765343577,
+        "delta_translation_eV": 0.6221173367849788,
+        "delta_rotation_eV": 0.13718631828561056,
+        "relative_delta_total_KE": 0.08368650068554132
+      },
+      "behavior": {
+        "D_raw": 0.7200694863439383,
+        "D_abs_error": 0.5306064863439384,
+        "KE_internal": 1.264785291468409,
+        "KE_total": 7.630936498511,
+        "RDF_RMSE": 0.18047392802397083,
+        "orientation_abs_dev": 3.272690844704245
+      },
+      "elapsed_s": 27.424642324447632
+    },
+    {
+      "id": "A_seed3",
+      "arm": "A",
+      "seed": "seed3",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round11_water_A_seed20261218_50k/best.pt",
+      "relpath": "runs/round11_water_A_seed20261218_50k/best.pt",
+      "sha256": "0db8baaf829757d1738e96c2fc2ca91238c4a1c2a6ecc28de23beaf8f31cd6d6",
+      "parameter_distance_to_same_seed_B_abs": null,
+      "parameter_distance_to_same_seed_B_rel": null,
+      "parameter_cosine_to_same_seed_B": null,
+      "parameter_geometry_note": "different parameter key set vs B; skipped",
+      "one_step_loss": {
+        "mass_weighted_loss": 9.597580719855614e-05,
+        "mass_weighted_final": 7.342076060012914e-05,
+        "mass_weighted_proposal": 0.0011277523590251803,
+        "position_RMSE_A": 0.00041692236317350827,
+        "velocity_RMSE_A_fs": 0.0001477632871741872,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": -0.00031810576120822054,
+        "rotation_eV": -0.0019166756788743244,
+        "internal_eV": 6.121182242907475e-05,
+        "total_KE_eV": -0.002173569617653137,
+        "pred_internal_eV": 2.3113140807726387,
+        "pred_total_KE_eV": 7.063433929368481
+      },
+      "one_step_internal_KE_bias_eV": 6.121182242907475e-05,
+      "one_step_total_KE_bias_eV": -0.002173569617653137,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0007977413734856157,
+          "max_abs_defect": 0.0008920036632414515,
+          "canonical_pair_values": [
+            1.000077324970779,
+            0.9994074801587843,
+            1.0003236066820442,
+            1.0005902346093927
+          ],
+          "canonical_pair_abs_deviation": [
+            7.732497077905798e-05,
+            0.0005925198412156663,
+            0.0003236066820442307,
+            0.0005902346093926703
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 7.732497077905798e-05,
+            "local_rotation": 0.0005925198412156663,
+            "long_wave_collective": 0.0003236066820442307,
+            "local_collective_mixed": 0.0005902346093926703
+          },
+          "cross_pattern_leakage_rms": 0.0008367741001546297,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0003181066187351901,
+            "local_internal__long_wave_collective": 0.0009330226091502034,
+            "local_internal__local_collective_mixed": 0.0005267287015082789,
+            "local_rotation__long_wave_collective": 0.0006154383084924053,
+            "local_rotation__local_collective_mixed": 0.0006580537249782424,
+            "long_wave_collective__local_collective_mixed": 0.0008601153569024576
+          },
+          "det_Sk_over_det_S0": 0.9988307678610912,
+          "mean_direction_response_norm": 1.1446569177317665
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.001302478377588573,
+          "max_abs_defect": 0.001669744359249721,
+          "canonical_pair_values": [
+            0.9998360286663799,
+            0.9995565981772722,
+            1.0004287654742732,
+            0.9996994462613978
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0001639713336201165,
+            0.00044340182272784023,
+            0.0004287654742731739,
+            0.0003005537386021606
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0001639713336201165,
+            "local_rotation": 0.00044340182272784023,
+            "long_wave_collective": 0.0004287654742731739,
+            "local_collective_mixed": 0.0003005537386021606
+          },
+          "cross_pattern_leakage_rms": 0.0015106364431631716,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0019298198720495098,
+            "local_internal__long_wave_collective": 0.000836842145803537,
+            "local_internal__local_collective_mixed": 0.0007753752019926773,
+            "local_rotation__long_wave_collective": 0.0009775572992119872,
+            "local_rotation__local_collective_mixed": 0.0013559506792374012,
+            "long_wave_collective__local_collective_mixed": 0.0011437452148395086
+          },
+          "det_Sk_over_det_S0": 0.9972543602470054,
+          "mean_direction_response_norm": 1.351618520609898
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.0028523450423112912,
+          "max_abs_defect": 0.00272024149949901,
+          "canonical_pair_values": [
+            0.9980342778220943,
+            0.9975725399593167,
+            1.0005877340309477,
+            0.997279758500501
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0019657221779056933,
+            0.0024274600406832825,
+            0.0005877340309476953,
+            0.00272024149949901
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0019657221779056933,
+            "local_rotation": 0.0024274600406832825,
+            "long_wave_collective": 0.0005877340309476953,
+            "local_collective_mixed": 0.00272024149949901
+          },
+          "cross_pattern_leakage_rms": 0.002676828063456772,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0022477544322989465,
+            "local_internal__long_wave_collective": 0.0019316066997444332,
+            "local_internal__local_collective_mixed": 0.003195342261584674,
+            "local_rotation__long_wave_collective": 0.0017806972387418925,
+            "local_rotation__local_collective_mixed": 0.0019026476806311172,
+            "long_wave_collective__local_collective_mixed": 0.0016961622780497037
+          },
+          "det_Sk_over_det_S0": 0.9860256471792366,
+          "mean_direction_response_norm": 1.8541506095109037
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.7733031474318235,
+          "rotation_eV": 2.6521090809189265,
+          "internal_eV": 2.4061174341147487,
+          "total_KE_eV": 7.831529662465498
+        },
+        "delta_total_KE_eV": 0.24791352105353948,
+        "delta_internal_eV": -0.11441763947931172,
+        "delta_translation_eV": 0.3759376799261487,
+        "delta_rotation_eV": -0.013606519393296601,
+        "relative_delta_total_KE": 0.032690673740691414
+      },
+      "behavior": null,
+      "elapsed_s": 28.36112117767334
+    },
+    {
+      "id": "B_seed3",
+      "arm": "B",
+      "seed": "seed3",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round11_water_B_seed20261218_50k/best.pt",
+      "relpath": "runs/round11_water_B_seed20261218_50k/best.pt",
+      "sha256": "38da671bafa06d280802933bf1eaa5e88ba1986f65339e8d1e980a23404e0b5b",
+      "parameter_distance_to_same_seed_B_rel": 0.0,
+      "parameter_cosine_to_same_seed_B": 1.0,
+      "one_step_loss": {
+        "mass_weighted_loss": 9.453417078475468e-05,
+        "mass_weighted_final": 7.207749877125025e-05,
+        "mass_weighted_proposal": 0.0011228336952626705,
+        "position_RMSE_A": 0.0004131802765375322,
+        "velocity_RMSE_A_fs": 0.00014623980126910951,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": -0.0002884088673096863,
+        "rotation_eV": -0.0015268598725002858,
+        "internal_eV": 0.00038836044849657747,
+        "total_KE_eV": -0.0014269082913124231,
+        "pred_internal_eV": 2.3116412293987065,
+        "pred_total_KE_eV": 7.064180590694821
+      },
+      "one_step_internal_KE_bias_eV": 0.00038836044849657747,
+      "one_step_total_KE_bias_eV": -0.0014269082913124231,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0007872536784889703,
+          "max_abs_defect": 0.0009366765424371998,
+          "canonical_pair_values": [
+            0.9999331180854085,
+            0.999417207357211,
+            1.0002830897761195,
+            1.0005730560811752
+          ],
+          "canonical_pair_abs_deviation": [
+            6.688191459147674e-05,
+            0.0005827926427890429,
+            0.0002830897761194606,
+            0.0005730560811751939
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 6.688191459147674e-05,
+            "local_rotation": 0.0005827926427890429,
+            "long_wave_collective": 0.0002830897761194606,
+            "local_collective_mixed": 0.0005730560811751939
+          },
+          "cross_pattern_leakage_rms": 0.0008312562153813319,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0002955974041783606,
+            "local_internal__long_wave_collective": 0.0009671997763077505,
+            "local_internal__local_collective_mixed": 0.000410531851917769,
+            "local_rotation__long_wave_collective": 0.0005739853358609433,
+            "local_rotation__local_collective_mixed": 0.0006746254117495747,
+            "long_wave_collective__local_collective_mixed": 0.0008876820018412661
+          },
+          "det_Sk_over_det_S0": 0.9989745480280179,
+          "mean_direction_response_norm": 1.1446385181200727
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0012038708562158056,
+          "max_abs_defect": 0.0014366536386405324,
+          "canonical_pair_values": [
+            0.9996419805468806,
+            0.9996582856252849,
+            1.0003292169339768,
+            0.9996486259253492
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0003580194531194181,
+            0.00034171437471508526,
+            0.00032921693397680585,
+            0.00035137407465080095
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0003580194531194181,
+            "local_rotation": 0.00034171437471508526,
+            "long_wave_collective": 0.00032921693397680585,
+            "local_collective_mixed": 0.00035137407465080095
+          },
+          "cross_pattern_leakage_rms": 0.0013916398244902353,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0016290939981314161,
+            "local_internal__long_wave_collective": 0.000863430953199625,
+            "local_internal__local_collective_mixed": 0.0008336653763522325,
+            "local_rotation__long_wave_collective": 0.0009755352745717707,
+            "local_rotation__local_collective_mixed": 0.00116190182375708,
+            "long_wave_collective__local_collective_mixed": 0.0011621112076843072
+          },
+          "det_Sk_over_det_S0": 0.9973685705307933,
+          "mean_direction_response_norm": 1.3516135623508436
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.002837943577512447,
+          "max_abs_defect": 0.00268367824719995,
+          "canonical_pair_values": [
+            0.9977087244462908,
+            0.9978024897400043,
+            1.0004042560380912,
+            0.9973163217528
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0022912755537092266,
+            0.0021975102599957053,
+            0.0004042560380912441,
+            0.00268367824719995
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0022912755537092266,
+            "local_rotation": 0.0021975102599957053,
+            "long_wave_collective": 0.0004042560380912441,
+            "local_collective_mixed": 0.00268367824719995
+          },
+          "cross_pattern_leakage_rms": 0.002657718836018612,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0019144436884966747,
+            "local_internal__long_wave_collective": 0.0018322531370172019,
+            "local_internal__local_collective_mixed": 0.0033887338338752576,
+            "local_rotation__long_wave_collective": 0.0019974465040478694,
+            "local_rotation__local_collective_mixed": 0.0016323266855094493,
+            "long_wave_collective__local_collective_mixed": 0.0017589290801985616
+          },
+          "det_Sk_over_det_S0": 0.9864460988687038,
+          "mean_direction_response_norm": 1.8541982732916884
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.7773375946875913,
+          "rotation_eV": 2.65544872651653,
+          "internal_eV": 2.403799427337169,
+          "total_KE_eV": 7.836585748541291
+        },
+        "delta_total_KE_eV": 0.2529696071293319,
+        "delta_internal_eV": -0.11673564625689137,
+        "delta_translation_eV": 0.37997212718191653,
+        "delta_rotation_eV": -0.010266873795693243,
+        "relative_delta_total_KE": 0.033357385502140235
+      },
+      "behavior": {
+        "D_raw": 0.07749069858833776,
+        "D_abs_error": 0.11197230141166223,
+        "KE_internal": 2.8760406713128948,
+        "KE_total": 7.393674254421809,
+        "RDF_RMSE": 0.08529999903884461,
+        "orientation_abs_dev": 4.546417950204878
+      },
+      "elapsed_s": 27.209628105163574
+    },
+    {
+      "id": "T0_seed3",
+      "arm": "T0",
+      "seed": "seed3",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed3_T0/final.pt",
+      "relpath": "runs/round15_seed3_T0/final.pt",
+      "sha256": "fb00f479bfd1bdd9219c7c58e2ce9029455829a17a8b15724e53ab73ceaaa79f",
+      "parameter_distance_to_same_seed_B_abs": 0.3043395509252796,
+      "parameter_distance_to_same_seed_B_rel": 0.001588306930776982,
+      "parameter_cosine_to_same_seed_B": 0.9999987492081899,
+      "one_step_loss": {
+        "mass_weighted_loss": 9.84621474344749e-05,
+        "mass_weighted_final": 7.619038296979852e-05,
+        "mass_weighted_proposal": 0.001113588223233819,
+        "position_RMSE_A": 0.0004262670833730654,
+        "velocity_RMSE_A_fs": 0.00015065590905087817,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": 0.00028348144598161484,
+        "rotation_eV": -0.01147880581834837,
+        "internal_eV": -0.004097185916183577,
+        "total_KE_eV": -0.015292510288549943,
+        "pred_internal_eV": 2.3071556830340265,
+        "pred_total_KE_eV": 7.0503149886975836
+      },
+      "one_step_internal_KE_bias_eV": -0.004097185916183577,
+      "one_step_total_KE_bias_eV": -0.015292510288549943,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0017473292726346411,
+          "max_abs_defect": 0.0028791556344005542,
+          "canonical_pair_values": [
+            0.9982528874310099,
+            0.9971208443655992,
+            1.000509773336982,
+            0.999312417521692
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0017471125689900724,
+            0.0028791556344007763,
+            0.0005097733369821,
+            0.0006875824783080242
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0017471125689900724,
+            "local_rotation": 0.0028791556344007763,
+            "long_wave_collective": 0.0005097733369821,
+            "local_collective_mixed": 0.0006875824783080242
+          },
+          "cross_pattern_leakage_rms": 0.0011455592857686644,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0003507638868565566,
+            "local_internal__long_wave_collective": 0.0009028969088022199,
+            "local_internal__local_collective_mixed": 0.0015949190287366855,
+            "local_rotation__long_wave_collective": 0.00048198311451961505,
+            "local_rotation__local_collective_mixed": 0.000821985362177934,
+            "long_wave_collective__local_collective_mixed": 0.0009269475767554154
+          },
+          "det_Sk_over_det_S0": 0.9897401114020931,
+          "mean_direction_response_norm": 1.1439514220911664
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0035376562446080236,
+          "max_abs_defect": 0.004923204203240883,
+          "canonical_pair_values": [
+            0.9963096931199844,
+            0.9950767957967589,
+            1.000719749201087,
+            0.9972319441057046
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0036903068800155925,
+            0.004923204203241105,
+            0.0007197492010870832,
+            0.002768055894295407
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0036903068800155925,
+            "local_rotation": 0.004923204203241105,
+            "long_wave_collective": 0.0007197492010870832,
+            "local_collective_mixed": 0.002768055894295407
+          },
+          "cross_pattern_leakage_rms": 0.002498720482411007,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0013722619787230627,
+            "local_internal__long_wave_collective": 0.0008971187834991108,
+            "local_internal__local_collective_mixed": 0.004358889526851318,
+            "local_rotation__long_wave_collective": 0.0009475635879074778,
+            "local_rotation__local_collective_mixed": 0.000978977844718182,
+            "long_wave_collective__local_collective_mixed": 0.0011959510299565203
+          },
+          "det_Sk_over_det_S0": 0.9796425898690175,
+          "mean_direction_response_norm": 1.3500576132295068
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.008047092619557277,
+          "max_abs_defect": 0.011392040828948513,
+          "canonical_pair_values": [
+            0.9915798859816474,
+            0.9886079591710513,
+            1.0012839684195827,
+            0.9931464170275545
+          ],
+          "canonical_pair_abs_deviation": [
+            0.008420114018352631,
+            0.011392040828948735,
+            0.0012839684195826706,
+            0.006853582972445538
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.008420114018352631,
+            "local_rotation": 0.011392040828948735,
+            "long_wave_collective": 0.0012839684195826706,
+            "local_collective_mixed": 0.006853582972445538
+          },
+          "cross_pattern_leakage_rms": 0.0054343918446180944,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0018200653397757427,
+            "local_internal__long_wave_collective": 0.0011456855289720207,
+            "local_internal__local_collective_mixed": 0.01018903051153445,
+            "local_rotation__long_wave_collective": 0.002049759813529569,
+            "local_rotation__local_collective_mixed": 0.0015679095540574088,
+            "long_wave_collective__local_collective_mixed": 0.0017404100905282402
+          },
+          "det_Sk_over_det_S0": 0.9538054010093137,
+          "mean_direction_response_norm": 1.8503932610925182
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.788294821884526,
+          "rotation_eV": 2.4717152295944933,
+          "internal_eV": 2.290937076696361,
+          "total_KE_eV": 7.55094712817538
+        },
+        "delta_total_KE_eV": -0.03266901323657834,
+        "delta_internal_eV": -0.22959799689769955,
+        "delta_translation_eV": 0.390929354378851,
+        "delta_rotation_eV": -0.1940003707177298,
+        "relative_delta_total_KE": -0.004307841091558182
+      },
+      "behavior": {
+        "D_raw": 0.22257444822444658,
+        "D_abs_error": 0.03415783537101166,
+        "KE_internal": 2.5307249910647593,
+        "KE_total": 7.232953030831712,
+        "RDF_RMSE": 0.02233995568761013,
+        "orientation_abs_dev": 0.16351185466407214
+      },
+      "elapsed_s": 32.69813632965088
+    },
+    {
+      "id": "T1_seed3",
+      "arm": "T1",
+      "seed": "seed3",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed3_T1/final.pt",
+      "relpath": "runs/round15_seed3_T1/final.pt",
+      "sha256": "de68f838c2dd9ee01e7177388615c2dccbf424ecdeacf6ad9b9bcd60bb10d9c6",
+      "parameter_distance_to_same_seed_B_abs": 0.2901256538897855,
+      "parameter_distance_to_same_seed_B_rel": 0.0015141265256794914,
+      "parameter_cosine_to_same_seed_B": 0.9999988638963978,
+      "one_step_loss": {
+        "mass_weighted_loss": 9.997758388635702e-05,
+        "mass_weighted_final": 7.786585410940461e-05,
+        "mass_weighted_proposal": 0.0011055865325033665,
+        "position_RMSE_A": 0.00041779059975173723,
+        "velocity_RMSE_A_fs": 0.00015253474165474937,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": -0.007754610633083248,
+        "rotation_eV": -0.00933397883892445,
+        "internal_eV": 0.00631264436027465,
+        "total_KE_eV": -0.010775945111732188,
+        "pred_internal_eV": 2.3175655133104844,
+        "pred_total_KE_eV": 7.0548315538744015
+      },
+      "one_step_internal_KE_bias_eV": 0.00631264436027465,
+      "one_step_total_KE_bias_eV": -0.010775945111732188,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.0012421767535857236,
+          "max_abs_defect": 0.002164800348294582,
+          "canonical_pair_values": [
+            1.0000392578191835,
+            0.9978351996517052,
+            0.9990892588162769,
+            1.000189908787788
+          ],
+          "canonical_pair_abs_deviation": [
+            3.9257819183458054e-05,
+            0.002164800348294804,
+            0.0009107411837231405,
+            0.00018990878778790687
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 3.9257819183458054e-05,
+            "local_rotation": 0.002164800348294804,
+            "long_wave_collective": 0.0009107411837231405,
+            "local_collective_mixed": 0.00018990878778790687
+          },
+          "cross_pattern_leakage_rms": 0.0008946607310780933,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.00038998717399032015,
+            "local_internal__long_wave_collective": 0.000958489040786096,
+            "local_internal__local_collective_mixed": 0.0004758946325717829,
+            "local_rotation__long_wave_collective": 0.0005682208292087871,
+            "local_rotation__local_collective_mixed": 0.000869881797492459,
+            "long_wave_collective__local_collective_mixed": 0.0009082043294780541
+          },
+          "det_Sk_over_det_S0": 0.9909766368544456,
+          "mean_direction_response_norm": 1.144411042767496
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0021414487386880233,
+          "max_abs_defect": 0.0033532264129245704,
+          "canonical_pair_values": [
+            1.0000198218126042,
+            0.9966467735870752,
+            0.9978982647291835,
+            0.9990439495667547
+          ],
+          "canonical_pair_abs_deviation": [
+            1.9821812604181588e-05,
+            0.0033532264129247924,
+            0.002101735270816474,
+            0.0009560504332453146
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 1.9821812604181588e-05,
+            "local_rotation": 0.0033532264129247924,
+            "long_wave_collective": 0.002101735270816474,
+            "local_collective_mixed": 0.0009560504332453146
+          },
+          "cross_pattern_leakage_rms": 0.0015365760028946815,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.001434266785526828,
+            "local_internal__long_wave_collective": 0.0010158408770519732,
+            "local_internal__local_collective_mixed": 0.0007451786430192184,
+            "local_rotation__long_wave_collective": 0.001048359105214326,
+            "local_rotation__local_collective_mixed": 0.0009720909494194539,
+            "long_wave_collective__local_collective_mixed": 0.0019380145803607992
+          },
+          "det_Sk_over_det_S0": 0.9827007942703667,
+          "mean_direction_response_norm": 1.350956584350019
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.004695998818407176,
+          "max_abs_defect": 0.008196269298651027,
+          "canonical_pair_values": [
+            0.998775330651726,
+            0.9918037307013488,
+            0.9955953391524095,
+            0.9970442975350755
+          ],
+          "canonical_pair_abs_deviation": [
+            0.0012246693482740323,
+            0.008196269298651249,
+            0.0044046608475905025,
+            0.0029557024649244923
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.0012246693482740323,
+            "local_rotation": 0.008196269298651249,
+            "long_wave_collective": 0.0044046608475905025,
+            "local_collective_mixed": 0.0029557024649244923
+          },
+          "cross_pattern_leakage_rms": 0.002660392287412476,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0024159455931815343,
+            "local_internal__long_wave_collective": 0.0011914988548946228,
+            "local_internal__local_collective_mixed": 0.0017430633550574535,
+            "local_rotation__long_wave_collective": 0.0021826800291573517,
+            "local_rotation__local_collective_mixed": 0.0019445847969252674,
+            "long_wave_collective__local_collective_mixed": 0.003077420000488609
+          },
+          "det_Sk_over_det_S0": 0.959132951610212,
+          "mean_direction_response_norm": 1.8519136079555971
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.628336532328031,
+          "rotation_eV": 2.5355857466044416,
+          "internal_eV": 2.4547618477079847,
+          "total_KE_eV": 7.618684126640458
+        },
+        "delta_total_KE_eV": 0.03506798522849941,
+        "delta_internal_eV": -0.0657732258860757,
+        "delta_translation_eV": 0.2309710648223562,
+        "delta_rotation_eV": -0.13012985370778152,
+        "relative_delta_total_KE": 0.004624177249294459
+      },
+      "behavior": {
+        "D_raw": 0.0010246777795356343,
+        "D_abs_error": 0.18843832222046436,
+        "KE_internal": 3.6856161105733776,
+        "KE_total": 7.296102474819369,
+        "RDF_RMSE": 0.3170942702551778,
+        "orientation_abs_dev": 14.222874624082303
+      },
+      "elapsed_s": 32.15135955810547
+    },
+    {
+      "id": "T2_seed3",
+      "arm": "T2",
+      "seed": "seed3",
+      "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/runs/round15_seed3_T2/final.pt",
+      "relpath": "runs/round15_seed3_T2/final.pt",
+      "sha256": "f6885c950882698ffbecb6c7d21bac68f9d6ca7460980458e76d10875aae638e",
+      "parameter_distance_to_same_seed_B_abs": 0.2990517573822939,
+      "parameter_distance_to_same_seed_B_rel": 0.0015607106518598724,
+      "parameter_cosine_to_same_seed_B": 0.9999987924074496,
+      "one_step_loss": {
+        "mass_weighted_loss": 0.00011304351937724277,
+        "mass_weighted_final": 9.069151928997599e-05,
+        "mass_weighted_proposal": 0.0011176001280546188,
+        "position_RMSE_A": 0.000530332188349299,
+        "velocity_RMSE_A_fs": 0.00015698406062049011,
+        "n_graphs": 16,
+        "n_atoms": 9216
+      },
+      "one_step_mode_bias": {
+        "translation_eV": -0.009518009389104631,
+        "rotation_eV": -0.014070359147419387,
+        "internal_eV": -0.014720408682753039,
+        "total_KE_eV": -0.038308777219276835,
+        "pred_internal_eV": 2.296532460267457,
+        "pred_total_KE_eV": 7.027298721766856
+      },
+      "one_step_internal_KE_bias_eV": -0.014720408682753039,
+      "one_step_total_KE_bias_eV": -0.038308777219276835,
+      "symplectic": {
+        "k1": {
+          "relative_frobenius_defect": 0.003307754660499152,
+          "max_abs_defect": 0.004126890708671449,
+          "canonical_pair_values": [
+            0.9958731092913288,
+            0.9966121657200542,
+            0.9990332202379438,
+            0.9970108536689716
+          ],
+          "canonical_pair_abs_deviation": [
+            0.004126890708671227,
+            0.0033878342799458228,
+            0.0009667797620561691,
+            0.002989146331028425
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.004126890708671227,
+            "local_rotation": 0.0033878342799458228,
+            "long_wave_collective": 0.0009667797620561691,
+            "local_collective_mixed": 0.002989146331028425
+          },
+          "cross_pattern_leakage_rms": 0.0024342822563893337,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0005881482766554426,
+            "local_internal__long_wave_collective": 0.0010014587088537914,
+            "local_internal__local_collective_mixed": 0.004465919271811587,
+            "local_rotation__long_wave_collective": 0.0005811373270687218,
+            "local_rotation__local_collective_mixed": 0.0010709400116508355,
+            "long_wave_collective__local_collective_mixed": 0.0009617767050675083
+          },
+          "det_Sk_over_det_S0": 0.976958292177662,
+          "mean_direction_response_norm": 1.142991253774004
+        },
+        "k2": {
+          "relative_frobenius_defect": 0.0067593340035048645,
+          "max_abs_defect": 0.00813217752757378,
+          "canonical_pair_values": [
+            0.9918678224724264,
+            0.9941620285857364,
+            0.997940093715991,
+            0.9929121609572039
+          ],
+          "canonical_pair_abs_deviation": [
+            0.008132177527573559,
+            0.005837971414263565,
+            0.0020599062840089832,
+            0.007087839042796085
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.008132177527573559,
+            "local_rotation": 0.005837971414263565,
+            "long_wave_collective": 0.0020599062840089832,
+            "local_collective_mixed": 0.007087839042796085
+          },
+          "cross_pattern_leakage_rms": 0.005112357897495794,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.0011935199271696157,
+            "local_internal__long_wave_collective": 0.0014633567522941886,
+            "local_internal__local_collective_mixed": 0.009685373831634678,
+            "local_rotation__long_wave_collective": 0.0011055727994009204,
+            "local_rotation__local_collective_mixed": 0.0010445396615106988,
+            "long_wave_collective__local_collective_mixed": 0.002204334300771247
+          },
+          "det_Sk_over_det_S0": 0.9558799228124052,
+          "mean_direction_response_norm": 1.3483467489982834
+        },
+        "k4": {
+          "relative_frobenius_defect": 0.01404205003785743,
+          "max_abs_defect": 0.017130832568238552,
+          "canonical_pair_values": [
+            0.9828691674317617,
+            0.9869898470662624,
+            0.9956864461112265,
+            0.9854120222450111
+          ],
+          "canonical_pair_abs_deviation": [
+            0.01713083256823833,
+            0.01301015293373764,
+            0.004313553888773525,
+            0.014587977754988879
+          ],
+          "pattern_pair_defect": {
+            "local_internal": 0.01713083256823833,
+            "local_rotation": 0.01301015293373764,
+            "long_wave_collective": 0.004313553888773525,
+            "local_collective_mixed": 0.014587977754988879
+          },
+          "cross_pattern_leakage_rms": 0.01030364681990036,
+          "cross_pattern_blocks": {
+            "local_internal__local_rotation": 0.00117394588925803,
+            "local_internal__long_wave_collective": 0.0011111975397127243,
+            "local_internal__local_collective_mixed": 0.02010786291031778,
+            "local_rotation__long_wave_collective": 0.002171789381178344,
+            "local_rotation__local_collective_mixed": 0.0016597488790852455,
+            "long_wave_collective__local_collective_mixed": 0.0032015708575392457
+          },
+          "det_Sk_over_det_S0": 0.9094281649862329,
+          "mean_direction_response_norm": 1.8453807022450737
+        },
+        "s0_expected_max_abs_err": 0.8233311195291562,
+        "epsilon": 0.02,
+        "k_steps": [
+          1,
+          2,
+          4
+        ],
+        "pattern_names": [
+          "local_internal",
+          "local_rotation",
+          "long_wave_collective",
+          "local_collective_mixed"
+        ],
+        "n_tangent_directions": 8,
+        "batch_graphs": 17
+      },
+      "short_nve": {
+        "steps": 30,
+        "duration_ps": 0.15,
+        "finite": true,
+        "initial_KE": {
+          "translation_eV": 2.397365467505675,
+          "rotation_eV": 2.665715600312223,
+          "internal_eV": 2.5205350735940604,
+          "total_KE_eV": 7.583616141411959
+        },
+        "final_KE": {
+          "translation_eV": 2.6313035996350633,
+          "rotation_eV": 2.483508047726093,
+          "internal_eV": 2.1505540256327897,
+          "total_KE_eV": 7.265365672993947
+        },
+        "delta_total_KE_eV": -0.31825046841801186,
+        "delta_internal_eV": -0.3699810479612706,
+        "delta_translation_eV": 0.23393813212938852,
+        "delta_rotation_eV": -0.1822075525861302,
+        "relative_delta_total_KE": -0.041965529700288634
+      },
+      "behavior": {
+        "D_raw": 0.2248529265671098,
+        "D_abs_error": 0.03538992656710982,
+        "KE_internal": 2.192974612552649,
+        "KE_total": 7.0489463294294294,
+        "RDF_RMSE": 0.017910653509669562,
+        "orientation_abs_dev": 0.20463556586399956
+      },
+      "elapsed_s": 27.522409439086914
+    }
+  ],
+  "flatness": {
+    "seed1": {
+      "B_to_T0_relative_parameter_distance": 0.0013799579862372486,
+      "B_to_T0_parameter_distance_abs": 0.26171860041599315,
+      "single_step_loss_B": 0.00010252670836052857,
+      "single_step_loss_T0": 0.00010426140579511411,
+      "single_step_loss_delta_T0_minus_B": 1.7346974345855415e-06,
+      "single_step_loss_relative_change": 0.01691946871526968,
+      "path_loss_alpha": {
+        "0.0": 0.00010252670836052857,
+        "0.25": 0.0001024007287924178,
+        "0.5": 0.00010265058517688885,
+        "0.75": 0.00010327250129193999,
+        "1.0": 0.00010426140579511411
+      },
+      "path_deviation_from_linear_by_alpha": {
+        "0.25": -5.596539267571643e-07,
+        "0.5": -7.434719009324908e-07,
+        "0.75": -5.552301445277408e-07
+      },
+      "path_max_deviation_from_linear": 7.434719009324908e-07,
+      "random_same_norm_directions": [
+        {
+          "replicate": 0,
+          "endpoint_loss": 0.00014758647739654407,
+          "delta_minus_B": 4.5059769036015496e-05,
+          "relative_change": 0.4394929843798917,
+          "midpoint_deviation_from_linear": -1.0357647624914534e-05
+        },
+        {
+          "replicate": 1,
+          "endpoint_loss": 0.00023148754553403705,
+          "delta_minus_B": 0.00012896083717350848,
+          "relative_change": 1.2578267578826972,
+          "midpoint_deviation_from_linear": -3.090120844717603e-05
+        },
+        {
+          "replicate": 2,
+          "endpoint_loss": 0.0003133337741019204,
+          "delta_minus_B": 0.00021080706574139185,
+          "relative_change": 2.0561185384017437,
+          "midpoint_deviation_from_linear": -5.3539295549853705e-05
+        },
+        {
+          "replicate": 3,
+          "endpoint_loss": 0.0001951321610249579,
+          "delta_minus_B": 9.260545266442932e-05,
+          "relative_change": 0.9032324761542935,
+          "midpoint_deviation_from_linear": -2.4265898900921457e-05
+        },
+        {
+          "replicate": 4,
+          "endpoint_loss": 0.0002931291237473488,
+          "delta_minus_B": 0.0001906024153868202,
+          "relative_change": 1.859051348030984,
+          "midpoint_deviation_from_linear": -4.929633541905787e-05
+        }
+      ],
+      "random_mean_abs_delta": 0.00013360710800043308,
+      "random_max_abs_delta": 0.00021080706574139185,
+      "random_mean_abs_midpoint_deviation": 3.367207718838472e-05,
+      "abs_T0_delta_over_random_mean_abs_delta": 0.012983571462230278,
+      "T0_delta_over_random_mean_abs_delta_signed": 0.012983571462230278,
+      "T0_midpoint_dev_over_random_mean_abs_mid_dev": 0.022079775381037486
+    },
+    "seed2": {
+      "B_to_T0_relative_parameter_distance": 0.0013547253301640855,
+      "B_to_T0_parameter_distance_abs": 0.25963489636046255,
+      "single_step_loss_B": 9.32607872528024e-05,
+      "single_step_loss_T0": 0.00011941259799641557,
+      "single_step_loss_delta_T0_minus_B": 2.615181074361317e-05,
+      "single_step_loss_relative_change": 0.2804159337913731,
+      "path_loss_alpha": {
+        "0.0": 9.32607872528024e-05,
+        "0.25": 9.413005318492651e-05,
+        "0.5": 9.87730709312018e-05,
+        "0.75": 0.00010719788042479195,
+        "1.0": 0.00011941259799641557
+      },
+      "path_deviation_from_linear_by_alpha": {
+        "0.25": -5.668686753779184e-06,
+        "0.5": -7.563621693407185e-06,
+        "0.75": -5.676764885720331e-06
+      },
+      "path_max_deviation_from_linear": 7.563621693407185e-06,
+      "random_same_norm_directions": [
+        {
+          "replicate": 0,
+          "endpoint_loss": 0.00024423139984719455,
+          "delta_minus_B": 0.00015097061259439215,
+          "relative_change": 1.6188005381635422,
+          "midpoint_deviation_from_linear": -3.702297908603214e-05
+        },
+        {
+          "replicate": 1,
+          "endpoint_loss": 0.00017087689775507897,
+          "delta_minus_B": 7.761611050227657e-05,
+          "relative_change": 0.8322480732645142,
+          "midpoint_deviation_from_linear": -1.940404763445258e-05
+        },
+        {
+          "replicate": 2,
+          "endpoint_loss": 0.0003459561412455514,
+          "delta_minus_B": 0.000252695353992749,
+          "relative_change": 2.70955630374175,
+          "midpoint_deviation_from_linear": -6.255072730709799e-05
+        },
+        {
+          "replicate": 3,
+          "endpoint_loss": 0.0001582702316227369,
+          "delta_minus_B": 6.50094443699345e-05,
+          "relative_change": 0.6970715805101787,
+          "midpoint_deviation_from_linear": -1.6433492419309914e-05
+        },
+        {
+          "replicate": 4,
+          "endpoint_loss": 0.00022516790340887383,
+          "delta_minus_B": 0.00013190711615607142,
+          "relative_change": 1.4143899064299152,
+          "midpoint_deviation_from_linear": -3.3158663427457213e-05
+        }
+      ],
+      "random_mean_abs_delta": 0.00013563972752308472,
+      "random_max_abs_delta": 0.000252695353992749,
+      "random_mean_abs_midpoint_deviation": 3.371398197486997e-05,
+      "abs_T0_delta_over_random_mean_abs_delta": 0.1928034744773603,
+      "T0_delta_over_random_mean_abs_delta_signed": 0.1928034744773603,
+      "T0_midpoint_dev_over_random_mean_abs_mid_dev": 0.22434673243418785
+    },
+    "seed3": {
+      "B_to_T0_relative_parameter_distance": 0.001588306930776982,
+      "B_to_T0_parameter_distance_abs": 0.3043395509252796,
+      "single_step_loss_B": 9.453417078475468e-05,
+      "single_step_loss_T0": 9.846215834841132e-05,
+      "single_step_loss_delta_T0_minus_B": 3.927987563656643e-06,
+      "single_step_loss_relative_change": 0.04155098131235844,
+      "path_loss_alpha": {
+        "0.0": 9.453417078475468e-05,
+        "0.25": 9.433208833797835e-05,
+        "0.5": 9.491822856944054e-05,
+        "0.75": 9.629452688386664e-05,
+        "1.0": 9.846215834841132e-05
+      },
+      "path_deviation_from_linear_by_alpha": {
+        "0.25": -1.1840793376904912e-06,
+        "0.5": -1.5799359971424565e-06,
+        "0.75": -1.185634573630523e-06
+      },
+      "path_max_deviation_from_linear": 1.5799359971424565e-06,
+      "random_same_norm_directions": [
+        {
+          "replicate": 0,
+          "endpoint_loss": 0.0002108406915795058,
+          "delta_minus_B": 0.00011630652079475112,
+          "relative_change": 1.2303119584088806,
+          "midpoint_deviation_from_linear": -2.9080320018692873e-05
+        },
+        {
+          "replicate": 1,
+          "endpoint_loss": 0.00026053561305161566,
+          "delta_minus_B": 0.00016600144226686098,
+          "relative_change": 1.755994058961288,
+          "midpoint_deviation_from_linear": -4.1558005250408314e-05
+        },
+        {
+          "replicate": 2,
+          "endpoint_loss": 0.0005431211029645056,
+          "delta_minus_B": 0.0004485869321797509,
+          "relative_change": 4.745235806861211,
+          "midpoint_deviation_from_linear": -0.00011219012776564341
+        },
+        {
+          "replicate": 3,
+          "endpoint_loss": 0.00024222119827754796,
+          "delta_minus_B": 0.00014768702749279328,
+          "relative_change": 1.5622607811207505,
+          "midpoint_deviation_from_linear": -3.700814522744622e-05
+        },
+        {
+          "replicate": 4,
+          "endpoint_loss": 0.0002943327708635479,
+          "delta_minus_B": 0.00019979860007879324,
+          "relative_change": 2.11350666558144,
+          "midpoint_deviation_from_linear": -5.17655771545833e-05
+        }
+      ],
+      "random_mean_abs_delta": 0.0002156761045625899,
+      "random_max_abs_delta": 0.0004485869321797509,
+      "random_mean_abs_midpoint_deviation": 5.432043508335482e-05,
+      "abs_T0_delta_over_random_mean_abs_delta": 0.01821243744930829,
+      "T0_delta_over_random_mean_abs_delta_signed": 0.01821243744930829,
+      "T0_midpoint_dev_over_random_mean_abs_mid_dev": 0.029085481269029625
+    }
+  },
+  "correlations": {
+    "all_12_models": {
+      "mass_weighted_loss__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.6083916083916086,
+        "pearson_r": 0.18503025553091407
+      },
+      "mass_weighted_loss__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.2377622377622378,
+        "pearson_r": 0.1786734954769868
+      },
+      "mass_weighted_loss__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.3356643356643357,
+        "pearson_r": -0.23830901112748284
+      },
+      "mass_weighted_loss__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.1328671328671329,
+        "pearson_r": 0.1727033028564794
+      },
+      "mass_weighted_loss__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.08391608391608392,
+        "pearson_r": 0.06935710582655136
+      },
+      "mass_weighted_loss__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.30069930069930073,
+        "pearson_r": -0.2504891993191216
+      },
+      "position_RMSE_A__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.7552447552447553,
+        "pearson_r": -0.03799319215321382
+      },
+      "position_RMSE_A__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.43356643356643365,
+        "pearson_r": -0.04354265088318912
+      },
+      "position_RMSE_A__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.41958041958041964,
+        "pearson_r": -0.38664654313072755
+      },
+      "position_RMSE_A__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.18181818181818185,
+        "pearson_r": -0.05070302636084298
+      },
+      "position_RMSE_A__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.32867132867132864,
+        "pearson_r": -0.09395422472997408
+      },
+      "position_RMSE_A__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.25874125874125875,
+        "pearson_r": -0.20852755397309408
+      },
+      "short_nve_delta_internal_eV__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": -0.7482517482517484,
+        "pearson_r": -0.8083903238139037
+      },
+      "short_nve_delta_internal_eV__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": -0.2027972027972028,
+        "pearson_r": -0.8040668304608964
+      },
+      "short_nve_delta_internal_eV__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": 0.2517482517482518,
+        "pearson_r": -0.31779631789044427
+      },
+      "short_nve_delta_internal_eV__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": 0.17482517482517487,
+        "pearson_r": -0.7988585359819023
+      },
+      "short_nve_delta_internal_eV__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": -0.17482517482517487,
+        "pearson_r": -0.5741451598040471
+      },
+      "short_nve_delta_internal_eV__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": 0.3636363636363637,
+        "pearson_r": 0.2359124430702119
+      },
+      "short_nve_delta_rotation_eV__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.4125874125874127,
+        "pearson_r": 0.19109142632481274
+      },
+      "short_nve_delta_rotation_eV__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.46153846153846156,
+        "pearson_r": 0.1889150427251855
+      },
+      "short_nve_delta_rotation_eV__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.3216783216783217,
+        "pearson_r": -0.24820778153383827
+      },
+      "short_nve_delta_rotation_eV__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": 0.7622377622377624,
+        "pearson_r": 0.19249032300941324
+      },
+      "short_nve_delta_rotation_eV__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.27272727272727276,
+        "pearson_r": 0.17398362186060876
+      },
+      "short_nve_delta_rotation_eV__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": 0.14685314685314685,
+        "pearson_r": -0.12228616665573276
+      },
+      "short_nve_delta_total_KE_eV__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": -0.15384615384615385,
+        "pearson_r": -0.5069355484576525
+      },
+      "short_nve_delta_total_KE_eV__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": -0.034965034965034975,
+        "pearson_r": -0.5072343354630561
+      },
+      "short_nve_delta_total_KE_eV__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.2657342657342658,
+        "pearson_r": -0.5073092746112919
+      },
+      "short_nve_delta_total_KE_eV__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": 0.6083916083916086,
+        "pearson_r": -0.502432241006747
+      },
+      "short_nve_delta_total_KE_eV__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": -0.1398601398601399,
+        "pearson_r": -0.37529845738689105
+      },
+      "short_nve_delta_total_KE_eV__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": 0.16783216783216784,
+        "pearson_r": -0.02139959337907973
+      },
+      "short_nve_delta_translation_eV__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.18881118881118883,
+        "pearson_r": -0.3220570288570502
+      },
+      "short_nve_delta_translation_eV__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": -0.17482517482517487,
+        "pearson_r": -0.3271441092236829
+      },
+      "short_nve_delta_translation_eV__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.4755244755244756,
+        "pearson_r": -0.6293171661683645
+      },
+      "short_nve_delta_translation_eV__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": 0.4265734265734266,
+        "pearson_r": -0.32558398644752967
+      },
+      "short_nve_delta_translation_eV__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": -0.2377622377622378,
+        "pearson_r": -0.3049836119643161
+      },
+      "short_nve_delta_translation_eV__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.27272727272727276,
+        "pearson_r": -0.28761513393125376
+      },
+      "short_nve_relative_delta_total_KE__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": -0.15384615384615385,
+        "pearson_r": -0.5069355484576524
+      },
+      "short_nve_relative_delta_total_KE__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": -0.034965034965034975,
+        "pearson_r": -0.5072343354630561
+      },
+      "short_nve_relative_delta_total_KE__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.2657342657342658,
+        "pearson_r": -0.5073092746112917
+      },
+      "short_nve_relative_delta_total_KE__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": 0.6083916083916086,
+        "pearson_r": -0.5024322410067469
+      },
+      "short_nve_relative_delta_total_KE__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": -0.1398601398601399,
+        "pearson_r": -0.37529845738689105
+      },
+      "short_nve_relative_delta_total_KE__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": 0.16783216783216784,
+        "pearson_r": -0.021399593379079696
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.8881118881118882,
+        "pearson_r": 0.8731403757002113
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.44755244755244755,
+        "pearson_r": 0.868879995919492
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.44055944055944063,
+        "pearson_r": 0.2166649624782228
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": 0.20979020979020982,
+        "pearson_r": 0.8646026992746672
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.30069930069930073,
+        "pearson_r": 0.7176213533180301
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.2027972027972028,
+        "pearson_r": -0.1572643321426215
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.8391608391608393,
+        "pearson_r": 0.824713673990172
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.3356643356643357,
+        "pearson_r": 0.8199230427946439
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.34965034965034975,
+        "pearson_r": 0.20058141695555726
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.10489510489510491,
+        "pearson_r": 0.813609964146109
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.2657342657342658,
+        "pearson_r": 0.6692504254726063
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.30069930069930073,
+        "pearson_r": -0.17242123360424502
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.8741258741258742,
+        "pearson_r": 0.8734274038685674
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.4055944055944056,
+        "pearson_r": 0.869154181001907
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.4055944055944056,
+        "pearson_r": 0.24006847618115187
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": 0.034965034965034975,
+        "pearson_r": 0.8640794278655197
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.3076923076923077,
+        "pearson_r": 0.7214567250418847
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.27272727272727276,
+        "pearson_r": -0.14637720983157607
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.6643356643356644,
+        "pearson_r": 0.8658528650724503
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.41958041958041964,
+        "pearson_r": 0.8631278870601945
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.15384615384615385,
+        "pearson_r": 0.41219202040064984
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.16083916083916086,
+        "pearson_r": 0.8585201451587195
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.41958041958041964,
+        "pearson_r": 0.6767811435648999
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.18881118881118883,
+        "pearson_r": -0.12840499883927695
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.6363636363636365,
+        "pearson_r": 0.7569774038212451
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.3426573426573427,
+        "pearson_r": 0.7532014912752026
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.11188811188811189,
+        "pearson_r": 0.28139260034534086
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.11188811188811189,
+        "pearson_r": 0.7466776521620302
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.3426573426573427,
+        "pearson_r": 0.6049848968640106
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.2377622377622378,
+        "pearson_r": -0.13937256687930907
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.6503496503496504,
+        "pearson_r": 0.8361968310759473
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.3706293706293707,
+        "pearson_r": 0.833168322652399
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.1258741258741259,
+        "pearson_r": 0.37538466244591273
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.16783216783216784,
+        "pearson_r": 0.8277881978763962
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.37762237762237766,
+        "pearson_r": 0.6671860929042007
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.2447552447552448,
+        "pearson_r": -0.11984692908053031
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.8461538461538463,
+        "pearson_r": 0.871994717190749
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.2797202797202798,
+        "pearson_r": 0.8676631586922885
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.34965034965034975,
+        "pearson_r": 0.3223613233171997
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": 0.04895104895104895,
+        "pearson_r": 0.8637990003083555
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.17482517482517487,
+        "pearson_r": 0.6347616786484847
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.39860139860139865,
+        "pearson_r": -0.24424372544741513
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.6293706293706295,
+        "pearson_r": 0.7197317731829406
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.3916083916083916,
+        "pearson_r": 0.7163479321397228
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.11188811188811189,
+        "pearson_r": 0.2816400706430738
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.18181818181818185,
+        "pearson_r": 0.7090110255035387
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.4055944055944056,
+        "pearson_r": 0.5928739861307041
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.15384615384615385,
+        "pearson_r": -0.1017048553143898
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.7342657342657343,
+        "pearson_r": 0.8346164350628111
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.3216783216783217,
+        "pearson_r": 0.83100207997322
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": -0.21678321678321683,
+        "pearson_r": 0.3468696595751127
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.18181818181818185,
+        "pearson_r": 0.8256080377046431
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.3216783216783217,
+        "pearson_r": 0.6498739643631536
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.3356643356643357,
+        "pearson_r": -0.15874566079740304
+      },
+      "velocity_RMSE_A_fs__vs__D_raw": {
+        "n": 12,
+        "spearman_rho": 0.2517482517482518,
+        "pearson_r": 0.4789053509355796
+      },
+      "velocity_RMSE_A_fs__vs__D_abs_error": {
+        "n": 12,
+        "spearman_rho": 0.06293706293706294,
+        "pearson_r": 0.4769765121262553
+      },
+      "velocity_RMSE_A_fs__vs__KE_internal": {
+        "n": 12,
+        "spearman_rho": 0.15384615384615385,
+        "pearson_r": 0.3049273535109612
+      },
+      "velocity_RMSE_A_fs__vs__KE_total": {
+        "n": 12,
+        "spearman_rho": -0.39860139860139865,
+        "pearson_r": 0.4708013910342375
+      },
+      "velocity_RMSE_A_fs__vs__RDF_RMSE": {
+        "n": 12,
+        "spearman_rho": 0.1258741258741259,
+        "pearson_r": 0.41206122492950675
+      },
+      "velocity_RMSE_A_fs__vs__orientation_abs_dev": {
+        "n": 12,
+        "spearman_rho": -0.2517482517482518,
+        "pearson_r": 0.009228120618695969
+      }
+    },
+    "exclude_T1_seed2": {
+      "mass_weighted_loss__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.5454545454545455,
+        "pearson_r": 0.2998901940586702
+      },
+      "mass_weighted_loss__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.10909090909090911,
+        "pearson_r": 0.008857323449991622
+      },
+      "mass_weighted_loss__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.5727272727272729,
+        "pearson_r": -0.4596900506578163
+      },
+      "mass_weighted_loss__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.30000000000000004,
+        "pearson_r": -0.42005963481939185
+      },
+      "mass_weighted_loss__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": -0.07272727272727274,
+        "pearson_r": -0.1486423432870482
+      },
+      "mass_weighted_loss__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.3454545454545455,
+        "pearson_r": -0.2549989366105118
+      },
+      "position_RMSE_A__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.7363636363636363,
+        "pearson_r": 0.310472600397703
+      },
+      "position_RMSE_A__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.36363636363636365,
+        "pearson_r": 0.08026530550181449
+      },
+      "position_RMSE_A__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.6818181818181819,
+        "pearson_r": -0.462306797722027
+      },
+      "position_RMSE_A__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.36363636363636365,
+        "pearson_r": -0.41494996012360114
+      },
+      "position_RMSE_A__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.24545454545454545,
+        "pearson_r": -0.1031586528269709
+      },
+      "position_RMSE_A__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.3090909090909091,
+        "pearson_r": -0.20863480246185412
+      },
+      "short_nve_delta_internal_eV__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": -0.6727272727272727,
+        "pearson_r": -0.2683640893518545
+      },
+      "short_nve_delta_internal_eV__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.03636363636363637,
+        "pearson_r": 0.09264218527922984
+      },
+      "short_nve_delta_internal_eV__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": 0.6272727272727273,
+        "pearson_r": 0.412970214913698
+      },
+      "short_nve_delta_internal_eV__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": 0.5272727272727273,
+        "pearson_r": 0.732269814704871
+      },
+      "short_nve_delta_internal_eV__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.07272727272727274,
+        "pearson_r": 0.30662856663970645
+      },
+      "short_nve_delta_internal_eV__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": 0.5090909090909091,
+        "pearson_r": 0.4008349087771739
+      },
+      "short_nve_delta_rotation_eV__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.4000000000000001,
+        "pearson_r": 0.4951889766030824
+      },
+      "short_nve_delta_rotation_eV__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.46363636363636374,
+        "pearson_r": 0.5339153670009533
+      },
+      "short_nve_delta_rotation_eV__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.44545454545454555,
+        "pearson_r": -0.47431992698532244
+      },
+      "short_nve_delta_rotation_eV__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": 0.8181818181818182,
+        "pearson_r": 0.8739003795207723
+      },
+      "short_nve_delta_rotation_eV__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.24545454545454545,
+        "pearson_r": 0.04278453989968658
+      },
+      "short_nve_delta_rotation_eV__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": 0.17272727272727276,
+        "pearson_r": -0.1247480312072587
+      },
+      "short_nve_delta_total_KE_eV__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.06363636363636364,
+        "pearson_r": 0.39116688748290546
+      },
+      "short_nve_delta_total_KE_eV__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.17272727272727276,
+        "pearson_r": 0.5126487733321824
+      },
+      "short_nve_delta_total_KE_eV__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.11818181818181818,
+        "pearson_r": -0.27468321471343077
+      },
+      "short_nve_delta_total_KE_eV__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": 0.990909090909091,
+        "pearson_r": 0.990402953685478
+      },
+      "short_nve_delta_total_KE_eV__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.02727272727272728,
+        "pearson_r": 0.11765892310215428
+      },
+      "short_nve_delta_total_KE_eV__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": 0.22727272727272727,
+        "pearson_r": -0.023573913616978758
+      },
+      "short_nve_delta_translation_eV__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.4090909090909091,
+        "pearson_r": 0.6945112355554288
+      },
+      "short_nve_delta_translation_eV__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": -0.03636363636363637,
+        "pearson_r": 0.6120337844888663
+      },
+      "short_nve_delta_translation_eV__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.4000000000000001,
+        "pearson_r": -0.5707109111766555
+      },
+      "short_nve_delta_translation_eV__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": 0.6727272727272727,
+        "pearson_r": 0.8252882727920554
+      },
+      "short_nve_delta_translation_eV__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": -0.10909090909090911,
+        "pearson_r": -0.04522404374236346
+      },
+      "short_nve_delta_translation_eV__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.27272727272727276,
+        "pearson_r": -0.30461425673212394
+      },
+      "short_nve_relative_delta_total_KE__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.06363636363636364,
+        "pearson_r": 0.39116688748290546
+      },
+      "short_nve_relative_delta_total_KE__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.17272727272727276,
+        "pearson_r": 0.5126487733321825
+      },
+      "short_nve_relative_delta_total_KE__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.11818181818181818,
+        "pearson_r": -0.27468321471343077
+      },
+      "short_nve_relative_delta_total_KE__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": 0.990909090909091,
+        "pearson_r": 0.990402953685478
+      },
+      "short_nve_relative_delta_total_KE__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.02727272727272728,
+        "pearson_r": 0.11765892310215427
+      },
+      "short_nve_relative_delta_total_KE__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": 0.22727272727272727,
+        "pearson_r": -0.02357391361697874
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.8545454545454546,
+        "pearson_r": 0.7861915496763866
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.28181818181818186,
+        "pearson_r": 0.5333603972467494
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.8727272727272729,
+        "pearson_r": -0.8433694709482813
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.02727272727272728,
+        "pearson_r": 0.008984019055865152
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.09090909090909091,
+        "pearson_r": -0.02157539003670886
+      },
+      "symplectic_k1_cross_pattern_leakage_rms__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.29090909090909095,
+        "pearson_r": -0.31697938385480606
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.790909090909091,
+        "pearson_r": 0.66045328254652
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.13636363636363638,
+        "pearson_r": 0.3762867291051842
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.7545454545454545,
+        "pearson_r": -0.7020147177289451
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.43636363636363645,
+        "pearson_r": -0.3432651600305786
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.045454545454545456,
+        "pearson_r": -0.04436513108433767
+      },
+      "symplectic_k1_mean_pattern_pair_defect__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.4272727272727273,
+        "pearson_r": -0.3018943261956064
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.8363636363636365,
+        "pearson_r": 0.7406247752025412
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.22727272727272727,
+        "pearson_r": 0.4685531038530652
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.8272727272727273,
+        "pearson_r": -0.7868587241711218
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.2545454545454546,
+        "pearson_r": -0.1803583758220671
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.10000000000000002,
+        "pearson_r": -0.010142033893352382
+      },
+      "symplectic_k1_relative_frobenius_defect__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.3727272727272728,
+        "pearson_r": -0.2961428921087189
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.5636363636363637,
+        "pearson_r": 0.24614884321567837
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.24545454545454545,
+        "pearson_r": -0.009306495147624447
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.5,
+        "pearson_r": -0.3381820993969716
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.5090909090909091,
+        "pearson_r": -0.6616334667481032
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.24545454545454545,
+        "pearson_r": -0.16535045666733228
+      },
+      "symplectic_k2_cross_pattern_leakage_rms__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.29090909090909095,
+        "pearson_r": -0.2583800354658119
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.5272727272727273,
+        "pearson_r": 0.35489756376941173
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.14545454545454548,
+        "pearson_r": 0.12174988171945893
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.44545454545454555,
+        "pearson_r": -0.37733681649491646
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.44545454545454555,
+        "pearson_r": -0.563190732400512
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.14545454545454548,
+        "pearson_r": -0.06738107918130436
+      },
+      "symplectic_k2_mean_pattern_pair_defect__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.36363636363636365,
+        "pearson_r": -0.21406390610556822
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.5454545454545455,
+        "pearson_r": 0.29995503766268894
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.18181818181818182,
+        "pearson_r": 0.06069296288301584
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.46363636363636374,
+        "pearson_r": -0.34900223142880704
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.5181818181818182,
+        "pearson_r": -0.621837139859229
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.19090909090909092,
+        "pearson_r": -0.09791638790481531
+      },
+      "symplectic_k2_relative_frobenius_defect__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.36363636363636365,
+        "pearson_r": -0.2199204543883954
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.8000000000000002,
+        "pearson_r": 0.451446368960056
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.06363636363636364,
+        "pearson_r": 0.06622950109549512
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.7545454545454545,
+        "pearson_r": -0.5817130548882602
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.23636363636363636,
+        "pearson_r": -0.4774317414810728
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": -0.07272727272727274,
+        "pearson_r": -0.33380103223996227
+      },
+      "symplectic_k4_cross_pattern_leakage_rms__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.5272727272727273,
+        "pearson_r": -0.49457135476219966
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.5181818181818182,
+        "pearson_r": 0.3094770578550914
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.20909090909090913,
+        "pearson_r": 0.11542786521500285
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.44545454545454555,
+        "pearson_r": -0.3125034959879586
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.5363636363636364,
+        "pearson_r": -0.6126766926693983
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.22727272727272727,
+        "pearson_r": -0.014570000675298475
+      },
+      "symplectic_k4_mean_pattern_pair_defect__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.28181818181818186,
+        "pearson_r": -0.14785827567620372
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.6545454545454547,
+        "pearson_r": 0.3515960275789143
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": 0.11818181818181818,
+        "pearson_r": 0.0682657112406223
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.5818181818181819,
+        "pearson_r": -0.40960967969882595
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.5363636363636364,
+        "pearson_r": -0.610684846028728
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": 0.11818181818181818,
+        "pearson_r": -0.14795553590116844
+      },
+      "symplectic_k4_relative_frobenius_defect__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.46363636363636374,
+        "pearson_r": -0.2884202753386268
+      },
+      "velocity_RMSE_A_fs__vs__D_raw": {
+        "n": 11,
+        "spearman_rho": 0.06363636363636364,
+        "pearson_r": -0.032363042981498766
+      },
+      "velocity_RMSE_A_fs__vs__D_abs_error": {
+        "n": 11,
+        "spearman_rho": -0.13636363636363638,
+        "pearson_r": -0.18236680074399042
+      },
+      "velocity_RMSE_A_fs__vs__KE_internal": {
+        "n": 11,
+        "spearman_rho": -0.02727272727272728,
+        "pearson_r": 0.0034459071007243458
+      },
+      "velocity_RMSE_A_fs__vs__KE_total": {
+        "n": 11,
+        "spearman_rho": -0.7181818181818183,
+        "pearson_r": -0.7105439249948032
+      },
+      "velocity_RMSE_A_fs__vs__RDF_RMSE": {
+        "n": 11,
+        "spearman_rho": -0.045454545454545456,
+        "pearson_r": 0.02221178787208788
+      },
+      "velocity_RMSE_A_fs__vs__orientation_abs_dev": {
+        "n": 11,
+        "spearman_rho": -0.3272727272727273,
+        "pearson_r": 0.00925797011961536
+      }
+    }
+  },
+  "no_training_updates": 0,
+  "test_split_used": false,
+  "flatness_source": "flatness_fixed.json",
+  "flatness_note": "Original flatness pass had a slice-order bug in state_dict_from_vector (sorted vector assigned in insertion order); fixed with sorted-key inverse and deterministic SHA256-seeded random directions, then rerun via --flatness-only. Distances in model items were unaffected.",
+  "finalize_script_sha256": "7c2e4e0f47960b9e61111a562b4910901a391a614402a7f1f7b202fb7a3f7697"
+}

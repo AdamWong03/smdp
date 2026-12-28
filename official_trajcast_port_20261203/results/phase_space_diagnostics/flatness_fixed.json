@@ -1,0 +1,217 @@
+{
+  "config_sha256": "e05326fffc54b98cbab707c090cea318b21c4a22214e6edb0ab55949a0e544f4",
+  "probe_graphs_sha256": "e01d6933429445329ceb3aafcf2573e39f401d51092193c5c5ddb1917de6369e",
+  "checkpoint_ids": [
+    "A_seed1",
+    "B_seed1",
+    "T0_seed1",
+    "T1_seed1",
+    "T2_seed1",
+    "A_seed2",
+    "B_seed2",
+    "T0_seed2",
+    "T1_seed2",
+    "T2_seed2",
+    "A_seed3",
+    "B_seed3",
+    "T0_seed3",
+    "T1_seed3",
+    "T2_seed3"
+  ],
+  "flatness": {
+    "seed1": {
+      "B_to_T0_relative_parameter_distance": 0.0013799579862372486,
+      "B_to_T0_parameter_distance_abs": 0.26171860041599315,
+      "single_step_loss_B": 0.00010252670836052857,
+      "single_step_loss_T0": 0.00010426140579511411,
+      "single_step_loss_delta_T0_minus_B": 1.7346974345855415e-06,
+      "single_step_loss_relative_change": 0.01691946871526968,
+      "path_loss_alpha": {
+        "0.0": 0.00010252670836052857,
+        "0.25": 0.0001024007287924178,
+        "0.5": 0.00010265058517688885,
+        "0.75": 0.00010327250129193999,
+        "1.0": 0.00010426140579511411
+      },
+      "path_deviation_from_linear_by_alpha": {
+        "0.25": -5.596539267571643e-07,
+        "0.5": -7.434719009324908e-07,
+        "0.75": -5.552301445277408e-07
+      },
+      "path_max_deviation_from_linear": 7.434719009324908e-07,
+      "random_same_norm_directions": [
+        {
+          "replicate": 0,
+          "endpoint_loss": 0.00014758647739654407,
+          "delta_minus_B": 4.5059769036015496e-05,
+          "relative_change": 0.4394929843798917,
+          "midpoint_deviation_from_linear": -1.0357647624914534e-05
+        },
+        {
+          "replicate": 1,
+          "endpoint_loss": 0.00023148754553403705,
+          "delta_minus_B": 0.00012896083717350848,
+          "relative_change": 1.2578267578826972,
+          "midpoint_deviation_from_linear": -3.090120844717603e-05
+        },
+        {
+          "replicate": 2,
+          "endpoint_loss": 0.0003133337741019204,
+          "delta_minus_B": 0.00021080706574139185,
+          "relative_change": 2.0561185384017437,
+          "midpoint_deviation_from_linear": -5.3539295549853705e-05
+        },
+        {
+          "replicate": 3,
+          "endpoint_loss": 0.0001951321610249579,
+          "delta_minus_B": 9.260545266442932e-05,
+          "relative_change": 0.9032324761542935,
+          "midpoint_deviation_from_linear": -2.4265898900921457e-05
+        },
+        {
+          "replicate": 4,
+          "endpoint_loss": 0.0002931291237473488,
+          "delta_minus_B": 0.0001906024153868202,
+          "relative_change": 1.859051348030984,
+          "midpoint_deviation_from_linear": -4.929633541905787e-05
+        }
+      ],
+      "random_mean_abs_delta": 0.00013360710800043308,
+      "random_max_abs_delta": 0.00021080706574139185,
+      "random_mean_abs_midpoint_deviation": 3.367207718838472e-05,
+      "abs_T0_delta_over_random_mean_abs_delta": 0.012983571462230278,
+      "T0_delta_over_random_mean_abs_delta_signed": 0.012983571462230278,
+      "T0_midpoint_dev_over_random_mean_abs_mid_dev": 0.022079775381037486
+    },
+    "seed2": {
+      "B_to_T0_relative_parameter_distance": 0.0013547253301640855,
+      "B_to_T0_parameter_distance_abs": 0.25963489636046255,
+      "single_step_loss_B": 9.32607872528024e-05,
+      "single_step_loss_T0": 0.00011941259799641557,
+      "single_step_loss_delta_T0_minus_B": 2.615181074361317e-05,
+      "single_step_loss_relative_change": 0.2804159337913731,
+      "path_loss_alpha": {
+        "0.0": 9.32607872528024e-05,
+        "0.25": 9.413005318492651e-05,
+        "0.5": 9.87730709312018e-05,
+        "0.75": 0.00010719788042479195,
+        "1.0": 0.00011941259799641557
+      },
+      "path_deviation_from_linear_by_alpha": {
+        "0.25": -5.668686753779184e-06,
+        "0.5": -7.563621693407185e-06,
+        "0.75": -5.676764885720331e-06
+      },
+      "path_max_deviation_from_linear": 7.563621693407185e-06,
+      "random_same_norm_directions": [
+        {
+          "replicate": 0,
+          "endpoint_loss": 0.00024423139984719455,
+          "delta_minus_B": 0.00015097061259439215,
+          "relative_change": 1.6188005381635422,
+          "midpoint_deviation_from_linear": -3.702297908603214e-05
+        },
+        {
+          "replicate": 1,
+          "endpoint_loss": 0.00017087689775507897,
+          "delta_minus_B": 7.761611050227657e-05,
+          "relative_change": 0.8322480732645142,
+          "midpoint_deviation_from_linear": -1.940404763445258e-05
+        },
+        {
+          "replicate": 2,
+          "endpoint_loss": 0.0003459561412455514,
+          "delta_minus_B": 0.000252695353992749,
+          "relative_change": 2.70955630374175,
+          "midpoint_deviation_from_linear": -6.255072730709799e-05
+        },
+        {
+          "replicate": 3,
+          "endpoint_loss": 0.0001582702316227369,
+          "delta_minus_B": 6.50094443699345e-05,
+          "relative_change": 0.6970715805101787,
+          "midpoint_deviation_from_linear": -1.6433492419309914e-05
+        },
+        {
+          "replicate": 4,
+          "endpoint_loss": 0.00022516790340887383,
+          "delta_minus_B": 0.00013190711615607142,
+          "relative_change": 1.4143899064299152,
+          "midpoint_deviation_from_linear": -3.3158663427457213e-05
+        }
+      ],
+      "random_mean_abs_delta": 0.00013563972752308472,
+      "random_max_abs_delta": 0.000252695353992749,
+      "random_mean_abs_midpoint_deviation": 3.371398197486997e-05,
+      "abs_T0_delta_over_random_mean_abs_delta": 0.1928034744773603,
+      "T0_delta_over_random_mean_abs_delta_signed": 0.1928034744773603,
+      "T0_midpoint_dev_over_random_mean_abs_mid_dev": 0.22434673243418785
+    },
+    "seed3": {
+      "B_to_T0_relative_parameter_distance": 0.001588306930776982,
+      "B_to_T0_parameter_distance_abs": 0.3043395509252796,
+      "single_step_loss_B": 9.453417078475468e-05,
+      "single_step_loss_T0": 9.846215834841132e-05,
+      "single_step_loss_delta_T0_minus_B": 3.927987563656643e-06,
+      "single_step_loss_relative_change": 0.04155098131235844,
+      "path_loss_alpha": {
+        "0.0": 9.453417078475468e-05,
+        "0.25": 9.433208833797835e-05,
+        "0.5": 9.491822856944054e-05,
+        "0.75": 9.629452688386664e-05,
+        "1.0": 9.846215834841132e-05
+      },
+      "path_deviation_from_linear_by_alpha": {
+        "0.25": -1.1840793376904912e-06,
+        "0.5": -1.5799359971424565e-06,
+        "0.75": -1.185634573630523e-06
+      },
+      "path_max_deviation_from_linear": 1.5799359971424565e-06,
+      "random_same_norm_directions": [
+        {
+          "replicate": 0,
+          "endpoint_loss": 0.0002108406915795058,
+          "delta_minus_B": 0.00011630652079475112,
+          "relative_change": 1.2303119584088806,
+          "midpoint_deviation_from_linear": -2.9080320018692873e-05
+        },
+        {
+          "replicate": 1,
+          "endpoint_loss": 0.00026053561305161566,
+          "delta_minus_B": 0.00016600144226686098,
+          "relative_change": 1.755994058961288,
+          "midpoint_deviation_from_linear": -4.1558005250408314e-05
+        },
+        {
+          "replicate": 2,
+          "endpoint_loss": 0.0005431211029645056,
+          "delta_minus_B": 0.0004485869321797509,
+          "relative_change": 4.745235806861211,
+          "midpoint_deviation_from_linear": -0.00011219012776564341
+        },
+        {
+          "replicate": 3,
+          "endpoint_loss": 0.00024222119827754796,
+          "delta_minus_B": 0.00014768702749279328,
+          "relative_change": 1.5622607811207505,
+          "midpoint_deviation_from_linear": -3.700814522744622e-05
+        },
+        {
+          "replicate": 4,
+          "endpoint_loss": 0.0002943327708635479,
+          "delta_minus_B": 0.00019979860007879324,
+          "relative_change": 2.11350666558144,
+          "midpoint_deviation_from_linear": -5.17655771545833e-05
+        }
+      ],
+      "random_mean_abs_delta": 0.0002156761045625899,
+      "random_max_abs_delta": 0.0004485869321797509,
+      "random_mean_abs_midpoint_deviation": 5.432043508335482e-05,
+      "abs_T0_delta_over_random_mean_abs_delta": 0.01821243744930829,
+      "T0_delta_over_random_mean_abs_delta_signed": 0.01821243744930829,
+      "T0_midpoint_dev_over_random_mean_abs_mid_dev": 0.029085481269029625
+    }
+  },
+  "no_training_updates": 0,
+  "test_split_used": false
+}

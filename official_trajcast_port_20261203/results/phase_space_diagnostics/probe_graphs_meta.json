@@ -1,0 +1,11 @@
+{
+  "path": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/phase_space_diagnostics/probe_graphs.pt",
+  "sha256": "e01d6933429445329ceb3aafcf2573e39f401d51092193c5c5ddb1917de6369e",
+  "n_train": 8,
+  "n_val": 8,
+  "train_source": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round15/p1_training/test_graphs8.pt",
+  "train_source_sha256": "255f20640ea15fcd1d2499f64d8580955da5e1ce0cf38d4c680da4f9f0f855f9",
+  "val_cache": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/cache_6p0/water_val;P:64.pt",
+  "test_used": false,
+  "elapsed_s": 10.167853593826294
+}

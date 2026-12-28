@@ -1,0 +1,62 @@
+{
+  "name": "post_round15_frozen_weight_phase_space_diagnostics",
+  "purpose": "No-training frozen-weight mechanistic diagnostics for cross-seed/long-time dynamical variability and the proposed finite-time symplectic-structure hypothesis.",
+  "created_at": "2026-12-28T13:15:00+0800",
+  "training_or_optimizer_updates": 0,
+  "test_split_used": false,
+  "probe_data": {
+    "path": "results/phase_space_diagnostics/probe_graphs.pt",
+    "train_frames": 8,
+    "val_frames": 8,
+    "source_note": "first 8 official TRAIN frames (Round-15 preflight probe) and first 8 official VAL frames"
+  },
+  "checkpoints": {
+    "A_seed1": "runs/dsrt_c_v2_water_A_50k/best.pt",
+    "A_seed2": "runs/dsrt_independent_water_A_50k/best.pt",
+    "A_seed3": "runs/round11_water_A_seed20261218_50k/best.pt",
+    "B_seed1": "runs/dsrt_c_v2_water_B_50k/best.pt",
+    "B_seed2": "runs/dsrt_independent_water_B_50k/best.pt",
+    "B_seed3": "runs/round11_water_B_seed20261218_50k/best.pt",
+    "T0_seed1": "runs/round15_seed1_T0/final.pt",
+    "T1_seed1": "runs/round15_seed1_T1/final.pt",
+    "T2_seed1": "runs/round15_seed1_T2/final.pt",
+    "T0_seed2": "runs/round15_seed2_T0/final.pt",
+    "T1_seed2": "runs/round15_seed2_T1/final.pt",
+    "T2_seed2": "runs/round15_seed2_T2/final.pt",
+    "T0_seed3": "runs/round15_seed3_T0/final.pt",
+    "T1_seed3": "runs/round15_seed3_T1/final.pt",
+    "T2_seed3": "runs/round15_seed3_T2/final.pt"
+  },
+  "deterministic_phase_map": {
+    "coordinates": "x=(M^(1/2) q, h M^(1/2) v), h=5 fs; mass-weighted Euclidean phase space",
+    "map": "DSRT RelationalTransition one-step or k-step map with fixed reference graph edges/shifts and no periodic wrapping, thermostat, or momentum postprocessing; local tangent map",
+    "symplectic_form": "Omega(q,p)=sum_i(q_i p_i' - p_i q_i')",
+    "defect": "E_k = A_k^T Omega A_k - Omega evaluated on local/angular/long-wave collective/local-collective-coupling probe directions",
+    "probe_patterns": [
+      "local_internal",
+      "local_rotation",
+      "long_wave_collective",
+      "local_collective_mixed"
+    ],
+    "directions_per_pattern": 2,
+    "k_steps": [
+      1,
+      2,
+      4
+    ],
+    "finite_difference": "central difference in mass-weighted x with eps=0.02 normalized x-space norm; convergence checked on seed1 B (eps 0.002\u20130.04)",
+    "probe_reference_graph": "results/phase_space_diagnostics/probe_graphs.pt train frame 0"
+  },
+  "other_diagnostics": {
+    "one_step_loss": "mass_weighted endpoint objective on 8 TRAIN + 8 VAL probe frames (checkpoint's own normalization scales; proposal_weight=0.02); positional/velocity RMSE diagnostics",
+    "one_step_mode_energy": "translation/rotation/internal kinetic energy bias of predicted endpoint vs true endpoint on probe frames",
+    "parameter_geometry": "relative parameter L2 distance/cosine to same-seed B; B->T0 interpolation path and random-direction perturbation of equal parameter norm evaluated on probe frames",
+    "short_nve": "30-step deterministic rollout (150 fs) with wrap+fast periodic neighbor rebuild, no thermostat and no momentum postprocessing; kinetic partition drift",
+    "behavior_map": "existing Round-15 B/T0/T1/T2 500 ps behavior metrics from results/round15/p2_rollouts/analysis (no new rollout)"
+  },
+  "falsification_criteria": {
+    "symplectic_hypothesis": "Would be supported only if short-k symplectic defect ranks consistently with long-term diffusion/internal-KE across frozen B seeds and R15 arms (|Spearman rho| >= 0.6 with consistent sign after excluding the known T1 seed2 physical collapse outlier, and consistent direction for T0 vs B for at least 2/3 seeds). Otherwise abandon the symplectic-structure hypothesis without training.",
+    "flat_manifold_hypothesis": "Supported if B->T0 relative parameter distance loss change is small while long-term observable changes are large, and the path loss curvature is much smaller than an equal-norm random direction perturbation.",
+    "no_training_rule": "This diagnostic round performs zero optimizer updates and does not authorize Round 16 training; any future intervention requires a separate pre-registered protocol."
+  }
+}
