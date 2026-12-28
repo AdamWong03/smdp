@@ -1,0 +1,158 @@
+{
+  "round": 16,
+  "created_at": "2026-12-28T15:40:00+0900",
+  "base_snapshot_commit": "c6c42b1",
+  "branch": "research/official-trajcast-port-20261203",
+  "target_venue": "Nature Machine Intelligence (NMI)",
+  "scope": "Two orthogonal pre-registered method-breakthrough workstreams on Official Water 5 fs (no TEST used during screening/selection): (16A) Break the 4x single-step endpoint accuracy gap via equal-budget Official-FP32 baseline + fast Cartesian l<=2 receiver-velocity-conditioned DSRT-v3 backbone; (16B) Break the flat parameter-to-dynamics manifold and cross-seed V-T energy-equipartition instability via differentiable multi-step time-reversal self-consistency (T-Rev-BPTT) on the exact Round-15 frozen B seeds.",
+  "new_dirs": {
+    "results": "results/round16",
+    "config": "configs/round16.json",
+    "runs_pattern": "runs/round16_*"
+  },
+  "workstream_16a_architecture": {
+    "description": "60k-step equal-budget FP32 screening on Official Water 5 fs (seed1 20261204) comparing Official EfficientTrajCastModel from scratch vs DSRT-v3 (Cartesian l<=2 + per-layer receiver-velocity conditioning + fixed avg_weighted_degree + SpectralCollective).",
+    "seed_name": "seed1",
+    "seed": 20261204,
+    "arms": [
+      "16A_official_fp32",
+      "16A_dsrtv3_direct",
+      "16A_dsrtv3_ballistic"
+    ],
+    "total_scheduler_steps": 100000,
+    "screen_stop_step": 60000,
+    "snapshots": [
+      25000,
+      40000,
+      60000
+    ],
+    "eval_every_steps": 2500,
+    "batch_size": 8,
+    "precision": "fp32",
+    "tf32_allowed": false,
+    "amp_allowed": false,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0003,
+      "min_lr": 1e-05,
+      "warmup_steps": 2500,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "amsgrad": true,
+      "grad_clip": 10.0
+    },
+    "loss": {
+      "mode": "unweighted_and_mass_balanced",
+      "mass_weight_power": 0.0,
+      "proposal_weight": 0.02,
+      "time_reversal_aug": true
+    },
+    "dsrtv3_model": {
+      "scalar_channels": 128,
+      "vector_channels": 32,
+      "tensor_channels": 24,
+      "edge_channels": 64,
+      "radial_channels": 16,
+      "vel_radial_channels": 12,
+      "vel_max_A_fs": 0.08,
+      "cutoff_angstrom": 6.0,
+      "horizon_fs": 5.0,
+      "num_layers": 4,
+      "collective_after_layer": 2,
+      "avg_weighted_degree": 17.01,
+      "velocity_scale": 0.01,
+      "collective_context": "spectral_future",
+      "collective_scalar_channels": 16,
+      "collective_vector_channels": 8,
+      "spectral_operator": "relative",
+      "output_mode": "direct"
+    },
+    "pre_registered_gate": {
+      "p0_seed1_60k_val_pos_rmse_A": 0.0007111256,
+      "dsrtv3_60k_val_pos_rmse_max_A": 0.00025,
+      "min_reduction_vs_p0_pct": 65.0,
+      "min_speedup_vs_official_fp64": 2.0,
+      "max_params": 2650000
+    }
+  },
+  "workstream_16b_trev_bptt": {
+    "description": "5000-update falsifiable test on the exact frozen Round-11 Water B seeds (seed1/2/3), apple-to-apple with Round-15 T0/T1/T2. Tests whether differentiable 2K-step time-reversal self-consistency (T-Rev-BPTT) + 1-step time-reversal augmentation repairs seed2/seed3 long-time diffusion and KE_internal while protecting seed1 and VAL accuracy.",
+    "seeds": {
+      "seed1": 20261204,
+      "seed2": 20261214,
+      "seed3": 20261218
+    },
+    "initial_checkpoints": {
+      "seed1": "runs/dsrt_c_v2_water_B_50k/best.pt",
+      "seed2": "runs/dsrt_independent_water_B_50k/best.pt",
+      "seed3": "runs/round11_water_B_seed20261218_50k/best.pt"
+    },
+    "arms": [
+      "R16_Aug",
+      "R16_Rev1",
+      "R16_Rev2"
+    ],
+    "arm_spec": {
+      "R16_Aug": {
+        "time_reversal_aug": true,
+        "rev_k_steps": 0,
+        "rev_weight": 0.0,
+        "rev_every_updates": 0
+      },
+      "R16_Rev1": {
+        "time_reversal_aug": true,
+        "rev_k_steps": 1,
+        "rev_weight": 0.5,
+        "rev_every_updates": 1,
+        "use_checkpointing": true
+      },
+      "R16_Rev2": {
+        "time_reversal_aug": true,
+        "rev_k_steps": 2,
+        "rev_weight": 0.5,
+        "rev_every_updates": 2,
+        "use_checkpointing": true
+      }
+    },
+    "updates_per_arm": 5000,
+    "batch_size": 8,
+    "precision": "fp32",
+    "tf32_allowed": false,
+    "amp_allowed": false,
+    "loss": {
+      "mode": "mass_weighted",
+      "proposal_weight": 0.02
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 1e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "amsgrad": true,
+      "scheduler": "none_fixed_lr",
+      "grad_clip": 10.0
+    },
+    "evaluation": {
+      "checkpoint": "fixed final step 5000 only",
+      "no_best_selection": true,
+      "split": "VAL1250",
+      "test_prohibited": true,
+      "p2_rollout_protocol": "round6-com-v1 (VAL0 & VAL600, 100 ps safety screen + lossless 500 ps continuation)"
+    },
+    "pre_registered_gate": {
+      "seed2_seed3_abs_D_err_reduction_min_pct": 50.0,
+      "seed1_abs_D_err_max_increase_A2_ps": 0.015,
+      "max_val_rmse_worsening_pct": 5.0,
+      "zero_sustained_exchange": true,
+      "flatness_probe_check": "Re-run frozen flatness probe on R16_Rev checkpoints vs B to verify curvature increase along flat dynamical directions"
+    }
+  }
+}
