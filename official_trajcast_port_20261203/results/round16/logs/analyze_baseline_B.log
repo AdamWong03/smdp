@@ -1,0 +1,9 @@
+{"event": "analysis_start", "n_jobs": 5, "jobs": ["round15_seed1_B_val600", "round15_seed2_B_val0", "round15_seed2_B_val600", "round15_seed3_B_val0", "round15_seed3_B_val600"]}
+/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/round16_analyze.py:249: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  rot_int = float(np.trapz(c_rot, lags))
+{"event": "analyzed", "name": "round15_seed1_B_val600", "D": 0.20146977862573012, "elapsed_s": 27.833587169647217}
+{"event": "analyzed", "name": "round15_seed2_B_val0", "D": 0.11453689798173905, "elapsed_s": 28.755603790283203}
+{"event": "analyzed", "name": "round15_seed2_B_val600", "D": 0.11612951072255734, "elapsed_s": 24.769363164901733}
+{"event": "analyzed", "name": "round15_seed3_B_val0", "D": 0.08415431308397445, "elapsed_s": 26.16020631790161}
+{"event": "analyzed", "name": "round15_seed3_B_val600", "D": 0.07082708409270107, "elapsed_s": 30.034322500228882}
+{"event": "analysis_done", "n": 5, "summary_keys": ["seed1|B", "seed2|B", "seed3|B"]}

@@ -1,0 +1,12 @@
+{"event": "probe_done", "label": "B_seed1", "elapsed_s": 13.18882703781128, "pos_rmse": 0.0004130984562945289, "K1_rev_pos": 0.00044791147229261696, "K4_rev_pos": 0.0018414127407595515}
+{"event": "probe_done", "label": "B_seed2", "elapsed_s": 10.671688795089722, "pos_rmse": 0.0004131523590003932, "K1_rev_pos": 0.0004390804097056389, "K4_rev_pos": 0.0017453422187827528}
+{"event": "probe_done", "label": "B_seed3", "elapsed_s": 12.100147485733032, "pos_rmse": 0.00041318035489557, "K1_rev_pos": 0.00043795103556476533, "K4_rev_pos": 0.00178802345180884}
+{"event": "probe_done", "label": "T0_seed1", "elapsed_s": 11.621840715408325, "pos_rmse": 0.00042351496900124496, "K1_rev_pos": 0.00044912156590726227, "K4_rev_pos": 0.001955104002263397}
+{"event": "probe_done", "label": "T0_seed2", "elapsed_s": 12.01830792427063, "pos_rmse": 0.0006316609501070655, "K1_rev_pos": 0.0004563622787827626, "K4_rev_pos": 0.0018204743973910809}
+{"event": "probe_done", "label": "T0_seed3", "elapsed_s": 8.026180744171143, "pos_rmse": 0.00042627182508279477, "K1_rev_pos": 0.0004563997790683061, "K4_rev_pos": 0.002173374639824033}
+{"event": "probe_done", "label": "R16_Aug_seed1", "elapsed_s": 9.937966346740723, "pos_rmse": 0.0004238815362798378, "K1_rev_pos": 0.00044846061791758984, "K4_rev_pos": 0.0019192020408809185}
+{"event": "probe_done", "label": "R16_Aug_seed2", "elapsed_s": 12.310308694839478, "pos_rmse": 0.0005670231433596822, "K1_rev_pos": 0.00044447919935919344, "K4_rev_pos": 0.0018158971215598285}
+{"event": "probe_done", "label": "R16_Rev1_seed1", "elapsed_s": 11.74836277961731, "pos_rmse": 0.0004236960911615347, "K1_rev_pos": 0.00041710727964527905, "K4_rev_pos": 0.0016890105325728655}
+{"event": "probe_done", "label": "R16_Rev1_seed2", "elapsed_s": 11.14783501625061, "pos_rmse": 0.00043154854892589955, "K1_rev_pos": 0.0004144269769312814, "K4_rev_pos": 0.0016525014652870595}
+{"event": "probe_done", "label": "R16_Rev1_seed3", "elapsed_s": 11.515477418899536, "pos_rmse": 0.0004235186496990305, "K1_rev_pos": 0.0004166079743299633, "K4_rev_pos": 0.0016994373872876167}
+{"event": "probe_eval_done", "n": 11, "out": "results/round16/reversibility_metrics/probe_eval.json"}

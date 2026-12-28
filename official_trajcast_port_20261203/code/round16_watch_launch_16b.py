@@ -21,8 +21,9 @@ SLOTS = [
     {"gpu": "GPU-f48b2c84-f983-64e3-000b-d669b9e64454", "current": ("seed1", "R16_Rev1")},
     {"gpu": "GPU-ed405bf3-4069-2d20-0432-9ecda26de366", "current": ("seed2", "R16_Rev2")},
     {"gpu": "GPU-9e62da9a-1b28-25c8-e1a0-e96004a11a95", "current": ("seed2", "R16_Aug")},
+    {"gpu": "GPU-83ddba27-1ec6-70a3-41f5-4b8a1d4e7900", "current": ("seed3", "R16_Aug")},
 ]
-QUEUE = [("seed3", "R16_Aug"), ("seed1", "R16_Rev2"), ("seed3", "R16_Rev2")]
+QUEUE = [("seed1", "R16_Rev2"), ("seed3", "R16_Rev2")]
 
 
 def log(obj):

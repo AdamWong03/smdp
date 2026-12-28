@@ -170,7 +170,7 @@ The audit test (`results/round16/preflight_16a_audit_tests.json`) programmatical
 
 ### 4.3 16A launch status
 
-Formal `16A_dsrtv3_direct` (batch 8, no microbatch needed; measured peak ~8.4 GB in smoke) was launched at 2026-12-29 01:51 +0800 on `GPU-e021d5a1…` (metadata written 01:51; process PID 2700275). `16A_official_fp32` will be launched with `--microbatch-size 2` when a GPU slot with sufficient free memory is available; `16A_dsrtv3_ballistic` remains the optional third arm per existing protocol.
+Formal `16A_dsrtv3_direct` (batch 8, no microbatch needed; measured peak ~8.4 GB in smoke) was first launched at 2026-12-29 01:51 +0800 on `GPU-e021d5a1…`. After ~30 min it had not reached the first logged evaluation (step 2500) because the shared card was at 100% tenant utilization; it was interrupted at ~02:21, preserved under `runs/round16_16A_dsrtv3_direct_seed1_interrupted_0151/` with `failure.json` (infrastructure interruption, no checkpoint), and restarted with identical configuration on `GPU-9e62da9a…` at 02:22 +0800 (metadata written 02:22; process PID 2773288). `16A_official_fp32` will be launched with `--microbatch-size 2` when a GPU slot with sufficient free memory is available; `16A_dsrtv3_ballistic` remains the optional third arm per existing protocol.
 
 ---
 

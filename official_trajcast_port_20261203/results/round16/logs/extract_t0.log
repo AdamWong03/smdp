@@ -1,0 +1,8 @@
+{"event": "extract_start", "n_jobs": 6, "jobs": ["round15_seed1_T0_val0", "round15_seed1_T0_val600", "round15_seed2_T0_val0", "round15_seed2_T0_val600", "round15_seed3_T0_val0", "round15_seed3_T0_val600"]}
+{"event": "extract_one", "name": "round15_seed2_T0_val0", "status": "done", "elapsed_s": 69.75383257865906}
+{"event": "extract_one", "name": "round15_seed1_T0_val0", "status": "done", "elapsed_s": 69.84617066383362}
+{"event": "extract_one", "name": "round15_seed1_T0_val600", "status": "done", "elapsed_s": 72.19797945022583}
+{"event": "extract_one", "name": "round15_seed3_T0_val0", "status": "done", "elapsed_s": 83.7707290649414}
+{"event": "extract_one", "name": "round15_seed3_T0_val600", "status": "done", "elapsed_s": 86.09678173065186}
+{"event": "extract_one", "name": "round15_seed2_T0_val600", "status": "done", "elapsed_s": 90.28703260421753}
+{"event": "extract_done"}

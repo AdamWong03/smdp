@@ -1,0 +1,24 @@
+{"event": "micro_run_start", "arm": "16A_dsrtv3_direct", "micro": 8}
+{"event": "micro_run_done", "micro": 8, "loss": 0.9426157176494598, "grad_norm": 2.186044692993164, "peak_gb": 7.90460205078125, "step_s": 2.7585601806640625}
+{"event": "micro_run_start", "arm": "16A_dsrtv3_direct", "micro": 4}
+{"event": "micro_run_done", "micro": 4, "loss": 0.9426157176494598, "grad_norm": 2.186044692993164, "peak_gb": 3.9927706718444824, "step_s": 1.4005718231201172}
+{"event": "micro_run_start", "arm": "16A_dsrtv3_direct", "micro": 2}
+{"event": "micro_run_done", "micro": 2, "loss": 0.9426156803965569, "grad_norm": 2.186044692993164, "peak_gb": 2.0434823036193848, "step_s": 1.459594964981079}
+{
+  "event": "microbatch_audit_done",
+  "out": "/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/results/round16/efficiency/microbatch_audit_16A_dsrtv3_direct.json",
+  "comparisons": {
+    "micro4_vs_micro8": {
+      "grad_max_abs_diff": 1.4901161193847656e-08,
+      "grad_max_rel_diff": 8.029188620639616e-07,
+      "weight_max_abs_diff": 7.450580596923828e-09,
+      "weight_max_rel_diff": 2.306026232190561e-07
+    },
+    "micro2_vs_micro8": {
+      "grad_max_abs_diff": 1.4901161193847656e-08,
+      "grad_max_rel_diff": 7.817851042091206e-07,
+      "weight_max_abs_diff": 7.450580596923828e-09,
+      "weight_max_rel_diff": 6.695258889521938e-07
+    }
+  }
+}

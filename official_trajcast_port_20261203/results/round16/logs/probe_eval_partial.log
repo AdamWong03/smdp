@@ -1,0 +1,10 @@
+{"event": "probe_done", "label": "B_seed1", "elapsed_s": 12.754642248153687, "pos_rmse": 0.0004130993246233519, "K1_rev_pos": 0.00044790889660362154, "K4_rev_pos": 0.001841419842094183}
+{"event": "probe_done", "label": "B_seed2", "elapsed_s": 14.789876461029053, "pos_rmse": 0.00041315259569880324, "K1_rev_pos": 0.00043907771760132164, "K4_rev_pos": 0.0017453318578191102}
+{"event": "probe_done", "label": "B_seed3", "elapsed_s": 11.779212236404419, "pos_rmse": 0.00041318040379184856, "K1_rev_pos": 0.0004379523015813902, "K4_rev_pos": 0.001788026769645512}
+{"event": "probe_done", "label": "T0_seed1", "elapsed_s": 8.839542150497437, "pos_rmse": 0.0004235154283591341, "K1_rev_pos": 0.00044912232260685414, "K4_rev_pos": 0.0019551115692593157}
+{"event": "probe_done", "label": "T0_seed2", "elapsed_s": 9.151399612426758, "pos_rmse": 0.0006316641864635679, "K1_rev_pos": 0.000456362497061491, "K4_rev_pos": 0.00182047369889915}
+{"event": "probe_done", "label": "T0_seed3", "elapsed_s": 11.74387240409851, "pos_rmse": 0.00042627103384131775, "K1_rev_pos": 0.000456400855910033, "K4_rev_pos": 0.002173377783037722}
+{"event": "probe_done", "label": "R16_Aug_seed1", "elapsed_s": 11.051822662353516, "pos_rmse": 0.0004238807624674121, "K1_rev_pos": 0.0004484628152567893, "K4_rev_pos": 0.0019191998289898038}
+{"event": "probe_done", "label": "R16_Rev1_seed2", "elapsed_s": 10.749398469924927, "pos_rmse": 0.00043154675806435157, "K1_rev_pos": 0.00041442670044489205, "K4_rev_pos": 0.0016524973325431347}
+{"event": "probe_done", "label": "R16_Rev1_seed3", "elapsed_s": 6.389908790588379, "pos_rmse": 0.0004235186731928499, "K1_rev_pos": 0.00041660654824227095, "K4_rev_pos": 0.001699437852948904}
+{"event": "probe_eval_done", "n": 9, "out": "results/round16/reversibility_metrics/probe_eval_partial.json"}

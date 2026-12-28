@@ -1,0 +1,7 @@
+/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/round16_analyze.py:185: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  "integral_0_20ps_ps": float(np.trapz(rot_c, rot_lags))},
+{"event": "analysis_start", "n_jobs": 1, "jobs": ["round15_seed1_B_val0"]}
+/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajcast_port_20261203/code/round16_analyze.py:249: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  rot_int = float(np.trapz(c_rot, lags))
+{"event": "analyzed", "name": "round15_seed1_B_val0", "D": 0.17806548579376244, "elapsed_s": 30.821072578430176}
+{"event": "analysis_done", "n": 1, "summary_keys": ["seed1|B"]}

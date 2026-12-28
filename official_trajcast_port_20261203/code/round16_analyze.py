@@ -43,7 +43,7 @@ D_REF = 0.189463
 D_REF_STD = 0.0291
 ZMASS = np.where(np.arange(192) % 3 == 0, 15.999, 1.008)
 MASSES = ZMASS.astype(np.float64)
-RDF_PAIRS = [("O-O", "OO"), ("O-H", "OH"), ("H-H", "HH")]
+RDF_PAIRS = [("O-O", "O-O"), ("O-H", "O-H"), ("H-H", "H-H")]
 RDF_RMAX = 6.2
 RDF_BINS = 155
 BOND_EDGES = np.linspace(0.7, 1.3, 121)
@@ -199,10 +199,6 @@ def build_reference():
                         f_THz=f_h, p_H=p_h, p_O=p_o,
                         bond_edges=BOND_EDGES, bond_density=np.asarray(bh_full["bond_density"]),
                         angle_edges=ANGLE_EDGES, angle_density=np.asarray(bh_full["angle_density"]))
-
-
-def insert_robust_mean_dist(D, k):
-    pass
 
 
 def analyze_one(name, seed_name, arm, state, q_path, v_path, cell, ref_json):
@@ -401,6 +397,15 @@ def main():
             print(json.dumps({"event": "analyzed", "name": j["name"],
                               "D": rec["D_raw_A2_per_ps"], "elapsed_s": rec["elapsed_s"]}), flush=True)
         rows.append(rec)
+    # aggregate ALL per-trajectory metrics found on disk (so incremental --only runs stay consistent)
+    all_rows = []
+    for mp in sorted((OUT / "per_trajectory").glob("*/metrics.json")):
+        try:
+            all_rows.append(json.loads(mp.read_text()))
+        except Exception:
+            pass
+    if all_rows:
+        rows = all_rows
     # aggregate per seed/arm (mean over two initial states)
     agg = {}
     for rec in rows:
