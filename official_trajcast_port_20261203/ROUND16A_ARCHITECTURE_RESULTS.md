@@ -1,6 +1,6 @@
 # Round-16A Architecture Screening Results (live report)
 
-Generated: 2026-12-29 02:37:05 +0800  
+Generated: 2026-12-29 02:38:23 +0800  
 Scope: frozen 60,000-update screening on Official Water 5 fs, seed1=20261204; three arms total 180,000 updates; no TEST; no automatic extension to 250k, no extra seeds, no 2.5 ns production.
 
 ## 1. Design scope / difference table (audited before/at launch)

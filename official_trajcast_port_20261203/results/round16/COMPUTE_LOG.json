@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:37:04+0800",
+  "generated_at": "2026-12-29T02:38:21+0800",
   "branch": "research/official-trajcast-port-20261203",
   "base_commit": "35bce911c5aa2d06b99f1bb985f513b31c2bb145",
   "authorized_budget": {
@@ -12,7 +12,7 @@
     "total_updates": 225000
   },
   "actual_updates_completed": {
-    "16B": 32050,
+    "16B": 32600,
     "16A": 0
   },
   "runs": [
@@ -58,8 +58,8 @@
       "status": "running_or_interrupted",
       "started_at": "2026-12-29T02:26:46+0800",
       "updates_planned": 5000,
-      "updates_done": 500,
-      "elapsed_seconds": 564.3979964256287,
+      "updates_done": 600,
+      "elapsed_seconds": 660.6749556064606,
       "device": "cuda:0",
       "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
       "peak_cuda_mem_bytes": 20646740480,
@@ -109,8 +109,8 @@
       "status": "running_or_interrupted",
       "started_at": "2026-12-29T01:24:54+0800",
       "updates_planned": 5000,
-      "updates_done": 3400,
-      "elapsed_seconds": 3967.4815394878387,
+      "updates_done": 3500,
+      "elapsed_seconds": 4077.8382489681244,
       "device": "cuda:0",
       "gpu_name": "NVIDIA L40S",
       "peak_cuda_mem_bytes": 20609069568,
@@ -126,8 +126,8 @@
       "status": "running_or_interrupted",
       "started_at": "2026-12-29T02:12:16+0800",
       "updates_planned": 5000,
-      "updates_done": 3000,
-      "elapsed_seconds": 1470.8428218364716,
+      "updates_done": 3200,
+      "elapsed_seconds": 1542.811880350113,
       "device": "cuda:0",
       "gpu_name": "NVIDIA L40S",
       "peak_cuda_mem_bytes": 13629163520,
@@ -160,8 +160,8 @@
       "status": "running_or_interrupted",
       "started_at": "2026-12-29T02:34:16+0800",
       "updates_planned": 5000,
-      "updates_done": 150,
-      "elapsed_seconds": 118.54132580757141,
+      "updates_done": 300,
+      "elapsed_seconds": 212.46782112121582,
       "device": "cuda:0",
       "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
       "peak_cuda_mem_bytes": 20621642752,

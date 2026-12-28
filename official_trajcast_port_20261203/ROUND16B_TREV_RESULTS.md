@@ -1,25 +1,25 @@
 # Round-16B T-Rev-BPTT Results (live report)
 
-Generated: 2026-12-29 02:37:05 +0800  
+Generated: 2026-12-29 02:38:23 +0800  
 Branch: `research/official-trajcast-port-20261203`  
 Base commit: `35bce91` (+ this round's uncommitted/new diagnostics synced to snapshot).  
 Scope: frozen pre-registered 3 seeds × 3 arms × 5,000 updates = 45,000 updates; no TEST used; no best-checkpoint selection (fixed final step 5,000).
 
 ## 1. Training status
 
-Completed formal training arms: **5/9** (seed2/seed3 `R16_Rev1` started 2026-12-28 before the 2026-12-29 decision and were preserved). Actual 16B updates completed so far: **32050 / 45,000**.
+Completed formal training arms: **5/9** (seed2/seed3 `R16_Rev1` started 2026-12-28 before the 2026-12-29 decision and were preserved). Actual 16B updates completed so far: **32600 / 45,000**.
 
 | run | status | updates | wall_s | peak_GB | fwd_calls | clip_freq | started_at |
 |---|---|---|---|---|---|---|---|
 | R16_Aug_seed1 | completed | 5000 | 1907.6 | 12.75 | 10000 | 0 | 2026-12-29T01:24:57+0800 |
 | R16_Rev1_seed1 | completed | 5000 | 3843.5 | 19.23 | 20000 | 0 | 2026-12-29T01:24:53+0800 |
-| R16_Rev2_seed1 | running | 500 | 564.4 | 19.23 |  |  | 2026-12-29T02:26:46+0800 |
+| R16_Rev2_seed1 | running | 600 | 660.7 | 19.23 |  |  | 2026-12-29T02:26:46+0800 |
 | R16_Aug_seed2 | completed | 5000 | 1398.9 | 12.75 | 10000 | 0 | 2026-12-29T02:02:30+0800 |
 | R16_Rev1_seed2 | completed | 5000 | 10278.4 | 0 |  |  | 2026-12-28T15:21:11+0800 |
-| R16_Rev2_seed2 | running | 3400 | 3967.5 | 19.19 |  |  | 2026-12-29T01:24:54+0800 |
-| R16_Aug_seed3 | running | 3000 | 1470.8 | 12.69 |  |  | 2026-12-29T02:12:16+0800 |
+| R16_Rev2_seed2 | running | 3500 | 4077.8 | 19.19 |  |  | 2026-12-29T01:24:54+0800 |
+| R16_Aug_seed3 | running | 3200 | 1542.8 | 12.69 |  |  | 2026-12-29T02:12:16+0800 |
 | R16_Rev1_seed3 | completed | 5000 | 4229.5 | 0 |  |  | 2026-12-28T16:08:22+0800 |
-| R16_Rev2_seed3 | running | 150 | 118.5 | 19.21 |  |  | 2026-12-29T02:34:16+0800 |
+| R16_Rev2_seed3 | running | 300 | 212.5 | 19.21 |  |  | 2026-12-29T02:34:16+0800 |
 
 
 ### Endpoint VAL1250 metrics (same-seed B baselines from Round-15 audit)
@@ -51,13 +51,13 @@ Each row uses the same raw curve/log fields; cycle loss / RMSE values are from t
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | round16_16b_seed1_R16_Aug | completed | 5000 | 0.00010332 | 0.00010859 |  |  |  |  | 0.0284466 | 0.135242 | 0 | 1907.58 | 13686331904 | 10000 | 5000 |
 | round16_16b_seed1_R16_Rev1 | completed | 5000 | 0.00010651 | 0.00011122 | 8.229e-05 | 7.18e-05 | 0.00044781 | 0.00014854 | 0.0885966 | 0.198443 | 0 | 3843.53 | 20643200512 | 20000 | 5000 |
-| round16_16b_seed1_R16_Rev2 | running_or_interrupted | 500 | 0.00010972 | 0.00011393 | 0.00026258 | 0.00019574 | 0.00099073 | 0.00019158 | 0.389757 | 0.927391 |  | 564.398 | 20646740480 |  |  |
+| round16_16b_seed1_R16_Rev2 | running_or_interrupted | 600 | 0.00035297 | 0.00035555 | 0.00421754 | 0.00019574 | 0.00473909 | 0.00090136 | 4.19873 | 4.19873 |  | 660.675 | 20646740480 |  |  |
 | round16_16b_seed2_R16_Aug | completed | 5000 | 0.00011976 | 0.00012322 |  |  |  |  | 0.259774 | 0.403811 | 0 | 1398.86 | 13687642624 | 10000 | 5000 |
 | round16_16b_seed2_R16_Rev1 | completed | 5000 | 0.00010011 | 0.00010354 | 7.631e-05 | 6.833e-05 | 0.00042646 | 0.00014232 | 0.110193 | 0.234633 |  | 10278.4 |  |  |  |
-| round16_16b_seed2_R16_Rev2 | running_or_interrupted | 3400 | 0.00011418 | 0.00011454 | 0.00024801 | 0.00017008 | 0.00106762 | 0.00020614 | 0.574259 | 3.616 |  | 3967.48 | 20609069568 |  |  |
-| round16_16b_seed3_R16_Aug | running_or_interrupted | 3000 | 0.00011475 | 0.00011383 |  |  |  |  | 0.116724 | 0.255188 |  | 1470.84 | 13629163520 |  |  |
+| round16_16b_seed2_R16_Rev2 | running_or_interrupted | 3500 | 0.00011068 | 0.00011726 | 0.00028663 | 0.00017008 | 0.0010117 | 0.00021585 | 0.631362 | 3.616 |  | 4077.84 | 20609069568 |  |  |
+| round16_16b_seed3_R16_Aug | running_or_interrupted | 3200 | 0.0001021 | 9.893e-05 |  |  |  |  | 0.101635 | 0.255188 |  | 1542.81 | 13629163520 |  |  |
 | round16_16b_seed3_R16_Rev1 | completed | 5000 | 9.456e-05 | 0.00010033 | 7.228e-05 | 7.228e-05 | 0.00041313 | 0.00014033 | 0.0809708 | 0.302787 |  | 4229.45 |  |  |  |
-| round16_16b_seed3_R16_Rev2 | running_or_interrupted | 150 | 9.326e-05 | 9.432e-05 | 0.00019819 | 0.00019819 | 0.00088723 | 0.00018847 | 0.167236 | 0.84134 |  | 118.541 | 20621642752 |  |  |
+| round16_16b_seed3_R16_Rev2 | running_or_interrupted | 300 | 0.00022111 | 0.00021618 | 0.00072844 | 0.00019819 | 0.00127742 | 0.00021162 | 1.29231 | 1.29231 |  | 212.468 | 20621642752 |  |  |
 
 
 ## 3. Fixed TRAIN/VAL probe diagnostics (pre-flight / post-training, identical protocol)

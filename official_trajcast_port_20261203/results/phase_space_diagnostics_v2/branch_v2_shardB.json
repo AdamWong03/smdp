@@ -1,0 +1,2368 @@
+{
+  "stage": "branch",
+  "config_sha256": "364177b5c43f86f16350b389c6e0779d21245859053755d8fc1940d09ef4b343",
+  "probe_graphs_sha256": "e01d6933429445329ceb3aafcf2573e39f401d51092193c5c5ddb1917de6369e",
+  "frames": [
+    {
+      "frame_id": "train0",
+      "split": "train"
+    }
+  ],
+  "eps": 0.02,
+  "k_steps": [
+    1,
+    2,
+    4
+  ],
+  "variants": [
+    "full",
+    "collective_off",
+    "proposal_only"
+  ],
+  "threads": 4,
+  "frame_basis_diagnostics": {
+    "train0": {
+      "pattern_names": [
+        "local_internal",
+        "local_rotation",
+        "long_wave_collective"
+      ],
+      "n_patterns": 3,
+      "raw_norms": [
+        1.0,
+        1.0,
+        0.9999999999999999
+      ],
+      "singular_values": [
+        1.0058517751793656,
+        0.9999990644938617,
+        0.9941147204321646
+      ],
+      "s_max": 1.0058517751793656,
+      "s_min": 0.9941147204321646,
+      "rank": 3,
+      "pre_normalization_residual_norms": [
+        1.0,
+        0.9999999900183334,
+        0.999931130817034
+      ],
+      "min_residual_norm_threshold": 1e-06,
+      "orthonormality_max_abs_err": 4.440892098500626e-16,
+      "orthonormality_threshold": 1e-10,
+      "rank_rtol": 1e-12,
+      "basis_coordinates": "mass-weighted sqrt(M)*q, COM-projected, float64",
+      "seed": 20261228
+    }
+  },
+  "rows": [
+    {
+      "id": "T0_seed1",
+      "arm": "T0",
+      "seed": "seed1",
+      "variant": "full",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed1_T0/final.pt",
+      "checkpoint_sha256": "03c9238e718b6ad694dfab60b01990d5c49d2dd19c65daeceb0add5ea357909f",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.0010541021867495875,
+      "k1_max_abs_defect": 0.0011056591471090282,
+      "k1_pair_defect_mean": 0.0005875605985036595,
+      "k1_cross_leakage_rms": 0.0007787984469921557,
+      "k1_pairdef_local_internal": 0.0011056591471088062,
+      "k1_pairdef_local_rotation": 0.0005227941944905279,
+      "k1_pairdef_long_wave_collective": 0.0001342284539116445,
+      "k2_relative_frobenius_defect": 0.0016288681465555456,
+      "k2_max_abs_defect": 0.0020641089682797986,
+      "k2_pair_defect_mean": 0.0011804422600855495,
+      "k2_cross_leakage_rms": 0.0007160473386106757,
+      "k2_pairdef_local_internal": 0.0014699880409971833,
+      "k2_pairdef_local_rotation": 0.0020641089682795766,
+      "k2_pairdef_long_wave_collective": 7.229770979888528e-06,
+      "k4_relative_frobenius_defect": 0.003858031470712024,
+      "k4_max_abs_defect": 0.004106483692813844,
+      "k4_pair_defect_mean": 0.0014798173879941128,
+      "k4_cross_leakage_rms": 0.003492845487772259,
+      "k4_pairdef_local_internal": 0.0015753029249774286,
+      "k4_pairdef_local_rotation": 0.0022894126349815025,
+      "k4_pairdef_long_wave_collective": 0.000574736604023407,
+      "elapsed_s": 126.12234687805176
+    },
+    {
+      "id": "T0_seed1",
+      "arm": "T0",
+      "seed": "seed1",
+      "variant": "collective_off",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed1_T0/final.pt",
+      "checkpoint_sha256": "03c9238e718b6ad694dfab60b01990d5c49d2dd19c65daeceb0add5ea357909f",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.0013146245025947236,
+      "k1_max_abs_defect": 0.0016787541122715854,
+      "k1_pair_defect_mean": 0.0007141824254784564,
+      "k1_cross_leakage_rms": 0.0008557260359830347,
+      "k1_pairdef_local_internal": 0.0016787541122713634,
+      "k1_pairdef_local_rotation": 0.00040816935856491376,
+      "k1_pairdef_long_wave_collective": 5.562380559909208e-05,
+      "k2_relative_frobenius_defect": 0.001209433377766942,
+      "k2_max_abs_defect": 0.0017372161977944334,
+      "k2_pair_defect_mean": 0.0007103988370755024,
+      "k2_cross_leakage_rms": 0.0006547755454440562,
+      "k2_pairdef_local_internal": 0.00025384030830011284,
+      "k2_pairdef_local_rotation": 0.0017372161977942113,
+      "k2_pairdef_long_wave_collective": 0.00014014000513218328,
+      "k4_relative_frobenius_defect": 0.0037628059021409346,
+      "k4_max_abs_defect": 0.004091616037042252,
+      "k4_pair_defect_mean": 0.0009716564400913397,
+      "k4_cross_leakage_rms": 0.003585978837228722,
+      "k4_pairdef_local_internal": 0.0007846415393250039,
+      "k4_pairdef_local_rotation": 0.0017770562756094233,
+      "k4_pairdef_long_wave_collective": 0.00035327150533959184,
+      "elapsed_s": 140.29759192466736
+    },
+    {
+      "id": "T0_seed1",
+      "arm": "T0",
+      "seed": "seed1",
+      "variant": "proposal_only",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed1_T0/final.pt",
+      "checkpoint_sha256": "03c9238e718b6ad694dfab60b01990d5c49d2dd19c65daeceb0add5ea357909f",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.009067750521828236,
+      "k1_max_abs_defect": 0.010685030358699388,
+      "k1_pair_defect_mean": 0.004779164060430922,
+      "k1_cross_leakage_rms": 0.0064466368304711115,
+      "k1_pairdef_local_internal": 0.0025861015770392015,
+      "k1_pairdef_local_rotation": 0.01068503035869961,
+      "k1_pairdef_long_wave_collective": 0.0010663602455539545,
+      "k2_relative_frobenius_defect": 0.016239756485698538,
+      "k2_max_abs_defect": 0.02176344944320663,
+      "k2_pair_defect_mean": 0.012101986650890092,
+      "k2_cross_leakage_rms": 0.007437878677073008,
+      "k2_pairdef_local_internal": 0.012058369044577244,
+      "k2_pairdef_local_rotation": 0.02176344944320685,
+      "k2_pairdef_long_wave_collective": 0.0024841414648861804,
+      "k4_relative_frobenius_defect": 0.02887447159177548,
+      "k4_max_abs_defect": 0.03985258684808879,
+      "k4_pair_defect_mean": 0.020517032429761734,
+      "k4_cross_leakage_rms": 0.013402581938092106,
+      "k4_pairdef_local_internal": 0.019176210400107863,
+      "k4_pairdef_local_rotation": 0.03985258684808901,
+      "k4_pairdef_long_wave_collective": 0.0025223000410883323,
+      "elapsed_s": 52.46081042289734
+    },
+    {
+      "id": "T0_seed2",
+      "arm": "T0",
+      "seed": "seed2",
+      "variant": "full",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed2_T0/final.pt",
+      "checkpoint_sha256": "2e1cfedd8ac8ac15a8f5ac94ace6742a32421b9669e74e6de854597e41795aeb",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.002986837826689602,
+      "k1_max_abs_defect": 0.00450459311319662,
+      "k1_pair_defect_mean": 0.0020806288314506225,
+      "k1_cross_leakage_rms": 0.0012428276609292431,
+      "k1_pairdef_local_internal": 0.004504593113196398,
+      "k1_pairdef_local_rotation": 0.0004628847141940895,
+      "k1_pairdef_long_wave_collective": 0.0012744086669613797,
+      "k2_relative_frobenius_defect": 0.002951937332342074,
+      "k2_max_abs_defect": 0.004123953219588916,
+      "k2_pair_defect_mean": 0.0023748268211981247,
+      "k2_cross_leakage_rms": 0.0010219348516460394,
+      "k2_pairdef_local_internal": 0.004123953219588694,
+      "k2_pairdef_local_rotation": 0.0006341869825448043,
+      "k2_pairdef_long_wave_collective": 0.0023663402614608753,
+      "k4_relative_frobenius_defect": 0.007307077204295661,
+      "k4_max_abs_defect": 0.009397220958968111,
+      "k4_pair_defect_mean": 0.004774682532163473,
+      "k4_cross_leakage_rms": 0.00418209347707164,
+      "k4_pairdef_local_internal": 0.009397220958967889,
+      "k4_pairdef_local_rotation": 0.0005573910017426797,
+      "k4_pairdef_long_wave_collective": 0.00436943563577985,
+      "elapsed_s": 64.88368654251099
+    },
+    {
+      "id": "T0_seed2",
+      "arm": "T0",
+      "seed": "seed2",
+      "variant": "collective_off",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed2_T0/final.pt",
+      "checkpoint_sha256": "2e1cfedd8ac8ac15a8f5ac94ace6742a32421b9669e74e6de854597e41795aeb",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.003358139798894014,
+      "k1_max_abs_defect": 0.005178691555791093,
+      "k1_pair_defect_mean": 0.002421785324185096,
+      "k1_cross_leakage_rms": 0.0012257203194832107,
+      "k1_pairdef_local_internal": 0.005178691555790871,
+      "k1_pairdef_local_rotation": 0.0006382350608677978,
+      "k1_pairdef_long_wave_collective": 0.0014484293558966188,
+      "k2_relative_frobenius_defect": 0.0036399717096175905,
+      "k2_max_abs_defect": 0.005414677694581704,
+      "k2_pair_defect_mean": 0.002811787544469498,
+      "k2_cross_leakage_rms": 0.0009885583679639823,
+      "k2_pairdef_local_internal": 0.005414677694581482,
+      "k2_pairdef_local_rotation": 0.0002988483683536991,
+      "k2_pairdef_long_wave_collective": 0.0027218365704733127,
+      "k4_relative_frobenius_defect": 0.008512203310210137,
+      "k4_max_abs_defect": 0.011857464798577633,
+      "k4_pair_defect_mean": 0.005631861098982875,
+      "k4_cross_leakage_rms": 0.004154945665490716,
+      "k4_pairdef_local_internal": 0.01185746479857741,
+      "k4_pairdef_local_rotation": 4.0016623271910134e-05,
+      "k4_pairdef_long_wave_collective": 0.004998101875099303,
+      "elapsed_s": 51.87894821166992
+    },
+    {
+      "id": "T0_seed2",
+      "arm": "T0",
+      "seed": "seed2",
+      "variant": "proposal_only",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed2_T0/final.pt",
+      "checkpoint_sha256": "2e1cfedd8ac8ac15a8f5ac94ace6742a32421b9669e74e6de854597e41795aeb",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.010629092548674316,
+      "k1_max_abs_defect": 0.01338698124089932,
+      "k1_pair_defect_mean": 0.006038306086500504,
+      "k1_cross_leakage_rms": 0.007024919168136281,
+      "k1_pairdef_local_internal": 0.002862163399973028,
+      "k1_pairdef_local_rotation": 0.013386981240899543,
+      "k1_pairdef_long_wave_collective": 0.0018657736186289409,
+      "k2_relative_frobenius_defect": 0.01971309964756827,
+      "k2_max_abs_defect": 0.028513864275834022,
+      "k2_pair_defect_mean": 0.016322050108593222,
+      "k2_cross_leakage_rms": 0.004476778846138229,
+      "k2_pairdef_local_internal": 0.016687790971050553,
+      "k2_pairdef_local_rotation": 0.028513864275834244,
+      "k2_pairdef_long_wave_collective": 0.0037644950788948695,
+      "k4_relative_frobenius_defect": 0.0335099373406334,
+      "k4_max_abs_defect": 0.048265844329383745,
+      "k4_pair_defect_mean": 0.027507987790277817,
+      "k4_cross_leakage_rms": 0.00823737717427336,
+      "k4_pairdef_local_internal": 0.02828216367670877,
+      "k4_pairdef_local_rotation": 0.04826584432938397,
+      "k4_pairdef_long_wave_collective": 0.005975955364740715,
+      "elapsed_s": 64.75915884971619
+    },
+    {
+      "id": "T0_seed3",
+      "arm": "T0",
+      "seed": "seed3",
+      "variant": "full",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed3_T0/final.pt",
+      "checkpoint_sha256": "fb00f479bfd1bdd9219c7c58e2ce9029455829a17a8b15724e53ab73ceaaa79f",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.0020642816647817334,
+      "k1_max_abs_defect": 0.0028807368866327066,
+      "k1_pair_defect_mean": 0.0017124927262714602,
+      "k1_cross_leakage_rms": 0.0006255355878602085,
+      "k1_pairdef_local_internal": 0.0017467582347832078,
+      "k1_pairdef_local_rotation": 0.0028807368866329286,
+      "k1_pairdef_long_wave_collective": 0.0005099830573982445,
+      "k2_relative_frobenius_defect": 0.003742382066947524,
+      "k2_max_abs_defect": 0.004926384117291405,
+      "k2_pair_defect_mean": 0.0031126731484131254,
+      "k2_cross_leakage_rms": 0.0010935395812597037,
+      "k2_pairdef_local_internal": 0.0036938130526067425,
+      "k2_pairdef_local_rotation": 0.004926384117291627,
+      "k2_pairdef_long_wave_collective": 0.0007178222753410068,
+      "k4_relative_frobenius_defect": 0.008394266780760364,
+      "k4_max_abs_defect": 0.011382729743721232,
+      "k4_pair_defect_mean": 0.007035718929999953,
+      "k4_cross_leakage_rms": 0.0017135240980915144,
+      "k4_pairdef_local_internal": 0.008449264731842154,
+      "k4_pairdef_local_rotation": 0.011382729743721454,
+      "k4_pairdef_long_wave_collective": 0.0012751623144362512,
+      "elapsed_s": 58.139708042144775
+    },
+    {
+      "id": "T0_seed3",
+      "arm": "T0",
+      "seed": "seed3",
+      "variant": "collective_off",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed3_T0/final.pt",
+      "checkpoint_sha256": "fb00f479bfd1bdd9219c7c58e2ce9029455829a17a8b15724e53ab73ceaaa79f",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.002472721803843191,
+      "k1_max_abs_defect": 0.003097045212717031,
+      "k1_pair_defect_mean": 0.002043411755444128,
+      "k1_cross_leakage_rms": 0.0006406405590754621,
+      "k1_pairdef_local_internal": 0.002724897219869682,
+      "k1_pairdef_local_rotation": 0.003097045212717253,
+      "k1_pairdef_long_wave_collective": 0.00030829283374544936,
+      "k2_relative_frobenius_defect": 0.004597434067379424,
+      "k2_max_abs_defect": 0.005418224587757647,
+      "k2_pair_defect_mean": 0.0037304280332604764,
+      "k2_cross_leakage_rms": 0.001243055937527646,
+      "k2_pairdef_local_internal": 0.005418224587757425,
+      "k2_pairdef_local_rotation": 0.0054116406518114335,
+      "k2_pairdef_long_wave_collective": 0.0003614188602125701,
+      "k4_relative_frobenius_defect": 0.01008111660321995,
+      "k4_max_abs_defect": 0.012189643191100052,
+      "k4_pair_defect_mean": 0.008276313422276638,
+      "k4_cross_leakage_rms": 0.0018867883204565317,
+      "k4_pairdef_local_internal": 0.012053037980154002,
+      "k4_pairdef_local_rotation": 0.012189643191100274,
+      "k4_pairdef_long_wave_collective": 0.0005862590955756364,
+      "elapsed_s": 53.77180504798889
+    },
+    {
+      "id": "T0_seed3",
+      "arm": "T0",
+      "seed": "seed3",
+      "variant": "proposal_only",
+      "frame_id": "train0",
+      "split": "train",
+      "eps": 0.02,
+      "checkpoint": "runs/round15_seed3_T0/final.pt",
+      "checkpoint_sha256": "fb00f479bfd1bdd9219c7c58e2ce9029455829a17a8b15724e53ab73ceaaa79f",
+      "s0_expected_max_abs_err": 2.220446049250313e-16,
+      "s0_check_pass": true,
+      "basis_orthonormality_max_abs_err": 4.440892098500626e-16,
+      "basis_min_singular_value": 0.9941147204321646,
+      "basis_rank": 3,
+      "basis_min_pre_residual_norm": 0.999931130817034,
+      "k1_relative_frobenius_defect": 0.00971303287020622,
+      "k1_max_abs_defect": 0.01220954127157603,
+      "k1_pair_defect_mean": 0.004678694165314449,
+      "k1_cross_leakage_rms": 0.0066166190823276315,
+      "k1_pairdef_local_internal": 0.0002244114514045048,
+      "k1_pairdef_local_rotation": 0.012209541271576252,
+      "k1_pairdef_long_wave_collective": 0.0016021297729625905,
+      "k2_relative_frobenius_defect": 0.015414723046827354,
+      "k2_max_abs_defect": 0.024061748354021306,
+      "k2_pair_defect_mean": 0.01193367762061992,
+      "k2_cross_leakage_rms": 0.00382858612696449,
+      "k2_pairdef_local_internal": 0.009109527314086208,
+      "k2_pairdef_local_rotation": 0.024061748354021528,
+      "k2_pairdef_long_wave_collective": 0.0026297571937520248,
+      "k4_relative_frobenius_defect": 0.027243776617909256,
+      "k4_max_abs_defect": 0.04035989727316669,
+      "k4_pair_defect_mean": 0.020147179558184385,
+      "k4_cross_leakage_rms": 0.010462643973969354,
+      "k4_pairdef_local_internal": 0.015859405917651337,
+      "k4_pairdef_local_rotation": 0.04035989727316691,
+      "k4_pairdef_long_wave_collective": 0.004222235483734904,
+      "elapsed_s": 39.010091066360474
+    }
+  ],
+  "tensors_json": {
+    "T0_seed1__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.0007521028227040564,
+          "local_internal__long_wave_collective": 0.0010833541601556935,
+          "local_rotation__long_wave_collective": 0.00028331284980763363
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.000524852555753699,
+          "local_internal__long_wave_collective": 0.0010425463574909315,
+          "local_rotation__long_wave_collective": 0.0004192830316093125
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.0033223617421289948,
+          "local_internal__long_wave_collective": 0.0049189639208465094,
+          "local_rotation__long_wave_collective": 0.001168595397988973
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              -9.859997583306322e-05,
+              -0.0006597778614194829
+            ],
+            [
+              0.00030651958751055745,
+              0.0001633267177721387
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0009246816920819873,
+              -0.0005451894668924923
+            ],
+            [
+              0.00010251361775224501,
+              -0.00010430440076941976
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              1.1378356434986817e-05,
+              -0.00025005813692372154
+            ],
+            [
+              6.106381407581943e-05,
+              0.0001178084998619041
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              0.0002938608559995004,
+              -6.43191704364221e-05
+            ],
+            [
+              0.0004155244626068977,
+              -0.00011098859347721292
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.00016995024093463887,
+              0.0010038568804081986
+            ],
+            [
+              0.0002167974938935644,
+              5.7358812944975635e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.0003449165815636642,
+              4.764973841254929e-05
+            ],
+            [
+              0.00023017563492098905,
+              -3.9742821689798397e-05
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              0.000384709058763295,
+              0.0030575232609171277
+            ],
+            [
+              0.0005288030923464061,
+              0.0011233900854749623
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              0.0011328041636743404,
+              0.004106483692813844
+            ],
+            [
+              0.0008051827242821479,
+              0.0023240983719548733
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.00017167664136583235,
+              -0.00032685293893342567
+            ],
+            [
+              0.000630502538289922,
+              0.0009120175659113709
+            ]
+          ]
+        }
+      }
+    },
+    "T0_seed1__collective_off__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.0007785100945913282,
+          "local_internal__long_wave_collective": 0.0012379986104048303,
+          "local_rotation__long_wave_collective": 0.00024100335938078362
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.0005195620113085598,
+          "local_internal__long_wave_collective": 0.0009200936981512709,
+          "local_rotation__long_wave_collective": 0.00041191740405329563
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.003646942840178236,
+          "local_internal__long_wave_collective": 0.004831245217078303,
+          "local_rotation__long_wave_collective": 0.0013916214413724332
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              -0.0002247724873056271,
+              -0.0006736413611924414
+            ],
+            [
+              0.00029746269386052814,
+              0.0001152326281183974
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0010563980453477146,
+              -0.0006254965656408941
+            ],
+            [
+              0.00013292688285194932,
+              -8.802397023839614e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -7.89009064263227e-06,
+              -0.00021308899141944757
+            ],
+            [
+              4.767908902743876e-05,
+              0.0001016865374955326
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              0.0002731962866652296,
+              9.9446036681234e-05
+            ],
+            [
+              0.0004160389337768723,
+              -0.00011104307235268451
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0003526371134386676,
+              0.000802670003871072
+            ],
+            [
+              0.0002613266825926357,
+              9.822784459646502e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.00031708441301534255,
+              0.00014187374336332558
+            ],
+            [
+              0.00021646401641974618,
+              -4.63529214206693e-05
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              0.0002231365517992561,
+              0.003381400447434693
+            ],
+            [
+              0.0004905984255288492,
+              0.001255327191506464
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              0.0009644157149454081,
+              0.004091616037042252
+            ],
+            [
+              0.0007906929236971834,
+              0.0022459553829366624
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.00014083551656279315,
+              -0.00033844825815368233
+            ],
+            [
+              0.0006640035898216263,
+              0.001166759445052283
+            ]
+          ]
+        }
+      }
+    },
+    "T0_seed1__proposal_only__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.010930505375417671,
+          "local_internal__long_wave_collective": 0.0018903979366326291,
+          "local_rotation__long_wave_collective": 0.0012758632963998614
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.010470553233559443,
+          "local_internal__long_wave_collective": 0.007057973722827519,
+          "local_rotation__long_wave_collective": 0.0025531626574987524
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.011403187275105668,
+          "local_internal__long_wave_collective": 0.016021649516130235,
+          "local_rotation__long_wave_collective": 0.012335383033086985
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              0.009379128143471553,
+              0.005523252523422848
+            ],
+            [
+              0.0009945425853695403,
+              0.0001116675367511975
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0005949865732113799,
+              -0.001735461133508271
+            ],
+            [
+              -0.00039400418669752017,
+              -0.0002291957492408913
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.0005864109393584728,
+              -0.0010202884012764238
+            ],
+            [
+              9.962534714036322e-05,
+              -0.0004827377442556107
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              0.00032515899295057406,
+              -0.009475330618864086
+            ],
+            [
+              0.003008846887072883,
+              0.0032698175361132956
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0022399510105260484,
+              -0.006106208332385163
+            ],
+            [
+              -0.0017362191680599293,
+              -0.0021207016161021754
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.0011290647456649423,
+              -0.0019688832723029318
+            ],
+            [
+              -6.990065976346903e-05,
+              -0.0011672467235134924
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              0.0051193743788747505,
+              -0.009486548031293993
+            ],
+            [
+              0.0037138356832516197,
+              -0.00019369297305693936
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.00323543243939599,
+              -0.015597870769465965
+            ],
+            [
+              -0.0012089086127106156,
+              0.0012125170402817395
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.0017515490518491914,
+              -0.0038623884184750736
+            ],
+            [
+              -0.0029745196731343296,
+              -0.011194996155019569
+            ]
+          ]
+        }
+      }
+    },
+    "T0_seed2__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.0011279190869555149,
+          "local_internal__long_wave_collective": 0.0018095900594677994,
+          "local_rotation__long_wave_collective": 0.00029503242918249627
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.0009575293805856816,
+          "local_internal__long_wave_collective": 0.001243343049322568,
+          "local_rotation__long_wave_collective": 0.0008187112250622298
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.0025999747988100018,
+          "local_internal__long_wave_collective": 0.0066565340281006325,
+          "local_rotation__long_wave_collective": 0.0011833863828803876
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              0.000635717304624907,
+              0.0008607270787167635
+            ],
+            [
+              -6.356594977906249e-06,
+              0.0003566138878156582
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0013971267905797794,
+              -0.0010927078688066439
+            ],
+            [
+              0.0003582377305221731,
+              1.7554379718006524e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.00014875134391860141,
+              4.983880298438728e-05
+            ],
+            [
+              -0.00011519262091895088,
+              0.0002217293975877825
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              4.3650155319985284e-05,
+              0.000876694141743177
+            ],
+            [
+              0.0003142121634815871,
+              0.00021825507274460948
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0007690709394931258,
+              -0.00017564054039499385
+            ],
+            [
+              0.0006031773698401664,
+              0.0007481706285389425
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              5.578909899497367e-05,
+              0.00019652896474776829
+            ],
+            [
+              9.38307883785747e-05,
+              0.000787240621184941
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              3.196129962883265e-05,
+              0.0020657864965783618
+            ],
+            [
+              0.000999298663309325,
+              0.0012217920288804633
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              0.0009237710239104807,
+              0.006079062659889398
+            ],
+            [
+              0.0010518043183902963,
+              0.0023226702769870225
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.00033510979564790357,
+              -0.0010199232162814752
+            ],
+            [
+              6.704511409237352e-05,
+              0.0004933217424905774
+            ]
+          ]
+        }
+      }
+    },
+    "T0_seed2__collective_off__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.001069624165085017,
+          "local_internal__long_wave_collective": 0.0018034256471024955,
+          "local_rotation__long_wave_collective": 0.000332762656590547
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.0008512462119511704,
+          "local_internal__long_wave_collective": 0.0011780549513641823,
+          "local_rotation__long_wave_collective": 0.0009051570906864467
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.0024420162928184014,
+          "local_internal__long_wave_collective": 0.006644236773732871,
+          "local_rotation__long_wave_collective": 0.0012966859950371674
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              0.0005389889429508223,
+              0.0008416893061453969
+            ],
+            [
+              -7.138104911581745e-05,
+              0.0003742333919603928
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0013816300558071163,
+              -0.0011132606653376613
+            ],
+            [
+              0.00032185650237304695,
+              -2.239500858708561e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.00014417724947984357,
+              5.4033616753379476e-05
+            ],
+            [
+              -8.694911754847118e-05,
+              0.00028189381967633903
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              -0.00010426947008355513,
+              0.0007703239141738996
+            ],
+            [
+              0.00025793205216417814,
+              0.00023199162633140424
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0007111547809839089,
+              -0.00013554827669347812
+            ],
+            [
+              0.0005853494982415994,
+              0.0007218483050552456
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              2.8716378599692803e-05,
+              0.00014564431985544714
+            ],
+            [
+              0.00012928388702861116,
+              0.0008834920130191834
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              -0.00018977868559725674,
+              0.0018578165966760818
+            ],
+            [
+              0.0009491815024491746,
+              0.0012549898778104682
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              0.0009532740486944422,
+              0.0060199209913832825
+            ],
+            [
+              0.0010648470520488757,
+              0.0024215290431369232
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.0003926264396881302,
+              -0.0011478207933411071
+            ],
+            [
+              3.4884699681262364e-05,
+              0.00045665033963120105
+            ]
+          ]
+        }
+      }
+    },
+    "T0_seed2__proposal_only__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.011899742302590192,
+          "local_internal__long_wave_collective": 0.0024014489537946956,
+          "local_rotation__long_wave_collective": 0.0008231913573461594
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.005897188322087278,
+          "local_internal__long_wave_collective": 0.004985959906916755,
+          "local_rotation__long_wave_collective": 0.0006985844345161746
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.011720506310261171,
+          "local_internal__long_wave_collective": 0.0060777786443339124,
+          "local_rotation__long_wave_collective": 0.005408649250536212
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              0.010111503101561477,
+              0.005631474712756863
+            ],
+            [
+              0.0024924139994474386,
+              0.0011982223959289043
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0015487369633505913,
+              -0.0018261296444859812
+            ],
+            [
+              0.00010466900832125509,
+              0.00015055170626656917
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -2.290293097522095e-05,
+              0.0004169621012237402
+            ],
+            [
+              0.00041862256777134557,
+              0.0005727278746994642
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              0.00327881922024604,
+              -0.003070490138344203
+            ],
+            [
+              0.003187588097148593,
+              0.0021065486133377814
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.002384160960075244,
+              -0.004134059750568138
+            ],
+            [
+              -0.001021657620357439,
+              -0.0010204598940343063
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.0004431151685958373,
+              -0.00045446658503815003
+            ],
+            [
+              0.0002898717900195599,
+              3.3220896182737e-05
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              0.008126773394453595,
+              -0.005676013562383467
+            ],
+            [
+              0.005380481626566223,
+              0.003187335857718066
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              0.00020531870924000344,
+              0.0009444278777733916
+            ],
+            [
+              0.0007118903365030937,
+              0.005958062236133099
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.0010319925076313651,
+              -0.0033207542232979023
+            ],
+            [
+              -0.0006533408456579929,
+              -0.00409074752427508
+            ]
+          ]
+        }
+      }
+    },
+    "T0_seed3__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.00035736242415638814,
+          "local_internal__long_wave_collective": 0.0009020437314213682,
+          "local_rotation__long_wave_collective": 0.00048217581797860184
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.0013712446639991384,
+          "local_internal__long_wave_collective": 0.0009029268551273542,
+          "local_rotation__long_wave_collective": 0.0009444033106086935
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.001809359207189012,
+          "local_internal__long_wave_collective": 0.0011620939064096013,
+          "local_rotation__long_wave_collective": 0.0020455443080674234
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              -4.356759383032042e-05,
+              0.000335083343948518
+            ],
+            [
+              -0.00010487381809091631,
+              5.0303099845626364e-05
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0008699655632995102,
+              -0.00011939645430356863
+            ],
+            [
+              -0.0002047457829009577,
+              2.5815947659559545e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.00033538300479708967,
+              0.0002865915974406578
+            ],
+            [
+              -0.0001587040363153964,
+              -0.00011265009840307448
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              -0.000605571049818514,
+              -0.0012034524115501523
+            ],
+            [
+              -0.0001727896547533414,
+              -0.0001882595562306376
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0005638081788801683,
+              -0.0006384584517007061
+            ],
+            [
+              -0.000296208175689944,
+              4.50418166193893e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.0004457010383550896,
+              0.0007047273160906498
+            ],
+            [
+              -0.00015636325877821117,
+              0.00041491943646662643
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              -0.0006466095015110734,
+              -0.0016518119153287603
+            ],
+            [
+              0.0003161191598509928,
+              0.00016511500945791055
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0007769551695782852,
+              -0.0004931379260590032
+            ],
+            [
+              -7.356447473085286e-05,
+              0.0007058372090784845
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.0005194033579303784,
+              0.0010705628165586234
+            ],
+            [
+              0.00014246442431128156,
+              0.001657730620953056
+            ]
+          ]
+        }
+      }
+    },
+    "T0_seed3__collective_off__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.000375209243997309,
+          "local_internal__long_wave_collective": 0.0009130830087829622,
+          "local_rotation__long_wave_collective": 0.0005067133510066442
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.0017303069069170768,
+          "local_internal__long_wave_collective": 0.0008750495464852697,
+          "local_rotation__long_wave_collective": 0.0009358902128664382
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.0023093348240085646,
+          "local_internal__long_wave_collective": 0.0011854047106987303,
+          "local_rotation__long_wave_collective": 0.0019853712099021006
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              -0.0002818831791168083,
+              0.00015798494485686973
+            ],
+            [
+              -0.00019015169643699092,
+              -1.4385397204798138e-05
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.000886294863135023,
+              -0.00013062038295817528
+            ],
+            [
+              -0.00017257109118759117,
+              3.687181241546732e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.00032709807220168696,
+              0.0002921441147712908
+            ],
+            [
+              -0.00021289277507075075,
+              -0.00013818014972309233
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              -0.0008562539082234942,
+              -0.001474089586532338
+            ],
+            [
+              -0.00023413884689775857,
+              -0.00018174192699331113
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0005874457455862696,
+              -0.0005998344488160803
+            ],
+            [
+              -0.0002371928557890581,
+              6.750842890193912e-05
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.00043098078808160683,
+              0.0006842939771350442
+            ],
+            [
+              -0.00020970929573161257,
+              0.00042179356915936824
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              -0.0010276878642930306,
+              -0.002054232959269424
+            ],
+            [
+              0.00023368513171755697,
+              4.902235437869579e-05
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0008534307482789367,
+              -0.0005767634576281672
+            ],
+            [
+              -4.051151265571933e-05,
+              0.0005852717465638854
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              0.0004799539019542634,
+              0.0010124019720232228
+            ],
+            [
+              9.941269527982601e-05,
+              0.0016360019731551968
+            ]
+          ]
+        }
+      }
+    },
+    "T0_seed3__proposal_only__train0": {
+      "S0": [
+        [
+          0.0,
+          1.0000000000000002,
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          1.0408340855860843e-17
+        ],
+        [
+          -1.0000000000000002,
+          0.0,
+          -1.3877787807814457e-17,
+          0.0,
+          -1.0408340855860843e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.3877787807814457e-17,
+          0.0,
+          0.9999999999999998,
+          0.0,
+          1.1275702593849246e-17
+        ],
+        [
+          -1.3877787807814457e-17,
+          0.0,
+          -0.9999999999999998,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0
+        ],
+        [
+          0.0,
+          1.0408340855860843e-17,
+          0.0,
+          1.1275702593849246e-17,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0408340855860843e-17,
+          0.0,
+          -1.1275702593849246e-17,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "S0_expected": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "cross_pattern_blocks": {
+        "k1": {
+          "local_internal__local_rotation": 0.010970122600334553,
+          "local_internal__long_wave_collective": 0.002919256371529376,
+          "local_rotation__long_wave_collective": 0.001572671807078844
+        },
+        "k2": {
+          "local_internal__local_rotation": 0.004773788980572235,
+          "local_internal__long_wave_collective": 0.004427020544925804,
+          "local_rotation__long_wave_collective": 0.0012596202040800978
+        },
+        "k4": {
+          "local_internal__local_rotation": 0.013436972767197375,
+          "local_internal__long_wave_collective": 0.011826568714130932,
+          "local_rotation__long_wave_collective": 0.0028250295718181403
+        }
+      },
+      "cross_pattern_block_matrices": {
+        "k1": {
+          "local_internal__local_rotation": [
+            [
+              0.008672161265515638,
+              0.006438603107586826
+            ],
+            [
+              0.0018928286837198178,
+              -0.00031432220462752295
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              0.0028824844115391546,
+              -0.00038216801079833836
+            ],
+            [
+              -0.00015768923111460437,
+              -0.00020596868174933575
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              3.3793230477439495e-05,
+              0.0006635242343607881
+            ],
+            [
+              0.00048471149452075516,
+              0.0013405017671938822
+            ]
+          ]
+        },
+        "k2": {
+          "local_internal__local_rotation": [
+            [
+              0.003547574657888993,
+              -0.0010586791006725327
+            ],
+            [
+              0.0029940471313478975,
+              -0.0003444642431418843
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              0.0006133886415881119,
+              -0.004301764828225939
+            ],
+            [
+              -0.0005880883375617709,
+              -0.0006092920066995376
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.0006888827298186454,
+              -0.00029649085750847433
+            ],
+            [
+              -0.0006365954178334859,
+              0.0007867166507019522
+            ]
+          ]
+        },
+        "k4": {
+          "local_internal__local_rotation": [
+            [
+              0.010949643977634883,
+              0.004444454722177894
+            ],
+            [
+              0.005080529885097893,
+              -0.003884915986039572
+            ]
+          ],
+          "local_internal__long_wave_collective": [
+            [
+              -0.0015947481734853728,
+              -0.011089066249518765
+            ],
+            [
+              -0.00153086865598251,
+              -0.0034660578017597712
+            ]
+          ],
+          "local_rotation__long_wave_collective": [
+            [
+              -0.0007876622713960412,
+              -0.0017680897927304876
+            ],
+            [
+              -0.0016823028550303478,
+              -0.0011849454910101212
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_s": 915.4375872612,
+  "training_updates": 0,
+  "test_split_used": false
+}

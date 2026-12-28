@@ -1,6 +1,6 @@
 # Round-16 Decision Report (live report)
 
-Generated: 2026-12-29 02:37:05 +0800  
+Generated: 2026-12-29 02:38:23 +0800  
 This report is updated from actual artifacts; incomplete work is marked PENDING and must not be read as a positive claim.
 
 ## 1. Direct answers to the six required questions
@@ -24,7 +24,7 @@ This report is updated from actual artifacts; incomplete work is marked PENDING 
 
 ## 3. Incomplete items (explicit)
 
-- 16B formal training: 32050 / 45,000 updates completed so far; remaining arms running/queued.
+- 16B formal training: 32600 / 45,000 updates completed so far; remaining arms running/queued.
 - 16B 500 ps round6-com-v1 evaluation: 18 trajectories pending; therefore all long-time success criteria and attribution requirements are pending.
 - 16A 60k screening: `16A_dsrtv3_direct` running (formal launched 01:51; no completed 60k checkpoint); `16A_official_fp32` and optional `16A_dsrtv3_ballistic` pending.
 - Final-gate inference benchmark on trained checkpoints pending (smoke audit gave ~5× vs Official FP64, but not final).
