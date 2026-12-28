@@ -1,0 +1,17 @@
+{
+  "periodic_edges_and_wrap": {
+    "wrap_jac_max_diff": 0.0,
+    "n_edges": 166
+  },
+  "analytic_harmonic_time_reversal": {
+    "rev_loss": 1.587492059737157e-32,
+    "rev_pos_rmse_A": 7.907328918482632e-18,
+    "rev_vel_rmse_A_fs": 8.209446354483625e-19
+  },
+  "dsrt_trev_gradients_and_checkpointing": {
+    "n_params_with_grad": 92,
+    "k2_loss": 0.5263198614120483,
+    "ckpt_grad_max_diff": 0.0
+  },
+  "all_pass": true
+}

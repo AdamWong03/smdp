@@ -52,10 +52,13 @@ def build_official_fp32(rms_targets: tuple[float, float]):
     payload = torch.load(str(ref_ckpt), map_location="cpu", weights_only=False)
     native_cfg = dict(payload["resolved_native_model_config"])
     native_cfg["precision"] = 32
-    model = EfficientTrajCastModel(**native_cfg)
+    native_cfg["avg_num_neighbors"] = 89.7544
+    model = EfficientTrajCastModel(
+        config=native_cfg,
+        rms_targets=[float(rms_targets[0]), float(rms_targets[1])],
+        mean_targets=[0.0, 0.0],
+    )
     model.float()
-    # Attach rms_targets helper for uniform evaluation
-    model.register_buffer("rms_targets", torch.tensor(rms_targets, dtype=torch.float32))
     return model, native_cfg
 
 
@@ -68,12 +71,19 @@ def main():
     )
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--smoke-steps", type=int, default=0)
+    ap.add_argument("--microbatch-size", type=int, default=0,
+                    help="0 means use configured batch_size; smaller values "
+                         "accumulate gradients to keep the same effective batch size")
     args = ap.parse_args()
 
     cfg = R.load_config()
     p = cfg["workstream_16a_architecture"]
     seed = int(p["seed"])
     batch_size = int(p["batch_size"])
+    micro_batch = int(args.microbatch_size) if args.microbatch_size else batch_size
+    if micro_batch < 1 or micro_batch > batch_size or batch_size % micro_batch != 0:
+        raise ValueError(f"microbatch-size {micro_batch} must divide batch_size {batch_size}")
+    n_micro = batch_size // micro_batch
     stop_step = int(args.smoke_steps) if args.smoke_steps else int(p["screen_stop_step"])
     total_sched = int(p["total_scheduler_steps"])
     eval_every = 5 if args.smoke_steps else int(p["eval_every_steps"])
@@ -149,6 +159,9 @@ def main():
         "arm": args.arm,
         "seed": seed,
         "parameters": n_params,
+        "batch_size": batch_size,
+        "micro_batch_size": micro_batch,
+        "gradient_accumulation_steps": n_micro,
         "rms_targets": list(rms_targets),
         "model_config": model_cfg,
         "stop_step": stop_step,
@@ -175,11 +188,15 @@ def main():
 
     def _compute_loss(b):
         if is_official:
+            # Clone raw references first: NormalizationLayer overwrites
+            # b.displacements / b.update_velocities in place.
+            raw_dq = b.displacements.detach().clone()
+            raw_v = b.update_velocities.detach().clone()
             out_data = model(b)
             pred_dq = out_data.target[:, :3] * rms_targets[0]
             pred_v = out_data.target[:, 3:6] * rms_targets[1]
-            lq = ((pred_dq - b.displacements) / rms_targets[0]).square().mean()
-            lv = ((pred_v - b.update_velocities) / rms_targets[1]).square().mean()
+            lq = ((pred_dq - raw_dq) / rms_targets[0]).square().mean()
+            lv = ((pred_v - raw_v) / rms_targets[1]).square().mean()
             return 0.5 * (lq + lv)
         out = model(b)
         lq = ((out["displacements"] - b.displacements) / rms_targets[0]).square().mean()
@@ -196,21 +213,36 @@ def main():
                     break
                 step += 1
                 idxs = perm[bi * batch_size:(bi + 1) * batch_size]
-                batch = Batch.from_data_list([train_graphs[i] for i in idxs]).to(device)
                 model.train()
                 optimizer.zero_grad(set_to_none=True)
-
-                loss_fwd = _compute_loss(batch)
-                if use_rev_aug:
-                    rev_batch = build_reversed_supervised_batch(batch, cutoff)
-                    loss_rev = _compute_loss(rev_batch)
-                    loss = 0.5 * (loss_fwd + loss_rev)
-                else:
-                    loss = loss_fwd
-
-                if not bool(torch.isfinite(loss)):
-                    raise RuntimeError(f"non-finite loss at step {step}")
-                loss.backward()
+                scale = 1.0 / float(n_micro)
+                loss_val = 0.0
+                for mi in range(n_micro):
+                    sub_idxs = idxs[mi * micro_batch:(mi + 1) * micro_batch]
+                    batch = Batch.from_data_list([train_graphs[i] for i in sub_idxs]).to(device)
+                    rev_batch = (build_reversed_supervised_batch(batch, cutoff)
+                                 if use_rev_aug else None)
+                    loss_fwd = _compute_loss(batch)
+                    if not bool(torch.isfinite(loss_fwd)):
+                        raise RuntimeError(f"non-finite fwd loss at step {step}")
+                    if rev_batch is not None:
+                        # Backpropagate forward and reversed graphs separately
+                        # (equivalent to 0.5*L_fwd + 0.5*L_rev) to limit peak
+                        # activation memory; scale by 1/n_micro for gradient
+                        # accumulation preserving the configured batch size.
+                        (0.5 * scale * loss_fwd).backward()
+                        del batch
+                        loss_rev = _compute_loss(rev_batch)
+                        if not bool(torch.isfinite(loss_rev)):
+                            raise RuntimeError(f"non-finite rev loss at step {step}")
+                        (0.5 * scale * loss_rev).backward()
+                        loss_val += 0.5 * (float(loss_fwd.detach()) + float(loss_rev.detach())) * scale
+                        del rev_batch
+                    else:
+                        (scale * loss_fwd).backward()
+                        loss_val += float(loss_fwd.detach()) * scale
+                        del batch, rev_batch
+                loss = torch.tensor(loss_val, dtype=torch.float32)
                 gn = float(torch.nn.utils.clip_grad_norm_(params, float(opt_cfg["grad_clip"])))
                 if not math.isfinite(gn):
                     raise RuntimeError(f"non-finite grad norm at step {step}")

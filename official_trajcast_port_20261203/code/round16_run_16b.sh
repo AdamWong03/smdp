@@ -15,6 +15,7 @@ ROOT="/data2/wyd/research/foundation_mlip_adaptation/experiments/official_trajca
 cd "$ROOT"
 export CUDA_VISIBLE_DEVICES="$GPU"
 export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
+mkdir -p runs logs
 
 echo "[16B] Preflight check..."
 $PY code/test_round16_trev.py

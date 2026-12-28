@@ -98,21 +98,19 @@ def build_reversed_supervised_batch(batch, cutoff: float):
     cells = _extract_graph_cells(batch)
     q1_wrapped = _wrap_batched_pos_diff((batch.pos + batch.displacements).detach(), batch.batch, cells)
     edge_index_rev, shifts_rev = _rebuild_batched_edges(q1_wrapped, batch.batch, cells, cutoff)
-    rev = Data(
-        pos=q1_wrapped,
-        velocities=-batch.update_velocities.detach(),
-        displacements=-batch.displacements.detach(),
-        update_velocities=-batch.velocities.detach(),
-        atomic_numbers=batch.atomic_numbers,
-        atomic_masses=batch.atomic_masses,
-        cell=batch.cell,
-        batch=batch.batch,
-        edge_index=edge_index_rev,
-        shifts=shifts_rev,
-        num_graphs=batch.num_graphs,
-    )
-    if getattr(batch, "timestep", None) is not None:
-        rev.timestep = batch.timestep
+    # Preserve the original batch class (AtomicGraphBatch) so official-model
+    # methods such as compute_edge_vectors() remain available; targets are raw
+    # clones taken before any model forward that may mutate them in place.
+    rev = batch.clone()
+    rev.pos = q1_wrapped
+    rev.velocities = -batch.update_velocities.detach().clone()
+    rev.displacements = -batch.displacements.detach().clone()
+    rev.update_velocities = -batch.velocities.detach().clone()
+    rev.edge_index = edge_index_rev
+    rev.shifts = shifts_rev
+    for stale in ("edge_vectors", "edge_lengths", "target"):
+        if stale in rev.to_dict():
+            del rev[stale]
     return rev
 
 

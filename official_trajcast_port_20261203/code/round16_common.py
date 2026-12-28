@@ -156,16 +156,22 @@ def evaluate_val_rmse(model, val_graphs, device="cpu", batch_size=8, is_official
     for start in range(0, len(val_graphs), batch_size):
         b = Batch.from_data_list(val_graphs[start:start + batch_size]).to(device)
         if is_official:
+            # EfficientTrajCastModel's NormalizationLayer overwrites the input
+            # target fields in-place with normalized targets; retain raw clones.
+            raw_dq = b.displacements.detach().clone()
+            raw_v = b.update_velocities.detach().clone()
             out_data = model(b)
             rms_q, rms_v = float(model.rms_targets[0]), float(model.rms_targets[1])
             pred_dq = out_data.target[:, :3] * rms_q
             pred_v = out_data.target[:, 3:6] * rms_v
+            eq = pred_dq - raw_dq
+            ev = pred_v - raw_v
         else:
             out = model(b)
             pred_dq = out["displacements"]
             pred_v = out["velocities"]
-        eq = pred_dq - b.displacements
-        ev = pred_v - b.update_velocities
+            eq = pred_dq - b.displacements
+            ev = pred_v - b.update_velocities
         z = b.atomic_numbers.reshape(-1).long()
         H = z == 1
         O = z == 8
