@@ -1,0 +1,276 @@
+{
+  "inputs": {
+    "n_trajectory_records": 12,
+    "n_endpoint_records": 13,
+    "probe_present": true
+  },
+  "D_ref": 0.189463,
+  "seed_level": {
+    "seed1|B": {
+      "seed": "seed1",
+      "arm": "B",
+      "n_trajectories": 2,
+      "complete": true,
+      "initials_present": [
+        "val0",
+        "val600"
+      ],
+      "D_raw_mean": 0.1897676322097463,
+      "abs_D_err_mean": 0.011702146415983841,
+      "D_block_sd_pooled": 0.014114935102576661,
+      "KE_int_mean_eV": 2.4721595147138196,
+      "KE_int_ref_eV": 2.4755674280453053,
+      "sustained_exchange_any": false,
+      "all_finite": true,
+      "abs_KE_int_err_eV": 0.0034079133314857124
+    },
+    "seed1|T0": {
+      "seed": "seed1",
+      "arm": "T0",
+      "n_trajectories": 2,
+      "complete": true,
+      "initials_present": [
+        "val0",
+        "val600"
+      ],
+      "D_raw_mean": 0.15235327721353353,
+      "abs_D_err_mean": 0.03710972278646647,
+      "D_block_sd_pooled": 0.02141378417134571,
+      "KE_int_mean_eV": 2.5907661111615177,
+      "KE_int_ref_eV": 2.4755674280453053,
+      "sustained_exchange_any": false,
+      "all_finite": true,
+      "abs_KE_int_err_eV": 0.1151986831162124
+    },
+    "seed2|B": {
+      "seed": "seed2",
+      "arm": "B",
+      "n_trajectories": 2,
+      "complete": true,
+      "initials_present": [
+        "val0",
+        "val600"
+      ],
+      "D_raw_mean": 0.1153332043521482,
+      "abs_D_err_mean": 0.0741297956478518,
+      "D_block_sd_pooled": 0.03608737139468035,
+      "KE_int_mean_eV": 2.7238820192604303,
+      "KE_int_ref_eV": 2.4755674280453053,
+      "sustained_exchange_any": false,
+      "all_finite": true,
+      "abs_KE_int_err_eV": 0.248314591215125
+    },
+    "seed2|T0": {
+      "seed": "seed2",
+      "arm": "T0",
+      "n_trajectories": 2,
+      "complete": true,
+      "initials_present": [
+        "val0",
+        "val600"
+      ],
+      "D_raw_mean": 0.39277937336133173,
+      "abs_D_err_mean": 0.20331637336133174,
+      "D_block_sd_pooled": 0.06342773955221817,
+      "KE_int_mean_eV": 1.7034254941368443,
+      "KE_int_ref_eV": 2.4755674280453053,
+      "sustained_exchange_any": false,
+      "all_finite": true,
+      "abs_KE_int_err_eV": 0.772141933908461
+    },
+    "seed3|B": {
+      "seed": "seed3",
+      "arm": "B",
+      "n_trajectories": 2,
+      "complete": true,
+      "initials_present": [
+        "val0",
+        "val600"
+      ],
+      "D_raw_mean": 0.07749069858833776,
+      "abs_D_err_mean": 0.11197230141166223,
+      "D_block_sd_pooled": 0.012673685335528578,
+      "KE_int_mean_eV": 2.8760406713128948,
+      "KE_int_ref_eV": 2.4755674280453053,
+      "sustained_exchange_any": false,
+      "all_finite": true,
+      "abs_KE_int_err_eV": 0.4004732432675895
+    },
+    "seed3|T0": {
+      "seed": "seed3",
+      "arm": "T0",
+      "n_trajectories": 2,
+      "complete": true,
+      "initials_present": [
+        "val0",
+        "val600"
+      ],
+      "D_raw_mean": 0.22257444822445455,
+      "abs_D_err_mean": 0.034157835370982215,
+      "D_block_sd_pooled": 0.03196916132357225,
+      "KE_int_mean_eV": 2.5307249909991,
+      "KE_int_ref_eV": 2.4755674280453053,
+      "sustained_exchange_any": false,
+      "all_finite": true,
+      "abs_KE_int_err_eV": 0.05515756295379459
+    }
+  },
+  "per_rev_arm": {
+    "R16_Rev1": {
+      "gate_A": {
+        "status": "PENDING",
+        "reason": "missing complete 500 ps VAL0+VAL600 for B or arm"
+      },
+      "gate_B_attribution": {
+        "status": "PENDING",
+        "reason": "missing complete arm/T0/R16_Aug trajectories"
+      },
+      "gate_C_identifiability": {
+        "status": "PENDING",
+        "spreads": {
+          "B": {
+            "D_raw_mean": {
+              "values": [
+                0.1897676322097463,
+                0.1153332043521482,
+                0.07749069858833776
+              ],
+              "range": 0.11227693362140853,
+              "cv": 0.4479212166022984
+            },
+            "KE_int_mean_eV": {
+              "values": [
+                2.4721595147138196,
+                2.7238820192604303,
+                2.8760406713128948
+              ],
+              "range": 0.4038811565990752,
+              "cv": 0.07580782981410131
+            }
+          },
+          "T0": {
+            "D_raw_mean": {
+              "values": [
+                0.15235327721353353,
+                0.39277937336133173,
+                0.22257444822445455
+              ],
+              "range": 0.2404260961477982,
+              "cv": 0.48311176713532944
+            },
+            "KE_int_mean_eV": {
+              "values": [
+                2.5907661111615177,
+                1.7034254941368443,
+                2.5307249909991
+              ],
+              "range": 0.8873406170246734,
+              "cv": 0.21797343964430693
+            }
+          },
+          "R16_Aug": null,
+          "R16_Rev1": null,
+          "R16_Rev2": null
+        }
+      },
+      "tier2_null": {
+        "status": "NOT_RUN",
+        "replicate_arms": [
+          "T0"
+        ]
+      },
+      "overall": "PENDING"
+    },
+    "R16_Rev2": {
+      "gate_A": {
+        "status": "PENDING",
+        "reason": "missing complete 500 ps VAL0+VAL600 for B or arm"
+      },
+      "gate_B_attribution": {
+        "status": "PENDING",
+        "reason": "missing complete arm/T0/R16_Aug trajectories"
+      },
+      "gate_C_identifiability": {
+        "status": "PENDING",
+        "spreads": {
+          "B": {
+            "D_raw_mean": {
+              "values": [
+                0.1897676322097463,
+                0.1153332043521482,
+                0.07749069858833776
+              ],
+              "range": 0.11227693362140853,
+              "cv": 0.4479212166022984
+            },
+            "KE_int_mean_eV": {
+              "values": [
+                2.4721595147138196,
+                2.7238820192604303,
+                2.8760406713128948
+              ],
+              "range": 0.4038811565990752,
+              "cv": 0.07580782981410131
+            }
+          },
+          "T0": {
+            "D_raw_mean": {
+              "values": [
+                0.15235327721353353,
+                0.39277937336133173,
+                0.22257444822445455
+              ],
+              "range": 0.2404260961477982,
+              "cv": 0.48311176713532944
+            },
+            "KE_int_mean_eV": {
+              "values": [
+                2.5907661111615177,
+                1.7034254941368443,
+                2.5307249909991
+              ],
+              "range": 0.8873406170246734,
+              "cv": 0.21797343964430693
+            }
+          },
+          "R16_Aug": null,
+          "R16_Rev1": null,
+          "R16_Rev2": null
+        }
+      },
+      "tier2_null": {
+        "status": "NOT_RUN",
+        "replicate_arms": [
+          "T0"
+        ]
+      },
+      "overall": "PENDING"
+    }
+  },
+  "mechanism_D": {
+    "status": "COMPUTED",
+    "n": 3,
+    "spearman_deltaK8_vs_deltaAbsD": -1.0,
+    "points": [
+      {
+        "seed": "seed1",
+        "arm": "T0",
+        "delta_K8_rev_pos_A": 0.00025260483380407095,
+        "delta_absD": 0.025407576370482632
+      },
+      {
+        "seed": "seed2",
+        "arm": "T0",
+        "delta_K8_rev_pos_A": 0.00018590176478028297,
+        "delta_absD": 0.12918657771347994
+      },
+      {
+        "seed": "seed3",
+        "arm": "T0",
+        "delta_K8_rev_pos_A": 0.000944370636716485,
+        "delta_absD": -0.07781446604068001
+      }
+    ],
+    "note": "descriptive; checkpoints share base weights; positive rho expected if lower reversal error tracks lower transport error"
+  }
+}

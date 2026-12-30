@@ -25,7 +25,7 @@ A. **Original gate** — evaluated exactly as in `ROUND16_PROTOCOL.md` (unchange
 
 B. **Attribution rule (required to attribute any improvement to cycle consistency).** One pre-declared Rev arm (Rev1 *or* Rev2, chosen as the arm that is complete for all three seeds; if both are complete, both are reported and **both** must be read; no per-seed mixing) must satisfy, on mean over VAL0/VAL600:
    - |D−D_ref| lower than **both** same-seed T0 and same-seed R16_Aug in **3/3** seeds; and
-   - |KE_int − 2.398 eV| lower than both same-seed T0 and R16_Aug in **≥2/3** seeds; and
+   - |KE_int − KE_int,ref| lower than both same-seed T0 and R16_Aug in **≥2/3** seeds, where KE_int,ref is the same-window Reference-MD value stored per trajectory in `KE_reference_same_window.internal_eV.mean` (clarification 2026-12-30, before any R16 result: the Round-11 constant 2.398 eV is not the Round-16 analysis reference); and
    - for each seed, the Rev-vs-best-control difference in |D−D_ref| exceeds the pooled block SD of D of the two trajectories (from `D_std` in trajectory metrics) — otherwise reported as "not distinguishable from control".
 
 C. **Identifiability (cross-seed spread) criterion** — the NMI-relevant claim is that the method makes long-time dynamics *identifiable* across equally accurate seeds, not merely that one seed improves. Report, for B / T0 / Aug / Rev1 / Rev2: the cross-seed range and coefficient of variation of seed-mean D_raw and KE_int. Reference values: B D_raw range 0.077–0.190 (range 0.112); T0 0.152–0.393 (range 0.240). Supported only if a Rev arm has a smaller cross-seed range than B, T0 **and** Aug for both D_raw and KE_int.
@@ -35,6 +35,8 @@ D. **Mechanism consistency check.** Across all checkpoints with 500 ps results (
 ## 3. Tier 2 null calibration (recommended; needs compute authorization)
 
 To estimate the fine-tune-induced null distribution of D: 2 additional T0 replicates per seed with different TRAIN data-order seeds (`seed + 1601`, `seed + 1602`), identical to Round-15 T0 otherwise (5,000 updates, lr 1e-5, fixed final step), plus VAL0/VAL600 500 ps rollouts under `round6-com-v1`. Cost ≈ 6 × ~0.5 GPU-h training + 12 × ~3–5 GPU-h rollouts. A Rev effect is claimed only if the Rev arm lies outside the range of the three T0 replicates (original + 2) in ≥2/3 seeds in the improving direction.
+
+Implementation: `code/round16_attribution_analysis.py` (pure Python, no GPU) computes A–D and Tier 2 from the existing Round-16 outputs and writes `results/round16/attribution/`.
 
 ## 4. Decision outcomes (fixed now)
 
